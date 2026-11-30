@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Visión Inmobiliaria · Prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#13212B; --noche2:#1B2D3A; --cielo:#DCE8EC; --piedra:#5B5148; --sol:#E0703A; --hueso:#F7F5F0;
+  --tinta:#13212B; --suave:#6b6259; --linea:#e2ddd3; --linea-n:rgba(220,232,236,.16);
+  --wa:#1f8f5f; --burbuja:#dcf3d6; --chatbg:#efe9de;
+  --serif:"Noto Serif Display",Georgia,serif; --sans:"Zen Kaku Gothic New",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--hueso);color:var(--tinta);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.ej{font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.04em;color:var(--suave);white-space:nowrap;vertical-align:middle;margin-left:6px;text-transform:none}
+.dark .ej,.oscuro .ej{color:rgba(220,232,236,.62)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ico{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- firma + header ---------- */
+.firma{background:var(--noche);color:rgba(220,232,236,.58);font-size:12px;letter-spacing:.02em;border-bottom:1px solid var(--linea-n)}
+.firma .wrap{padding-top:7px;padding-bottom:7px}
+header.top{background:var(--noche);color:var(--cielo);position:sticky;top:0;z-index:40;border-bottom:1px solid var(--linea-n)}
+header.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--cielo)}
+.marca .wm{font-family:var(--serif);font-weight:300;font-size:25px;letter-spacing:.01em;line-height:1}
+.marca .wm i{font-style:italic;color:var(--sol)}
+.marca .wm small{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:rgba(220,232,236,.6);margin-top:3px}
+nav.links{display:flex;gap:22px;margin-left:auto;font-size:14px}
+nav.links a{text-decoration:none;color:rgba(220,232,236,.78)}
+nav.links a:hover{color:#fff}
+.btn-dueno{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(224,112,58,.7);color:#fff;padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:500;transition:background .2s}
+.btn-dueno:hover{background:rgba(224,112,58,.18)}
+
+/* ---------- portada ---------- */
+.portada{background:var(--noche);color:var(--cielo);position:relative;overflow:hidden}
+.portada .intro{display:grid;grid-template-columns:1.35fr .9fr;gap:48px;padding-top:54px;padding-bottom:18px;align-items:end}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--sol);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--sol)}
+h1{font-family:var(--serif);font-weight:300;font-size:clamp(34px,5.2vw,66px);line-height:1.04;letter-spacing:-.01em;color:#fff}
+h1 em{font-style:italic;color:var(--sol)}
+.datos{list-style:none;display:grid;gap:10px;font-size:14.5px;border-left:1px solid var(--linea-n);padding-left:22px}
+.datos li{display:flex;gap:12px;align-items:baseline}
+.datos b{font-family:var(--serif);font-weight:400;font-size:30px;color:#fff;min-width:58px;line-height:1}
+.datos span{color:rgba(220,232,236,.78)}
+.valle{position:relative;margin-top:10px}
+.valle>svg{display:block;width:100%;height:auto}
+.valle .zona{cursor:pointer;transition:opacity .5s}
+.valle .zona .lote{transition:fill .3s,stroke .3s}
+.valle .zona:hover .lote,.valle .zona:focus .lote{fill:rgba(224,112,58,.26);stroke:var(--sol)}
+.valle .zona:focus{outline:none}
+.valle.enfocado .zona:not(.on){opacity:.22}
+.valle .zona.on .lote{fill:rgba(224,112,58,.2);stroke:var(--sol)}
+.valle .pins{opacity:0;transition:opacity .5s .35s;pointer-events:none}
+.valle .lbl-z{transition:opacity .3s}.valle.enfocado .zona.on .lbl-z{opacity:0}
+.valle.enfocado .zona.on .pins{opacity:1;pointer-events:auto}
+.valle .pin{cursor:pointer}
+.valle .pin circle.h{transition:r .2s}
+.valle .pin:hover circle.h{r:13}
+.lente{position:absolute;right:24px;bottom:22px;background:rgba(19,33,43,.86);backdrop-filter:blur(6px);border:1px solid var(--linea-n);border-radius:14px;padding:12px 14px;font-size:13px;display:none;gap:12px;align-items:center;max-width:calc(100% - 48px)}
+.valle.enfocado .lente{display:flex}
+.lente b{font-family:var(--serif);font-weight:400;font-size:20px;color:#fff}
+.lente button{border:1px solid var(--linea-n);border-radius:999px;padding:6px 12px;color:var(--cielo);font-size:12.5px;display:inline-flex;gap:6px;align-items:center}
+.lente button.ir{background:var(--sol);border-color:var(--sol);color:#fff}
+.zchips{display:none;gap:8px;overflow-x:auto;padding:4px 0 2px;scrollbar-width:none}
+.zchips button{flex:none;border:1px solid var(--linea-n);border-radius:999px;padding:8px 13px;font-size:13px;color:var(--cielo)}
+.zchips button b{color:var(--sol);font-weight:700;margin-left:4px}
+.zchips button.on{background:var(--sol);border-color:var(--sol);color:#fff}
+.zchips button.on b{color:#fff}
+.pie-valle{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:rgba(220,232,236,.55);padding:14px 0 26px;border-top:1px solid var(--linea-n)}
+.pie-valle .ojo{display:flex;align-items:center;gap:8px;color:rgba(220,232,236,.82)}
+
+/* ---------- catálogo ---------- */
+.catalogo{padding:44px 0 70px}
+.cat-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:36px;align-items:start}
+.barra{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end;padding-bottom:18px;border-bottom:1px solid var(--linea)}
+.barra .g{display:flex;flex-direction:column;gap:6px}
+.barra label,.lbl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--suave)}
+.seg{display:inline-flex;border:1px solid var(--linea);border-radius:999px;padding:3px;background:#fff}
+.seg button{padding:6px 12px;border-radius:999px;font-size:13.5px;color:var(--suave);transition:all .2s}
+.seg button.on{background:var(--noche);color:#fff}
+select.sel{appearance:none;border:1px solid var(--linea);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%235B5148' fill='none' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 12px center;padding:7px 32px 7px 14px;font-size:13.5px}
+.rango{display:flex;align-items:center;gap:10px;font-size:13.5px}
+.rango input{accent-color:var(--sol);width:150px}
+.enfoque-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 22px;flex-wrap:wrap}
+.enfoque{display:flex;align-items:center;gap:14px}
+.enfoque .seg button{display:inline-flex;align-items:center;gap:7px}
+.enfoque .seg button svg{width:16px;height:16px}
+.cuenta{font-size:13.5px;color:var(--suave)}
+.cuenta b{color:var(--tinta);font-family:var(--serif);font-weight:400;font-size:20px}
+.vacio{padding:40px 0;color:var(--suave)}
+.vacio button{color:var(--sol);text-decoration:underline}
+
+/* lejos: índice */
+.lista.lejos{border-top:1px solid var(--tinta)}
+.fila{display:grid;grid-template-columns:44px 60px minmax(0,1fr) 150px auto;align-items:center;gap:16px;padding:12px 4px;border-bottom:1px solid var(--linea);cursor:pointer;transition:background .2s}
+.fila:hover{background:#fff}
+.fila .n{font-family:var(--serif);font-size:15px;color:var(--suave)}
+.fila .mini{width:60px;height:42px;border-radius:4px;overflow:hidden}
+.fila .mini>*{width:100%;height:100%;object-fit:cover}
+.fila h3{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.2}
+.fila .z{font-size:12.5px;color:var(--suave)}
+.fila .pr{font-weight:500;font-size:15px;text-align:right}
+.fila .pr .ej{display:block;margin:0}
+/* medio: tarjetas */
+.lista.medio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px}
+.tar{cursor:pointer;display:flex;flex-direction:column}
+.tar .foto{aspect-ratio:4/3;border-radius:6px;overflow:hidden;position:relative;background:var(--cielo)}
+.tar.ancha{grid-column:1/-1}
+.tar.ancha .foto{aspect-ratio:16/8}
+.tar .foto>img,.tar .foto>.illu{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.tar:hover .foto>img,.tar:hover .foto>.illu{transform:scale(1.035)}
+.tag{position:absolute;left:12px;top:12px;background:rgba(247,245,240,.94);color:var(--tinta);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:3px;font-weight:500}
+.tag.sol{background:var(--sol);color:#fff}
+.tar .info{display:flex;justify-content:space-between;gap:12px;padding-top:12px;align-items:flex-start}
+.tar h3{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.15}
+.tar .z{font-size:13px;color:var(--suave);margin-top:3px}
+.tar .pr{text-align:right;font-weight:500;white-space:nowrap}
+.tar .pr .ej{display:block;margin:2px 0 0}
+.cmpbtn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--suave);border:1px solid var(--linea);border-radius:999px;padding:4px 10px;background:#fff;transition:all .2s}
+.cmpbtn:hover{border-color:var(--piedra);color:var(--tinta)}
+.cmpbtn.on{background:var(--noche);border-color:var(--noche);color:#fff}
+.tar .acc{margin-top:10px}
+/* cerca: una por pantalla */
+.lista.cerca{display:flex;flex-direction:column;gap:30px}
+.grande{min-height:calc(100vh - 150px);display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--noche);color:var(--cielo);border-radius:8px;overflow:hidden;cursor:pointer}
+.grande .foto{position:relative;min-height:340px;overflow:hidden}
+.grande .foto>img,.grande .foto>.illu{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.grande .info{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:22px 26px 24px;flex-wrap:wrap}
+.grande h3{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3.6vw,44px);line-height:1.05;color:#fff}
+.grande .z{color:rgba(220,232,236,.7);font-size:14px;margin-top:6px}
+.grande .pr{font-family:var(--serif);font-size:30px;color:#fff;font-weight:300}
+.grande .cmpbtn{background:transparent;color:var(--cielo);border-color:var(--linea-n)}
+.grande .cmpbtn.on{background:var(--sol);border-color:var(--sol)}
+.lista .item{animation:entra .45s both}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.illu{display:block;position:relative;background:#DCE8EC}.il-lbl{position:absolute;left:12px;bottom:10px;font-family:var(--serif);font-size:15px;color:var(--noche);background:rgba(247,245,240,.85);padding:2px 9px;border-radius:3px;white-space:nowrap}.mini .il-lbl,.slot .il-lbl,.fotos .il-lbl{display:none}.grande .il-lbl{font-size:18px;left:20px;bottom:16px}
+.illu svg{width:100%;height:100%;display:block}
+
+/* ---------- mensaje (burbuja) ---------- */
+.msg{position:sticky;top:80px;background:#fff;border:1px solid var(--linea);border-radius:10px;overflow:hidden}
+.msg .cab{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--noche);color:#fff}
+.msg .cab .av{width:34px;height:34px;border-radius:50%;background:var(--sol);display:grid;place-items:center;font-family:var(--serif);font-size:16px}
+.msg .cab b{font-weight:500;font-size:14px;display:block;line-height:1.2}
+.msg .cab small{font-size:11.5px;color:rgba(220,232,236,.7)}
+.msg .cab .x{margin-left:auto;color:#fff;display:none}
+.chat{background:var(--chatbg);padding:16px 14px 14px;min-height:170px;background-image:radial-gradient(rgba(91,81,72,.08) 1px,transparent 1px);background-size:14px 14px}
+.chat .dia{text-align:center;font-size:11px;color:var(--suave);margin-bottom:10px}
+.chat .dia span{background:#fff;padding:2px 9px;border-radius:6px}
+.burbuja{background:var(--burbuja);border-radius:9px 2px 9px 9px;padding:9px 11px 6px;margin-left:22px;font-size:14px;line-height:1.45;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-wrap;word-wrap:break-word}
+.burbuja:after{content:"";position:absolute;right:-7px;top:0;border-left:8px solid var(--burbuja);border-bottom:8px solid transparent}
+.burbuja .meta{display:flex;justify-content:flex-end;gap:4px;align-items:center;font-size:10.5px;color:#5f7a67;margin-top:3px}
+.burbuja .cur{display:inline-block;width:2px;height:15px;background:var(--wa);vertical-align:-2px;margin-left:1px;animation:parpa 1s steps(2) infinite}
+@keyframes parpa{50%{opacity:0}}
+.form{padding:14px;display:grid;gap:12px}
+.form .campo{display:grid;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--linea);border-radius:999px;padding:5px 11px;font-size:13px;background:#fff;transition:all .15s;color:var(--tinta)}
+.chip:hover{border-color:var(--piedra)}
+.chip.on{background:var(--noche);color:#fff;border-color:var(--noche)}
+.chip small{display:block;font-size:10px;color:inherit;opacity:.7;line-height:1}
+.inp{width:100%;border:1px solid var(--linea);border-radius:8px;padding:9px 11px;font-size:14px;background:#fff}
+.inp:focus,select.sel:focus{outline:2px solid rgba(224,112,58,.45);outline-offset:1px}
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--wa);color:#fff;text-decoration:none;border-radius:999px;padding:12px 16px;font-weight:500;font-size:15px;transition:filter .2s}
+.btn-wa:hover{filter:brightness(1.08)}
+.nota{font-size:12px;color:var(--suave)}
+.barra-msg{display:none}
+
+/* ---------- tasación ---------- */
+.tasa{background:var(--cielo);padding:70px 0}
+.tasa-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:50px;align-items:start}
+h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.8vw,46px);line-height:1.06;letter-spacing:-.005em}
+h2 em{font-style:italic;color:var(--sol)}
+.k{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--piedra);margin-bottom:12px;display:block}
+ul.pasos{list-style:none;margin-top:22px;display:grid;gap:10px}
+ul.pasos li{display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:15px;align-items:baseline}
+ul.pasos li b{font-family:var(--serif);font-weight:400;color:var(--sol);font-size:20px}
+.tasa-card{background:#fff;border-radius:10px;padding:22px;display:grid;gap:14px;border:1px solid rgba(91,81,72,.12)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tasa-card .burbuja{margin-left:0;margin-top:4px}
+.tasa-chat{background:var(--chatbg);border-radius:8px;padding:12px 18px 12px 12px}
+
+/* ---------- carla ---------- */
+.carla{padding:70px 0;border-bottom:1px solid var(--linea)}
+.carla-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px}
+.carla-grid .gran{grid-column:span 1}
+.servicios{list-style:none;display:grid;gap:0;border-top:1px solid var(--tinta)}
+.servicios li{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--linea);font-family:var(--serif);font-size:22px;font-weight:300}
+.servicios li small{font-family:var(--sans);font-size:12.5px;color:var(--suave)}
+.contacto{list-style:none;display:grid;gap:12px;font-size:14.5px}
+.contacto li{display:flex;gap:10px;align-items:flex-start}
+.contacto .ico{margin-top:3px;color:var(--sol)}
+footer{padding:26px 0 120px;font-size:12.5px;color:var(--suave)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ---------- overlays ---------- */
+.capa{position:fixed;inset:0;z-index:80;display:none}
+.capa.on{display:block}
+.ficha{background:var(--hueso);overflow-y:auto;animation:sube .35s both}
+@keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ficha-top{position:sticky;top:0;z-index:3;background:rgba(247,245,240,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--linea)}
+.ficha-top .wrap{display:flex;align-items:center;gap:14px;height:56px}
+.miga{font-size:13px;color:var(--suave);display:flex;gap:8px;align-items:center;overflow:hidden;white-space:nowrap}
+.miga b{color:var(--tinta);font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.cerrar{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--linea);border-radius:999px;padding:6px 12px;font-size:13px;background:#fff}
+.ficha-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;padding-top:26px;padding-bottom:30px}
+.gal{position:relative}
+.gal .pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:8px;scrollbar-width:none;background:var(--noche)}
+.gal .pista::-webkit-scrollbar{display:none}
+.gal .sl{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;position:relative;overflow:hidden}
+.gal .sl>img,.gal .sl>.illu,.gal .sl>iframe,.gal .sl>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.gal .sl .cap{position:absolute;left:12px;top:12px;background:rgba(19,33,43,.8);color:#fff;font-size:12px;padding:4px 10px;border-radius:4px;z-index:2}
+.gal .flechas{position:absolute;right:12px;top:12px;display:flex;gap:6px;z-index:3}
+.gal .flechas button{width:36px;height:36px;border-radius:50%;background:rgba(247,245,240,.92);display:grid;place-items:center}
+.thumbs{display:flex;gap:8px;margin-top:10px}
+.thumbs button{flex:1;border:1px solid var(--linea);border-radius:6px;padding:7px 8px;font-size:12.5px;color:var(--suave);background:#fff;display:flex;align-items:center;gap:6px;justify-content:center}
+.thumbs button.on{border-color:var(--tinta);color:var(--tinta)}
+.f-dato h1{color:var(--tinta);font-size:clamp(32px,3.6vw,48px)}
+.f-dato .z{color:var(--suave);margin-top:8px;font-size:14.5px}
+.f-precio{font-family:var(--serif);font-weight:300;font-size:38px;margin:18px 0 4px;line-height:1}
+.f-precio .ej{font-size:11px}
+.carac{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:14.5px}
+.carac td{padding:9px 0;border-bottom:1px solid var(--linea)}
+.carac td:first-child{color:var(--suave);width:42%}
+.f-acc{display:grid;gap:10px}
+.btn-sec{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--tinta);border-radius:999px;padding:11px 16px;font-weight:500;font-size:14.5px}
+.btn-sec.on{background:var(--noche);color:#fff}
+.parecidas{border-top:1px solid var(--linea);padding:30px 0 60px}
+.par-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.par-cab h2{font-size:32px}
+.criterio{font-size:13px;color:var(--suave)}
+.par-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.par{background:#fff;border:1px solid var(--linea);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.par .foto{aspect-ratio:16/10;overflow:hidden;cursor:pointer}
+.par .foto>*{width:100%;height:100%;object-fit:cover}
+.par .cuerpo{padding:12px 14px 14px;display:grid;gap:8px}
+.par h4{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.15;cursor:pointer}
+.motivos{display:flex;flex-wrap:wrap;gap:5px}
+.motivos span{font-size:11px;border-radius:3px;padding:2px 7px;background:var(--cielo);color:var(--noche)}
+.motivos span.d{background:#f3e3d9;color:#8a3d17}
+.par .pie{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.par .pr{font-weight:500;font-size:14.5px}
+
+/* comparador */
+.bandeja{position:fixed;left:50%;transform:translateX(-50%) translateY(140%);bottom:18px;z-index:85;background:var(--noche);color:#fff;border-radius:999px;padding:7px 7px 7px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(19,33,43,.3);transition:transform .35s;font-size:13.5px;max-width:calc(100% - 24px)}
+.bandeja{visibility:hidden}.bandeja.on{transform:translateX(-50%);visibility:visible}
+.bandeja .slots{display:flex;gap:6px}
+.bandeja .slot{width:34px;height:34px;border-radius:50%;border:1px dashed rgba(220,232,236,.4);overflow:hidden;display:grid;place-items:center;font-size:11px;color:rgba(220,232,236,.5)}
+.bandeja .slot>*{width:100%;height:100%;object-fit:cover}
+.bandeja .ver{background:var(--sol);border-radius:999px;padding:8px 14px;font-weight:500;color:#fff}
+.bandeja .ver:disabled{opacity:.45;cursor:default}
+.bandeja .lim{color:rgba(220,232,236,.7);padding:4px}
+.comp{background:rgba(19,33,43,.6);display:none;place-items:center;padding:20px;z-index:90}
+.comp.on{display:grid}
+.comp .caja{background:var(--hueso);border-radius:10px;max-width:860px;width:100%;max-height:calc(100vh - 40px);overflow:auto;padding:22px;animation:sube .3s both}
+.comp .caja .cab2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.comp h2{font-size:30px}
+table.ct{width:100%;border-collapse:collapse;font-size:14.5px;table-layout:fixed}
+table.ct th,table.ct td{padding:10px 10px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}
+table.ct th{width:24%;font-weight:400;color:var(--suave);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+table.ct .fotos td>*{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;overflow:hidden}
+table.ct .ej{display:block;margin:2px 0 0}
+table.ct td.mejor{color:var(--wa);font-weight:500}
+table.ct .tit td{font-family:var(--serif);font-size:20px;line-height:1.15}
+.strip{height:26px;border-radius:4px;overflow:hidden}
+
+/* dueño */
+.dueno{z-index:88;background:var(--noche);color:var(--cielo);overflow-y:auto;animation:sube .35s both}
+.dueno .wrap{padding-top:22px;padding-bottom:60px}
+.d-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--linea-n)}
+.d-top h2{color:#fff;font-size:34px}
+.sello{display:inline-block;border:1px solid var(--sol);color:var(--sol);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:3px 8px;border-radius:3px}
+.d-top .cerrar{background:transparent;color:var(--cielo);border-color:var(--linea-n)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-bottom:1px solid var(--linea-n)}
+.kpi{padding:18px 18px 18px 0}
+.kpi+.kpi{padding-left:18px;border-left:1px solid var(--linea-n)}
+.kpi b{font-family:var(--serif);font-weight:300;font-size:36px;color:#fff;display:block;line-height:1.1}
+.kpi span{font-size:12.5px;color:rgba(220,232,236,.7)}
+.d-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;margin-top:26px}
+.d-box{border:1px solid var(--linea-n);border-radius:10px;padding:18px}
+.d-box h3{font-family:var(--serif);font-weight:400;font-size:22px;color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.d-box h3 small{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sol)}
+.entrada{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-bottom:14px}
+.entrada .av{width:32px;height:32px;border-radius:50%;background:var(--noche2);display:grid;place-items:center;font-size:12.5px;color:var(--cielo);border:1px solid var(--linea-n)}
+.entrada .b{background:#fff;color:var(--tinta);border-radius:2px 9px 9px 9px;padding:8px 11px;font-size:13.5px;line-height:1.45;white-space:pre-wrap}
+.entrada .b .meta{font-size:10.5px;color:var(--suave);text-align:right;margin-top:2px}
+.entrada.tuya .b{outline:2px solid var(--sol)}
+.entrada .quien{font-size:11.5px;color:rgba(220,232,236,.6);margin-bottom:4px}
+.agenda{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.agenda .col{display:grid;gap:6px;align-content:start}
+.agenda .col>b{font-size:11.5px;font-weight:500;color:rgba(220,232,236,.75);text-align:center;padding-bottom:4px;border-bottom:1px solid var(--linea-n)}
+.turno{border-radius:5px;padding:6px 7px;font-size:11.5px;line-height:1.3;background:rgba(220,232,236,.09)}
+.turno b{display:block;color:#fff;font-weight:500}
+.turno.libre{background:transparent;border:1px dashed var(--linea-n);color:rgba(220,232,236,.45)}
+.turno.sena{background:rgba(224,112,58,.2);border-left:2px solid var(--sol)}
+table.dt{width:100%;border-collapse:collapse;font-size:13.5px}
+table.dt td{padding:8px 0;border-bottom:1px solid var(--linea-n)}
+table.dt td:last-child{text-align:right;color:#fff}
+.ok{color:#7fd3a6;font-size:12px}
+.ahorro{display:grid;gap:8px;font-size:14px}
+.ahorro .barra2{height:10px;border-radius:5px;background:rgba(220,232,236,.12);overflow:hidden}
+.ahorro .barra2 i{display:block;height:100%;background:var(--sol)}
+.paravos{margin-top:28px;border-top:1px solid var(--linea-n);padding-top:26px;display:grid;grid-template-columns:.8fr 1.2fr;gap:28px}
+.paravos h2{color:#fff}
+.paravos ul{list-style:none;display:grid;gap:12px}
+.paravos li{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:15.5px}
+.paravos li svg{color:var(--sol);margin-top:3px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .cat-grid{grid-template-columns:minmax(0,1fr)}
+  .msg{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:70;border-radius:14px 14px 0 0;max-height:88vh;overflow-y:auto;transform:translateY(105%);visibility:hidden;transition:transform .35s,visibility 0s .35s;box-shadow:0 -10px 30px rgba(19,33,43,.25)}
+  .msg.abierta{transform:none;visibility:visible;transition:transform .35s}
+  .msg .cab .x{display:inline-flex}
+  .barra-msg{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--noche);color:#fff;border-radius:14px;padding:10px 12px;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(19,33,43,.3)}
+  .barra-msg .prev{text-align:left;flex:1;min-width:0;font-size:12.5px;color:rgba(220,232,236,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .barra-msg .prev b{display:block;color:#fff;font-size:13.5px;font-weight:500}
+  .barra-msg .ab{background:var(--wa);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:500;color:#fff;flex:none}
+  .bandeja{bottom:84px}
+  .tasa-grid,.ficha-grid,.d-grid,.paravos{grid-template-columns:minmax(0,1fr)}
+  .carla-grid{grid-template-columns:1fr 1fr}
+  .carla-grid .gran{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  nav.links{display:none}
+  .btn-dueno{margin-left:auto;padding:7px 12px;font-size:12.5px}
+  .portada .intro{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:34px}
+  .datos b{font-size:24px;min-width:48px}
+  .valle .lbl-z{display:none}
+  .zchips{display:flex}
+  .lente{position:static;margin-top:10px;max-width:none;flex-wrap:wrap}
+  .lista.medio{grid-template-columns:minmax(0,1fr)}
+  .tar.ancha .foto{aspect-ratio:4/3}
+  .fila{grid-template-columns:52px minmax(0,1fr) auto;gap:12px}
+  .fila .n,.fila .cmpcol{display:none}
+  .fila .pr{font-size:14px}
+  .enfoque-bar{gap:10px}
+  .enfoque .seg button{padding:6px 10px}
+  .grande{min-height:calc(100vh - 190px)}
+  .grande .foto{min-height:300px}
+  .carla-grid{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi:nth-child(3){padding-left:0;border-left:0}
+  .kpi{border-top:1px solid var(--linea-n)}
+  .agenda{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dos{grid-template-columns:minmax(0,1fr)}
+  table.ct{font-size:13px}
+  table.ct th{width:26%;font-size:10.5px;padding:8px 4px}
+  table.ct td{padding:8px 5px}
+  table.ct .tit td{font-size:16px}
+  .rango input{width:120px}
+  .bandeja{font-size:12.5px;padding-left:12px}
+  .bandeja .lbltxt{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="firma"><div class="wrap">Prototipo preparado para Visión Inmobiliaria · 30 de noviembre de 2026</div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Visión Inmobiliaria">
+      <img src="https://www.compraensanjuan.com/logos/341080.jpg" alt="" onerror="this.remove()">
+      <span class="wm">Visi<i>ó</i>n<small>Inmobiliaria · San Juan</small></span>
+    </a>
+    <nav class="links" aria-label="Secciones">
+      <a href="#valle">El valle</a>
+      <a href="#catalogo">Propiedades</a>
+      <a href="#tasa">Tasaciones</a>
+      <a href="#carla">Contacto</a>
+    </nav>
+    <button class="btn-dueno" id="abrirDueno" type="button">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      Ver como dueño
+    </button>
+  </div>
+</header>
+
+<section class="portada dark" id="inicio">
+  <div class="wrap intro">
+    <div>
+      <div class="eyebrow">Compra · Venta · Administración · Tasaciones</div>
+      <h1>De Torres de Cuyo a una quinta en Zonda: <em>66 propiedades</em> a la vista</h1>
+    </div>
+    <ul class="datos">
+      <li><b>66</b><span>avisos publicados en Comprá en San Juan desde septiembre de 2024</span></li>
+      <li><b>109</b><span>consultas respondidas ahí, una por una</span></li>
+      <li><b>4</b><span>departamentos del valle: Zonda, Rivadavia, Capital y Santa Lucía</span></li>
+    </ul>
+  </div>
+  <div class="wrap">
+    <div class="valle" id="valle">
+      <svg id="valleSvg" viewBox="0 0 1200 500" role="group" aria-label="Valle de Tulum de oeste a este: elegí un departamento">
+        <defs>
+          <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#13212B"/>
+            <stop offset=".45" stop-color="#22323d"/>
+            <stop offset=".72" stop-color="#6d4a3a"/>
+            <stop offset=".86" stop-color="#E0703A"/>
+          </linearGradient>
+          <radialGradient id="sol" cx="200" cy="268" r="420" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#E0703A" stop-opacity=".95"/>
+            <stop offset=".35" stop-color="#E0703A" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#E0703A" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="suelo" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1a2b37"/>
+            <stop offset="1" stop-color="#13212B"/>
+          </linearGradient>
+          <pattern id="surcos" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+            <path d="M0 7h14" stroke="#DCE8EC" stroke-opacity=".07" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="1200" height="320" fill="url(#cielo)"/>
+        <rect width="1200" height="320" fill="url(#sol)"/>
+        <circle cx="205" cy="262" r="26" fill="#f3a070" opacity=".9"/>
+        <!-- estrellas -->
+        <g fill="#DCE8EC" opacity=".55">
+          <circle cx="760" cy="40" r="1.2"/><circle cx="880" cy="78" r="1"/><circle cx="1010" cy="34" r="1.4"/><circle cx="1110" cy="96" r="1"/><circle cx="640" cy="70" r="1"/><circle cx="960" cy="130" r=".9"/><circle cx="1160" cy="44" r="1.1"/>
+        </g>
+        <!-- precordillera: tres planos -->
+        <path d="M0 150 L60 128 L110 160 L170 112 L230 150 L300 120 L360 168 L430 150 L500 196 L580 214 L680 246 L800 268 L940 282 L1200 290 L1200 320 L0 320Z" fill="#5B5148" opacity=".55"/>
+        <path d="M0 200 L50 176 L95 206 L150 168 L215 214 L260 190 L330 230 L400 222 L470 252 L560 268 L660 284 L780 296 L1200 304 L1200 320 L0 320Z" fill="#3a3a3a" opacity=".7"/>
+        <path d="M0 248 L70 226 L120 250 L190 232 L250 262 L330 258 L420 284 L520 296 L700 308 L1200 312 L1200 330 L0 330Z" fill="#13212B"/>
+        <text x="40" y="104" fill="#DCE8EC" fill-opacity=".55" font-family="Zen Kaku Gothic New" font-size="13" letter-spacing="3">PRECORDILLERA</text>
+        <!-- valle -->
+        <rect y="318" width="1200" height="182" fill="url(#suelo)"/>
+        <rect y="318" width="1200" height="182" fill="url(#surcos)"/>
+        <path d="M0 352 C120 340 190 372 300 360 S520 336 640 350 S900 372 1200 344" fill="none" stroke="#DCE8EC" stroke-opacity=".35" stroke-width="2"/>
+        <text x="1060" y="336" fill="#DCE8EC" fill-opacity=".45" font-family="Zen Kaku Gothic New" font-size="12" font-style="italic">río San Juan</text>
+        <g id="zonas"></g>
+        <g fill="#DCE8EC" fill-opacity=".5" font-family="Zen Kaku Gothic New" font-size="12" letter-spacing="2">
+          <text x="24" y="488">← OESTE</text><text x="1112" y="488">ESTE →</text>
+        </g>
+      </svg>
+      <div class="lente" id="lente" aria-live="polite"></div>
+    </div>
+    <div class="zchips" id="zchips" aria-label="Departamentos"></div>
+    <div class="pie-valle">
+      <span class="ojo"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg>Tocá un departamento: de lejos el valle, de cerca la casa.</span>
+      <span>Muestra cargada: 8 de sus 66 avisos</span>
+    </div>
+  </div>
+</section>
+
+<section class="catalogo" id="catalogo">
+  <div class="wrap cat-grid">
+    <div>
+      <div class="barra" id="filtros">
+        <div class="g"><label>Operación</label>
+          <div class="seg" data-f="op"><button class="on" data-v="">Todas</button><button data-v="venta">Venta</button><button data-v="alquiler">Alquiler</button></div>
+        </div>
+        <div class="g"><label>Tipo</label>
+          <div class="seg" data-f="tipo"><button class="on" data-v="">Todos</button><button data-v="casa">Casa</button><button data-v="depto">Depto</button><button data-v="quinta">Quinta</button></div>
+        </div>
+        <div class="g"><label for="fZona">Departamento</label>
+          <select class="sel" id="fZona"><option value="">Todo el valle</option></select>
+        </div>
+        <div class="g"><label for="fPrecio">Venta hasta</label>
+          <div class="rango"><input type="range" id="fPrecio" min="120000" max="260000" step="5000" value="260000"><span id="fPrecioTxt">USD 260.000</span></div>
+        </div>
+      </div>
+      <div class="enfoque-bar">
+        <div class="enfoque">
+          <span class="lbl">Enfoque</span>
+          <div class="seg" id="enfoque" role="radiogroup" aria-label="Enfoque del catálogo">
+            <button data-v="lejos" role="radio"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/></svg><span>Lejos</span></button>
+            <button data-v="medio" role="radio" class="on"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg><span>Medio</span></button>
+            <button data-v="cerca" role="radio"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="7.5"/></svg><span>Cerca</span></button>
+          </div>
+        </div>
+        <div class="cuenta" id="cuenta"></div>
+      </div>
+      <div id="lista" class="lista medio"></div>
+    </div>
+
+    <aside class="msg" id="msg" aria-label="Tu mensaje para Carla">
+      <div class="cab">
+        <div class="av">C</div>
+        <div><b>Carla · Visión Inmobiliaria</b><small>Así le llega tu mensaje por WhatsApp</small></div>
+        <button class="x" id="cerrarMsg" type="button" aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="chat">
+        <div class="dia"><span>Hoy</span></div>
+        <div class="burbuja" id="burbuja" aria-live="polite"><span id="bTxt"></span><span class="cur"></span><div class="meta"><span id="bHora">10:24</span><svg width="16" height="10" viewBox="0 0 16 10"><path d="M1 5l3 3 6-7M6 8l1 1 7-8" fill="none" stroke="#4fa3d1" stroke-width="1.4"/></svg></div></div>
+      </div>
+      <div class="form">
+        <div class="campo"><span class="lbl">Propiedad</span>
+          <select class="sel" id="mProp" style="width:100%"><option value="">Todavía no elegí</option></select>
+        </div>
+        <div class="campo"><span class="lbl">Qué querés hacer</span>
+          <div class="chips" id="mQue"><button class="chip on" data-v="visitar">Visitarla</button><button class="chip" data-v="consultar">Consultar</button><button class="chip" data-v="ofertar">Hacer una oferta</button></div>
+        </div>
+        <div class="campo"><span class="lbl">Día de visita</span><div class="chips" id="mDia"></div></div>
+        <div class="campo"><span class="lbl">Horario</span><div class="chips" id="mHora"></div></div>
+        <div class="campo"><span class="lbl" id="mPagoLbl">Cómo pagarías</span><div class="chips" id="mPago"></div></div>
+        <div class="campo"><label class="lbl" for="mNombre">Tu nombre</label><input class="inp" id="mNombre" placeholder="Ej.: Laura" autocomplete="given-name"></div>
+        <a class="btn-wa" id="mEnviar" href="#" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2 3.8 4 4.3l1.2-1.1 1.6.8c-.2 1-1 1.6-2 1.5-3-.4-5.6-3-6-6-.1-1 .5-1.8 1.5-2l.8 1.6z"/></svg>
+          Enviar por WhatsApp
+        </a>
+        <span class="nota">Se abre WhatsApp con este mismo texto. Vos lo mandás.</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<button class="barra-msg" id="barraMsg" type="button" aria-controls="msg">
+  <span class="prev"><b>Tu mensaje para Carla</b><span id="barraPrev">Hola Carla…</span></span>
+  <span class="ab">Ver y enviar</span>
+</button>
+
+<section class="tasa" id="tasa">
+  <div class="wrap tasa-grid">
+    <div>
+      <span class="k">Tasaciones</span>
+      <h2>Tasá tu propiedad <em>con una martillera matriculada</em></h2>
+      <ul class="pasos">
+        <li><b>1</b><span>Completás zona, tipo y m² aproximados.</span></li>
+        <li><b>2</b><span>Carla recibe el pedido armado por WhatsApp.</span></li>
+        <li><b>3</b><span>Coordinan una visita para ver la propiedad.</span></li>
+        <li><b>4</b><span>Si querés, queda publicada para venta, alquiler o administración.</span></li>
+      </ul>
+    </div>
+    <form class="tasa-card" id="tasaForm" onsubmit="return false">
+      <div class="dos">
+        <div class="campo" style="display:grid;gap:6px"><label class="lbl" for="tZona">Dirección o barrio</label><input class="inp" id="tZona" placeholder="Ej.: Barrio Tulum, Capital"></div>
+        <div class="campo" style="display:grid;gap:6px"><label class="lbl" for="tTipo">Tipo</label>
+          <select class="sel" id="tTipo" style="width:100%"><option>Casa</option><option>Departamento</option><option>Quinta</option><option>Terreno</option><option>Local</option></select></div>
+      </div>
+      <div class="dos">
+        <div class="campo" style="display:grid;gap:6px"><label class="lbl" for="tM2">m² aproximados</label><input class="inp" id="tM2" inputmode="numeric" placeholder="Ej.: 180"></div>
+        <div class="campo" style="display:grid;gap:6px"><label class="lbl" for="tNombre">Tu nombre</label><input class="inp" id="tNombre" placeholder="Ej.: Raúl"></div>
+      </div>
+      <div style="display:grid;gap:6px"><span class="lbl">Para qué</span>
+        <div class="chips" id="tPara"><button type="button" class="chip on" data-v="vender">Vender</button><button type="button" class="chip" data-v="alquilar">Alquilar</button><button type="button" class="chip" data-v="dejarla en administración">Administración</button><button type="button" class="chip" data-v="saber cuánto vale">Solo saber el valor</button></div>
+      </div>
+      <div class="tasa-chat"><div class="burbuja" id="tBurbuja"></div></div>
+      <a class="btn-wa" id="tEnviar" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Pedir tasación por WhatsApp</a>
+    </form>
+  </div>
+</section>
+
+<section class="carla" id="carla">
+  <div class="wrap carla-grid">
+    <div class="gran">
+      <span class="k">Quién atiende</span>
+      <h2>Carla Sofía <em>Vicencio Ruiz</em></h2>
+      <p style="margin-top:10px;color:var(--suave);font-size:14.5px">Martillera pública · MP 284 CPCISJ</p>
+    </div>
+    <ul class="servicios">
+      <li>Compra <small>acompañamiento</small></li>
+      <li>Venta <small>publicación y visitas</small></li>
+      <li>Administración <small>alquileres</small></li>
+      <li>Tasaciones <small>con matrícula</small></li>
+    </ul>
+    <ul class="contacto">
+      <li><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Av. Ignacio de la Roza Oeste 697<br>Edificio El Andino, 2º piso, of. 1<br>Capital, San Juan</span></li>
+      <li><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg><a href="https://wa.me/5492645647747" target="_blank" rel="noopener">264-564-7747</a></li>
+      <li><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:visioninmobiliariasj@gmail.com">visioninmobiliariasj@gmail.com</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Prototipo de demostración preparado para Visión Inmobiliaria por Resolviendo Kos · No es la web oficial</span><span>Fotos: avisos publicados de Visión Inmobiliaria</span></div></footer>
+
+<!-- Ficha -->
+<div class="capa ficha" id="ficha" role="dialog" aria-modal="true" aria-label="Ficha de la propiedad"></div>
+
+<!-- Comparador -->
+<div class="bandeja" id="bandeja" aria-live="polite">
+  <span class="lbltxt">Comparar</span>
+  <div class="slots" id="slots"></div>
+  <button class="ver" id="verComp" type="button" disabled>Lado a lado</button>
+  <button class="lim" id="limComp" type="button" aria-label="Vaciar comparador"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div class="capa comp" id="comp" role="dialog" aria-modal="true" aria-label="Comparador"><div class="caja" id="compCaja"></div></div>
+
+<!-- Dueño -->
+<div class="capa dueno oscuro" id="dueno" role="dialog" aria-modal="true" aria-label="Vista del dueño">
+  <div class="wrap">
+    <div class="d-top">
+      <h2>Tu semana, Carla</h2><span class="sello">Panel de ejemplo</span>
+      <button class="cerrar" id="cerrarDueno" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Volver a la vista del cliente</button>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>14</b><span>consultas armadas esta semana · ejemplo</span></div>
+      <div class="kpi"><b>9</b><span>visitas con día y hora ya elegidos · ejemplo</span></div>
+      <div class="kpi"><b>2</b><span>reservas de alquiler cobradas · ejemplo</span></div>
+      <div class="kpi"><b>0</b><span>"¿sigue disponible?" sin contexto</span></div>
+    </div>
+    <div class="d-grid">
+      <div class="d-box">
+        <h3>Consultas que entraron <small>Panel de ejemplo</small></h3>
+        <div id="dConsultas"></div>
+      </div>
+      <div style="display:grid;gap:28px;align-content:start">
+        <div class="d-box">
+          <h3>Visitas de la semana <small>Panel de ejemplo</small></h3>
+          <div class="agenda" id="dAgenda"></div>
+        </div>
+        <div class="d-box">
+          <h3>Reservas y señas <small>Panel de ejemplo</small></h3>
+          <table class="dt">
+            <tr><td>Casa Barrio Camus · reserva de alquiler<br><span class="ok">Cobrada antes de firmar · 27/11</span></td><td>ARS 300.000<span class="ej">monto de ejemplo</span></td></tr>
+            <tr><td>Casa en Rivadavia · seña de compra<br><span class="ok">Transferencia recibida · 25/11</span></td><td>USD 2.000<span class="ej">monto de ejemplo</span></td></tr>
+            <tr><td>Depto Torres de Cuyo · reserva<br><span style="color:var(--sol);font-size:12px">Pendiente: link enviado</span></td><td>USD 1.000<span class="ej">monto de ejemplo</span></td></tr>
+          </table>
+        </div>
+        <div class="d-box">
+          <h3>Ahorro frente al portal <small>Cifras de ejemplo</small></h3>
+          <div class="ahorro">
+            <span>Abono del portal por avisos: ARS 180.000 / mes<span class="ej">ejemplo</span></span>
+            <div class="barra2"><i style="width:100%"></i></div>
+            <span>Tu web propia: sin abono por aviso ni comisión por consulta</span>
+            <div class="barra2"><i style="width:6%"></i></div>
+            <b style="font-family:var(--serif);font-weight:300;font-size:26px;color:#fff">ARS 2.160.000 al año que quedan en la inmobiliaria<span class="ej">ejemplo</span></b>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="paravos">
+      <div><span class="k" style="color:var(--sol)">Lo que cambia</span><h2>Para vos, <em>Carla</em></h2></div>
+      <ul>
+        <li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>Menos mensajes repetidos: "¿sigue disponible?" y "¿cuántos m² tiene?" se responden en la ficha.</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>Agenda de visitas con horarios: la consulta llega con propiedad, día y hora.</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>La reserva o seña entra antes de confirmar la visita o el alquiler.</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>Sin comisión ni abono de portal por cada aviso: los 66 avisos, en tu propia web.</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var WA='5492645647747';
+var Z={
+  'zonda':{n:'Zonda',box:[40,372,250,96],pos:'Oeste, al pie de la precordillera'},
+  'rivadavia':{n:'Rivadavia',box:[318,368,250,104],pos:'Oeste del Gran San Juan'},
+  'capital':{n:'Capital',box:[590,362,260,112],pos:'Centro del valle'},
+  'santa-lucia':{n:'Santa Lucía',box:[872,366,280,102],pos:'Este del Gran San Juan'}
+};
+var ZORD=['zonda','rivadavia','capital','santa-lucia'];
+var TIPO={casa:'Casa',depto:'Departamento',quinta:'Quinta'};
+var F='https://www.compraensanjuan.com/fotos_inmuebles/';
+var P=[
+ {id:1,t:'Casa en Santa Lucía',tipo:'casa',z:'santa-lucia',op:'venta',cur:'USD',pr:260000,img:'2355939',q:'Santa Lucía',s:'Casa · Santa Lucía'},
+ {id:2,t:'Casa en Rivadavia',tipo:'casa',z:'rivadavia',op:'venta',cur:'USD',pr:255000,img:'2354387',q:'Rivadavia',s:'Casa · Rivadavia'},
+ {id:3,t:'Casa en Capital',tipo:'casa',z:'capital',op:'venta',cur:'USD',pr:175000,img:'2706672',q:'Capital',s:'Casa · Capital'},
+ {id:4,t:'Casa en Av. Córdoba y Agustín Gnecco',tipo:'casa',z:'capital',op:'venta',cur:'USD',pr:165000,img:'2706466',q:'Av. Córdoba y Agustín Gnecco, Capital',s:'Av. Córdoba y Gnecco'},
+ {id:5,t:'Casa en Barrio Tulum',tipo:'casa',z:'capital',op:'venta',cur:'USD',pr:150000,img:'2707228',q:'Barrio Tulum, Capital',s:'Barrio Tulum',tag:'Oportunidad'},
+ {id:6,t:'Departamento en Torres de Cuyo',tipo:'depto',z:'capital',op:'venta',cur:'USD',pr:120000,img:'2706679',q:'Torres de Cuyo, Capital',s:'Torres de Cuyo'},
+ {id:7,t:'Quinta en Zonda',tipo:'quinta',z:'zonda',op:'venta',cur:'USD',pr:120000,img:'2694213',q:'Zonda',s:'Quinta · Zonda'},
+ {id:8,t:'Casa en Barrio Camus',tipo:'casa',z:'rivadavia',op:'alquiler',cur:'ARS',pr:950000,img:'2695026',q:'Barrio Camus, Rivadavia',s:'Barrio Camus',mes:true}
+];
+function byId(id){for(var i=0;i<P.length;i++)if(P[i].id==id)return P[i];return null}
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function fmt(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function precio(p){return p.cur+' '+fmt(p.pr)+(p.mes?' por mes':'')}
+function precioH(p,cls){return '<span class="'+(cls||'')+'">'+precio(p)+'</span><span class="ej">Precio de ejemplo</span>'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ref(p){return 'VI-'+(p.id<10?'0':'')+p.id}
+
+/* ---- ilustración de respaldo ---- */
+var uid=0;
+function illu(p){
+  uid++;var g='g'+uid;
+  var icon='';
+  if(p.tipo==='casa'){icon='<path d="M150 196V146l50-40 50 40v50z" fill="#F7F5F0"/><path d="M140 150l60-50 60 50" fill="none" stroke="#13212B" stroke-width="4"/><rect x="186" y="160" width="28" height="36" fill="#5B5148"/><rect x="160" y="150" width="18" height="16" fill="#DCE8EC"/><rect x="222" y="150" width="18" height="16" fill="#DCE8EC"/>';}
+  else if(p.tipo==='depto'){icon='<rect x="168" y="70" width="64" height="126" fill="#F7F5F0"/><rect x="236" y="104" width="40" height="92" fill="#e9e4da"/>';for(var r=0;r<6;r++)for(var c=0;c<3;c++)icon+='<rect x="'+(176+c*19)+'" y="'+(80+r*18)+'" width="10" height="10" fill="'+((r+c)%3?'#DCE8EC':'#E0703A')+'"/>';}
+  else{icon='<path d="M120 196v-34l34-26 34 26v34z" fill="#F7F5F0"/><rect x="146" y="170" width="16" height="26" fill="#5B5148"/>';for(var i=0;i<5;i++)icon+='<path d="M'+(206+i*22)+' 196l12-34" stroke="#5B5148" stroke-width="3"/><circle cx="'+(220+i*22)+'" cy="158" r="9" fill="#5B5148" opacity=".55"/>';icon+='<circle cx="104" cy="150" r="20" fill="#5B5148" opacity=".7"/><rect x="102" y="160" width="4" height="36" fill="#5B5148"/>';}
+  return '<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-label="Ilustración: '+esc(TIPO[p.tipo])+' en '+esc(Z[p.z].n)+'"><defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE8EC"/><stop offset="1" stop-color="#F7F5F0"/></linearGradient></defs><rect width="400" height="260" fill="url(#'+g+')"/><circle cx="'+(p.z==='zonda'?70:320)+'" cy="70" r="20" fill="#E0703A" opacity=".85"/><path d="M0 150l50-30 40 18 60-44 50 34 46-22 60 32 50-20 44 26v116H0z" fill="#5B5148" opacity=".28"/><rect y="196" width="400" height="64" fill="#e6ddcf"/>'+icon+'</svg><span class="il-lbl">'+esc(TIPO[p.tipo])+' · '+esc(Z[p.z].n)+'</span>';
+}
+window.fb=function(img){
+  var p=byId(img.getAttribute('data-id'));if(!p){img.remove();return}
+  var d=document.createElement('div');d.className='illu';d.innerHTML=illu(p);img.replaceWith(d);
+};
+function foto(p,alt){return '<img src="'+F+p.img+'_min.jpg" alt="'+esc(alt||p.t)+'" loading="lazy" data-id="'+p.id+'" onerror="fb(this)">'}
+
+/* ---- estado ---- */
+var S={op:'',tipo:'',zona:'',max:260000,enfoque:'medio'};
+try{var e=localStorage.getItem('vi-enfoque');if(e&&/^(lejos|medio|cerca)$/.test(e))S.enfoque=e}catch(x){}
+var cmp=[];
+
+/* ---- valle ---- */
+function cuenta(z){return P.filter(function(p){return p.z===z}).length}
+function lotePath(b){var x=b[0],y=b[1],w=b[2],h=b[3];return 'M'+(x+18)+' '+y+' L'+(x+w-10)+' '+(y+6)+' Q'+(x+w)+' '+(y+8)+' '+(x+w-2)+' '+(y+20)+' L'+(x+w-8)+' '+(y+h-12)+' Q'+(x+w-10)+' '+(y+h)+' '+(x+w-24)+' '+(y+h)+' L'+(x+14)+' '+(y+h-4)+' Q'+x+' '+(y+h-6)+' '+(x+2)+' '+(y+h-18)+' L'+(x+6)+' '+(y+12)+' Q'+(x+8)+' '+y+' '+(x+18)+' '+y+'Z'}
+function armarValle(){
+  var h='';
+  ZORD.forEach(function(k){
+    var z=Z[k],b=z.box,n=cuenta(k),cx=b[0]+b[2]/2;
+    var props=P.filter(function(p){return p.z===k});
+    var pins='';
+    props.forEach(function(p,i){
+      var px=b[0]+b[2]*(i+1)/(props.length+1),py=b[1]+b[3]*0.74+((i%2)?-6:8);
+      pins+='<g class="pin" data-id="'+p.id+'" tabindex="0" role="button" aria-label="Abrir '+esc(p.t)+'"><circle class="h" cx="'+px+'" cy="'+py+'" r="10" fill="#E0703A" fill-opacity=".25"/><circle cx="'+px+'" cy="'+py+'" r="4" fill="#E0703A"/><text x="'+px+'" y="'+(py-14)+'" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="7.5" fill="#F7F5F0">'+esc(p.s)+'</text></g>';
+    });
+    h+='<g class="zona" data-z="'+k+'" tabindex="0" role="button" aria-label="'+z.n+': '+n+' propiedades"><path class="lote" d="'+lotePath(b)+'" fill="rgba(220,232,236,.06)" stroke="rgba(220,232,236,.4)" stroke-width="1.2"/>'+
+      '<text x="'+cx+'" y="'+(b[1]+36)+'" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-size="27" font-weight="300" fill="#F7F5F0">'+z.n+'</text>'+
+      '<text class="lbl-z" x="'+cx+'" y="'+(b[1]+60)+'" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="13" fill="#E0703A" letter-spacing="1">'+n+' '+(n===1?'PROPIEDAD':'PROPIEDADES')+'</text>'+
+      '<g class="pins">'+pins+'</g></g>';
+  });
+  $('#zonas').innerHTML=h;
+  $$('#zonas .zona').forEach(function(g){
+    g.addEventListener('click',function(ev){if(ev.target.closest('.pin'))return;enfocar(g.getAttribute('data-z'),true)});
+    g.addEventListener('keydown',function(ev){if(ev.target===g&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();enfocar(g.getAttribute('data-z'),true)}});
+  });
+  $$('#zonas .pin').forEach(function(pn){
+    pn.addEventListener('click',function(){abrirFicha(+pn.getAttribute('data-id'))});
+    pn.addEventListener('keydown',function(ev){if(ev.key==='Enter'){abrirFicha(+pn.getAttribute('data-id'))}});
+  });
+  var c='<button data-z="" class="on">Todo el valle <b>'+P.length+'</b></button>';
+  ZORD.forEach(function(k){c+='<button data-z="'+k+'">'+Z[k].n+' <b>'+cuenta(k)+'</b></button>'});
+  $('#zchips').innerHTML=c;
+  $$('#zchips button').forEach(function(b){b.addEventListener('click',function(){var z=b.getAttribute('data-z');z?enfocar(z,false):alejar()})});
+  var o='';ZORD.forEach(function(k){o+='<option value="'+k+'">'+Z[k].n+'</option>'});
+  $('#fZona').insertAdjacentHTML('beforeend',o);
+}
+var vb=[0,0,1200,500],anim=null;
+function animarVB(to){
+  var svg=$('#valleSvg'),from=vb.slice(),t0=null,dur=750;
+  if(anim)cancelAnimationFrame(anim);
+  function paso(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur);var e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+    vb=from.map(function(v,i){return v+(to[i]-v)*e});svg.setAttribute('viewBox',vb.join(' '));if(k<1)anim=requestAnimationFrame(paso)}
+  anim=requestAnimationFrame(paso);
+}
+function enfocar(k,desdeMapa){
+  var b=Z[k].box,ar=1200/500,pad=40;
+  var w=b[2]+pad*2,h=w/ar;if(h<b[3]+pad*2){h=b[3]+pad*2;w=h*ar}
+  var x=b[0]+b[2]/2-w/2,y=b[1]+b[3]/2-h/2-20;
+  animarVB([x,y,w,h]);
+  $('#valle').classList.add('enfocado');
+  $$('#zonas .zona').forEach(function(g){g.classList.toggle('on',g.getAttribute('data-z')===k)});
+  var n=cuenta(k);
+  $('#lente').innerHTML='<div><b>'+Z[k].n+'</b><div style="color:rgba(220,232,236,.7)">'+n+(n===1?' propiedad':' propiedades')+' · '+Z[k].pos+'</div></div><button class="ir" type="button" id="lenteIr">Ver de cerca</button><button type="button" id="lenteAlejar"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6"/></svg>Alejar</button>';
+  $('#lenteIr').onclick=function(){$('#catalogo').scrollIntoView({behavior:'smooth'})};
+  $('#lenteAlejar').onclick=alejar;
+  $$('#zchips button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-z')===k)});
+  S.zona=k;$('#fZona').value=k;render();
+}
+function alejar(){
+  animarVB([0,0,1200,500]);
+  $('#valle').classList.remove('enfocado');
+  $$('#zonas .zona').forEach(function(g){g.classList.remove('on')});
+  $$('#zchips button').forEach(function(b){b.classList.toggle('on',!b.getAttribute('data-z'))});
+  S.zona='';$('#fZona').value='';render();
+}
+
+/* ---- catálogo ---- */
+function filtradas(){
+  return P.filter(function(p){
+    if(S.op&&p.op!==S.op)return false;
+    if(S.tipo&&p.tipo!==S.tipo)return false;
+    if(S.zona&&p.z!==S.zona)return false;
+    if(p.cur==='USD'&&p.pr>S.max)return false;
+    return true;
+  });
+}
+function btnCmp(p){var on=cmp.indexOf(p.id)>-1;return '<button type="button" class="cmpbtn'+(on?' on':'')+'" data-cmp="'+p.id+'" aria-pressed="'+on+'"><svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M8 4v16M16 4v16M4 8h4M16 16h4"/></svg>'+(on?'Comparando':'Comparar')+'</button>'}
+function render(){
+  var L=filtradas(),el=$('#lista');
+  el.className='lista '+S.enfoque;
+  $$('#enfoque button').forEach(function(b){var on=b.getAttribute('data-v')===S.enfoque;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+  $('#cuenta').innerHTML='<b>'+L.length+'</b> de '+P.length+' en esta muestra'+(S.zona?' · '+Z[S.zona].n:'');
+  if(!L.length){el.innerHTML='<div class="vacio">Ninguna propiedad con esos filtros. <button type="button" id="limpiar">Ver todas</button></div>';$('#limpiar').onclick=limpiar;return}
+  var h='';
+  L.forEach(function(p,i){
+    var d='style="animation-delay:'+(i*40)+'ms"';
+    if(S.enfoque==='lejos'){
+      h+='<div class="item fila" data-open="'+p.id+'" '+d+' tabindex="0"><span class="n">'+ref(p)+'</span><div class="mini">'+foto(p)+'</div><div><h3>'+esc(p.t)+'</h3><div class="z">'+Z[p.z].n+' · '+(p.op==='venta'?'Venta':'Alquiler')+(p.tag?' · '+p.tag:'')+'</div></div><div class="pr">'+precioH(p)+'</div><div class="cmpcol">'+btnCmp(p)+'</div></div>';
+    }else if(S.enfoque==='medio'){
+      h+='<article class="item tar'+(i===0&&L.length>2?' ancha':'')+'" data-open="'+p.id+'" '+d+' tabindex="0"><div class="foto">'+foto(p)+'<span class="tag'+(p.tag?' sol':'')+'">'+(p.tag||(p.op==='venta'?'Venta':'Alquiler'))+'</span></div><div class="info"><div><h3>'+esc(p.t)+'</h3><div class="z">'+Z[p.z].n+' · '+TIPO[p.tipo]+'</div></div><div class="pr">'+precioH(p)+'</div></div><div class="acc">'+btnCmp(p)+'</div></article>';
+    }else{
+      h+='<article class="item grande" data-open="'+p.id+'" '+d+' tabindex="0"><div class="foto">'+foto(p)+'<span class="tag'+(p.tag?' sol':'')+'">'+(p.tag||(p.op==='venta'?'Venta':'Alquiler'))+'</span></div><div class="info"><div><h3>'+esc(p.t)+'</h3><div class="z">'+Z[p.z].n+' · '+Z[p.z].pos+' · '+ref(p)+'</div><div style="margin-top:12px">'+btnCmp(p)+'</div></div><div class="pr">'+precioH(p)+'</div></div></article>';
+    }
+  });
+  el.innerHTML=h;
+}
+function limpiar(){S.op='';S.tipo='';S.max=260000;$('#fPrecio').value=260000;$('#fPrecioTxt').textContent='USD 260.000';
+  $$('#filtros .seg').forEach(function(s){$$('button',s).forEach(function(b,i){b.classList.toggle('on',i===0)})});alejar()}
+
+$('#lista').addEventListener('click',function(ev){
+  var c=ev.target.closest('[data-cmp]');if(c){ev.stopPropagation();toggleCmp(+c.getAttribute('data-cmp'));return}
+  var o=ev.target.closest('[data-open]');if(o)abrirFicha(+o.getAttribute('data-open'));
+});
+$('#lista').addEventListener('keydown',function(ev){if(ev.key==='Enter'){var o=ev.target.closest('[data-open]');if(o&&ev.target===o)abrirFicha(+o.getAttribute('data-open'))}});
+$$('#filtros .seg').forEach(function(s){
+  s.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
+    $$('button',s).forEach(function(x){x.classList.toggle('on',x===b)});S[s.getAttribute('data-f')]=b.getAttribute('data-v');render()});
+});
+$('#fZona').addEventListener('change',function(){var v=this.value;v?enfocar(v,false):alejar()});
+$('#fPrecio').addEventListener('input',function(){S.max=+this.value;$('#fPrecioTxt').textContent='USD '+fmt(S.max);render()});
+$('#enfoque').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;S.enfoque=b.getAttribute('data-v');try{localStorage.setItem('vi-enfoque',S.enfoque)}catch(x){}render()});
+
+/* ---- parecidas ---- */
+function parecidas(p){
+  var out=[];
+  P.forEach(function(q){
+    if(q.id===p.id)return;
+    var m=[],s=0;
+    var mismaMon=q.cur===p.cur&&q.op===p.op;
+    var dif=mismaMon?(q.pr-p.pr)/p.pr:null;
+    var enRango=mismaMon&&Math.abs(dif)<=0.2;
+    if(q.z===p.z){m.push('Misma zona');s+=2}
+    if(q.tipo===p.tipo){m.push('Mismo tipo');s+=1}
+    if(enRango){m.push('Precio ±20%');s+=3}
+    out.push({q:q,m:m,s:s,dif:dif,enRango:enRango});
+  });
+  var estrictas=out.filter(function(o){return o.enRango&&o.m.length>1});
+  var modo='estricto';
+  var L=estrictas;
+  if(L.length<2){L=out.filter(function(o){return o.s>=2});modo='amplio'}
+  L.sort(function(a,b){return b.s-a.s||Math.abs(a.dif||0)-Math.abs(b.dif||0)});
+  return {L:L.slice(0,3),modo:modo};
+}
+function difTxt(o){if(o.dif===null)return o.q.op!==undefined&&o.q.op!==''?(o.q.op==='alquiler'?'En alquiler':'En venta'):'';var v=Math.round(o.dif*100);return v===0?'Mismo precio':(v>0?'+':'')+v+'% de precio'}
+
+/* ---- ficha ---- */
+var actual=null;
+function valleMini(k){
+  var h='<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#13212B"/><path d="M0 120l30-20 30 16 34-30 34 26 40-12 50 30 60 12 122 6v40H0z" fill="#5B5148" opacity=".6"/><rect y="150" width="400" height="150" fill="#1a2b37"/>';
+  ZORD.forEach(function(z,i){var x=14+i*96,on=z===k;
+    h+='<rect x="'+x+'" y="176" width="88" height="70" rx="6" fill="'+(on?'rgba(224,112,58,.3)':'rgba(220,232,236,.06)')+'" stroke="'+(on?'#E0703A':'rgba(220,232,236,.35)')+'"/><text x="'+(x+44)+'" y="268" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="11" fill="'+(on?'#E0703A':'#DCE8EC')+'">'+Z[z].n+'</text>';
+    if(on)h+='<circle cx="'+(x+44)+'" cy="211" r="14" fill="#E0703A" opacity=".3"/><circle cx="'+(x+44)+'" cy="211" r="5" fill="#E0703A"/>';});
+  h+='<text x="16" y="40" font-family="Noto Serif Display,Georgia,serif" font-size="22" fill="#F7F5F0" font-weight="300">'+Z[k].n+'</text><text x="16" y="62" font-family="Zen Kaku Gothic New" font-size="12" fill="#DCE8EC" opacity=".7">'+Z[k].pos+'</text><text x="16" y="292" font-family="Zen Kaku Gothic New" font-size="10" fill="#DCE8EC" opacity=".5">← oeste</text><text x="384" y="292" text-anchor="end" font-family="Zen Kaku Gothic New" font-size="10" fill="#DCE8EC" opacity=".5">este →</text></svg>';
+  return h;
+}
+function abrirFicha(id){
+  var p=byId(id);if(!p)return;actual=p;
+  var par=parecidas(p);
+  var mapa='https://www.google.com/maps?q='+encodeURIComponent(p.q+', San Juan, Argentina')+'&output=embed';
+  var parH='';
+  par.L.forEach(function(o){var q=o.q;
+    parH+='<div class="par"><div class="foto" data-go="'+q.id+'">'+foto(q)+'</div><div class="cuerpo"><h4 data-go="'+q.id+'">'+esc(q.t)+'</h4><div class="motivos">'+o.m.map(function(x){return '<span>'+x+'</span>'}).join('')+'<span class="d">'+difTxt(o)+'</span></div><div class="pie"><div class="pr">'+precioH(q)+'</div>'+btnCmp(q)+'</div></div></div>';
+  });
+  var enCmp=cmp.indexOf(p.id)>-1;
+  $('#ficha').innerHTML=
+   '<div class="ficha-top"><div class="wrap"><div class="miga">Valle <span>›</span> '+Z[p.z].n+' <span>›</span> <b>'+esc(p.t)+'</b></div><button class="cerrar" type="button" id="cerrarFicha"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Cerrar</button></div></div>'+
+   '<div class="wrap ficha-grid"><div class="gal"><div class="pista" id="pista">'+
+     '<div class="sl">'+foto(p)+'<span class="cap">Foto del aviso</span></div>'+
+     '<div class="sl">'+valleMini(p.z)+'<span class="cap">Dónde queda en el valle</span></div>'+
+     '<div class="sl"><iframe loading="lazy" title="Mapa de '+esc(p.q)+'" src="'+mapa+'" referrerpolicy="no-referrer-when-downgrade"></iframe><span class="cap">Mapa del barrio</span></div>'+
+   '</div><div class="flechas"><button type="button" data-g="-1" aria-label="Anterior"><svg class="ico" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-g="1" aria-label="Siguiente"><svg class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>'+
+   '<div class="thumbs" id="thumbs"><button type="button" class="on" data-i="0">Foto</button><button type="button" data-i="1">En el valle</button><button type="button" data-i="2">Mapa</button></div></div>'+
+   '<div class="f-dato"><span class="k">'+ref(p)+(p.tag?' · '+p.tag:'')+'</span><h1>'+esc(p.t)+'</h1><div class="z">'+Z[p.z].n+', San Juan · '+Z[p.z].pos+'</div>'+
+   '<div class="f-precio">'+precio(p)+'<span class="ej">Precio de ejemplo</span></div>'+
+   '<table class="carac"><tr><td>Operación</td><td>'+(p.op==='venta'?'Venta':'Alquiler mensual')+'</td></tr><tr><td>Tipo</td><td>'+TIPO[p.tipo]+'</td></tr><tr><td>Departamento</td><td>'+Z[p.z].n+'</td></tr>'+(p.q!==Z[p.z].n?'<tr><td>Ubicación</td><td>'+esc(p.q)+'</td></tr>':'')+'<tr><td>Atiende</td><td>Carla Vicencio Ruiz · MP 284</td></tr></table>'+
+   '<div class="f-acc"><button type="button" class="btn-wa" id="fVisita" style="border:0"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Elegir día de visita</button><button type="button" class="btn-sec'+(enCmp?' on':'')+'" id="fCmp">'+(enCmp?'En el comparador':'Agregar al comparador')+'</button></div></div></div>'+
+   '<div class="wrap parecidas"><div class="par-cab"><div><span class="k">Propiedades parecidas</span><h2>Si te gusta esta, <em>mirá estas</em></h2></div><div class="criterio">'+(par.modo==='estricto'?'Misma zona o tipo, con precio ±20%':'No hay otra en su rango exacto: te mostramos las más cercanas por zona y tipo')+'</div></div>'+
+   (parH?'<div class="par-lista">'+parH+'</div>':'<p class="criterio">Sin parecidas en esta muestra.</p>')+'</div>';
+  var f=$('#ficha');f.classList.add('on');f.scrollTop=0;document.body.style.overflow='hidden';
+  $('#cerrarFicha').onclick=cerrarFicha;
+  $('#fVisita').onclick=function(){setProp(p.id);cerrarFicha();abrirMsg()};
+  $('#fCmp').onclick=function(){toggleCmp(p.id)};
+  var pista=$('#pista');
+  function ir(i){pista.scrollTo({left:pista.clientWidth*i,behavior:'smooth'})}
+  $$('#thumbs button').forEach(function(b){b.onclick=function(){ir(+b.getAttribute('data-i'))}});
+  $$('.flechas button',f).forEach(function(b){b.onclick=function(){var i=Math.round(pista.scrollLeft/pista.clientWidth)+(+b.getAttribute('data-g'));ir((i+3)%3)}});
+  pista.addEventListener('scroll',function(){var i=Math.round(pista.scrollLeft/pista.clientWidth);$$('#thumbs button').forEach(function(b,j){b.classList.toggle('on',i===j)})},{passive:true});
+  $$('[data-go]',f).forEach(function(el){el.style.cursor='pointer';el.onclick=function(){abrirFicha(+el.getAttribute('data-go'))}});
+  $$('.parecidas [data-cmp]',f).forEach(function(b){b.onclick=function(){toggleCmp(+b.getAttribute('data-cmp'))}});
+}
+function cerrarFicha(){$('#ficha').classList.remove('on');actual=null;if(!$('#dueno').classList.contains('on'))document.body.style.overflow=''}
+
+/* ---- comparador ---- */
+function toggleCmp(id){
+  var i=cmp.indexOf(id);
+  if(i>-1)cmp.splice(i,1);else{if(cmp.length>=2)cmp.shift();cmp.push(id)}
+  pintarCmp();
+}
+function pintarCmp(){
+  var s='';for(var i=0;i<2;i++){var p=byId(cmp[i]);s+='<div class="slot">'+(p?foto(p):(i+1))+'</div>'}
+  $('#slots').innerHTML=s;
+  $('#verComp').disabled=cmp.length<2;
+  $('#bandeja').classList.toggle('on',cmp.length>0);
+  $$('[data-cmp]').forEach(function(b){var id=+b.getAttribute('data-cmp'),on=cmp.indexOf(id)>-1;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?'Comparando':'Comparar'});
+  if(actual){var fb2=$('#fCmp');if(fb2){var on=cmp.indexOf(actual.id)>-1;fb2.classList.toggle('on',on);fb2.textContent=on?'En el comparador':'Agregar al comparador'}}
+}
+function verComp(){
+  var a=byId(cmp[0]),b=byId(cmp[1]);if(!a||!b)return;
+  var mismo=a.cur===b.cur&&a.op===b.op;
+  var ca='',cb='';
+  if(mismo&&a.pr!==b.pr){if(a.pr<b.pr)ca=' class="mejor"';else cb=' class="mejor"'}
+  var dif=mismo?Math.round((b.pr-a.pr)/a.pr*100):null;
+  function pos(p){return Z[p.z].pos}
+  function strip(p){var i=ZORD.indexOf(p.z),h='<svg class="strip" viewBox="0 0 200 26" width="100%" preserveAspectRatio="none">';ZORD.forEach(function(z,j){h+='<rect x="'+(j*50+1)+'" y="4" width="48" height="18" rx="3" fill="'+(j===i?'#E0703A':'#DCE8EC')+'"/>'});return h+'</svg>'}
+  $('#compCaja').innerHTML='<div class="cab2"><div><span class="k">Comparador</span><h2>Lado a lado</h2></div><button class="cerrar" type="button" id="cerrarComp"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Cerrar</button></div>'+
+  '<table class="ct"><tr class="fotos"><th></th><td>'+foto(a)+'</td><td>'+foto(b)+'</td></tr>'+
+  '<tr class="tit"><th>Propiedad</th><td>'+esc(a.t)+'</td><td>'+esc(b.t)+'</td></tr>'+
+  '<tr><th>Precio</th><td'+ca+'>'+precioH(a)+'</td><td'+cb+'>'+precioH(b)+'</td></tr>'+
+  '<tr><th>Diferencia</th><td>'+(mismo?'Base':'—')+'</td><td>'+(mismo?(dif===0?'Mismo precio':(dif>0?'+':'')+dif+'%'):'Distinta operación')+'</td></tr>'+
+  '<tr><th>Operación</th><td>'+(a.op==='venta'?'Venta':'Alquiler')+'</td><td>'+(b.op==='venta'?'Venta':'Alquiler')+'</td></tr>'+
+  '<tr><th>Tipo</th><td>'+TIPO[a.tipo]+'</td><td>'+TIPO[b.tipo]+'</td></tr>'+
+  '<tr><th>Departamento</th><td>'+Z[a.z].n+'</td><td>'+Z[b.z].n+'</td></tr>'+
+  '<tr><th>En el valle</th><td>'+strip(a)+'<div class="nota">'+pos(a)+'</div></td><td>'+strip(b)+'<div class="nota">'+pos(b)+'</div></td></tr>'+
+  '<tr><th></th><td><button type="button" class="cmpbtn" data-vis="'+a.id+'">Visitar esta</button></td><td><button type="button" class="cmpbtn" data-vis="'+b.id+'">Visitar esta</button></td></tr></table>';
+  $('#comp').classList.add('on');
+  $('#cerrarComp').onclick=function(){$('#comp').classList.remove('on')};
+  $$('[data-vis]',$('#comp')).forEach(function(x){x.onclick=function(){setProp(+x.getAttribute('data-vis'));$('#comp').classList.remove('on');cerrarFicha();abrirMsg()}});
+}
+$('#verComp').onclick=verComp;
+$('#limComp').onclick=function(){cmp=[];pintarCmp()};
+$('#comp').addEventListener('click',function(ev){if(ev.target===this)this.classList.remove('on')});
+
+/* ---- mensaje ---- */
+var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+var base=new Date(2026,10,30);
+var M={prop:'',que:'visitar',dia:'',hora:'',pago:'',nombre:''};
+function armarDias(){
+  var h='',n=0,d=new Date(base);
+  while(n<6){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;n++;
+    var lab=DIAS[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1);
+    h+='<button type="button" class="chip" data-v="'+lab+'">'+DIAS[d.getDay()].slice(0,3).replace(/^./,function(c){return c.toUpperCase()})+' '+d.getDate()+'/'+(d.getMonth()+1)+'</button>'}
+  $('#mDia').innerHTML=h;
+  $('#mHora').innerHTML=['10:00','11:30','17:30','19:00','20:00'].map(function(x){return '<button type="button" class="chip" data-v="'+x+'">'+x+'</button>'}).join('');
+  var o='';P.forEach(function(p){o+='<option value="'+p.id+'">'+esc(p.t)+' · '+(p.op==='venta'?'venta':'alquiler')+'</option>'});
+  $('#mProp').insertAdjacentHTML('beforeend',o);
+}
+function opcionesPago(){
+  var p=byId(M.prop),alq=p&&p.op==='alquiler';
+  $('#mPagoLbl').textContent=alq?'Garantía':'Cómo pagarías';
+  var ops=alq?['Garantía propietaria','Seguro de caución','Recibo de sueldo']:['Contado','Crédito hipotecario','Vendo para comprar','Todavía no sé'];
+  if(ops.indexOf(M.pago)<0)M.pago='';
+  $('#mPago').innerHTML=ops.map(function(x){return '<button type="button" class="chip'+(x===M.pago?' on':'')+'" data-v="'+x+'">'+x+'</button>'}).join('');
+}
+function texto(){
+  var p=byId(M.prop),alq=p&&p.op==='alquiler';
+  var t='Hola Carla, soy '+(M.nombre.trim()||'(tu nombre)')+'.\n';
+  if(p)t+='Vi en la web de Visión '+(p.tipo==='depto'?'el ':'la ')+p.t+' ('+(alq?'alquiler':'venta')+', ref. '+ref(p)+').\n';
+  else t+='Estoy buscando propiedad en San Juan.\n';
+  var cuando=M.dia?(' el '+M.dia+(M.hora?' a las '+M.hora:'')):(M.hora?' a las '+M.hora:'');
+  if(M.que==='visitar')t+=cuando?'Quiero visitarla'+cuando+'.\n':'Quiero coordinar una visita.\n';
+  else if(M.que==='consultar')t+='Tengo una consulta'+(cuando?'. ¿Podemos hablar'+cuando+'?':'.')+'\n';
+  else t+='Quiero hacer una oferta'+(cuando?'. ¿La vemos'+cuando+'?':'.')+'\n';
+  if(M.pago)t+=(alq?'Garantía: ':'Forma de pago: ')+M.pago.toLowerCase()+'.\n';
+  t+='¿Me confirmás?';
+  return t;
+}
+var mostrado='',objetivo='',tmr=null;
+function tipear(){
+  clearTimeout(tmr);
+  var i=0;while(i<mostrado.length&&i<objetivo.length&&mostrado[i]===objetivo[i])i++;
+  if(mostrado.length>i){mostrado=mostrado.slice(0,i)}
+  (function paso(){
+    if(mostrado.length<objetivo.length){mostrado=objetivo.slice(0,mostrado.length+2);$('#bTxt').textContent=mostrado;tmr=setTimeout(paso,12)}
+    else $('#bTxt').textContent=mostrado;
+  })();
+}
+function actualizar(){
+  objetivo=texto();tipear();
+  $('#mEnviar').href='https://wa.me/'+WA+'?text='+encodeURIComponent(objetivo);
+  $('#barraPrev').textContent=objetivo.replace(/\n/g,' ');
+  pintarDueno();
+}
+function setProp(id){M.prop=String(id);$('#mProp').value=M.prop;opcionesPago();actualizar()}
+function chipGrupo(sel,key){
+  $(sel).addEventListener('click',function(ev){var b=ev.target.closest('.chip');if(!b)return;var v=b.getAttribute('data-v');
+    if(key!=='que'&&M[key]===v){M[key]='';b.classList.remove('on')}else{M[key]=v;$$('.chip',this).forEach(function(x){x.classList.toggle('on',x===b)})}
+    actualizar()});
+}
+function abrirMsg(){
+  if(window.matchMedia('(max-width:1100px)').matches){$('#msg').classList.add('abierta')}
+  else{$('#msg').scrollIntoView({behavior:'smooth',block:'center'})}
+}
+$('#mProp').addEventListener('change',function(){M.prop=this.value;opcionesPago();actualizar()});
+$('#mNombre').addEventListener('input',function(){M.nombre=this.value;actualizar()});
+$('#barraMsg').onclick=abrirMsg;
+$('#cerrarMsg').onclick=function(){$('#msg').classList.remove('abierta')};
+
+/* ---- tasación ---- */
+var T={para:'vender'};
+function tTexto(){
+  var z=$('#tZona').value.trim(),m=$('#tM2').value.trim(),n=$('#tNombre').value.trim();
+  return 'Hola Carla, soy '+(n||'(tu nombre)')+'.\nQuiero tasar una '+$('#tTipo').value.toLowerCase()+(z?' en '+z:'')+(m?', de unos '+m+' m²':'')+'.\nLa idea es '+T.para+'.\n¿Cuándo podés pasar a verla?';
+}
+function tAct(){var t=tTexto();$('#tBurbuja').textContent=t;$('#tEnviar').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+['#tZona','#tM2','#tNombre'].forEach(function(s){$(s).addEventListener('input',tAct)});
+$('#tTipo').addEventListener('change',tAct);
+$('#tPara').addEventListener('click',function(ev){var b=ev.target.closest('.chip');if(!b)return;T.para=b.getAttribute('data-v');$$('.chip',this).forEach(function(x){x.classList.toggle('on',x===b)});tAct()});
+
+/* ---- dueño ---- */
+var EJ=[
+ {q:'Lucía G.',h:'09:12',t:'Hola Carla, soy Lucía.\nVi en la web de Visión la Casa en Rivadavia (venta, ref. VI-02).\nQuiero visitarla el martes 1/12 a las 17:30.\nForma de pago: crédito hipotecario.\n¿Me confirmás?'},
+ {q:'Martín R.',h:'Ayer',t:'Hola Carla, soy Martín.\nVi en la web de Visión el Departamento en Torres de Cuyo (venta, ref. VI-06).\nQuiero hacer una oferta. ¿La vemos el miércoles 2/12 a las 11:30?\nForma de pago: contado.\n¿Me confirmás?'},
+ {q:'Sofía P.',h:'Ayer',t:'Hola Carla, soy Sofía.\nVi en la web de Visión la Casa en Barrio Camus (alquiler, ref. VI-08).\nQuiero visitarla el jueves 3/12 a las 19:00.\nGarantía: seguro de caución.\n¿Me confirmás?'}
+];
+function pintarDueno(){
+  var h='';
+  var tuyo=M.prop||M.nombre||M.dia;
+  if(tuyo)h+='<div class="entrada tuya"><div class="av">'+esc((M.nombre.trim()||'?').charAt(0).toUpperCase())+'</div><div><div class="quien">La que armaste recién · así te llega</div><div class="b">'+esc(objetivo)+'<div class="meta">ahora</div></div></div></div>';
+  EJ.forEach(function(e){h+='<div class="entrada"><div class="av">'+e.q.charAt(0)+'</div><div><div class="quien">'+e.q+' · ejemplo</div><div class="b">'+esc(e.t)+'<div class="meta">'+e.h+'</div></div></div></div>'});
+  $('#dConsultas').innerHTML=h;
+}
+function pintarAgenda(){
+  var A={1:[['10:00','Casa en Capital','Juan M.'],['17:30','Casa en Rivadavia','Lucía G.']],2:[['11:30','Torres de Cuyo','Martín R.',1]],3:[['19:00','Barrio Camus','Sofía P.',1]],4:[['10:00','Quinta en Zonda','Ana T.']],5:[['11:30','Barrio Tulum','Pablo D.'],['17:30','Santa Lucía','Elena V.']],6:[]};
+  var h='',d=new Date(base);
+  for(var i=1;i<=6;i++){var x=new Date(base);x.setDate(base.getDate()+i);
+    h+='<div class="col"><b>'+DIAS[x.getDay()].slice(0,3)+' '+x.getDate()+'</b>';
+    (A[i]||[]).forEach(function(t){h+='<div class="turno'+(t[3]?' sena':'')+'"><b>'+t[0]+'</b>'+t[1]+'<br>'+t[2]+'</div>'});
+    if((A[i]||[]).length<2)h+='<div class="turno libre">Libre</div>';
+    h+='</div>'}
+  $('#dAgenda').innerHTML=h+'';
+}
+$('#abrirDueno').onclick=function(){pintarDueno();$('#dueno').classList.add('on');$('#dueno').scrollTop=0;document.body.style.overflow='hidden'};
+$('#cerrarDueno').onclick=function(){$('#dueno').classList.remove('on');if(!$('#ficha').classList.contains('on'))document.body.style.overflow=''};
+
+document.addEventListener('keydown',function(ev){if(ev.key!=='Escape')return;
+  if($('#comp').classList.contains('on'))$('#comp').classList.remove('on');
+  else if($('#ficha').classList.contains('on'))cerrarFicha();
+  else if($('#dueno').classList.contains('on'))$('#cerrarDueno').click();
+  else $('#msg').classList.remove('abierta')});
+
+/* ---- init ---- */
+armarValle();armarDias();opcionesPago();
+chipGrupo('#mQue','que');chipGrupo('#mDia','dia');chipGrupo('#mHora','hora');chipGrupo('#mPago','pago');
+render();actualizar();tAct();pintarAgenda();pintarCmp();
+var ahora=new Date();$('#bHora').textContent=('0'+ahora.getHours()).slice(-2)+':'+('0'+ahora.getMinutes()).slice(-2);
+})();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Visión Inmobiliaria"></script>
+</body>
+</html>
