@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Staff Negocios Inmobiliarios · Prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@400;500;600;700;800&family=Lunasima:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#F3F0E8; --papel-2:#E9E4D7; --hoja:#FBFAF6; --pizarra:#23395B; --pizarra-2:#30496f;
+  --amarillo:#F2C94C; --sello:#C03A2B; --grafito:#2A2A2A; --gris:#5f5b53; --linea:#D5CEBE;
+  --wa-fondo:#E7DED3; --wa-burb:#D9FDD3; --wa-verde:#1F7A55;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--grafito);font-family:"Lunasima",system-ui,sans-serif;font-size:16.5px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:"Rokkitt",Georgia,serif;color:var(--pizarra);margin:0;line-height:1.02;font-weight:700;letter-spacing:-.01em}
+a{color:var(--pizarra)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sello);outline-offset:2px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 24px}
+.ej{display:inline-block;font-family:"Lunasima",sans-serif;font-size:.64rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gris);border:1px dashed #a9a291;border-radius:3px;padding:0 4px;margin-left:6px;vertical-align:middle;line-height:1.55;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.resalta{background:linear-gradient(transparent 58%, var(--amarillo) 58%, var(--amarillo) 92%, transparent 92%);padding:0 .08em}
+.ico{width:18px;height:18px;flex:none;vertical-align:-3px}
+
+/* firma */
+.firma{font-size:.76rem;color:var(--gris);padding:7px 0;border-bottom:1px solid var(--linea)}
+.firma .wrap{display:flex;gap:6px;flex-wrap:wrap}
+.firma b{color:var(--pizarra);font-weight:700}
+
+/* cabecera */
+header.top{background:var(--papel);position:sticky;top:0;z-index:30;border-bottom:3px double var(--pizarra)}
+.top .wrap{display:flex;align-items:center;gap:22px;padding-top:12px;padding-bottom:12px}
+.marca{display:flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--pizarra)}
+.marca b{font-family:"Rokkitt",serif;font-weight:800;font-size:1.9rem;letter-spacing:-.02em;line-height:1}
+.marca span{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;line-height:1.15;max-width:120px}
+nav.secs{display:flex;gap:4px;margin-left:auto}
+nav.secs a{text-decoration:none;font-weight:700;font-size:.9rem;padding:7px 11px;border-radius:4px;color:var(--grafito)}
+nav.secs a:hover{background:var(--papel-2)}
+.btn-dueno{display:inline-flex;align-items:center;gap:8px;background:var(--pizarra);color:var(--papel);border:0;border-radius:4px;padding:9px 14px;font-weight:700;font-size:.9rem}
+.btn-dueno:hover{background:var(--pizarra-2)}
+
+/* portada */
+.portada{padding:38px 0 26px}
+.portada .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;font-weight:700;color:var(--sello);display:flex;align-items:center;gap:8px}
+.kicker:before{content:"";width:22px;height:2px;background:var(--sello)}
+.portada h1{font-size:clamp(2.4rem,4.6vw,3.9rem);margin:14px 0 16px;font-weight:700}
+.portada h1 em{font-style:normal;font-weight:500;display:block;color:var(--grafito);font-size:.62em;margin-top:8px}
+.datos{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:0;border-top:1px solid var(--linea)}
+.datos li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--linea);font-size:.95rem}
+.datos li b{font-family:"Rokkitt",serif;font-size:1.25rem;color:var(--pizarra);font-weight:700;white-space:nowrap}
+.acciones{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:4px;padding:11px 16px;font-weight:700;font-size:.95rem;text-decoration:none;border:2px solid var(--pizarra);background:transparent;color:var(--pizarra)}
+.btn.lleno{background:var(--pizarra);color:var(--papel)}
+.btn.am{background:var(--amarillo);border-color:var(--amarillo);color:var(--grafito)}
+.btn:hover{transform:translateY(-1px)}
+.btn.wa{background:var(--wa-verde);border-color:var(--wa-verde);color:#fff}
+
+/* tablero */
+.tablero{background:var(--hoja);border:1px solid var(--linea);border-radius:6px;box-shadow:0 1px 0 var(--linea),0 12px 30px -18px rgba(35,57,91,.35);padding:16px 16px 12px;position:relative}
+.tablero:before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:16px;margin-left:-35px;background:rgba(242,201,76,.75);transform:rotate(-2deg)}
+.tab-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tab-cab h2{font-size:1.45rem}
+.tab-cab small{font-size:.8rem;color:var(--gris)}
+.grilla-scroll{overflow-x:auto;margin:0 -4px;padding:0 4px 4px;scroll-snap-type:x proximity}
+.grilla{display:grid;grid-template-columns:62px repeat(6,minmax(92px,1fr));min-width:640px;border-top:2px solid var(--pizarra)}
+.grilla .dia{font-family:"Rokkitt",serif;font-weight:700;color:var(--pizarra);font-size:1.05rem;padding:7px 6px 5px;border-bottom:1px solid var(--linea);line-height:1}
+.grilla .dia small{display:block;font-family:"Lunasima";font-weight:400;font-size:.7rem;color:var(--gris);margin-top:2px}
+.grilla .dia.hoy{background:var(--amarillo)}
+.grilla .franja{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gris);padding:8px 4px;border-bottom:1px solid var(--linea);line-height:1.25}
+.grilla .franja span{display:block;font-weight:400;text-transform:none;letter-spacing:0;font-size:.7rem}
+.celda{border-left:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:6px 5px 8px;min-height:92px;display:flex;flex-direction:column;gap:4px;cursor:pointer;background:transparent;text-align:left;position:relative;transition:background .15s}
+.celda:hover{background:#f6efd6}
+.celda.sel{background:#fbefc2;box-shadow:inset 0 0 0 2px var(--amarillo)}
+.celda.cerrado{cursor:default;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(42,42,42,.05) 6px 7px)}
+.celda.cerrado:hover{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(42,42,42,.05) 6px 7px)}
+.celda .vac{font-size:.7rem;color:var(--gris)}
+.etq{display:block;width:100%;border:0;text-align:left;font-size:.72rem;font-weight:700;line-height:1.2;padding:4px 6px;border-radius:3px;background:var(--papel-2);color:var(--pizarra);border-left:3px solid var(--pizarra)}
+.etq.alq{border-left-color:var(--sello)}
+.etq:hover{background:var(--amarillo)}
+.celda .elige{margin-top:auto;font-size:.66rem;color:var(--gris);font-weight:700}
+.celda.sel .elige{color:var(--sello)}
+.leyenda{display:flex;gap:14px;flex-wrap:wrap;font-size:.74rem;color:var(--gris);margin-top:8px}
+.leyenda i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
+/* cuerpo con burbuja */
+.cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:34px;align-items:start;padding-top:18px}
+.lateral{position:sticky;top:86px}
+
+/* pestañas */
+.sec-tit{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:26px 0 14px}
+.sec-tit h2{font-size:clamp(1.8rem,3vw,2.5rem)}
+.sec-tit p{margin:0;color:var(--gris);font-size:.92rem}
+.pestanas{display:grid;grid-template-columns:1fr 1fr;border-bottom:3px solid var(--pizarra)}
+.pest{border:0;background:var(--papel-2);padding:14px 18px 10px;text-align:left;display:flex;align-items:baseline;gap:12px;border-radius:6px 6px 0 0;margin-right:6px;color:var(--gris);transition:background .15s}
+.pest:last-child{margin-right:0}
+.pest b{font-family:"Rokkitt",serif;font-size:clamp(1.5rem,3vw,2.1rem);font-weight:700;line-height:1}
+.pest .cont{font-family:"Rokkitt",serif;font-weight:800;font-size:1.05rem;min-width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;border:2px solid currentColor}
+.pest small{margin-left:auto;font-size:.78rem}
+.pest[aria-selected="true"]{background:var(--pizarra);color:var(--papel)}
+.pest[aria-selected="true"] b{color:var(--papel)}
+.pest[aria-selected="true"] .cont{background:var(--amarillo);color:var(--grafito);border-color:var(--amarillo)}
+.filtros{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linea)}
+.filtros label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gris);display:flex;align-items:center;gap:7px}
+.filtros select,.filtros input{text-transform:none;letter-spacing:0;font-weight:400;font-size:.92rem;padding:7px 9px;border:1px solid var(--linea);background:var(--hoja);border-radius:4px;color:var(--grafito)}
+.filtros input{width:210px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--pizarra);background:transparent;color:var(--pizarra);border-radius:999px;padding:5px 12px;font-size:.84rem;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--pizarra);color:var(--papel)}
+.res-n{margin-left:auto;font-size:.85rem;color:var(--gris)}
+
+/* fichas de mostrador */
+.fichas{display:grid;gap:16px;padding:18px 0}
+.ficha{display:grid;grid-template-columns:270px minmax(0,1fr);background:var(--hoja);border:1px solid var(--linea);border-radius:4px;overflow:hidden;position:relative;box-shadow:0 1px 0 var(--linea);transition:box-shadow .2s, transform .2s}
+.ficha:hover{box-shadow:0 14px 28px -20px rgba(35,57,91,.55);transform:translateY(-1px)}
+.ficha.en-rec{box-shadow:inset 5px 0 0 var(--amarillo),0 1px 0 var(--linea)}
+.foto{position:relative;background:var(--pizarra);min-height:210px;overflow:hidden}
+.foto img,.foto .ilus{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto .nro{position:absolute;left:10px;top:10px;background:var(--papel);color:var(--pizarra);font-family:"Rokkitt",serif;font-weight:800;font-size:.85rem;padding:2px 7px;border-radius:3px;z-index:2}
+.datosf{padding:16px 20px 14px;display:flex;flex-direction:column;gap:2px;position:relative}
+.datosf h3{font-size:1.55rem;padding-right:110px;margin-bottom:6px}
+.renglon{display:grid;grid-template-columns:108px minmax(0,1fr);align-items:end;gap:10px;font-size:.93rem;padding:5px 0 3px;border-bottom:1px dotted #b9b1a0}
+.renglon span{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gris);font-weight:700;padding-bottom:1px}
+.renglon b{font-weight:700;color:var(--grafito)}
+.renglon.precio b{font-family:"Rokkitt",serif;font-size:1.35rem;color:var(--pizarra);line-height:1}
+.renglon.precio small{font-family:"Lunasima";font-size:.78rem;color:var(--gris);font-weight:400}
+.sello{position:absolute;right:16px;top:14px;font-family:"Rokkitt",serif;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--sello);border:2.5px solid var(--sello);border-radius:4px;padding:3px 9px 2px;font-size:.95rem;transform:rotate(-7deg);opacity:.88;box-shadow:inset 0 0 0 2px var(--hoja),inset 0 0 0 3.5px var(--sello);line-height:1.1;text-align:center}
+.sello small{display:block;font-size:.56rem;letter-spacing:.12em;font-weight:600}
+.sello.venta{color:var(--pizarra);border-color:var(--pizarra);box-shadow:inset 0 0 0 2px var(--hoja),inset 0 0 0 3.5px var(--pizarra)}
+.f-acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.f-acc .btn{padding:8px 13px;font-size:.88rem}
+.btn-rec[aria-pressed="true"]{background:var(--amarillo);border-color:var(--amarillo);color:var(--grafito)}
+.vacio{padding:26px;border:1px dashed var(--linea);border-radius:4px;text-align:center;color:var(--gris)}
+
+/* recorrido */
+.recorrido{background:var(--pizarra);color:var(--papel);border-radius:6px;padding:24px;margin:10px 0 30px;position:relative;overflow:hidden}
+.recorrido h2{color:var(--papel);font-size:clamp(1.9rem,3.4vw,2.6rem)}
+.recorrido h2 .resalta{color:var(--grafito);background:var(--amarillo);padding:0 .15em;border-radius:2px}
+.rec-intro{margin:8px 0 18px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;color:#dfe4ec}
+.rec-intro li{display:flex;gap:7px;align-items:center}
+.rec-intro b{font-family:"Rokkitt",serif;color:var(--amarillo);font-size:1.1rem}
+.rec-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px}
+.paradas{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.parada{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;background:rgba(243,240,232,.08);border:1px solid rgba(243,240,232,.18);border-radius:4px;padding:8px 10px}
+.parada .n{width:30px;height:30px;border-radius:50%;background:var(--amarillo);color:var(--grafito);font-family:"Rokkitt",serif;font-weight:800;display:grid;place-items:center}
+.parada b{display:block;font-size:.92rem}
+.parada small{font-size:.78rem;color:#c9d1dd}
+.parada .ej{color:#c9d1dd;border-color:#6d7f9b}
+.parada button{background:transparent;border:1px solid rgba(243,240,232,.35);color:var(--papel);border-radius:3px;font-size:.75rem;padding:4px 7px}
+.parada.hueco{border-style:dashed;background:transparent;color:#aeb9c9;font-size:.86rem}
+.parada.hueco .n{background:transparent;border:1.5px dashed #7d8ea8;color:#aeb9c9}
+.campo{display:grid;gap:5px;margin-bottom:12px}
+.campo > span{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:#c9d1dd}
+.segm{display:flex;flex-wrap:wrap;gap:5px}
+.segm button{border:1px solid rgba(243,240,232,.4);background:transparent;color:var(--papel);border-radius:3px;padding:6px 9px;font-size:.84rem;font-weight:700;line-height:1.1}
+.segm button small{display:block;font-weight:400;font-size:.68rem;opacity:.8}
+.segm button[aria-pressed="true"]{background:var(--amarillo);color:var(--grafito);border-color:var(--amarillo)}
+.segm button:disabled{opacity:.35;cursor:not-allowed}
+.recorrido input,.recorrido select{width:100%;padding:9px 10px;border-radius:4px;border:1px solid rgba(243,240,232,.4);background:rgba(243,240,232,.1);color:var(--papel)}
+.recorrido select option{color:var(--grafito)}
+.recorrido input::placeholder{color:#aeb9c9}
+.plano{background:var(--papel);border-radius:4px;padding:10px;color:var(--grafito)}
+.plano svg{width:100%;height:auto;display:block}
+.plano-pie{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.72rem;color:var(--gris);padding:6px 4px 0}
+.aviso{font-size:.82rem;color:var(--amarillo);min-height:1.2em;margin:0 0 8px}
+
+/* burbuja whatsapp */
+.chat{background:var(--wa-fondo);border-radius:8px;overflow:hidden;border:1px solid #d3c9bb;box-shadow:0 18px 36px -26px rgba(35,57,91,.6)}
+.chat-cab{background:#075E54;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.chat-cab .av{width:36px;height:36px;border-radius:50%;background:var(--papel);color:var(--pizarra);font-family:"Rokkitt",serif;font-weight:800;display:grid;place-items:center;font-size:1rem}
+.chat-cab b{display:block;font-size:.92rem;line-height:1.1}
+.chat-cab small{font-size:.72rem;opacity:.85}
+.chat-cab .cerrar{margin-left:auto;background:transparent;border:0;color:#fff;display:none;padding:4px}
+.chat-cuerpo{padding:14px 12px;min-height:170px;background-image:radial-gradient(rgba(42,42,42,.06) 1px,transparent 1px);background-size:14px 14px}
+.chat-tag{font-size:.68rem;text-align:center;margin:0 auto 10px;background:#fff8d6;color:#6a5a1d;border-radius:5px;padding:3px 8px;width:max-content;max-width:100%}
+.burb{background:var(--wa-burb);border-radius:8px 0 8px 8px;padding:8px 10px 18px;margin-left:24px;position:relative;font-size:.88rem;line-height:1.42;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 1px 0 rgba(0,0,0,.08);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.burb:after{content:"";position:absolute;right:-7px;top:0;border-left:8px solid var(--wa-burb);border-bottom:9px solid transparent}
+.burb .hora{position:absolute;right:8px;bottom:3px;font-size:.66rem;color:#667781}
+.burb mark{background:transparent;color:#8a8f94;font-style:italic}
+.burb.flash{animation:fl .5s}
+@keyframes fl{from{background:#fff3b5}to{background:var(--wa-burb)}}
+.escribe{font-size:.72rem;color:#667781;margin:6px 0 0 24px;height:1em}
+.chat-pie{padding:10px 12px 12px;background:#f0ebe4;display:grid;gap:8px}
+.chat-pie .btn{justify-content:center}
+.chat-pie small{font-size:.72rem;color:var(--gris);text-align:center}
+.lateral .extra{margin-top:14px;font-size:.82rem;color:var(--gris);display:grid;gap:4px}
+.barra-mov{display:none}
+
+/* tasación */
+.tasa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;padding:28px 0;border-top:3px double var(--pizarra)}
+.tasa h2{font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:10px}
+.pasos{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:p}
+.pasos li{counter-increment:p;display:flex;gap:10px;font-size:.94rem}
+.pasos li:before{content:counter(p);font-family:"Rokkitt",serif;font-weight:800;color:var(--sello);font-size:1.1rem;width:24px;flex:none}
+.form-t{background:var(--hoja);border:1px solid var(--linea);border-radius:4px;padding:18px}
+.form-t .fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-t label{display:grid;gap:4px;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:var(--gris);margin-bottom:10px}
+.form-t input,.form-t select{text-transform:none;letter-spacing:0;font-weight:400;font-size:.95rem;padding:9px 10px;border:1px solid var(--linea);border-bottom:2px solid var(--pizarra);border-radius:3px;background:var(--papel);color:var(--grafito);width:100%}
+.mini-burb{background:var(--wa-burb);border-radius:8px;padding:9px 11px;font-size:.85rem;white-space:pre-wrap;margin:4px 0 12px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+
+/* para vos */
+.paravos{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:26px;padding:26px 0 34px;border-top:1px solid var(--linea)}
+.paravos h2{font-size:clamp(1.8rem,3vw,2.4rem)}
+.paravos h2 small{display:block;font-family:"Lunasima";font-size:.85rem;color:var(--gris);font-weight:400;margin-top:8px;letter-spacing:0}
+.lista-x{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:2px solid var(--pizarra)}
+.lista-x li{padding:12px 14px 12px 0;border-bottom:1px solid var(--linea);display:flex;gap:10px;font-size:.94rem}
+.lista-x li:nth-child(odd){border-right:1px solid var(--linea)}
+.lista-x li:nth-child(even){padding-left:14px}
+.lista-x li svg{color:var(--sello);margin-top:2px}
+.lista-x b{color:var(--pizarra)}
+
+/* pie */
+footer{background:var(--grafito);color:#d8d4ca;padding:28px 0 18px;font-size:.88rem}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
+footer h4{color:var(--papel);font-size:1.4rem;margin-bottom:8px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+footer a{color:var(--amarillo)}
+.pie-firma{grid-column:1/-1;border-top:1px solid #47443f;padding-top:12px;font-size:.76rem;color:#a7a299}
+
+/* modal ficha */
+dialog{border:0;padding:0;border-radius:6px;max-width:980px;width:calc(100% - 32px);background:var(--hoja);color:var(--grafito);box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(35,57,91,.55)}
+.m-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.m-foto{position:relative;min-height:340px;background:var(--pizarra)}
+.m-foto img,.m-foto .ilus{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.m-foto .pie-foto{position:absolute;left:0;right:0;top:0;padding:10px 56px 14px 12px;font-size:.74rem;color:#fff;background:linear-gradient(rgba(0,0,0,.5),transparent);z-index:2}
+.m-datos{padding:22px 22px 18px;position:relative}
+.m-datos h3{font-size:1.9rem;padding-right:100px;margin-bottom:10px}
+.m-mapa{grid-column:1/-1;border-top:1px solid var(--linea);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.m-mapa iframe{width:100%;height:260px;border:0;display:block;background:var(--papel-2)}
+.m-mapa .nota{padding:16px 18px;font-size:.86rem;display:grid;gap:8px;align-content:start}
+.m-mapa .nota ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.m-cerrar{position:absolute;top:10px;right:10px;z-index:5;background:var(--papel);border:0;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+
+/* panel dueño */
+.dueno{position:fixed;inset:0;z-index:60;background:var(--papel);overflow-y:auto;display:none}
+.dueno.abierto{display:block}
+.d-cab{background:var(--pizarra);color:var(--papel);position:sticky;top:0;z-index:2}
+.d-cab .wrap{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.d-cab h2{color:var(--papel);font-size:1.6rem}
+.cinta{background:var(--amarillo);color:var(--grafito);font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:3px}
+.d-cab .btn{border-color:var(--papel);color:var(--papel);margin-left:auto;padding:7px 12px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--linea);background:var(--hoja);margin:22px 0;border-radius:4px}
+.kpi{padding:14px 16px;border-right:1px solid var(--linea)}
+.kpi:last-child{border-right:0}
+.kpi b{font-family:"Rokkitt",serif;font-size:2.1rem;color:var(--pizarra);display:block;line-height:1}
+.kpi span{font-size:.8rem;color:var(--gris)}
+.d-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:start}
+.d-bloque{background:var(--hoja);border:1px solid var(--linea);border-radius:4px;padding:16px;margin-bottom:22px}
+.d-bloque h3{font-size:1.35rem;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.d-bloque h3 .ej{font-size:.6rem}
+.consulta{margin-bottom:12px}
+.consulta .quien{font-size:.76rem;color:var(--gris);margin-bottom:4px;display:flex;justify-content:space-between}
+.consulta .burb{margin-left:0;border-radius:0 8px 8px 8px;background:#fff}
+.consulta .burb:after{left:-7px;right:auto;border-left:0;border-right:8px solid #fff}
+.agenda{width:100%;border-collapse:collapse;font-size:.85rem}
+.agenda th{font-family:"Rokkitt",serif;color:var(--pizarra);text-align:left;font-size:1rem;padding:6px;border-bottom:2px solid var(--pizarra)}
+.agenda td{padding:7px 6px;border-bottom:1px solid var(--linea);vertical-align:top}
+.agenda td:first-child{font-weight:700;white-space:nowrap}
+.estado{font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:3px;white-space:nowrap}
+.estado.ok{background:#e2efe6;color:#1f6b45}
+.estado.pend{background:#fbefc2;color:#6a5a1d}
+.tabla-s{width:100%;border-collapse:collapse;font-size:.88rem}
+.tabla-s td{padding:7px 4px;border-bottom:1px dotted #b9b1a0}
+.tabla-s td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.tabla-s tr.total td{border-top:2px solid var(--pizarra);border-bottom:0;font-family:"Rokkitt",serif;font-size:1.15rem;color:var(--pizarra)}
+
+@media (max-width:1020px){
+  .portada .wrap{grid-template-columns:minmax(0,1fr);gap:26px}
+  .cuerpo{grid-template-columns:minmax(0,1fr)}
+  .lateral{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:50;transform:translateY(105%);transition:transform .25s;padding:0 10px 10px;max-height:88vh;overflow:auto}
+  .lateral.abierta{transform:none}
+  .lateral .extra{display:none}
+  .chat-cab .cerrar{display:block}
+  .barra-mov{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:45;background:#075E54;color:#fff;border:0;border-radius:8px;padding:11px 14px;align-items:center;gap:10px;font-weight:700;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);text-align:left}
+  .barra-mov span{font-weight:400;font-size:.8rem;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+  body{padding-bottom:70px}
+  nav.secs{display:none}
+  .btn-dueno{margin-left:auto}
+}
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  .marca b{font-size:1.6rem}
+  .marca span{display:none}
+  .btn-dueno{padding:8px 11px;font-size:.84rem}
+  .ficha{grid-template-columns:1fr}
+  .foto{min-height:190px}
+  .datosf{padding:14px 14px 12px}
+  .datosf h3{font-size:1.35rem;padding-right:0}
+  .datosf .sello{position:static;align-self:flex-start;transform:rotate(-3deg);margin:2px 0 8px}
+  .renglon{grid-template-columns:92px minmax(0,1fr)}
+  .pest{padding:11px 10px 8px;gap:8px}
+  .pest small{display:none}
+  .filtros input{width:100%}
+  .filtros label.busca{flex:1 1 100%}
+  .res-n{margin-left:0}
+  .rec-grid{grid-template-columns:minmax(0,1fr)}
+  .recorrido{padding:18px 14px}
+  .tasa,.paravos{grid-template-columns:1fr}
+  .lista-x{grid-template-columns:1fr}
+  .lista-x li:nth-child(odd){border-right:0}
+  .lista-x li:nth-child(even){padding-left:0}
+  footer .wrap{grid-template-columns:1fr}
+  .m-grid,.m-mapa{grid-template-columns:1fr}
+  .m-foto{min-height:220px}
+  .m-datos h3{font-size:1.5rem;padding-right:0;margin-top:26px}
+  .m-datos .sello{top:12px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi:nth-child(2){border-right:0}
+  .kpi:nth-child(-n+2){border-bottom:1px solid var(--linea)}
+  .d-grid{grid-template-columns:1fr}
+  .form-t .fila{grid-template-columns:1fr}
+  .tablero{padding:14px 10px 10px}
+  dialog{width:calc(100% - 20px)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="firma"><div class="wrap">Prototipo preparado para <b>Staff Negocios Inmobiliarios</b> · 30 de noviembre de 2026</div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Staff Negocios Inmobiliarios, inicio"><b>Staff</b><span>Negocios Inmobiliarios</span></a>
+    <nav class="secs" aria-label="Secciones">
+      <a href="#tablero">Tablero</a>
+      <a href="#catalogo">Propiedades</a>
+      <a href="#recorrido">Armá tu recorrido</a>
+      <a href="#tasar">Tasar</a>
+    </nav>
+    <button class="btn-dueno" id="abrirDueno" type="button">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M8 4v5"/></svg>
+      Ver como dueño
+    </button>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="portada">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Mostrador en Sarmiento Sur 189 · Capital, San Juan</div>
+      <h1>Del Edificio Alianza al <span class="resalta">Parque de Mayo</span>: alquileres en pleno centro.<em>Elegí qué ver, marcá el día y te esperamos con las llaves.</em></h1>
+      <ul class="datos">
+        <li><span>Avisos activos hoy en su tienda de Comprá en San Juan</span><b>70</b></li>
+        <li><span>Visitas que recibió esa tienda</span><b>+28.000</b></li>
+        <li><span>Corredora a cargo</span><b>María Gema Meli · MP 288</b></li>
+      </ul>
+      <div class="acciones">
+        <a class="btn lleno" href="#catalogo">Ver alquileres y ventas</a>
+        <a class="btn am" href="#recorrido">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19c4 0 4-6 8-6s4-6 8-6"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="7" r="2"/></svg>
+          Armá tu recorrido
+        </a>
+      </div>
+    </div>
+
+    <div class="tablero" id="tablero">
+      <div class="tab-cab">
+        <h2>Tablero de la semana</h2>
+        <small>Lun 30/11 al sáb 5/12 · <span class="ej">Horarios de ejemplo</span></small>
+      </div>
+      <div class="grilla-scroll"><div class="grilla" id="grilla" role="grid" aria-label="Franjas de visita de la semana"></div></div>
+      <div class="leyenda">
+        <span><i style="background:var(--sello)"></i>Alquiler</span>
+        <span><i style="background:var(--pizarra)"></i>Venta</span>
+        <span>Tocá una franja para elegirla · tocá una etiqueta para ver la ficha</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap cuerpo">
+  <div>
+    <section id="catalogo" aria-labelledby="catT">
+      <div class="sec-tit">
+        <h2 id="catT">Fichas de mostrador</h2>
+        <p>Propiedades publicadas por la oficina, con sus datos tal cual el aviso.</p>
+      </div>
+      <div class="pestanas" role="tablist">
+        <button class="pest" role="tab" id="pAlq" data-op="alquiler" aria-selected="true"><b>Alquiler</b><span class="cont" id="cAlq">0</span><small>Deptos con cochera</small></button>
+        <button class="pest" role="tab" id="pVen" data-op="venta" aria-selected="false"><b>Venta</b><span class="cont" id="cVen">0</span><small>Deptos, casas y lotes</small></button>
+      </div>
+      <div class="filtros">
+        <label class="busca">Buscar <input id="fBusca" type="search" placeholder="Edificio, barrio o calle"></label>
+        <div class="chips" id="fTipo" aria-label="Tipo de propiedad"></div>
+        <label>Zona <select id="fZona"><option value="">Todas</option></select></label>
+        <label id="lDorm">Dormitorios <select id="fDorm"><option value="0">Cualquiera</option><option value="2">2 o más</option><option value="3">3 o más</option><option value="4">4</option></select></label>
+        <label>Orden <select id="fOrden"><option value="">Como en la vidriera</option><option value="asc">Precio menor primero</option><option value="desc">Precio mayor primero</option></select></label>
+        <span class="res-n" id="resN"></span>
+      </div>
+      <div class="fichas" id="fichas"></div>
+    </section>
+
+    <section class="recorrido" id="recorrido" aria-labelledby="recT">
+      <h2 id="recT">Armá tu <span class="resalta">recorrido</span></h2>
+      <ul class="rec-intro">
+        <li><b>1</b> Sumá 2 o 3 propiedades</li>
+        <li><b>2</b> Elegí día y franja</li>
+        <li><b>3</b> Mandale el recorrido a María Gema</li>
+      </ul>
+      <div class="rec-grid">
+        <div>
+          <ol class="paradas" id="paradas"></ol>
+          <p class="aviso" id="aviso" role="status"></p>
+          <div class="campo"><span>Día</span><div class="segm" id="segDia"></div></div>
+          <div class="campo"><span>Franja</span><div class="segm" id="segFranja"></div></div>
+          <label class="campo"><span>Tu nombre</span><input id="rNombre" type="text" placeholder="Ej.: Paula" autocomplete="given-name"></label>
+          <label class="campo"><span>¿Cómo pagás o qué querés consultar?</span><select id="rPago"></select></label>
+        </div>
+        <div class="plano">
+          <svg id="planoSvg" viewBox="0 0 400 330" role="img" aria-label="Plano esquemático del centro de San Juan con el recorrido"></svg>
+          <div class="plano-pie"><span>Plano esquemático, sin escala. Cada propiedad se ubica solo por zona.</span><span id="planoOrden"></span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="lateral" id="lateral" aria-label="Mensaje para la oficina">
+    <div class="chat">
+      <div class="chat-cab">
+        <div class="av">SN</div>
+        <div><b>Staff Negocios Inmobiliarios</b><small>264-615-9816 · María Gema</small></div>
+        <button class="cerrar" id="cerrarChat" type="button" aria-label="Cerrar mensaje">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="chat-cuerpo">
+        <div class="chat-tag">Así le llega tu mensaje, palabra por palabra</div>
+        <div class="burb" id="burb" aria-live="polite"></div>
+        <div class="escribe" id="escribe"></div>
+      </div>
+      <div class="chat-pie">
+        <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 2 2.5 4.3 5 5l1.2-1.2"/></svg>
+          Enviar por WhatsApp
+        </a>
+        <small>Se abre WhatsApp con este mismo texto. Vos decidís si lo mandás.</small>
+      </div>
+    </div>
+    <div class="extra">
+      <span>Oficina: Sarmiento Sur 189 · Tel. (0264) 420-2560</span>
+      <span>Cada visita la confirma la oficina por WhatsApp.</span>
+    </div>
+  </aside>
+</div>
+
+<div class="wrap">
+  <section class="tasa" id="tasar" aria-labelledby="tasT">
+    <div>
+      <h2 id="tasT">Tasá tu propiedad</h2>
+      <ol class="pasos">
+        <li>Completás zona, tipo y metros aproximados.</li>
+        <li>Le llega a María Gema el mensaje armado, sin vueltas.</li>
+        <li>Coordina la visita para tasar y te pasa el valor.</li>
+        <li>Si la querés alquilar o vender, entra al tablero de la semana.</li>
+      </ol>
+    </div>
+    <form class="form-t" id="formT" onsubmit="return false">
+      <div class="fila">
+        <label>Zona o dirección <input id="tZona" type="text" placeholder="Ej.: Trinidad, cerca de Av. Rioja"></label>
+        <label>Tipo <select id="tTipo"><option>Departamento</option><option>Casa</option><option>Dúplex</option><option>Lote</option><option>Local u oficina</option></select></label>
+      </div>
+      <div class="fila">
+        <label>m² aproximados <input id="tM2" type="number" min="0" inputmode="numeric" placeholder="Ej.: 90"></label>
+        <label>Quiero <select id="tQuiero"><option value="La quiero vender.">venderla</option><option value="La quiero alquilar.">alquilarla</option><option value="Por ahora quiero saber cuánto vale.">solo saber cuánto vale</option></select></label>
+      </div>
+      <label>Tu nombre <input id="tNombre" type="text" placeholder="Ej.: Ricardo"></label>
+      <div class="mini-burb" id="tBurb" aria-live="polite"></div>
+      <a class="btn wa" id="tWa" href="#" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>
+        Pedir tasación por WhatsApp
+      </a>
+    </form>
+  </section>
+
+  <section class="paravos" aria-labelledby="pvT">
+    <h2 id="pvT">Para vos, María Gema<small>Lo que cambia en el mostrador cuando la web organiza las visitas.</small></h2>
+    <ul class="lista-x" id="paraVos"></ul>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Staff Negocios Inmobiliarios</h4>
+      <ul>
+        <li>Sarmiento Sur 189, Capital, San Juan</li>
+        <li>Corredora María Gema Meli · MP 288 CPCISJ</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>WhatsApp <a href="https://wa.me/5492646159816" target="_blank" rel="noopener">264-615-9816</a></li>
+        <li>Teléfono <a href="tel:+542644202560">(0264) 420-2560</a></li>
+        <li><a href="mailto:staffdenegociosinmobiliarios@gmail.com">staffdenegociosinmobiliarios@gmail.com</a></li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><a href="#catalogo">Alquileres y ventas</a></li>
+        <li><a href="#recorrido">Armá tu recorrido</a></li>
+        <li><a href="#tasar">Tasá tu propiedad</a></li>
+      </ul>
+    </div>
+    <div class="pie-firma">Prototipo de demostración preparado para Staff Negocios Inmobiliarios por Resolviendo Kos · No es la web oficial</div>
+  </div>
+</footer>
+
+<button class="barra-mov" id="barraMov" type="button">
+  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>
+  Tu mensaje <span id="barraTxt">Sumá propiedades al recorrido</span>
+</button>
+
+<dialog id="modal" aria-labelledby="mTit">
+  <button class="m-cerrar" type="button" id="mCerrar" aria-label="Cerrar ficha">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="m-grid" id="mGrid"></div>
+</dialog>
+
+<!-- PANEL DEL DUEÑO -->
+<div class="dueno" id="dueno" role="dialog" aria-modal="true" aria-labelledby="dTit">
+  <div class="d-cab"><div class="wrap">
+    <h2 id="dTit">Mostrador de María Gema</h2><span class="cinta">Panel de ejemplo</span>
+    <button class="btn" id="cerrarDueno" type="button">Volver a la web</button>
+  </div></div>
+  <div class="wrap">
+    <div class="kpis">
+      <div class="kpi"><b>14</b><span>Consultas esta semana <span class="ej">ejemplo</span></span></div>
+      <div class="kpi"><b>9</b><span>Visitas agendadas <span class="ej">ejemplo</span></span></div>
+      <div class="kpi"><b>2</b><span>Reservas de alquiler cobradas <span class="ej">ejemplo</span></span></div>
+      <div class="kpi"><b>0 %</b><span>Comisión por consulta</span></div>
+    </div>
+    <div class="d-grid">
+      <div>
+        <div class="d-bloque">
+          <h3>Consultas que entraron <span class="ej">Panel de ejemplo</span></h3>
+          <div id="dConsultas"></div>
+        </div>
+      </div>
+      <div>
+        <div class="d-bloque">
+          <h3>Agenda de visitas de la semana <span class="ej">Panel de ejemplo</span></h3>
+          <table class="agenda" id="dAgenda"></table>
+        </div>
+        <div class="d-bloque">
+          <h3>Reservas cobradas antes de confirmar <span class="ej">Panel de ejemplo</span></h3>
+          <table class="tabla-s">
+            <tr><td>Reina Sofía · 2 dorm. · reserva por transferencia</td><td>$ 200.000</td></tr>
+            <tr><td>Edificio Alianza · 3 dorm. · reserva por transferencia</td><td>$ 250.000</td></tr>
+            <tr class="total"><td>Ingresó antes de firmar</td><td>$ 450.000</td></tr>
+          </table>
+        </div>
+        <div class="d-bloque">
+          <h3>Frente a pagar por aviso <span class="ej">Cifras de ejemplo</span></h3>
+          <table class="tabla-s">
+            <tr><td>Avisos destacados en un portal pago (10 × $ 18.000)</td><td>$ 180.000 / mes</td></tr>
+            <tr><td>Consultas de la web propia</td><td>$ 0 por consulta</td></tr>
+            <tr class="total"><td>Lo que queda en la oficina</td><td>$ 180.000 / mes</td></tr>
+          </table>
+        </div>
+        <div class="d-bloque">
+          <h3>Para vos, María Gema</h3>
+          <ul class="lista-x" id="paraVos2" style="grid-template-columns:1fr"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var WA='5492646159816';
+var DUENA='María Gema';
+var PROPS=[
+ {id:'alianza',op:'alquiler',tipo:'Departamento',titulo:'Departamento 3 dormitorios + cochera',lugar:'Edificio Alianza',ubic:'Pleno centro, Capital',zona:'Microcentro',dorm:3,extras:'Cochera',precio:'ARS 1.100.000',per:'por mes',num:1100000,foto:'https://www.compraensanjuan.com/fotos_inmuebles/2708926_min.jpg',corto:'Alianza · 3 dorm.',q:'Centro, San Juan, Argentina',rank:1},
+ {id:'reina',op:'alquiler',tipo:'Departamento',titulo:'Departamento 2 dormitorios + cochera',lugar:'Edificio Reina Sofía',ubic:'Frente al Parque de Mayo, Capital',zona:'Parque de Mayo',dorm:2,extras:'Cochera',precio:'ARS 850.000',per:'por mes',num:850000,foto:'https://www.compraensanjuan.com/fotos_inmuebles/2676025_min.jpg',corto:'Reina Sofía · 2 dorm.',q:'Parque de Mayo, San Juan, Argentina',rank:4},
+ {id:'rivadavia',op:'venta',tipo:'Departamento',titulo:'Departamento 4 dormitorios',lugar:'Edificio Rivadavia 2',ubic:'Céntrico, Capital',zona:'Microcentro',dorm:4,extras:'4º piso completo',precio:'USD 180.000',per:'',num:180000,foto:'https://www.compraensanjuan.com/fotos_inmuebles/2669677_min.jpg',corto:'Rivadavia 2 · 4 dorm.',q:'Centro, San Juan, Argentina',rank:2},
+ {id:'lote',op:'venta',tipo:'Lote',titulo:'Lote esquina',lugar:'Zona Centro Cívico',ubic:'Capital',zona:'Centro Cívico',dorm:0,extras:'Esquina',precio:'USD 160.000',per:'',num:160000,foto:'https://www.compraensanjuan.com/fotos_inmuebles/2105819_min.jpg',corto:'Lote esquina · C. Cívico',q:'Centro Cívico, San Juan, Argentina',rank:3},
+ {id:'melcher',op:'venta',tipo:'Casa',titulo:'Casa 3 dormitorios',lugar:'Bº Walter Melcher',ubic:'Capital',zona:'Walter Melcher',dorm:3,extras:'',precio:'USD 110.000',per:'',num:110000,foto:'https://www.compraensanjuan.com/fotos_inmuebles/2396926_min.jpg',corto:'Casa · Bº W. Melcher',q:'Barrio Walter Melcher, San Juan, Argentina',rank:6},
+ {id:'delbono',op:'venta',tipo:'Dúplex',titulo:'Dúplex',lugar:'Del Bono, antes de Av. Libertador',ubic:'Capital',zona:'Del Bono',dorm:0,extras:'',precio:'USD 60.000',per:'',num:60000,foto:'https://www.compraensanjuan.com/fotos_inmuebles/2538036_min.jpg',corto:'Dúplex · Del Bono',q:'Calle Del Bono, San Juan, Argentina',rank:5},
+ {id:'rawson',op:'venta',tipo:'Casa',titulo:'Casa amplia en esquina',lugar:'Rawson',ubic:'Rawson, San Juan',zona:'Rawson',dorm:0,extras:'Esquina',precio:'USD 65.000',per:'',num:65000,foto:'https://www.compraensanjuan.com/fotos_inmuebles/2682477_min.jpg',corto:'Casa esquina · Rawson',q:'Rawson, San Juan, Argentina',rank:7}
+];
+var P={};PROPS.forEach(function(p,i){p.n=i+1;P[p.id]=p;});
+
+var DIAS=[{k:'lun',nom:'lunes',corto:'Lun',f:'30/11'},{k:'mar',nom:'martes',corto:'Mar',f:'1/12'},{k:'mie',nom:'miércoles',corto:'Mié',f:'2/12'},{k:'jue',nom:'jueves',corto:'Jue',f:'3/12'},{k:'vie',nom:'viernes',corto:'Vie',f:'4/12'},{k:'sab',nom:'sábado',corto:'Sáb',f:'5/12'}];
+var FRANJAS=[{k:'man',nom:'mañana',txt:'9:30 a 12:30'},{k:'tar',nom:'tarde',txt:'17:30 a 20:30'}];
+// horarios de ejemplo: qué propiedades se muestran en cada franja
+var AGENDA={
+ 'lun-man':['alianza','rivadavia'],'lun-tar':['reina','alianza'],
+ 'mar-man':['lote','melcher'],'mar-tar':['alianza','reina','rivadavia'],
+ 'mie-man':['reina','delbono'],'mie-tar':['alianza','rawson'],
+ 'jue-man':['rivadavia','lote'],'jue-tar':['alianza','reina','melcher'],
+ 'vie-man':['delbono','rawson'],'vie-tar':['reina','rivadavia'],
+ 'sab-man':['alianza','reina','lote']
+};
+
+var st={op:'alquiler',tipo:'',zona:'',dorm:0,orden:'',busca:'',rec:[],dia:'',franja:'',nombre:'',pago:'',foco:''};
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+/* ilustración de respaldo */
+function ilus(p){
+  var c='#23395B',l='#F3F0E8',a='#F2C94C',s='#C03A2B';
+  var dib='';
+  if(p.tipo==='Departamento'){
+    var v='';for(var r=0;r<6;r++)for(var k=0;k<4;k++){var on=(p.id==='rivadavia'&&r===2)||(r*4+k)%5===1;v+='<rect x="'+(128+k*26)+'" y="'+(52+r*22)+'" width="14" height="12" fill="'+(on?a:'none')+'" stroke="'+l+'" stroke-width="1.5"/>';}
+    dib='<rect x="116" y="38" width="118" height="152" fill="none" stroke="'+l+'" stroke-width="2.5"/><path d="M110 38h130" stroke="'+l+'" stroke-width="3"/>'+v+'<rect x="160" y="172" width="30" height="18" fill="'+l+'"/>';
+    if(p.id==='reina')dib+='<g fill="none" stroke="'+a+'" stroke-width="2"><circle cx="275" cy="160" r="16"/><circle cx="300" cy="168" r="12"/><path d="M275 176v14M300 180v10"/></g>';
+  }else if(p.tipo==='Lote'){
+    dib='<path d="M70 170 L180 120 L300 150 L190 205 Z" fill="none" stroke="'+l+'" stroke-width="2.5" stroke-dasharray="7 5"/><circle cx="70" cy="170" r="5" fill="'+a+'"/><circle cx="180" cy="120" r="5" fill="'+a+'"/><circle cx="300" cy="150" r="5" fill="'+a+'"/><circle cx="190" cy="205" r="5" fill="'+s+'"/><path d="M190 205 L190 150" stroke="'+s+'" stroke-width="2.5"/><path d="M190 150 l18 7 -18 7" fill="'+s+'"/>';
+  }else if(p.tipo==='Dúplex'){
+    dib='<path d="M100 110 L150 70 L200 110 L250 70 L300 110" fill="none" stroke="'+l+'" stroke-width="2.5"/><rect x="108" y="110" width="184" height="82" fill="none" stroke="'+l+'" stroke-width="2.5"/><path d="M200 110v82" stroke="'+l+'" stroke-width="2"/><rect x="132" y="124" width="22" height="18" fill="'+a+'"/><rect x="246" y="124" width="22" height="18" fill="none" stroke="'+l+'" stroke-width="1.5"/><rect x="140" y="160" width="20" height="32" fill="'+l+'"/><rect x="240" y="160" width="20" height="32" fill="'+l+'"/>';
+  }else{
+    dib='<path d="M100 115 L200 60 L300 115" fill="none" stroke="'+l+'" stroke-width="2.5"/><rect x="118" y="115" width="164" height="78" fill="none" stroke="'+l+'" stroke-width="2.5"/><rect x="186" y="150" width="28" height="43" fill="'+l+'"/><rect x="138" y="132" width="28" height="22" fill="'+a+'"/><rect x="234" y="132" width="28" height="22" fill="none" stroke="'+l+'" stroke-width="1.5"/>';
+    if(/esquina/i.test(p.extras))dib+='<path d="M40 205 H360 M330 205 V20" stroke="'+a+'" stroke-width="2" stroke-dasharray="10 6"/>';
+  }
+  return '<svg class="ilus" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración: '+esc(p.tipo+' · '+p.lugar)+'"><rect width="400" height="250" fill="'+c+'"/><g opacity=".14" stroke="'+l+'">'+[0,1,2,3,4,5,6,7,8,9].map(function(i){return '<path d="M0 '+(i*26)+'H400"/>';}).join('')+'</g>'+dib+'<rect x="0" y="212" width="400" height="38" fill="rgba(0,0,0,.25)"/><text x="16" y="236" fill="'+l+'" font-family="Rokkitt,Georgia,serif" font-weight="700" font-size="17">'+esc(p.tipo.toUpperCase()+' · '+p.lugar)+'</text></svg>';
+}
+function foto(p){return ilus(p)+'<img src="'+p.foto+'" alt="Foto publicada: '+esc(p.titulo+', '+p.lugar)+'" loading="lazy" data-id="'+p.id+'" onerror="fotoFalla(this)">';}
+function fotoFalla(img){var p=P[img.getAttribute('data-id')];if(!p)return;var d=document.createElement('div');img.remove();}
+
+function precioHTML(p){return '<b>'+p.precio+'</b>'+(p.per?' <small>'+p.per+'</small>':'')+'<span class="ej">Precio de ejemplo</span>';}
+function sello(p){return '<div class="sello '+(p.op==='venta'?'venta':'')+'">'+(p.op==='venta'?'En venta':'En alquiler')+'<small>Staff · San Juan</small></div>';}
+function renglones(p){
+  var r='<div class="renglon"><span>Tipo</span><b>'+p.tipo+'</b></div>';
+  r+='<div class="renglon"><span>Ubicación</span><b>'+esc(p.lugar)+(p.ubic?' · '+esc(p.ubic):'')+'</b></div>';
+  if(p.dorm)r+='<div class="renglon"><span>Dormitorios</span><b>'+p.dorm+'</b></div>';
+  if(p.extras)r+='<div class="renglon"><span>Además</span><b>'+esc(p.extras)+'</b></div>';
+  r+='<div class="renglon precio"><span>'+(p.op==='venta'?'Precio':'Alquiler')+'</span><div>'+precioHTML(p)+'</div></div>';
+  return r;
+}
+
+/* ---------- tablero ---------- */
+function pintaTablero(){
+  var g=document.getElementById('grilla'),h='<div></div>';
+  DIAS.forEach(function(d,i){h+='<div class="dia'+(i===0?' hoy':'')+'">'+d.corto+'<small>'+d.f+(i===0?' · hoy':'')+'</small></div>';});
+  FRANJAS.forEach(function(f){
+    h+='<div class="franja">'+f.nom+'<span>'+f.txt+'</span></div>';
+    DIAS.forEach(function(d){
+      var key=d.k+'-'+f.k,ids=AGENDA[key];
+      if(!ids){h+='<div class="celda cerrado" aria-disabled="true"><span class="vac">Sin visitas</span></div>';return;}
+      var sel=(st.dia===d.k&&st.franja===f.k)?' sel':'';
+      h+='<div class="celda'+sel+'" role="button" tabindex="0" data-dia="'+d.k+'" data-franja="'+f.k+'" aria-label="Elegir '+d.nom+' a la '+f.nom+'">';
+      ids.forEach(function(id){var p=P[id];h+='<button type="button" class="etq'+(p.op==='alquiler'?' alq':'')+'" data-ficha="'+id+'">'+esc(p.corto)+'</button>';});
+      h+='<span class="elige">'+(sel?'Franja elegida':'Elegir franja')+'</span></div>';
+    });
+  });
+  g.innerHTML=h;
+}
+document.getElementById('grilla').addEventListener('click',function(e){
+  var t=e.target.closest('[data-ficha]');if(t){e.stopPropagation();abrirFicha(t.getAttribute('data-ficha'));return;}
+  var c=e.target.closest('.celda[data-dia]');if(c){st.dia=c.getAttribute('data-dia');st.franja=c.getAttribute('data-franja');todo();avisar('Franja elegida: '+nomDia(st.dia)+' a la '+nomFranja(st.franja)+'.');}
+});
+document.getElementById('grilla').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('.celda[data-dia]')){e.preventDefault();e.target.click();}});
+
+/* ---------- catálogo ---------- */
+function enOp(){return PROPS.filter(function(p){return p.op===st.op;});}
+function pintaFiltros(){
+  var lista=enOp(),tipos=[],zonas=[];
+  lista.forEach(function(p){if(tipos.indexOf(p.tipo)<0)tipos.push(p.tipo);if(zonas.indexOf(p.zona)<0)zonas.push(p.zona);});
+  if(tipos.indexOf(st.tipo)<0)st.tipo='';
+  if(zonas.indexOf(st.zona)<0)st.zona='';
+  var ft=document.getElementById('fTipo');
+  ft.innerHTML=tipos.length>1?['<button type="button" class="chip" data-tipo="" aria-pressed="'+(st.tipo===''?'true':'false')+'">Todos</button>'].concat(tipos.map(function(t){return '<button type="button" class="chip" data-tipo="'+t+'" aria-pressed="'+(st.tipo===t?'true':'false')+'">'+t+'</button>';})).join(''):'';
+  var fz=document.getElementById('fZona');
+  fz.innerHTML='<option value="">Todas</option>'+zonas.map(function(z){return '<option'+(st.zona===z?' selected':'')+'>'+z+'</option>';}).join('');
+  var conDorm=lista.filter(function(p){return p.dorm;}).length>1;
+  document.getElementById('lDorm').style.display=conDorm?'':'none';
+  if(!conDorm)st.dorm=0;
+  document.getElementById('cAlq').textContent=PROPS.filter(function(p){return p.op==='alquiler';}).length;
+  document.getElementById('cVen').textContent=PROPS.filter(function(p){return p.op==='venta';}).length;
+  ['pAlq','pVen'].forEach(function(id){var b=document.getElementById(id);b.setAttribute('aria-selected',b.getAttribute('data-op')===st.op?'true':'false');});
+}
+function filtrados(){
+  var q=st.busca.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  var r=enOp().filter(function(p){
+    if(st.tipo&&p.tipo!==st.tipo)return false;
+    if(st.zona&&p.zona!==st.zona)return false;
+    if(st.dorm&&(!p.dorm||p.dorm<st.dorm))return false;
+    if(q){var txt=(p.titulo+' '+p.lugar+' '+p.ubic+' '+p.zona+' '+p.tipo+' '+p.extras).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');if(txt.indexOf(q)<0)return false;}
+    return true;
+  });
+  if(st.orden==='asc')r.sort(function(a,b){return a.num-b.num;});
+  if(st.orden==='desc')r.sort(function(a,b){return b.num-a.num;});
+  return r;
+}
+function pintaFichas(){
+  var r=filtrados(),c=document.getElementById('fichas');
+  document.getElementById('resN').textContent=r.length+(r.length===1?' ficha':' fichas');
+  if(!r.length){c.innerHTML='<div class="vacio">No hay fichas con esos filtros. <button type="button" class="btn" id="limpiar" style="margin-left:8px">Limpiar filtros</button></div>';return;}
+  c.innerHTML=r.map(function(p){
+    var en=st.rec.indexOf(p.id)>=0;
+    return '<article class="ficha'+(en?' en-rec':'')+'" data-id="'+p.id+'"><div class="foto"><span class="nro">Ficha '+String(p.n).padStart(2,'0')+'</span>'+foto(p)+'</div>'+
+      '<div class="datosf">'+sello(p)+'<h3>'+esc(p.titulo)+'</h3>'+renglones(p)+
+      '<div class="f-acc"><button type="button" class="btn lleno" data-ficha="'+p.id+'">Ver ficha y mapa</button>'+
+      '<button type="button" class="btn btn-rec" data-rec="'+p.id+'" aria-pressed="'+en+'">'+(en?'En tu recorrido':'Sumar al recorrido')+'</button></div></div></article>';
+  }).join('');
+}
+document.getElementById('fichas').addEventListener('click',function(e){
+  var a=e.target.closest('[data-ficha]');if(a){abrirFicha(a.getAttribute('data-ficha'));return;}
+  var b=e.target.closest('[data-rec]');if(b){toggleRec(b.getAttribute('data-rec'));return;}
+  if(e.target.id==='limpiar'){st.tipo='';st.zona='';st.dorm=0;st.busca='';document.getElementById('fBusca').value='';document.getElementById('fDorm').value='0';todo();}
+});
+document.querySelectorAll('.pest').forEach(function(b){b.addEventListener('click',function(){st.op=b.getAttribute('data-op');todo();});});
+document.getElementById('fTipo').addEventListener('click',function(e){var b=e.target.closest('[data-tipo]');if(b){st.tipo=b.getAttribute('data-tipo');todo();}});
+document.getElementById('fZona').addEventListener('change',function(e){st.zona=e.target.value;todo();});
+document.getElementById('fDorm').addEventListener('change',function(e){st.dorm=+e.target.value;todo();});
+document.getElementById('fOrden').addEventListener('change',function(e){st.orden=e.target.value;todo();});
+document.getElementById('fBusca').addEventListener('input',function(e){st.busca=e.target.value;pintaFichas();});
+
+/* ---------- recorrido ---------- */
+var avisoT;
+function avisar(t){var a=document.getElementById('aviso');a.textContent=t;clearTimeout(avisoT);avisoT=setTimeout(function(){a.textContent='';},3200);}
+function toggleRec(id){
+  var i=st.rec.indexOf(id);
+  if(i>=0){st.rec.splice(i,1);avisar('Sacaste '+P[id].corto+' del recorrido.');}
+  else{if(st.rec.length>=3){avisar('El recorrido es de hasta 3 visitas. Sacá una para sumar otra.');return;}st.rec.push(id);st.foco='';avisar('Sumaste '+P[id].corto+'. Van '+st.rec.length+' de 3.');}
+  todo();
+}
+function ordenRec(){return st.rec.slice().sort(function(a,b){return P[a].rank-P[b].rank;});}
+function nomDia(k){var d=DIAS.filter(function(x){return x.k===k;})[0];return d?d.nom+' '+d.f:'';}
+function nomFranja(k){var f=FRANJAS.filter(function(x){return x.k===k;})[0];return f?f.nom:'';}
+function pintaParadas(){
+  var o=ordenRec(),h='';
+  for(var i=0;i<3;i++){
+    var id=o[i];
+    if(id){var p=P[id];h+='<li class="parada"><span class="n">'+(i+1)+'</span><div><b>'+esc(p.corto)+'</b><small>'+esc(p.zona)+' · '+p.precio+(p.per?' '+p.per:'')+'</small><span class="ej">Precio de ejemplo</span></div><button type="button" data-quitar="'+id+'" aria-label="Quitar '+esc(p.corto)+'">Quitar</button></li>';}
+    else h+='<li class="parada hueco"><span class="n">'+(i+1)+'</span><div>'+(i<2?'Sumá una propiedad desde las fichas':'Opcional: una tercera')+'</div><span></span></li>';
+  }
+  document.getElementById('paradas').innerHTML=h;
+  // día
+  document.getElementById('segDia').innerHTML=DIAS.map(function(d){return '<button type="button" data-dia="'+d.k+'" aria-pressed="'+(st.dia===d.k)+'">'+d.corto+'<small>'+d.f+'</small></button>';}).join('');
+  document.getElementById('segFranja').innerHTML=FRANJAS.map(function(f){var dis=st.dia&&!AGENDA[st.dia+'-'+f.k];return '<button type="button" data-franja="'+f.k+'" aria-pressed="'+(st.franja===f.k)+'"'+(dis?' disabled':'')+'>'+f.nom.charAt(0).toUpperCase()+f.nom.slice(1)+'<small>'+f.txt+'</small></button>';}).join('');
+  // pago
+  var ops={};(st.rec.length?st.rec:(st.foco?[st.foco]:[])).forEach(function(id){ops[P[id].op]=1;});
+  var opts=[['','Elegí una opción']];
+  if(ops.alquiler||(!ops.venta))opts.push(['Alquilo con garantía propietaria','Alquiler: con garantía propietaria'],['Alquilo con seguro de caución','Alquiler: con seguro de caución']);
+  if(ops.venta||(!ops.alquiler))opts.push(['Compro de contado','Compra: de contado'],['Compro con crédito hipotecario','Compra: con crédito hipotecario'],['Quiero consultar por permuta','Compra: consultar permuta']);
+  opts.push(['Primero quiero verlas','Primero quiero verlas']);
+  if(!opts.some(function(o){return o[0]===st.pago;}))st.pago='';
+  document.getElementById('rPago').innerHTML=opts.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===st.pago?' selected':'')+'>'+o[1]+'</option>';}).join('');
+}
+document.getElementById('paradas').addEventListener('click',function(e){var b=e.target.closest('[data-quitar]');if(b)toggleRec(b.getAttribute('data-quitar'));});
+document.getElementById('segDia').addEventListener('click',function(e){var b=e.target.closest('[data-dia]');if(!b)return;st.dia=b.getAttribute('data-dia');if(st.franja&&!AGENDA[st.dia+'-'+st.franja])st.franja='';todo();});
+document.getElementById('segFranja').addEventListener('click',function(e){var b=e.target.closest('[data-franja]');if(!b||b.disabled)return;st.franja=b.getAttribute('data-franja');todo();});
+document.getElementById('rNombre').addEventListener('input',function(e){st.nombre=e.target.value;pintaMensaje();});
+document.getElementById('rPago').addEventListener('change',function(e){st.pago=e.target.value;pintaMensaje();});
+
+/* plano esquemático */
+var POS={
+ rivadavia:{x:258,y:104,lab:'Microcentro'},
+ alianza:{x:250,y:206,lab:'Microcentro'},
+ lote:{x:126,y:84,lab:'Centro Cívico'},
+ reina:{x:58,y:150,lab:'Parque de Mayo'},
+ delbono:{x:18,y:86,lab:'Del Bono',fuera:'oeste'},
+ melcher:{x:46,y:298,lab:'Bº W. Melcher',fuera:'Capital'},
+ rawson:{x:250,y:312,lab:'Rawson',fuera:'sur'}
+};
+var OFI={x:160,y:150};
+function pintaPlano(){
+  var c={p:'#23395B',l:'#D5CEBE',a:'#F2C94C',s:'#C03A2B',g:'#2A2A2A'};
+  var s='';
+  // calles del damero
+  s+='<g stroke="#E2DCCD" stroke-width="1">';for(var i=1;i<9;i++){s+='<path d="M'+(80+i*26)+' 60V250"/><path d="M80 '+(60+i*21)+'H320"/>';}s+='</g>';
+  // parque de mayo
+  s+='<rect x="22" y="112" width="48" height="74" rx="3" fill="#cfe0c3" stroke="#9fbb8e"/><text x="46" y="200" text-anchor="middle" font-size="9" fill="#4d6b3c" font-family="Lunasima,sans-serif">Parque de Mayo</text>';
+  // cuatro avenidas
+  s+='<g fill="none" stroke="'+c.p+'" stroke-width="5" stroke-linecap="square"><path d="M80 60H320"/><path d="M320 60V250"/><path d="M80 250H320"/><path d="M80 60V250"/></g>';
+  s+='<g font-family="Rokkitt,Georgia,serif" font-weight="700" font-size="11" fill="'+c.p+'"><text x="200" y="52" text-anchor="middle">AV. LIBERTADOR SAN MARTÍN</text><text x="200" y="266" text-anchor="middle">AV. CÓRDOBA</text><text transform="translate(334 155) rotate(90)" text-anchor="middle">AV. RIOJA</text><text transform="translate(92 210) rotate(-90)" text-anchor="middle">AV. ESPAÑA</text></g>';
+  // plaza
+  s+='<rect x="190" y="142" width="22" height="18" fill="#cfe0c3" stroke="#9fbb8e"/><text x="201" y="137" text-anchor="middle" font-size="8" fill="#4d6b3c" font-family="Lunasima,sans-serif">Plaza 25 de Mayo</text>';
+  // fuera del plano
+  s+='<g font-family="Lunasima,sans-serif" font-size="9" fill="#5f5b53"><text x="8" y="70">← oeste</text><text x="250" y="292">↓ sur</text><text x="8" y="284">Otros barrios de Capital</text></g>';
+  // oficina
+  s+='<g><rect x="'+(OFI.x-9)+'" y="'+(OFI.y-9)+'" width="18" height="18" fill="'+c.g+'"/><text x="'+OFI.x+'" y="'+(OFI.y+4)+'" text-anchor="middle" font-size="10" fill="#fff" font-family="Rokkitt" font-weight="800">S</text><text x="'+OFI.x+'" y="'+(OFI.y+22)+'" text-anchor="middle" font-size="8.5" fill="'+c.g+'" font-family="Lunasima,sans-serif">Oficina · Sarmiento Sur 189</text></g>';
+  var o=ordenRec();
+  // recorrido
+  if(o.length){var pts=[OFI].concat(o.map(function(id){return POS[id];}));s+='<polyline points="'+pts.map(function(p){return p.x+','+p.y;}).join(' ')+'" fill="none" stroke="'+c.s+'" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>';}
+  // puntos
+  PROPS.forEach(function(p){
+    var q=POS[p.id],k=o.indexOf(p.id),on=k>=0;
+    s+='<g class="pin" data-rec="'+p.id+'" style="cursor:pointer"><title>'+esc(p.corto)+'</title>';
+    if(on){s+='<circle cx="'+q.x+'" cy="'+q.y+'" r="12" fill="'+c.a+'" stroke="'+c.g+'" stroke-width="1.5"/><text x="'+q.x+'" y="'+(q.y+4.5)+'" text-anchor="middle" font-family="Rokkitt" font-weight="800" font-size="13" fill="'+c.g+'">'+(k+1)+'</text>';}
+    else s+='<circle cx="'+q.x+'" cy="'+q.y+'" r="5.5" fill="'+(p.op==='alquiler'?c.s:c.p)+'" stroke="#F3F0E8" stroke-width="1.5"/>';
+    var lx=q.x+(on?15:9),ly=q.y+3,anchor='start';if(q.x>300){lx=q.x-(on?15:9);anchor='end';}
+    if(on){lx=Math.max(40,Math.min(360,q.x));ly=q.y-17;anchor='middle';}
+    s+='<text x="'+lx+'" y="'+ly+'" text-anchor="'+anchor+'" font-size="'+(on?10:8.5)+'" font-weight="'+(on?700:400)+'" fill="'+c.g+'" font-family="Lunasima,sans-serif">'+esc(on?p.corto:q.lab)+'</text></g>';
+  });
+  document.getElementById('planoSvg').innerHTML=s;
+  document.getElementById('planoOrden').textContent=o.length?'Orden sugerido: desde la oficina, por zona':'Tocá un punto para sumarlo';
+}
+document.getElementById('planoSvg').addEventListener('click',function(e){var g=e.target.closest('[data-rec]');if(g)toggleRec(g.getAttribute('data-rec'));});
+
+/* ---------- mensaje ---------- */
+var NUM=['','esta','estas 2','estas 3'];
+function lineaProp(p){return p.titulo.replace('Departamento','Depto').replace(' dormitorios',' dorm.')+' · '+p.lugar+' ('+(p.op==='venta'?'venta':'alquiler')+')';}
+function textoMensaje(){
+  var o=ordenRec(),t='Hola '+DUENA+', ';
+  t+=st.nombre.trim()?'soy '+st.nombre.trim()+'. ':'¿cómo estás? ';
+  var cuando='';
+  if(st.dia)cuando+=' el '+nomDia(st.dia);
+  if(st.franja){var f=FRANJAS.filter(function(x){return x.k===st.franja;})[0];cuando+=' a la '+f.nom+' ('+f.txt+')';}
+  if(!cuando)cuando=' cuando tengas un horario';
+  var lista=o.length?o:(st.foco?[st.foco]:[]);
+  if(!lista.length){t+='Quiero coordinar una visita'+cuando+'.\n[Elegí propiedades con "Sumar al recorrido"]';}
+  else if(lista.length===1){t+='Quiero ver esta propiedad'+cuando+':\n• '+lineaProp(P[lista[0]]);}
+  else{t+='Quiero ver '+NUM[lista.length]+cuando+', en este orden:\n'+lista.map(function(id,i){return (i+1)+'. '+lineaProp(P[id]);}).join('\n');}
+  if(st.pago)t+='\n'+st.pago+'.';
+  t+='\n¿Me confirmás el horario? Gracias.';
+  return t;
+}
+var escT;
+function pintaMensaje(){
+  var t=textoMensaje(),b=document.getElementById('burb'),e=document.getElementById('escribe');
+  var h=esc(t).replace(/\[(.+?)\]/g,'<mark>$1</mark>');
+  e.textContent='escribiendo…';clearTimeout(escT);
+  escT=setTimeout(function(){e.textContent='';},450);
+  b.innerHTML=h+'<span class="hora">'+horaAhora()+' ✓✓</span>';
+  b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');
+  var limpio=t.replace(/\n?\[(.+?)\]/g,'');
+  document.getElementById('waBtn').href='https://wa.me/'+WA+'?text='+encodeURIComponent(limpio);
+  var n=ordenRec().length;
+  document.getElementById('barraTxt').textContent=n?n+' de 3 en el recorrido'+(st.dia?' · '+nomDia(st.dia):''):'Sumá propiedades al recorrido';
+}
+function horaAhora(){var d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+
+/* ---------- ficha modal ---------- */
+var modal=document.getElementById('modal');
+function abrirFicha(id){
+  var p=P[id];if(!p)return;
+  if(!st.rec.length){st.foco=id;}
+  var en=st.rec.indexOf(id)>=0;
+  var slots=Object.keys(AGENDA).filter(function(k){return AGENDA[k].indexOf(id)>=0;}).map(function(k){var a=k.split('-');return DIAS.filter(function(d){return d.k===a[0];})[0].corto+' '+nomFranja(a[1]);});
+  document.getElementById('mGrid').innerHTML=
+    '<div class="m-foto">'+foto(p)+'<div class="pie-foto">Foto publicada por la oficina · Ficha '+String(p.n).padStart(2,'0')+'</div></div>'+
+    '<div class="m-datos">'+sello(p)+'<h3 id="mTit">'+esc(p.titulo)+'</h3>'+renglones(p)+
+    '<div class="renglon"><span>Se muestra</span><b>'+slots.join(' · ')+' <span class="ej">Horarios de ejemplo</span></b></div>'+
+    '<div class="f-acc"><a class="btn wa" id="mWa" target="_blank" rel="noopener" href="#">Consultar por WhatsApp</a><button type="button" class="btn btn-rec" id="mRec" aria-pressed="'+en+'">'+(en?'En tu recorrido':'Sumar al recorrido')+'</button></div></div>'+
+    '<div class="m-mapa"><iframe loading="lazy" title="Mapa de la zona: '+esc(p.zona)+'" src="https://www.google.com/maps?q='+encodeURIComponent(p.q)+'&output=embed"></iframe>'+
+    '<div class="nota"><b>Zona: '+esc(p.zona)+'</b><ul><li>El mapa muestra el barrio, no la dirección exacta.</li><li>La dirección la pasa la oficina al confirmar la visita.</li><li>Oficina para retirar llaves: Sarmiento Sur 189.</li></ul></div></div>';
+  pintaMensaje();
+  document.getElementById('mWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(textoFicha(p));
+  document.getElementById('mRec').onclick=function(){toggleRec(id);abrirFicha(id);};
+  if(!modal.open)modal.showModal();
+}
+function textoFicha(p){
+  var t='Hola '+DUENA+', '+(st.nombre.trim()?'soy '+st.nombre.trim()+'. ':'¿cómo estás? ')+'Quiero consultar por esta propiedad:\n• '+lineaProp(p);
+  if(st.dia)t+='\nPodría verla el '+nomDia(st.dia)+(st.franja?' a la '+nomFranja(st.franja):'')+'.';
+  t+='\n¿Sigue disponible? Gracias.';return t;
+}
+document.getElementById('mCerrar').addEventListener('click',function(){modal.close();});
+modal.addEventListener('click',function(e){if(e.target===modal)modal.close();});
+
+/* ---------- tasación ---------- */
+function pintaTasa(){
+  var z=document.getElementById('tZona').value.trim(),tp=document.getElementById('tTipo').value,m=document.getElementById('tM2').value,q=document.getElementById('tQuiero').value,n=document.getElementById('tNombre').value.trim();
+  var t='Hola '+DUENA+', '+(n?'soy '+n+'. Quiero tasar':'quiero tasar')+' mi propiedad:\n• Tipo: '+tp+'\n• Zona: '+(z||'[zona o dirección]')+'\n• Superficie: '+(m?'unos '+m+' m²':'[m² aproximados]')+'\n'+q+' ¿Cuándo podés venir a verla?';
+  document.getElementById('tBurb').innerHTML=esc(t).replace(/\[(.+?)\]/g,'<mark style="background:transparent;color:#8a8f94;font-style:italic">$1</mark>');
+  document.getElementById('tWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t.replace(/\[(.+?)\]/g,'a confirmar'));
+}
+['tZona','tTipo','tM2','tQuiero','tNombre'].forEach(function(id){var el=document.getElementById(id);el.addEventListener('input',pintaTasa);el.addEventListener('change',pintaTasa);});
+
+/* ---------- para vos ---------- */
+var CHK='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg>';
+var PV=[
+ ['Menos "¿sigue disponible?"','cada consulta llega con la propiedad, el día y la franja ya elegidos.'],
+ ['Agenda con cupos','las visitas se agrupan por franja: mostrás 3 deptos del centro en una sola salida.'],
+ ['Reserva antes de confirmar','el inquilino transfiere la reserva y recién ahí se bloquea el horario.'],
+ ['Sin abono por aviso','tus 70 propiedades en tu web, sin pagar destacados ni comisión por consulta.']
+];
+function pintaParaVos(){var h=PV.map(function(x){return '<li>'+CHK+'<span><b>'+x[0]+':</b> '+x[1]+'</span></li>';}).join('');document.getElementById('paraVos').innerHTML=h;document.getElementById('paraVos2').innerHTML=h;}
+
+/* ---------- panel dueño ---------- */
+function pintaDueno(){
+  var ej=[
+   {quien:'Carolina (ejemplo)',hora:'Hoy 10:12',t:'Hola María Gema, soy Carolina. Quiero ver estas 2 el martes 1/12 a la tarde (17:30 a 20:30), en este orden:\n1. Depto 3 dorm. + cochera · Edificio Alianza (alquiler)\n2. Depto 2 dorm. + cochera · Edificio Reina Sofía (alquiler)\nAlquilo con seguro de caución.\n¿Me confirmás el horario? Gracias.'},
+   {quien:'Julián (ejemplo)',hora:'Hoy 9:40',t:'Hola María Gema, soy Julián. Quiero ver esta propiedad el jueves 3/12 a la mañana (9:30 a 12:30):\n• Lote esquina · Zona Centro Cívico (venta)\nCompro de contado.\n¿Me confirmás el horario? Gracias.'},
+   {quien:'Rocío (ejemplo)',hora:'Ayer 19:05',t:'Hola María Gema, soy Rocío. Quiero tasar mi propiedad:\n• Tipo: Casa\n• Zona: Rivadavia, cerca de Av. Libertador\n• Superficie: unos 140 m²\nLa quiero alquilar. ¿Cuándo podés venir a verla?'}
+  ];
+  document.getElementById('dConsultas').innerHTML=ej.map(function(c){return '<div class="consulta"><div class="quien"><b>'+c.quien+'</b><span>'+c.hora+'</span></div><div class="burb">'+esc(c.t)+'</div></div>';}).join('');
+  var ag=[['Lun 30/11','17:30','Alianza + Reina Sofía','Marcos (ej.)','ok'],['Mar 1/12','18:00','Alianza → Reina Sofía','Carolina (ej.)','ok'],['Mié 2/12','10:00','Dúplex Del Bono','Andrea (ej.)','pend'],['Jue 3/12','10:00','Lote esquina C. Cívico','Julián (ej.)','pend'],['Jue 3/12','18:30','Casa Bº W. Melcher','Sofía (ej.)','ok'],['Sáb 5/12','10:30','Alianza + Reina Sofía + Lote','Diego (ej.)','pend']];
+  document.getElementById('dAgenda').innerHTML='<tr><th>Día</th><th>Hora</th><th>Recorrido</th><th>Estado</th></tr>'+ag.map(function(a){return '<tr><td>'+a[0]+'</td><td>'+a[1]+'</td><td>'+a[2]+'<br><small style="color:var(--gris)">'+a[3]+'</small></td><td><span class="estado '+a[4]+'">'+(a[4]==='ok'?'Reserva cobrada':'Por confirmar')+'</span></td></tr>';}).join('');
+}
+var dueno=document.getElementById('dueno');
+document.getElementById('abrirDueno').addEventListener('click',function(){dueno.classList.add('abierto');document.body.style.overflow='hidden';dueno.scrollTop=0;});
+document.getElementById('cerrarDueno').addEventListener('click',function(){dueno.classList.remove('abierto');document.body.style.overflow='';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dueno.classList.contains('abierto'))document.getElementById('cerrarDueno').click();});
+
+/* móvil: hoja con la burbuja */
+var lat=document.getElementById('lateral');
+document.getElementById('barraMov').addEventListener('click',function(){lat.classList.add('abierta');});
+document.getElementById('cerrarChat').addEventListener('click',function(){lat.classList.remove('abierta');});
+
+function todo(){pintaTablero();pintaFiltros();pintaFichas();pintaParadas();pintaPlano();pintaMensaje();}
+pintaParaVos();pintaDueno();pintaTasa();todo();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Staff Negocios Inmobiliarios"></script>
+</body>
+</html>
