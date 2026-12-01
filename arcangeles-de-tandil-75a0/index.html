@@ -1,0 +1,1347 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cabañas Arcángeles de Tandil · Prototipo</title>
+<meta name="description" content="Prototipo de demostración de web de reservas para Cabañas Arcángeles de Tandil, Zona El Centinela.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* Respaldo para fotos que no cargan: ilustración propia estilo plano */
+var FB_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560">'+
+'<rect width="800" height="560" fill="#E4E7E3"/>'+
+'<g stroke="#1E4F8F" stroke-opacity=".12" stroke-width="1">'+
+(function(){var s='';for(var i=0;i<=800;i+=40)s+='<line x1="'+i+'" y1="0" x2="'+i+'" y2="560"/>';for(var j=0;j<=560;j+=40)s+='<line x1="0" y1="'+j+'" x2="800" y2="'+j+'"/>';return s;})()+
+'</g>'+
+'<path d="M0 360 L120 250 L200 300 L310 190 L420 290 L520 220 L640 310 L800 230 L800 560 L0 560Z" fill="#CFC8BB"/>'+
+'<path d="M0 360 L120 250 L200 300 L310 190 L420 290 L520 220 L640 310 L800 230" fill="none" stroke="#9A4A24" stroke-width="3"/>'+
+'<path d="M0 420 L160 350 L300 400 L460 330 L620 390 L800 340 L800 560 L0 560Z" fill="#B9B1A2"/>'+
+'<g fill="none" stroke="#1E4F8F" stroke-width="4" stroke-linejoin="round">'+
+'<path d="M300 470 L300 380 L400 310 L500 380 L500 470 Z"/>'+
+'<rect x="365" y="410" width="70" height="60"/>'+
+'<line x1="270" y1="470" x2="530" y2="470"/>'+
+'</g>'+
+'<text x="400" y="525" text-anchor="middle" font-family="Georgia,serif" font-size="20" letter-spacing="6" fill="#2A2D31">ILUSTRACIÓN · FOTO NO DISPONIBLE</text>'+
+'</svg>');
+function fb(img){
+  if (img.dataset.fb) return;
+  img.dataset.fb = '1';
+  img.src = FB_SVG;
+  img.alt = 'Ilustración: cabaña y sierras de Tandil (la foto no cargó)';
+  img.classList.add('is-fb');
+}
+</script>
+<style>
+:root{
+  --paper:#F2F1EC;
+  --paper-2:#E8E9E3;
+  --sheet:#FBFAF6;
+  --ink:#24272B;
+  --ink-2:#555A61;
+  --blue:#1E4F8F;
+  --blue-2:#2F66AD;
+  --blue-soft:#DCE4EE;
+  --oxide:#9A4A24;
+  --oxide-soft:#F0DFD3;
+  --stone:#B9B1A2;
+  --line:#C9CCC6;
+  --wa-bg:#E9E2D6;
+  --wa-bubble:#D9FDD3;
+  --wa-green:#1F7A4A;
+  --ok:#2E6B3E;
+  --radius:4px;
+  --display:'Aboreto', 'Times New Roman', serif;
+  --text:'Libre Franklin', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--text);font-size:16px;line-height:1.5;
+  background-image:
+    linear-gradient(rgba(30,79,143,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30,79,143,.055) 1px, transparent 1px);
+  background-size:24px 24px;
+}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--oxide);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.disp{font-family:var(--display);text-transform:uppercase;letter-spacing:.14em;font-weight:400}
+.tag-ej{display:inline-block;font-size:.68rem;letter-spacing:.02em;color:var(--oxide);border:1px solid currentColor;border-radius:2px;padding:0 4px;margin-left:6px;vertical-align:middle;line-height:1.5;white-space:nowrap;font-weight:500;font-family:var(--text);text-transform:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Firma + barra */
+.firma{font-size:.78rem;color:var(--ink-2);border-bottom:1px solid var(--line);background:var(--sheet)}
+.firma .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.firma p{margin:0}
+.btn-owner{border:1px solid var(--ink);background:transparent;padding:6px 12px;border-radius:var(--radius);cursor:pointer;font-size:.8rem;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.btn-owner:hover{background:var(--ink);color:var(--sheet)}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(242,241,236,.95);border-bottom:2px solid var(--ink);backdrop-filter:blur(4px)}
+nav.top .wrap{display:flex;align-items:center;gap:16px;min-height:54px}
+nav.top .brand{font-family:var(--display);letter-spacing:.18em;font-size:.95rem;text-decoration:none;color:var(--ink);white-space:nowrap}
+nav.top ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:18px;font-size:.85rem}
+nav.top ul a{text-decoration:none;color:var(--ink-2);font-weight:500}
+nav.top ul a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:var(--radius);border:2px solid var(--ink);background:var(--ink);color:var(--sheet);font-weight:600;text-decoration:none;cursor:pointer;font-size:.92rem}
+.btn:hover{background:var(--blue);border-color:var(--blue)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--sheet)}
+.nav-cta{display:none;margin-left:auto;padding:7px 14px;font-size:.85rem}
+.btn.wa{background:var(--wa-green);border-color:var(--wa-green)}
+.btn.wa:hover{background:#145c36;border-color:#145c36}
+
+/* Portada / cajetín */
+.portada{padding:28px 0 8px}
+.sheet{background:var(--sheet);border:2px solid var(--ink);position:relative}
+.sheet::before{content:"";position:absolute;inset:6px;border:1px solid var(--ink);pointer-events:none}
+.portada-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:0}
+.portada-foto{padding:20px;border-right:1px solid var(--ink);display:flex;flex-direction:column;gap:10px}
+.portada-foto .main{background:var(--paper-2);border:1px solid var(--line)}
+.portada-foto .main img{width:100%;height:auto}
+.foto-pie{font-size:.75rem;color:var(--ink-2);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cajetin{display:flex;flex-direction:column}
+.cajetin .head{padding:24px 22px 18px;border-bottom:1px solid var(--ink)}
+.cajetin .kicker{font-size:.75rem;letter-spacing:.2em;color:var(--oxide);font-weight:600;text-transform:uppercase}
+.cajetin h1{font-family:var(--display);font-weight:400;font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.05;letter-spacing:.08em;margin:8px 0 6px}
+.cajetin .sub{margin:0;color:var(--ink-2);font-size:.95rem}
+.cajetin dl{margin:0;display:grid;grid-template-columns:1fr 1fr}
+.cajetin dl div{padding:10px 22px;border-bottom:1px solid var(--ink);border-right:1px solid var(--ink)}
+.cajetin dl div:nth-child(odd){border-right:0}
+.cajetin dl div.full{grid-column:1/-1;border-right:0}
+.cajetin dt{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.cajetin dd{margin:2px 0 0;font-weight:600;font-size:.95rem}
+.cajetin dd.big{font-family:var(--display);font-weight:400;font-size:1.15rem;letter-spacing:.1em}
+.cajetin .acts{padding:18px 22px;display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+
+/* Buscador ¿Quiénes viajan? */
+.quienes{margin:22px 0 0;padding:22px;background:var(--ink);color:var(--sheet);border-radius:2px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+.quienes h2{font-family:var(--display);font-weight:400;letter-spacing:.12em;margin:0;font-size:1.25rem;line-height:1.2}
+.quienes h2 small{display:block;font-family:var(--text);letter-spacing:0;text-transform:none;font-size:.78rem;color:#C9CDD3;margin-top:4px}
+.regla{display:flex;align-items:flex-end;gap:0}
+.regla button{flex:1;min-width:42px;height:54px;background:transparent;border:0;border-left:1px solid #8A9099;color:var(--sheet);cursor:pointer;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 0 4px;font-weight:600}
+.regla button:last-child{border-right:1px solid #8A9099}
+.regla button::before{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:#8A9099}
+.regla button span.tick{position:absolute;top:0;left:50%;width:1px;height:12px;background:#8A9099}
+.regla button[aria-pressed="true"]{background:var(--oxide)}
+.regla button[aria-pressed="true"]::before{background:var(--sheet)}
+.regla-lbl{font-size:.72rem;color:#C9CDD3;margin-top:6px;display:flex;justify-content:space-between}
+.switch{display:flex;align-items:center;gap:10px;cursor:pointer;background:transparent;border:1px solid #8A9099;color:var(--sheet);padding:10px 12px;border-radius:var(--radius);text-align:left;max-width:300px}
+.switch .knob{width:42px;height:24px;border-radius:12px;background:#5A6068;position:relative;flex:none;transition:background .2s}
+.switch .knob::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch[aria-checked="true"] .knob{background:var(--blue-2)}
+.switch[aria-checked="true"] .knob::after{transform:translateX(18px)}
+.switch svg{flex:none}
+.switch span.t{font-size:.85rem;line-height:1.3}
+.quienes-res{grid-column:1/-1;border-top:1px solid #5A6068;padding-top:14px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:.95rem}
+.quienes-res strong{font-family:var(--display);font-weight:400;letter-spacing:.1em;color:#F4C7AA}
+.quienes-res a{color:var(--sheet)}
+.quienes-res .note{flex-basis:100%;font-size:.82rem;color:#C9CDD3;margin:0}
+
+/* Secciones */
+section.blk{padding:56px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:22px;flex-wrap:wrap}
+.sec-head .code{font-family:var(--display);font-size:.85rem;letter-spacing:.16em;color:var(--oxide)}
+.sec-head h2{font-family:var(--display);font-weight:400;letter-spacing:.12em;margin:0;font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.15}
+.sec-head p{margin:0 0 0 auto;font-size:.85rem;color:var(--ink-2)}
+
+/* Índice */
+.indice{width:100%;border-collapse:collapse;background:var(--sheet);border:1px solid var(--ink);font-size:.92rem}
+.indice th,.indice td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.indice th{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);font-weight:600;border-bottom:1px solid var(--ink)}
+.indice td.c{font-family:var(--display);letter-spacing:.12em;white-space:nowrap}
+.indice a{font-weight:600;text-decoration:none}
+.indice tr.match{background:var(--oxide-soft)}
+.indice tr.match td.c::after{content:" ◂";color:var(--oxide)}
+
+/* Láminas */
+.lamina{margin:0 0 34px;scroll-margin-top:70px;transition:box-shadow .3s}
+.lamina .inner{display:grid;grid-template-columns:1.05fr 1fr;gap:0}
+.lamina .plano{padding:22px;border-right:1px solid var(--ink);display:flex;flex-direction:column;gap:14px}
+.lamina .plano svg.pl{width:100%;height:auto;background:#F6F7F3;border:1px solid var(--line)}
+.lamina .fotos{padding:22px;display:flex;flex-direction:column;gap:10px}
+.lamina h3{font-family:var(--display);font-weight:400;letter-spacing:.12em;font-size:1.5rem;margin:0;line-height:1.15}
+.lamina .lead{margin:0;color:var(--ink-2);font-size:.92rem}
+.lamina ul.spec{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:.9rem}
+.lamina ul.spec li{padding-left:16px;position:relative}
+.lamina ul.spec li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--blue)}
+.lamina ul.spec li.acc{font-weight:700;color:var(--blue)}
+.lamina .esq{font-size:.72rem;color:var(--ink-2);margin:0}
+.rotulo{display:grid;grid-template-columns:auto 1fr auto;border-top:1px solid var(--ink);font-size:.72rem}
+.rotulo div{padding:8px 14px;border-right:1px solid var(--ink)}
+.rotulo div:last-child{border-right:0}
+.rotulo b{display:block;font-family:var(--display);font-weight:400;letter-spacing:.12em;font-size:1rem;color:var(--ink)}
+.rotulo span{letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.lamina .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.lamina.match{box-shadow:0 0 0 4px var(--oxide)}
+.lamina .sello{display:none;position:absolute;top:18px;right:18px;z-index:2;background:var(--oxide);color:#fff;font-family:var(--display);letter-spacing:.14em;font-size:.8rem;padding:6px 10px;transform:rotate(2deg)}
+.lamina.match .sello{display:block}
+.gal-main{background:var(--paper-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;min-height:200px}
+.gal-main img{width:100%;height:auto;max-height:520px;object-fit:contain}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.thumbs button{padding:0;border:1px solid var(--line);background:var(--paper-2);cursor:pointer;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.thumbs button img{width:100%;height:100%;object-fit:contain}
+.thumbs button[aria-current="true"]{outline:2px solid var(--blue);outline-offset:1px}
+.fotos .foto-pie{margin:0}
+
+/* Comparador */
+.comp-sel{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.comp-sel label{font-size:.8rem;font-weight:600;display:flex;flex-direction:column;gap:4px}
+.comp-sel .vs{font-family:var(--display);letter-spacing:.14em;margin-top:18px}
+select,input[type=date],input[type=text]{border:1px solid var(--ink);background:var(--sheet);padding:9px 10px;border-radius:var(--radius);min-width:0;width:100%;font-size:.95rem}
+.comp{width:100%;border-collapse:collapse;background:var(--sheet);border:1px solid var(--ink);font-size:.92rem;table-layout:fixed}
+.comp th,.comp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.comp thead th{border-bottom:2px solid var(--ink);font-family:var(--display);font-weight:400;letter-spacing:.1em;font-size:1rem}
+.comp tbody th{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);font-weight:600;width:28%}
+.comp td.dif{background:#EEF2F7}
+.comp .na{color:var(--ink-2);font-style:italic}
+
+/* Simulador */
+.sim{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+.sim-form{padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sim-form .full{grid-column:1/-1}
+.sim-form label.f{display:flex;flex-direction:column;gap:5px;font-size:.78rem;font-weight:600;letter-spacing:.04em}
+.step{display:flex;align-items:center;border:1px solid var(--ink);border-radius:var(--radius);background:var(--sheet);width:max-content}
+.step button{width:40px;height:40px;border:0;background:transparent;cursor:pointer;font-size:1.2rem;font-weight:600}
+.step button:disabled{opacity:.3;cursor:not-allowed}
+.step output{min-width:36px;text-align:center;font-weight:700}
+.tipos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tipos button{border:1px solid var(--ink);background:var(--sheet);border-radius:var(--radius);padding:10px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.tipos button b{font-family:var(--display);font-weight:400;letter-spacing:.1em;font-size:.95rem}
+.tipos button small{font-size:.74rem;color:var(--ink-2)}
+.tipos button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tipos button[aria-pressed="true"] small{color:#DCE4EE}
+.tipos button:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.sim-note{font-size:.8rem;color:var(--ink-2);margin:0}
+.sim-note.warn{color:var(--oxide);font-weight:600}
+.chk-row{display:flex;gap:10px;align-items:center;font-size:.88rem}
+.chk-row input{width:18px;height:18px;accent-color:var(--blue)}
+.desglose{grid-column:1/-1;border-top:1px dashed var(--ink);padding-top:12px;font-size:.9rem}
+.desglose table{width:100%;border-collapse:collapse}
+.desglose td{padding:3px 0}
+.desglose td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.desglose tr.tot td{border-top:1px solid var(--ink);padding-top:6px;font-size:1.02rem}
+
+/* Calendario */
+.cal-wrap{grid-column:1/-1}
+.cal-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.cal-head b{font-size:.8rem;letter-spacing:.06em}
+.cal-aviso{font-size:.72rem;color:var(--ink-2)}
+.cals{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cal h4{margin:0 0 4px;font-family:var(--display);font-weight:400;letter-spacing:.12em;font-size:.9rem}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal .g span.dw{font-size:.62rem;text-align:center;color:var(--ink-2);font-weight:600}
+.cal .g button{aspect-ratio:1;border:1px solid var(--line);background:var(--sheet);font-size:.74rem;cursor:pointer;padding:0;border-radius:2px;min-width:0}
+.cal .g button.oc{background:repeating-linear-gradient(135deg,#D9D6CE 0 3px,#EEECE6 3px 6px);color:#8B8F94;cursor:not-allowed}
+.cal .g button.past{color:#B5B8BB;cursor:not-allowed;background:transparent}
+.cal .g button.in{background:var(--blue-soft);border-color:var(--blue-soft)}
+.cal .g button.edge{background:var(--blue);color:#fff;border-color:var(--blue)}
+.cal-ley{display:flex;gap:14px;font-size:.7rem;color:var(--ink-2);margin-top:6px;flex-wrap:wrap}
+.cal-ley i{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:4px;border:1px solid var(--line)}
+
+/* WhatsApp */
+.wa-col{position:sticky;top:74px}
+.wa-phone{border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--wa-bg)}
+.wa-top{background:#1F5C45;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.wa-top .av{width:34px;height:34px;border-radius:50%;background:#E9E2D6;color:#1F5C45;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:.8rem}
+.wa-top b{display:block;font-size:.88rem;font-weight:600}
+.wa-top small{font-size:.72rem;opacity:.85}
+.wa-body{padding:16px 12px 18px;min-height:300px;background-color:var(--wa-bg);background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px);background-size:14px 14px}
+.wa-day{text-align:center;margin-bottom:12px}
+.wa-day span{background:#fff;font-size:.7rem;padding:3px 10px;border-radius:6px;color:#54656F}
+.bubble{background:var(--wa-bubble);border-radius:8px 0 8px 8px;padding:8px 10px 6px;margin-left:auto;max-width:94%;position:relative;font-size:.88rem;line-height:1.42;box-shadow:0 1px 1px rgba(0,0,0,.12);font-family:var(--text)}
+.bubble::after{content:"";position:absolute;right:-8px;top:0;border-left:8px solid var(--wa-bubble);border-bottom:8px solid transparent}
+.bubble p{margin:0 0 2px;white-space:pre-wrap;word-wrap:break-word}
+.bubble p.typing-line{background:rgba(255,255,255,.5)}
+.bubble .meta{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:.68rem;color:#667781;margin-top:4px}
+.typing{font-size:.72rem;color:#54656F;margin:8px 0 0;min-height:1.1em}
+.wa-foot{padding:14px;background:var(--sheet);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.wa-foot small{font-size:.74rem;color:var(--ink-2)}
+
+/* Tarifas */
+.tarifas{width:100%;border-collapse:collapse;background:var(--sheet);border:1px solid var(--ink);font-size:.9rem}
+.tarifas th,.tarifas td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tarifas thead th{border-bottom:2px solid var(--ink);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+.tarifas thead th b{display:block;font-family:var(--display);font-weight:400;font-size:.95rem;color:var(--ink);letter-spacing:.1em;text-transform:uppercase}
+.tarifas td.t b{display:block;font-weight:700}
+.tarifas td.t small{color:var(--ink-2);font-size:.78rem}
+.tarifas td.p{white-space:nowrap;font-weight:600}
+.tarifas td.p .tag-ej{display:block;width:max-content;margin:2px 0 0}
+.tar-notas{margin:12px 0 0;padding-left:18px;font-size:.84rem;color:var(--ink-2)}
+
+/* Servicios leyenda */
+.leyenda{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);background:var(--sheet)}
+.leyenda div{padding:12px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;font-size:.9rem}
+.leyenda div span{font-family:var(--display);font-size:.72rem;letter-spacing:.1em;color:var(--blue);min-width:34px}
+.leyenda div.hl{background:var(--blue-soft)}
+
+/* Reglas */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.lista li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.lista li span:last-child{font-weight:600;text-align:right}
+.lista li .pend{color:var(--oxide)}
+.lista li.no span:last-child{color:var(--oxide)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+details:first-of-type{border-top:1px solid var(--ink)}
+summary{cursor:pointer;font-weight:600;font-size:.94rem}
+details ul{margin:8px 0 0;padding-left:18px;font-size:.9rem;color:var(--ink-2)}
+h3.mini{font-family:var(--display);font-weight:400;letter-spacing:.12em;font-size:1rem;margin:0 0 10px}
+
+/* Llegar */
+.llegar{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.llegar > div{padding:22px}
+.llegar > div:first-child{border-right:1px solid var(--ink)}
+.llegar address{font-style:normal;font-size:1.1rem;font-weight:600;margin:6px 0 12px}
+.atr{list-style:none;margin:0;padding:0;counter-reset:a}
+.atr li{counter-increment:a;padding:7px 0 7px 36px;border-bottom:1px solid var(--line);position:relative;font-size:.92rem}
+.atr li::before{content:counter(a,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:var(--display);color:var(--oxide);font-size:.8rem;letter-spacing:.1em}
+.contacto{list-style:none;margin:14px 0 0;padding:0;font-size:.92rem}
+.contacto li{padding:4px 0}
+
+/* Para vos */
+.paravos{display:grid;grid-template-columns:1fr 1.4fr;gap:0}
+.paravos > div{padding:24px}
+.paravos > div:first-child{background:var(--ink);color:var(--sheet)}
+.paravos h2{font-family:var(--display);font-weight:400;letter-spacing:.12em;margin:0 0 10px;font-size:1.5rem;line-height:1.2}
+.paravos p{margin:0 0 16px;color:#C9CDD3;font-size:.9rem}
+.paravos ol{margin:0;padding:0;list-style:none;counter-reset:p}
+.paravos ol li{counter-increment:p;padding:12px 0 12px 48px;border-bottom:1px solid var(--line);position:relative}
+.paravos ol li::before{content:"P-0" counter(p);position:absolute;left:0;top:13px;font-family:var(--display);color:var(--blue);font-size:.78rem;letter-spacing:.1em}
+.paravos ol li b{display:block}
+.paravos ol li small{color:var(--ink-2);font-size:.85rem}
+
+footer{margin-top:56px;border-top:2px solid var(--ink);background:var(--sheet);padding:22px 0 30px;font-size:.84rem;color:var(--ink-2)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer p{margin:0}
+
+/* Panel dueño */
+.owner{position:fixed;inset:0;z-index:60;background:rgba(36,39,43,.55);display:none}
+.owner.open{display:block}
+.owner .pane{position:absolute;top:0;right:0;bottom:0;width:min(980px,100%);background:var(--paper);overflow-y:auto;border-left:2px solid var(--ink)}
+.owner .ph{position:sticky;top:0;background:var(--ink);color:var(--sheet);padding:12px 16px;display:flex;align-items:center;gap:12px;z-index:2}
+.owner .ph h2{font-family:var(--display);font-weight:400;letter-spacing:.14em;margin:0;font-size:1.05rem}
+.owner .ph .badge{background:var(--oxide);font-size:.7rem;padding:3px 8px;border-radius:2px;font-weight:600}
+.owner .ph button{margin-left:auto;background:transparent;border:1px solid #8A9099;color:var(--sheet);padding:6px 12px;border-radius:var(--radius);cursor:pointer;font-weight:600}
+.owner .pb{padding:18px 16px 40px;display:grid;gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);background:var(--sheet)}
+.kpis div{padding:12px 14px;border-right:1px solid var(--line)}
+.kpis div:last-child{border-right:0}
+.kpis span{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.kpis span.tag-ej{display:inline-block;text-transform:none;letter-spacing:.02em;font-size:.68rem;color:var(--oxide);margin:4px 0 0}
+.kpis b{font-family:var(--display);font-weight:400;font-size:1.35rem;letter-spacing:.06em;display:block;margin-top:2px}
+.ocard{background:var(--sheet);border:1px solid var(--ink);padding:16px}
+.ocard h3{font-family:var(--display);font-weight:400;letter-spacing:.12em;font-size:.95rem;margin:0 0 4px}
+.ocard .sub{font-size:.76rem;color:var(--ink-2);margin:0 0 12px}
+.cons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:var(--wa-bg);padding:12px;border-radius:6px}
+.cons .bubble{margin:0;max-width:100%;border-radius:0 8px 8px 8px;background:#fff;font-size:.8rem}
+.cons .bubble::after{right:auto;left:-8px;border-left:0;border-right:8px solid #fff}
+.cons .bubble .who{font-weight:700;color:var(--wa-green);font-size:.76rem;margin-bottom:2px}
+.cons .estado{display:inline-block;margin-top:6px;font-size:.68rem;font-weight:700;padding:2px 6px;border-radius:2px}
+.estado.ok{background:#DDEEDF;color:var(--ok)}
+.estado.pe{background:var(--oxide-soft);color:var(--oxide)}
+.agenda-x{overflow-x:auto}
+.agenda{width:100%;min-width:620px;border-collapse:collapse;font-size:.78rem}
+.agenda th,.agenda td{border:1px solid var(--line);padding:6px;text-align:center}
+.agenda th{font-weight:600;background:var(--paper-2)}
+.agenda td.u{text-align:left;font-weight:600;white-space:nowrap}
+.agenda td.r{background:var(--blue);color:#fff;font-weight:600}
+.agenda td.b{background:#6C8FB8;color:#fff}
+.agenda td.s{background:var(--oxide-soft);color:var(--oxide);font-weight:600}
+.senas{list-style:none;margin:0;padding:0}
+.senas li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.86rem;flex-wrap:wrap}
+.ahorro{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ahorro table{width:100%;border-collapse:collapse;font-size:.86rem}
+.ahorro td{padding:6px 0;border-bottom:1px solid var(--line)}
+.ahorro td:last-child{text-align:right;font-weight:600}
+.ahorro tr.tot td{font-size:1rem;color:var(--ok);border-bottom:0}
+
+@media (max-width:980px){
+  nav.top ul{display:none}
+  .nav-cta{display:inline-flex}
+  .portada-grid,.lamina .inner,.sim,.dos,.llegar,.paravos,.ahorro{grid-template-columns:1fr}
+  .portada-foto,.lamina .plano,.llegar > div:first-child{border-right:0;border-bottom:1px solid var(--ink)}
+  .quienes{grid-template-columns:1fr}
+  .switch{max-width:none}
+  .wa-col{position:static}
+  .leyenda{grid-template-columns:1fr 1fr}
+  .cons{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpis div:nth-child(2){border-right:0}
+  .kpis div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media (max-width:600px){
+  body{font-size:15px}
+  .portada{padding-top:16px}
+  .portada-foto,.lamina .plano,.lamina .fotos,.sim-form,.llegar > div,.paravos > div{padding:16px}
+  .cajetin .head{padding:18px 16px 14px}
+  .cajetin dl div{padding:8px 16px}
+  .cajetin .acts{padding:14px 16px}
+  .cajetin h1{font-size:1.85rem}
+  .quienes{padding:16px}
+  .regla button{min-width:0}
+  .sim-form{grid-template-columns:1fr}
+  .cals{grid-template-columns:1fr}
+  .lamina ul.spec{grid-template-columns:1fr}
+  .leyenda{grid-template-columns:1fr}
+  .sec-head p{margin-left:0}
+  .indice td.d{display:none}
+  .indice th.d{display:none}
+  .comp th,.comp td{padding:8px 6px;font-size:.82rem}
+  .comp thead th{font-size:.82rem;letter-spacing:.06em}
+  .comp tbody th{width:30%;font-size:.62rem;letter-spacing:.06em}
+  .tarifas thead{display:none}
+  .tarifas,.tarifas tbody,.tarifas tr,.tarifas td{display:block;width:100%}
+  .tarifas tr{border-bottom:2px solid var(--ink)}
+  .tarifas td{border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px}
+  .tarifas td.t{display:block;background:var(--paper-2)}
+  .tarifas td.p::before{content:attr(data-l);font-weight:500;color:var(--ink-2);font-size:.82rem}
+  .tarifas td.p .tag-ej{display:inline-block;margin-left:6px}
+  .tarifas td.p > span{text-align:right}
+  .rotulo{grid-template-columns:1fr 1fr}
+  .rotulo div:nth-child(2){border-right:0}
+  .rotulo div:nth-child(3){grid-column:1/-1;border-top:1px solid var(--ink)}
+  .lamina .sello{top:12px;right:12px;font-size:.7rem}
+  .thumbs{gap:6px}
+  .firma .wrap{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="isa" viewBox="0 0 32 32">
+      <rect width="32" height="32" rx="3" fill="#1E4F8F"/>
+      <circle cx="15" cy="6.2" r="2.6" fill="#fff"/>
+      <path d="M14.2 10.2 L14.6 18.2 L21.2 18.2 L24.2 25" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14.4 13.6 L20 13.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M11 14.4 A7 7 0 1 0 20.6 23.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="tick2" viewBox="0 0 18 11">
+      <path d="M1 6 L4.5 9.5 L11 2" fill="none" stroke="#53BDEB" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M6.5 9.5 L7 10 L16.5 1.5" fill="none" stroke="#53BDEB" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-plano" viewBox="0 0 20 20">
+      <path d="M2 2h16v16H2z M2 9h7 M9 2v11 M13 18v-5h5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24">
+      <path d="M12 2.5a9.3 9.3 0 0 0-8 14.1L3 21.5l5-1.1A9.3 9.3 0 1 0 12 2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M8.6 7.6c.3-.5.7-.5 1-.5h.5c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.7l-.6.7c-.1.1-.1.3 0 .5.6 1.1 1.5 2 2.6 2.6.2.1.4.1.5 0l.7-.7c.2-.2.4-.2.7-.1l1.9.8c.3.1.4.3.4.5v.5c0 .4-.1.8-.5 1.1-.6.5-1.5.7-2.3.5-3-.8-5.4-3.2-6.2-6.2-.2-.8 0-1.7.5-2.3z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="firma">
+  <div class="wrap">
+    <p>Prototipo preparado para Cabañas Arcángeles de Tandil · 1 de diciembre de 2026</p>
+    <button class="btn-owner" type="button" data-open-owner aria-haspopup="dialog">
+      <svg width="14" height="14" aria-hidden="true"><use href="#i-plano"/></svg> Ver como dueño
+    </button>
+  </div>
+</div>
+
+<nav class="top" aria-label="Secciones">
+  <div class="wrap">
+    <a class="brand" href="#portada">Arcángeles</a>
+    <ul>
+      <li><a href="#indice">Láminas</a></li>
+      <li><a href="#comparador">Comparador</a></li>
+      <li><a href="#reservar">Reservar</a></li>
+      <li><a href="#tarifas">Tarifas</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#llegar">Cómo llegar</a></li>
+    </ul>
+    <a class="btn nav-cta" href="#reservar">Reservar</a>
+  </div>
+</nav>
+
+<main>
+<!-- PORTADA: lámina 00 con cajetín -->
+<section class="portada" id="portada">
+  <div class="wrap">
+    <div class="sheet">
+      <div class="portada-grid">
+        <div class="portada-foto">
+          <div class="main">
+            <img src="https://www.welcomeargentina.com/plantillas/webp/grandes/27324-00Gr.webp?1751131257" alt="Cabañas Arcángeles de Tandil, foto del complejo" onerror="fb(this)" width="800" height="560">
+          </div>
+          <div class="foto-pie"><span>Foto del complejo · Zona El Centinela</span><span>Lámina 00 · Portada</span></div>
+        </div>
+        <div class="cajetin">
+          <div class="head">
+            <div class="kicker">Cabañas · Tandil · Sierras</div>
+            <h1>Arcángeles de Tandil</h1>
+            <p class="sub">Cuatro tipos de cabaña, explicados plano por plano. Elegí la tuya y mandá la consulta armada.</p>
+          </div>
+          <dl>
+            <div class="full"><dt>Contenido</dt><dd class="big">6 cabañas · 4 tipos · hasta 22 personas</dd></div>
+            <div><dt>Ubicación</dt><dd>Amaike 320 · Zona El Centinela</dd></div>
+            <div><dt>Ciudad</dt><dd>Tandil, Buenos Aires</dd></div>
+            <div><dt>Servicios</dt><dd>Pileta · desayuno · mucama</dd></div>
+            <div><dt>Personal</dt><dd>Permanente 24 h</dd></div>
+            <div><dt>Lámina</dt><dd>00 · Portada</dd></div>
+            <div><dt>Escala</dt><dd>S/E · esquemas</dd></div>
+          </dl>
+          <div class="acts">
+            <a class="btn" href="#indice"><svg width="16" height="16" aria-hidden="true"><use href="#i-plano"/></svg> Ver las láminas</a>
+            <a class="btn ghost" href="#reservar">Consultar fechas</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Elemento firma: ¿Quiénes viajan? -->
+    <div class="quienes" id="quienes" role="group" aria-labelledby="q-title">
+      <h2 id="q-title">¿Quiénes viajan?<small>Te marcamos la lámina que les corresponde</small></h2>
+      <div>
+        <div class="regla" id="q-regla" role="group" aria-label="Cantidad de personas">
+          <button type="button" data-p="1" aria-pressed="false"><span class="tick"></span>1</button>
+          <button type="button" data-p="2" aria-pressed="true"><span class="tick"></span>2</button>
+          <button type="button" data-p="3" aria-pressed="false"><span class="tick"></span>3</button>
+          <button type="button" data-p="4" aria-pressed="false"><span class="tick"></span>4</button>
+          <button type="button" data-p="5" aria-pressed="false"><span class="tick"></span>5</button>
+          <button type="button" data-p="6" aria-pressed="false"><span class="tick"></span>6</button>
+        </div>
+        <div class="regla-lbl"><span>personas</span><span>una cabaña, hasta 6</span></div>
+      </div>
+      <button type="button" class="switch" id="q-acc" role="switch" aria-checked="false">
+        <span class="knob" aria-hidden="true"></span>
+        <svg width="26" height="26" aria-hidden="true"><use href="#isa"/></svg>
+        <span class="t">Necesito accesibilidad<br>(movilidad reducida)</span>
+      </button>
+      <div class="quienes-res" aria-live="polite">
+        <span>Les corresponde: <strong id="q-out">A-01 · Cabaña Chica</strong></span>
+        <a href="#A-01" id="q-ver">Ver lámina</a>
+        <a href="#reservar">Cotizar con estos datos</a>
+        <p class="note" id="q-note">Para 2 personas: suite en un ambiente con sommier Queen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÍNDICE DE LÁMINAS -->
+<section class="blk" id="indice">
+  <div class="wrap">
+    <div class="sec-head"><span class="code">Índice</span><h2>Listado de láminas</h2><p>No publican cuántas cabañas hay de cada tipo</p></div>
+    <table class="indice">
+      <thead><tr><th>Lámina</th><th>Tipo</th><th>Plazas</th><th class="d">Distribución</th></tr></thead>
+      <tbody>
+        <tr data-t="chica"><td class="c">A-01</td><td><a href="#A-01">Cabaña Chica</a></td><td>hasta 2</td><td class="d">Suite en un ambiente</td></tr>
+        <tr data-t="mediana"><td class="c">A-02</td><td><a href="#A-02">Cabaña Mediana</a></td><td>hasta 3</td><td class="d">Dos ambientes, dormitorio aparte</td></tr>
+        <tr data-t="premium"><td class="c">A-03</td><td><a href="#A-03">Mediana Premium</a></td><td>hasta 3</td><td class="d">Más amplia · baño adaptado</td></tr>
+        <tr data-t="grande"><td class="c">A-04</td><td><a href="#A-04">Cabaña Grande</a></td><td>hasta 6</td><td class="d">Tres ambientes, dos dormitorios</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- LÁMINAS -->
+<section class="blk" id="laminas" aria-label="Láminas de cabañas">
+  <div class="wrap" id="laminas-wrap"></div>
+</section>
+
+<!-- COMPARADOR -->
+<section class="blk" id="comparador">
+  <div class="wrap">
+    <div class="sec-head"><span class="code">C-01</span><h2>Comparador</h2><p>Dos tipos, lado a lado. Lo distinto queda marcado.</p></div>
+    <div class="comp-sel">
+      <label>Tipo A<select id="cmpA"></select></label>
+      <span class="vs" aria-hidden="true">vs</span>
+      <label>Tipo B<select id="cmpB"></select></label>
+    </div>
+    <table class="comp" id="cmp"></table>
+    <p class="sim-note" style="margin-top:8px">"A confirmar": el dato no está publicado para ese tipo.</p>
+  </div>
+</section>
+
+<!-- SIMULADOR + BURBUJA -->
+<section class="blk" id="reservar">
+  <div class="wrap">
+    <div class="sec-head"><span class="code">R-01</span><h2>Armá tu consulta</h2><p>Lo que elegís se escribe abajo, tal cual le llega al complejo</p></div>
+    <div class="sim">
+      <div class="sheet">
+        <div class="sim-form">
+          <label class="f">Llegada<input type="date" id="fIn" min="2026-12-01" max="2027-12-31"></label>
+          <label class="f">Salida<input type="date" id="fOut" min="2026-12-02" max="2027-12-31"></label>
+
+          <div class="cal-wrap">
+            <div class="cal-head"><b>Tocá llegada y salida en el calendario</b><span class="cal-aviso">Disponibilidad de ejemplo · se sincroniza con Booking y Airbnb</span></div>
+            <div class="cals" id="cals"></div>
+            <div class="cal-ley"><span><i style="background:var(--sheet)"></i>Libre</span><span><i style="background:repeating-linear-gradient(135deg,#D9D6CE 0 3px,#EEECE6 3px 6px)"></i>Ocupado</span><span><i style="background:var(--blue)"></i>Tu estadía</span></div>
+          </div>
+
+          <div class="f full">
+            <span style="font-size:.78rem;font-weight:600">Personas</span>
+            <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:5px">
+              <div class="step">
+                <button type="button" id="pMenos" aria-label="Una persona menos">−</button>
+                <output id="pOut" aria-live="polite">2</output>
+                <button type="button" id="pMas" aria-label="Una persona más">+</button>
+              </div>
+              <p class="sim-note" id="pNote">Máximo por cabaña: 6</p>
+            </div>
+          </div>
+
+          <div class="f full">
+            <span style="font-size:.78rem;font-weight:600">Cabaña</span>
+            <div class="tipos" id="tipos" role="group" aria-label="Tipo de cabaña" style="margin-top:5px"></div>
+          </div>
+
+          <div class="full chk-row">
+            <input type="checkbox" id="fAcc"><label for="fAcc">Necesitamos la cabaña adaptada (movilidad reducida)</label>
+          </div>
+          <div class="full chk-row">
+            <input type="checkbox" id="fPet" checked disabled><label for="fPet">Viajamos sin mascotas <span class="sim-note">(el complejo no acepta mascotas)</span></label>
+          </div>
+
+          <label class="f full">Tu nombre<input type="text" id="fName" placeholder="Ej.: Carolina" autocomplete="given-name" maxlength="40"></label>
+
+          <div class="desglose" id="desglose" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="wa-col">
+        <div class="wa-phone">
+          <div class="wa-top">
+            <div class="av" aria-hidden="true">CA</div>
+            <div><b>Cabañas Arcángeles de Tandil</b><small>+54 9 249 460-1340</small></div>
+          </div>
+          <div class="wa-body">
+            <div class="wa-day"><span>Hoy</span></div>
+            <div class="bubble" id="bubble" aria-live="polite">
+              <div id="bLines"></div>
+              <div class="meta"><span id="bTime">10:24</span><svg width="18" height="11" aria-label="Leído"><use href="#tick2"/></svg></div>
+            </div>
+            <p class="typing" id="typing"></p>
+          </div>
+          <div class="wa-foot">
+            <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-wa"/></svg> Enviar por WhatsApp</a>
+            <small>Se abre WhatsApp con este mismo texto. Los montos son de ejemplo y se confirman con el complejo; la seña por Mercado Pago es una demostración.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TARIFAS -->
+<section class="blk" id="tarifas">
+  <div class="wrap">
+    <div class="sec-head"><span class="code">T-01</span><h2>Tarifas por temporada</h2><p>Por noche, por cabaña. Todos los montos son de ejemplo.</p></div>
+    <table class="tarifas" id="tarTable"></table>
+    <ul class="tar-notas">
+      <li>Seña del 30% para confirmar (en el prototipo, por Mercado Pago de demostración).</li>
+      <li>En Carnaval y Semana Santa rige esa tarifa aunque caiga dentro del verano.</li>
+      <li>Estadía mínima por temporada: a confirmar.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="blk" id="servicios">
+  <div class="wrap">
+    <div class="sec-head"><span class="code">S-01</span><h2>Servicios · referencias</h2><p>Lo que publica el complejo</p></div>
+    <div class="leyenda">
+      <div class="hl"><span>S-01</span>Pileta al aire libre</div>
+      <div class="hl"><span>S-02</span>Desayuno</div>
+      <div class="hl"><span>S-03</span>Limpieza diaria (mucama)</div>
+      <div class="hl"><span>S-04</span>Personal permanente 24 h</div>
+      <div><span>S-05</span>Wi-Fi</div>
+      <div><span>S-06</span>TV satelital</div>
+      <div><span>S-07</span>Cocina completa</div>
+      <div><span>S-08</span>Ropa blanca</div>
+      <div><span>S-09</span>Caja de seguridad</div>
+      <div><span>S-10</span>Estacionamiento</div>
+      <div><span>S-11</span>Parrilla individual</div>
+      <div><span>S-12</span>Salamandra / estufa a leña</div>
+      <div><span>S-13</span>Solárium</div>
+      <div><span>S-14</span>Vista a las sierras</div>
+      <div><span>S-15</span>Golf a menos de 5 km</div>
+      <div><span>S-16</span>Galería al jardín</div>
+    </div>
+  </div>
+</section>
+
+<!-- REGLAS + FAQ -->
+<section class="blk" id="reglas">
+  <div class="wrap">
+    <div class="sec-head"><span class="code">N-01</span><h2>Reglas y preguntas</h2></div>
+    <div class="dos">
+      <div>
+        <h3 class="mini">Condiciones</h3>
+        <ul class="lista">
+          <li class="no"><span>Mascotas</span><span>No se aceptan</span></li>
+          <li><span>Check-in</span><span class="pend">A confirmar</span></li>
+          <li><span>Check-out</span><span class="pend">A confirmar</span></li>
+          <li><span>Estadía mínima</span><span class="pend">A confirmar</span></li>
+          <li><span>Para confirmar</span><span>Seña 30%</span></li>
+          <li><span>Atención</span><span>Personal 24 h</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mini">Preguntas frecuentes</h3>
+        <details><summary>¿Puedo ir con mi perro?</summary><ul><li>No: el complejo no acepta mascotas.</li></ul></details>
+        <details><summary>¿Hay ropa blanca?</summary><ul><li>Sí, figura entre los servicios.</li><li>Limpieza diaria con mucama.</li></ul></details>
+        <details><summary>¿A qué hora es el check-in y el check-out?</summary><ul><li>No está publicado: a confirmar con el complejo.</li></ul></details>
+        <details><summary>¿Tienen desayuno?</summary><ul><li>Sí, el desayuno figura entre los servicios.</li><li>Si está incluido en la tarifa: a confirmar.</li></ul></details>
+        <details><summary>¿Hay cabaña para silla de ruedas?</summary><ul><li>Sí: la Mediana Premium (A-03) está adaptada para movilidad reducida, con baño adaptado.</li><li>Capacidad: hasta 3 personas.</li></ul></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO LLEGAR -->
+<section class="blk" id="llegar">
+  <div class="wrap">
+    <div class="sec-head"><span class="code">U-01</span><h2>Cómo llegar · alrededores</h2></div>
+    <div class="sheet">
+      <div class="llegar">
+        <div>
+          <h3 class="mini">Implantación</h3>
+          <address>Amaike 320, Zona El Centinela, Tandil</address>
+          <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Amaike%20320%2C%20El%20Centinela%2C%20Tandil%2C%20Buenos%20Aires" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          <ul class="contacto">
+            <li>WhatsApp: <a href="https://wa.me/5492494601340">+54 9 249 460-1340</a></li>
+            <li>Mail: <a href="mailto:consultas@arcangelesdetandil.com.ar">consultas@arcangelesdetandil.com.ar</a></li>
+            <li>Web: <a href="https://arcangelesdetandil.com.ar" target="_blank" rel="noopener">arcangelesdetandil.com.ar</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mini">Para recorrer en Tandil</h3>
+          <ol class="atr">
+            <li>Cerro El Centinela y su aerosilla</li>
+            <li>Campo de golf, a menos de 5 km</li>
+            <li>Lago del Fuerte</li>
+            <li>Monte Calvario (Vía Crucis en Semana Santa)</li>
+            <li>Piedra Movediza · réplica en el Parque Lítico La Movediza</li>
+            <li>Parque Independencia</li>
+            <li>Reserva Natural Sierra del Tigre</li>
+            <li>Cristo de las Sierras</li>
+            <li>Picadas de salame y quesos de Tandil</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA VOS -->
+<section class="blk" id="paravos">
+  <div class="wrap">
+    <div class="sheet">
+      <div class="paravos">
+        <div>
+          <h2>Para vos, Cabañas Arcángeles de Tandil</h2>
+          <p>Hoy los encuentran por directorios y Booking, y las consultas llegan sueltas por formulario o WhatsApp, sin calendario.</p>
+          <button class="btn ghost" style="color:var(--sheet);border-color:var(--sheet)" type="button" data-open-owner>Ver como dueño</button>
+        </div>
+        <div>
+          <ol>
+            <li><b>Menos mensajes repetidos</b><small>Nada de "¿tenés libre del 10 al 15?": la consulta llega con fechas, personas, tipo y total.</small></li>
+            <li><b>Agenda con cupos</b><small>Las 6 cabañas en un calendario, sincronizado con Booking y Airbnb.</small></li>
+            <li><b>La seña entra antes de confirmar</b><small>30% por Mercado Pago; sin seña, no se bloquea la cabaña.</small></li>
+            <li><b>Sin comisión por reserva directa</b><small>Lo que hoy se lleva el intermediario queda en el complejo.</small></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Prototipo de demostración preparado para Cabañas Arcángeles de Tandil por Resolviendo Kos · No es la web oficial</p>
+    <p>Esquemas de planta ilustrativos · fotos del complejo de fuentes públicas</p>
+  </div>
+</footer>
+
+<!-- PANEL DEL DUEÑO -->
+<div class="owner" id="owner" role="dialog" aria-modal="true" aria-labelledby="ow-title" hidden>
+  <div class="pane">
+    <div class="ph">
+      <h2 id="ow-title">Vista del dueño</h2><span class="badge">Panel de ejemplo</span>
+      <button type="button" id="owClose">Cerrar</button>
+    </div>
+    <div class="pb">
+      <div class="kpis">
+        <div><span>Consultas esta semana</span><b>14</b></div>
+        <div><span>Reservas confirmadas</span><b>6</b></div>
+        <div><span>Señas cobradas</span><b>$ 644.400</b><span class="tag-ej">Precio de ejemplo</span></div>
+        <div><span>Ocupación diciembre</span><b>58%</b></div>
+      </div>
+
+      <div class="ocard">
+        <h3>Consultas que entraron</h3>
+        <p class="sub">Panel de ejemplo · llegan con el mismo formato que arma el huésped</p>
+        <div class="cons" id="owCons"></div>
+      </div>
+
+      <div class="ocard">
+        <h3>Agenda de la semana · 30 nov al 6 dic</h3>
+        <p class="sub">Panel de ejemplo · se sincroniza con Booking y Airbnb · unidades numeradas de ejemplo</p>
+        <div class="agenda-x"><table class="agenda" id="owAgenda"></table></div>
+        <div class="cal-ley"><span><i style="background:var(--blue)"></i>Reserva directa</span><span><i style="background:#6C8FB8"></i>Booking</span><span><i style="background:var(--oxide-soft)"></i>Seña pendiente</span></div>
+      </div>
+
+      <div class="ahorro">
+        <div class="ocard">
+          <h3>Señas cobradas</h3>
+          <p class="sub">Panel de ejemplo · Mercado Pago (demo)</p>
+          <ul class="senas" id="owSenas"></ul>
+        </div>
+        <div class="ocard">
+          <h3>Ahorro frente al intermediario</h3>
+          <p class="sub">Panel de ejemplo · diciembre, reservas directas</p>
+          <table id="owAhorro"></table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var WA = '5492494601340';
+var NEG = 'Cabañas Arcángeles de Tandil';
+var TC = 'https://tandilcabanias.com/wp-content/uploads/2020/05/arcangeles-imagen-';
+var WE = 'https://www.welcomeargentina.com/plantillas/webp/grandes/27324-';
+function tc(n){return TC+n+'.jpg';}
+function we(n){return WE+n+'Gr.webp?1751131257';}
+
+var TIPOS = [
+  {id:'chica', code:'A-01', name:'Cabaña Chica', short:'Chica', cap:2, base:85000,
+   lead:'Suite en un ambiente, con galería al jardín.',
+   amb:'1 ambiente (suite)', camas:'Sommier Queen', aire:null, parrilla:null, cochera:'Cochera cubierta', acc:false, tv:null, extra:'Fogón · galería al jardín',
+   spec:['Hasta 2 personas','Suite en un ambiente','Sommier Queen','Horno a gas','Heladera y microondas','Cochera cubierta','Fogón','Galería al jardín'],
+   fotos:[tc('01'),tc('02'),tc('04'),tc('06')]},
+  {id:'mediana', code:'A-02', name:'Cabaña Mediana', short:'Mediana', cap:3, base:105000,
+   lead:'Dos ambientes: el dormitorio queda aparte.',
+   amb:'2 ambientes (dormitorio aparte)', camas:'Sommier doble + sofá cama', aire:'Aire y calefacción', parrilla:null, cochera:null, acc:false, tv:'DVD', extra:'Sofá cama',
+   spec:['Hasta 3 personas','Dos ambientes','Dormitorio aparte','Sommier doble','Sofá cama','Aire acondicionado','Calefacción','DVD'],
+   fotos:[tc('07'),tc('08'),tc('10'),tc('11')]},
+  {id:'premium', code:'A-03', name:'Mediana Premium', short:'Premium', cap:3, base:125000,
+   lead:'Más amplia, con sommier King y baño adaptado.',
+   amb:'2 ambientes, más amplia', camas:'Sommier King', aire:'Aire frío/calor', parrilla:'Parrilla individual', cochera:null, acc:true, tv:'TV LED', extra:'Ventiladores de techo',
+   spec:['Hasta 3 personas','Más amplia','Sommier King','Aire frío/calor','TV LED','Parrilla individual','Ventiladores de techo','ACC|Adaptada para movilidad reducida','ACC|Baño adaptado'],
+   fotos:[tc('12'),tc('13'),tc('16'),tc('17')]},
+  {id:'grande', code:'A-04', name:'Cabaña Grande', short:'Grande', cap:6, base:170000,
+   lead:'Tres ambientes y dos dormitorios, para familia o grupo.',
+   amb:'3 ambientes, 2 dormitorios', camas:'Para hasta 6 (detalle a confirmar)', aire:'Aire y ventiladores', parrilla:'Galería con parrilla', cochera:'Cochera cubierta', acc:false, tv:'TV LED', extra:'Heladera familiar',
+   spec:['Hasta 6 personas','Tres ambientes','Dos dormitorios','Heladera familiar','Aire y ventiladores','TV LED','Cochera cubierta','Galería con parrilla'],
+   fotos:[we('03'),we('05'),we('08'),we('11')]}
+];
+function T(id){for(var i=0;i<TIPOS.length;i++)if(TIPOS[i].id===id)return TIPOS[i];}
+
+var TEMP = [
+  {id:'carnaval', name:'Carnaval', fechas:'6 al 9 de febrero de 2027', k:1.45, a:'2027-02-06', b:'2027-02-09'},
+  {id:'ssanta', name:'Semana Santa', fechas:'25 al 28 de marzo de 2027 · Vía Crucis del Monte Calvario', k:1.5, a:'2027-03-25', b:'2027-03-28'},
+  {id:'verano', name:'Verano 2027', fechas:'19 de diciembre de 2026 al 28 de febrero de 2027', k:1.3, a:'2026-12-19', b:'2027-02-28'},
+  {id:'invierno', name:'Vacaciones de invierno', fechas:'Julio 2027 · fechas a confirmar', k:1.35, a:'2027-07-01', b:'2027-07-31'},
+  {id:'finde', name:'Fines de semana largos', fechas:'Según calendario de feriados', k:1.25},
+  {id:'baja', name:'Temporada baja', fechas:'Resto del año', k:1}
+];
+function rate(t, tempId){
+  var k = 1; for (var i=0;i<TEMP.length;i++) if (TEMP[i].id===tempId) k = TEMP[i].k;
+  return Math.round(t.base*k/1000)*1000;
+}
+function money(n){return '$ ' + Math.round(n).toLocaleString('es-AR');}
+function ej(){return '<span class="tag-ej">Precio de ejemplo</span>';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+/* ---------- Plantas esquemáticas SVG ---------- */
+var S = 'stroke="#1E4F8F"';
+function txt(x,y,s,o){o=o||{};return '<text x="'+x+'" y="'+y+'" font-family="Libre Franklin, sans-serif" font-size="'+(o.fs||10)+'" letter-spacing="'+(o.ls||1.2)+'" fill="'+(o.c||'#24272B')+'" text-anchor="'+(o.a||'middle')+'"'+(o.w?' font-weight="'+o.w+'"':'')+'>'+s+'</text>';}
+function bed(x,y,w,h,lbl){
+  return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#fff" '+S+' stroke-width="1.4"/>'+
+    '<rect x="'+(x+4)+'" y="'+(y+4)+'" width="'+(w/2-6)+'" height="12" fill="none" '+S+' stroke-width="1"/>'+
+    '<rect x="'+(x+w/2+2)+'" y="'+(y+4)+'" width="'+(w/2-6)+'" height="12" fill="none" '+S+' stroke-width="1"/>'+
+    '<line x1="'+x+'" y1="'+(y+22)+'" x2="'+(x+w)+'" y2="'+(y+22)+'" '+S+' stroke-width="1"/>'+
+    txt(x+w/2,y+h/2+12,lbl,{fs:8.5,c:'#1E4F8F',w:600});
+}
+function door(x,y,r,dir){ /* dir: 'd' opens down from top wall, 'u' opens up from bottom wall, 'r' right from left wall */
+  if(dir==='d') return '<path d="M'+x+' '+y+' L'+x+' '+(y+r)+' M'+x+' '+(y+r)+' A'+r+' '+r+' 0 0 0 '+(x+r)+' '+y+'" fill="none" '+S+' stroke-width="1" stroke-dasharray="3 2"/><line x1="'+x+'" y1="'+y+'" x2="'+(x+r)+'" y2="'+y+'" stroke="#F6F7F3" stroke-width="5"/>';
+  if(dir==='u') return '<path d="M'+x+' '+y+' L'+x+' '+(y-r)+' M'+x+' '+(y-r)+' A'+r+' '+r+' 0 0 1 '+(x+r)+' '+y+'" fill="none" '+S+' stroke-width="1" stroke-dasharray="3 2"/><line x1="'+x+'" y1="'+y+'" x2="'+(x+r)+'" y2="'+y+'" stroke="#fff" stroke-width="5"/>';
+  if(dir==='v') return '<path d="M'+x+' '+y+' L'+(x+r)+' '+y+' M'+(x+r)+' '+y+' A'+r+' '+r+' 0 0 1 '+x+' '+(y+r)+'" fill="none" '+S+' stroke-width="1" stroke-dasharray="3 2"/><line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="'+(y+r)+'" stroke="#fff" stroke-width="5"/>';
+  return '';
+}
+function cota(x1,x2,y,lbl){
+  return '<g '+S+' stroke-width="1"><line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'"/>'+
+    '<line x1="'+x1+'" y1="'+(y-6)+'" x2="'+x1+'" y2="'+(y+6)+'"/><line x1="'+x2+'" y1="'+(y-6)+'" x2="'+x2+'" y2="'+(y+6)+'"/>'+
+    '<line x1="'+(x1-4)+'" y1="'+(y+4)+'" x2="'+(x1+4)+'" y2="'+(y-4)+'"/><line x1="'+(x2-4)+'" y1="'+(y+4)+'" x2="'+(x2+4)+'" y2="'+(y-4)+'"/></g>'+
+    '<rect x="'+((x1+x2)/2-lbl.length*3.4-6)+'" y="'+(y-8)+'" width="'+(lbl.length*6.8+12)+'" height="14" fill="#F6F7F3"/>'+
+    txt((x1+x2)/2,y+3,lbl,{fs:9,c:'#1E4F8F',w:600,ls:1.4});
+}
+function cotaV(x,y1,y2,lbl){
+  return '<g '+S+' stroke-width="1"><line x1="'+x+'" y1="'+y1+'" x2="'+x+'" y2="'+y2+'"/>'+
+  '<line x1="'+(x-6)+'" y1="'+y1+'" x2="'+(x+6)+'" y2="'+y1+'"/><line x1="'+(x-6)+'" y1="'+y2+'" x2="'+(x+6)+'" y2="'+y2+'"/></g>'+
+  '<g transform="translate('+(x+4)+' '+((y1+y2)/2)+') rotate(-90)"><rect x="'+(-lbl.length*3.3-5)+'" y="-12" width="'+(lbl.length*6.6+10)+'" height="13" fill="#F6F7F3"/>'+txt(0,-2,lbl,{fs:8.5,c:'#1E4F8F',w:600})+'</g>';
+}
+function fan(cx,cy){return '<g fill="none" '+S+' stroke-width="1" stroke-dasharray="2 2"><circle cx="'+cx+'" cy="'+cy+'" r="11"/><line x1="'+(cx-11)+'" y1="'+cy+'" x2="'+(cx+11)+'" y2="'+cy+'"/><line x1="'+cx+'" y1="'+(cy-11)+'" x2="'+cx+'" y2="'+(cy+11)+'"/></g>';}
+function grill(x,y,lbl){return '<rect x="'+x+'" y="'+y+'" width="34" height="18" fill="#F0DFD3" stroke="#9A4A24" stroke-width="1.4"/><g stroke="#9A4A24" stroke-width="1"><line x1="'+(x+8)+'" y1="'+y+'" x2="'+(x+8)+'" y2="'+(y+18)+'"/><line x1="'+(x+17)+'" y1="'+y+'" x2="'+(x+17)+'" y2="'+(y+18)+'"/><line x1="'+(x+26)+'" y1="'+y+'" x2="'+(x+26)+'" y2="'+(y+18)+'"/></g>'+txt(x+17,y+30,lbl,{fs:8,c:'#9A4A24',w:600});}
+function wc(x,y){return '<rect x="'+x+'" y="'+y+'" width="14" height="10" fill="#fff" '+S+' stroke-width="1"/><ellipse cx="'+(x+7)+'" cy="'+(y+19)+'" rx="7" ry="9" fill="#fff" '+S+' stroke-width="1"/>';}
+function counter(x,y,w,lbl){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="16" fill="#E8E9E3" '+S+' stroke-width="1.2"/><circle cx="'+(x+12)+'" cy="'+(y+8)+'" r="4" fill="none" '+S+'/><circle cx="'+(x+24)+'" cy="'+(y+8)+'" r="4" fill="none" '+S+'/>'+txt(x+w/2+10,y-5,lbl,{fs:7.5,c:'#555A61'});}
+function isa(x,y,s){return '<use href="#isa" x="'+x+'" y="'+y+'" width="'+s+'" height="'+s+'"/>';}
+function frame(inner,title){
+  return '<svg class="pl" viewBox="0 0 440 300" role="img" aria-label="'+title+'"><g>'+inner+'</g>'+
+   txt(432,292,'ESQUEMA · SIN ESCALA',{fs:7.5,a:'end',c:'#555A61',ls:1.6})+
+   '<g transform="translate(26 270)"><circle r="11" fill="none" '+S+'/><path d="M0 -9 L4 4 L0 1 L-4 4Z" fill="#1E4F8F"/></g>'+txt(26,262-14,'N',{fs:8,c:'#1E4F8F',w:700})+
+   '</svg>';
+}
+var WALL = 'fill="#fff" stroke="#24272B" stroke-width="4"';
+var PLANS = {
+  chica: function(){
+    return frame(
+      '<rect x="60" y="50" width="250" height="150" '+WALL+'/>'+
+      '<line x1="240" y1="50" x2="240" y2="118" stroke="#24272B" stroke-width="2.2"/><line x1="240" y1="118" x2="310" y2="118" stroke="#24272B" stroke-width="2.2"/>'+
+      txt(275,70,'BAÑO',{fs:8.5,w:600})+wc(268,78)+
+      bed(80,66,74,92,'QUEEN')+
+      txt(185,108,'SUITE',{fs:11,w:600,ls:2})+txt(185,121,'un ambiente',{fs:8.5,c:'#555A61'})+
+      counter(175,176,110,'horno a gas · heladera · microondas')+
+      door(120,200,26,'u')+
+      '<rect x="60" y="206" width="250" height="36" fill="none" '+S+' stroke-width="1.2" stroke-dasharray="5 3"/>'+txt(185,228,'GALERÍA AL JARDÍN',{fs:9,c:'#1E4F8F',w:600,ls:1.8})+
+      '<rect x="322" y="50" width="74" height="150" fill="none" '+S+' stroke-width="1.2" stroke-dasharray="5 3"/>'+txt(359,118,'COCHERA',{fs:8.5,c:'#1E4F8F',w:600})+txt(359,130,'cubierta',{fs:8,c:'#1E4F8F'})+
+      '<g transform="translate(359 254)"><circle r="12" fill="#F0DFD3" stroke="#9A4A24" stroke-width="1.4"/><path d="M-5 4 L0 -6 L5 4" fill="none" stroke="#9A4A24" stroke-width="1.4"/></g>'+txt(359,284,'FOGÓN',{fs:8,c:'#9A4A24',w:600})+
+      cota(60,310,30,'1 AMBIENTE')+cotaV(40,50,200,'HASTA 2'),
+      'Planta esquemática Cabaña Chica: suite en un ambiente con sommier Queen, baño, cocina, galería al jardín, cochera cubierta y fogón');
+  },
+  mediana: function(){
+    return frame(
+      '<rect x="60" y="50" width="300" height="170" '+WALL+'/>'+
+      '<line x1="180" y1="50" x2="180" y2="220" stroke="#24272B" stroke-width="2.2"/>'+
+      '<line x1="290" y1="50" x2="290" y2="112" stroke="#24272B" stroke-width="2.2"/><line x1="290" y1="112" x2="360" y2="112" stroke="#24272B" stroke-width="2.2"/>'+
+      door(180,150,24,'v')+
+      bed(82,70,76,92,'DOBLE')+txt(120,200,'DORMITORIO',{fs:9.5,w:600,ls:1.6})+
+      txt(325,70,'BAÑO',{fs:8.5,w:600})+wc(318,78)+
+      '<rect x="205" y="160" width="96" height="34" fill="#fff" '+S+' stroke-width="1.4"/><line x1="205" y1="172" x2="301" y2="172" '+S+' stroke-width="1"/>'+txt(253,187,'SOFÁ CAMA',{fs:8,c:'#1E4F8F',w:600})+
+      txt(232,100,'ESTAR',{fs:11,w:600,ls:2})+txt(232,114,'cocina · aire',{fs:8,c:'#555A61',ls:.6})+txt(232,125,'calefacción',{fs:8,c:'#555A61',ls:.6})+
+      door(310,220,24,'u')+
+      cota(60,180,30,'AMBIENTE 1')+cota(180,360,30,'AMBIENTE 2')+cotaV(40,50,220,'HASTA 3'),
+      'Planta esquemática Cabaña Mediana: dormitorio aparte con sommier doble, estar con sofá cama y baño');
+  },
+  premium: function(){
+    return frame(
+      '<rect x="52" y="46" width="330" height="184" '+WALL+'/>'+
+      '<line x1="190" y1="46" x2="190" y2="230" stroke="#24272B" stroke-width="2.2"/>'+
+      '<line x1="292" y1="150" x2="382" y2="150" stroke="#24272B" stroke-width="2.2"/><line x1="292" y1="150" x2="292" y2="230" stroke="#24272B" stroke-width="2.2"/>'+
+      door(190,176,34,'v')+door(300,150,34,'d')+
+      bed(70,64,100,100,'KING')+fan(166,192)+txt(110,212,'DORMITORIO',{fs:9,w:600,ls:1.4})+
+      txt(286,80,'ESTAR',{fs:11,w:600,ls:2})+txt(286,94,'TV LED · aire frío/calor',{fs:8,c:'#555A61',ls:.6})+fan(240,124)+
+      '<rect x="296" y="154" width="82" height="72" fill="#DCE4EE"/>'+
+      '<circle cx="320" cy="200" r="22" fill="none" '+S+' stroke-width="1" stroke-dasharray="3 3"/>'+
+      isa(350,160,24)+txt(337,222,'BAÑO ADAPTADO',{fs:7.2,c:'#1E4F8F',w:700,ls:.6})+
+      '<rect x="52" y="236" width="330" height="0.1" fill="none"/>'+
+      grill(395,90,'PARRILLA')+
+      door(236,230,34,'u')+
+      cota(52,382,26,'2 AMBIENTES · MÁS AMPLIA')+cotaV(34,46,230,'HASTA 3')+
+      txt(320,252,'giro Ø silla de ruedas',{fs:7.5,c:'#1E4F8F'}),
+      'Planta esquemática Mediana Premium: dormitorio con sommier King, estar, baño adaptado para movilidad reducida, ventiladores de techo y parrilla individual');
+  },
+  grande: function(){
+    return frame(
+      '<rect x="52" y="40" width="300" height="190" '+WALL+'/>'+
+      '<line x1="160" y1="40" x2="160" y2="230" stroke="#24272B" stroke-width="2.2"/>'+
+      '<line x1="52" y1="135" x2="160" y2="135" stroke="#24272B" stroke-width="2.2"/>'+
+      '<line x1="160" y1="96" x2="214" y2="96" stroke="#24272B" stroke-width="2.2"/><line x1="214" y1="40" x2="214" y2="96" stroke="#24272B" stroke-width="2.2"/>'+
+      door(160,104,24,'v')+door(160,180,24,'v')+
+      bed(68,52,70,62,'DORM. 1')+bed(68,148,70,62,'DORM. 2')+
+      txt(187,62,'BAÑO',{fs:8,w:600})+wc(180,68)+
+      txt(272,130,'ESTAR · COCINA',{fs:10,w:600,ls:1.6})+txt(272,144,'heladera familiar · TV LED',{fs:8,c:'#555A61'})+
+      counter(232,52,104,'')+fan(272,180)+
+      door(290,230,26,'u')+
+      '<rect x="52" y="236" width="300" height="34" fill="none" '+S+' stroke-width="1.2" stroke-dasharray="5 3"/>'+txt(170,257,'GALERÍA',{fs:9,c:'#1E4F8F',w:600,ls:1.6})+grill(230,243,'')+
+      '<rect x="362" y="40" width="64" height="190" fill="none" '+S+' stroke-width="1.2" stroke-dasharray="5 3"/>'+txt(394,130,'COCHERA',{fs:8.5,c:'#1E4F8F',w:600})+txt(394,142,'cubierta',{fs:8,c:'#1E4F8F'})+
+      cota(52,352,22,'3 AMBIENTES · 2 DORMITORIOS')+cotaV(34,40,230,'HASTA 6'),
+      'Planta esquemática Cabaña Grande: dos dormitorios, estar con cocina, baño, galería con parrilla y cochera cubierta');
+  }
+};
+
+/* ---------- Render láminas ---------- */
+var lw = document.getElementById('laminas-wrap');
+var html = '';
+TIPOS.forEach(function(t, i){
+  var specs = t.spec.map(function(s){
+    if (s.indexOf('ACC|')===0) return '<li class="acc">'+esc(s.slice(4))+'</li>';
+    return '<li>'+esc(s)+'</li>';
+  }).join('');
+  var thumbs = t.fotos.map(function(f,j){
+    return '<button type="button" data-src="'+f+'" aria-label="Ver foto '+(j+1)+' del complejo"'+(j===0?' aria-current="true"':'')+'><img src="'+f+'" alt="" loading="lazy" onerror="fb(this)"></button>';
+  }).join('');
+  html += '<article class="lamina sheet" id="'+t.code+'" data-t="'+t.id+'">'+
+    '<span class="sello">Para ustedes</span>'+
+    '<div class="inner">'+
+      '<div class="plano">'+
+        '<div><h3>'+t.code+' · '+t.name+'</h3><p class="lead">'+t.lead+'</p></div>'+
+        PLANS[t.id]()+
+        '<p class="esq">Esquema ilustrativo armado con lo que publica el complejo. Medidas y distribución reales: a confirmar.</p>'+
+        '<ul class="spec">'+specs+'</ul>'+
+        '<div class="acts"><button class="btn" type="button" data-pick="'+t.id+'">Cotizar esta cabaña</button>'+
+        '<span style="align-self:center;font-size:.9rem">Desde <b>'+money(t.base)+'</b> / noche'+ej()+'</span></div>'+
+      '</div>'+
+      '<div class="fotos">'+
+        '<div class="gal-main"><img src="'+t.fotos[0]+'" alt="Foto del complejo Arcángeles de Tandil" loading="lazy" onerror="fb(this)"></div>'+
+        '<div class="thumbs">'+thumbs+'</div>'+
+        '<p class="foto-pie"><span>Fotos del complejo · no necesariamente de este tipo de cabaña</span></p>'+
+      '</div>'+
+    '</div>'+
+    '<div class="rotulo"><div><span>Lámina</span><b>'+t.code+'</b></div><div><span>Tipo</span><b>'+t.short+'</b></div><div><span>Plazas · Esc.</span><b>'+t.cap+' · S/E</b></div></div>'+
+  '</article>';
+});
+lw.innerHTML = html;
+lw.addEventListener('click', function(e){
+  var b = e.target.closest('.thumbs button');
+  if (b){
+    var lam = b.closest('.lamina');
+    var main = lam.querySelector('.gal-main img');
+    main.removeAttribute('data-fb'); main.classList.remove('is-fb');
+    main.src = b.getAttribute('data-src');
+    main.alt = 'Foto del complejo Arcángeles de Tandil';
+    lam.querySelectorAll('.thumbs button').forEach(function(x){x.removeAttribute('aria-current');});
+    b.setAttribute('aria-current','true');
+    return;
+  }
+  var p = e.target.closest('[data-pick]');
+  if (p){
+    state.tipo = p.getAttribute('data-pick');
+    var cap = T(state.tipo).cap;
+    if (state.personas > cap) state.personas = cap;
+    if (state.tipo !== 'premium') state.acc = false;
+    renderSim();
+    document.getElementById('reservar').scrollIntoView({behavior:'smooth'});
+  }
+});
+
+/* ---------- Comparador ---------- */
+var cmpA = document.getElementById('cmpA'), cmpB = document.getElementById('cmpB');
+TIPOS.forEach(function(t){
+  cmpA.add(new Option(t.code+' '+t.short, t.id));
+  cmpB.add(new Option(t.code+' '+t.short, t.id));
+});
+cmpA.value = 'mediana'; cmpB.value = 'premium';
+var ROWS = [
+  ['Plazas', function(t){return 'Hasta '+t.cap;}],
+  ['Ambientes', function(t){return t.amb;}],
+  ['Camas', function(t){return t.camas;}],
+  ['Clima', function(t){return t.aire;}],
+  ['Parrilla', function(t){return t.parrilla;}],
+  ['Cochera', function(t){return t.cochera;}],
+  ['TV', function(t){return t.tv;}],
+  ['Accesibilidad', function(t){return t.acc ? 'Adaptada · baño adaptado' : 'No adaptada';}],
+  ['Además', function(t){return t.extra==='—'?null:t.extra;}],
+  ['Tarifa baja', function(t){return money(t.base)+' / noche';}]
+];
+function renderCmp(){
+  var a = T(cmpA.value), b = T(cmpB.value);
+  var h = '<thead><tr><th><span class="sr">Dato</span></th><th>'+a.code+' '+a.short+'</th><th>'+b.code+' '+b.short+'</th></tr></thead><tbody>';
+  ROWS.forEach(function(r){
+    var va = r[1](a), vb = r[1](b), dif = va !== vb;
+    function cell(v){
+      if (v===null || v===undefined) return '<td class="na'+(dif?' dif':'')+'">A confirmar</td>';
+      var extra = r[0]==='Tarifa baja' ? ej() : '';
+      var ic = (r[0]==='Accesibilidad' && v.indexOf('Adaptada')===0) ? '<svg width="16" height="16" style="vertical-align:-3px;margin-right:4px" aria-hidden="true"><use href="#isa"/></svg>' : '';
+      return '<td'+(dif?' class="dif"':'')+'>'+ic+esc(v)+extra+'</td>';
+    }
+    h += '<tr><th scope="row">'+r[0]+'</th>'+cell(va)+cell(vb)+'</tr>';
+  });
+  document.getElementById('cmp').innerHTML = h + '</tbody>';
+}
+cmpA.addEventListener('change', renderCmp); cmpB.addEventListener('change', renderCmp);
+renderCmp();
+
+/* ---------- Tarifas ---------- */
+(function(){
+  var h = '<thead><tr><th>Temporada</th>'+TIPOS.map(function(t){return '<th><b>'+t.short+'</b>'+t.code+' · hasta '+t.cap+'</th>';}).join('')+'</tr></thead><tbody>';
+  TEMP.forEach(function(s){
+    h += '<tr><td class="t"><b>'+s.name+'</b><small>'+s.fechas+'</small></td>'+
+      TIPOS.map(function(t){return '<td class="p" data-l="'+t.short+'"><span>'+money(rate(t,s.id))+ej()+'</span></td>';}).join('')+'</tr>';
+  });
+  document.getElementById('tarTable').innerHTML = h+'</tbody>';
+})();
+
+/* ---------- Estado del simulador ---------- */
+var state = {inD:'2027-01-11', outD:'2027-01-14', personas:2, tipo:'chica', acc:false, name:'', picking:'in', grupo:0};
+var TODAY = '2026-12-01';
+function parse(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function addDays(s,n){var d=parse(s);d.setDate(d.getDate()+n);return iso(d);}
+function seasonOf(s){
+  for (var i=0;i<TEMP.length;i++){var t=TEMP[i]; if(t.a && s>=t.a && s<=t.b) return t.id;}
+  return 'baja';
+}
+var DIAS = ['dom','lun','mar','mié','jue','vie','sáb'];
+var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function fmt(s){var d=parse(s);return DIAS[d.getDay()]+' '+d.getDate()+' de '+MESES[d.getMonth()]+' de '+d.getFullYear();}
+function nights(){return Math.round((parse(state.outD)-parse(state.inD))/86400000);}
+function suggest(p, acc){
+  if (acc) return 'premium';
+  if (p<=2) return 'chica';
+  if (p<=3) return 'mediana';
+  return 'grande';
+}
+/* Ocupación de ejemplo determinística */
+function busy(tipo, s){
+  var h=0, k=tipo+s; for (var i=0;i<k.length;i++){h=(h*31+k.charCodeAt(i))>>>0;}
+  var d = parse(s), wd = d.getDay();
+  var p = (wd===5||wd===6) ? 0.42 : 0.2;
+  if (s>='2026-12-24' && s<='2026-12-25') p=0.1;
+  return (h%100)/100 < p;
+}
+function rangeBusy(tipo,a,b){for(var s=a;s<b;s=addDays(s,1)) if(busy(tipo,s)) return true; return false;}
+
+/* ---------- Render simulador ---------- */
+var fIn = document.getElementById('fIn'), fOut = document.getElementById('fOut');
+var tiposEl = document.getElementById('tipos');
+tiposEl.innerHTML = TIPOS.map(function(t){
+  return '<button type="button" data-t="'+t.id+'" aria-pressed="false"><b>'+t.code+' '+t.short+'</b><small>hasta '+t.cap+(t.acc?' · adaptada':'')+'</small></button>';
+}).join('');
+
+function calc(){
+  var t = T(state.tipo), n = nights(), tot=0, det={};
+  for (var i=0;i<n;i++){
+    var s = addDays(state.inD,i), se = seasonOf(s), r = rate(t,se);
+    tot += r; det[se] = det[se] || {n:0, r:r}; det[se].n++;
+  }
+  return {t:t, n:n, total:tot, sena:Math.round(tot*0.3/100)*100, det:det};
+}
+
+function renderCals(){
+  var c = document.getElementById('cals'), h='';
+  [[2026,11],[2027,0]].forEach(function(ym){
+    var y=ym[0], m=ym[1], first=new Date(y,m,1), days=new Date(y,m+1,0).getDate();
+    var off=(first.getDay()+6)%7;
+    h += '<div class="cal"><h4>'+MESES[m]+' '+y+'</h4><div class="g">';
+    ['L','M','M','J','V','S','D'].forEach(function(d){h+='<span class="dw" aria-hidden="true">'+d+'</span>';});
+    for (var i=0;i<off;i++) h+='<span></span>';
+    for (var d=1; d<=days; d++){
+      var s = iso(new Date(y,m,d)), cls='', dis=false, lbl=d+' de '+MESES[m];
+      if (s < TODAY){cls='past';dis=true;lbl+=', pasado';}
+      else if (busy(state.tipo,s)){cls='oc';dis=true;lbl+=', ocupado';}
+      if (s===state.inD || s===state.outD) cls+=' edge';
+      else if (s>state.inD && s<state.outD) cls+=' in';
+      h += '<button type="button" data-d="'+s+'" class="'+cls+'"'+(dis && !(s===state.outD)?' disabled':'')+' aria-label="'+lbl+'">'+d+'</button>';
+    }
+    h += '</div></div>';
+  });
+  c.innerHTML = h;
+}
+document.getElementById('cals').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-d]'); if(!b || b.disabled) return;
+  var s = b.getAttribute('data-d');
+  if (state.picking==='in' || s<=state.inD){
+    state.inD = s; state.outD = addDays(s,2); state.picking='out';
+  } else {
+    state.outD = s; state.picking='in';
+  }
+  renderSim();
+});
+
+var lastLines = [];
+var typer = null;
+function buildLines(c){
+  var L = [];
+  L.push({t:'Hola, soy '+(state.name.trim()||'…')+'. Quiero consultar por una cabaña en '+NEG+'.'});
+  L.push({t:'Llegada: '+fmt(state.inD)});
+  L.push({t:'Salida: '+fmt(state.outD)+' ('+c.n+' noche'+(c.n===1?'':'s')+')'});
+  L.push({t:'Personas: '+state.personas});
+  L.push({t:'Cabaña: '+c.t.name+' ('+c.t.code+', hasta '+c.t.cap+')'});
+  if (state.acc) L.push({t:'Necesitamos la cabaña adaptada (movilidad reducida).'});
+  if (state.acc && state.grupo>3) L.push({t:'Somos '+state.grupo+' en total: ¿tienen otra cabaña libre para el resto?'});
+  L.push({t:'Viajamos sin mascotas.'});
+  L.push({t:'Total: '+money(c.total), price:true});
+  L.push({t:'Seña 30% por Mercado Pago: '+money(c.sena), price:true});
+  L.push({t:'¿Me confirmás disponibilidad? Gracias.'});
+  return L;
+}
+function lineHTML(l, text){
+  return esc(text) + (l.price ? ej() : '');
+}
+function renderBubble(c){
+  var L = buildLines(c);
+  var box = document.getElementById('bLines');
+  if (typer){clearInterval(typer); typer=null;}
+  var changed = [];
+  box.innerHTML = L.map(function(l,i){
+    var isNew = !lastLines[i] || lastLines[i] !== l.t;
+    if (isNew && lastLines.length) changed.push(i);
+    return '<p data-i="'+i+'">'+lineHTML(l, (isNew && lastLines.length) ? '' : l.t)+'</p>';
+  }).join('');
+  lastLines = L.map(function(l){return l.t;});
+  var ty = document.getElementById('typing');
+  if (changed.length){
+    var queue = changed.slice(), cur = queue.shift(), pos = 0;
+    var p = box.querySelector('p[data-i="'+cur+'"]'); p.classList.add('typing-line');
+    ty.textContent = 'escribiendo…';
+    typer = setInterval(function(){
+      pos += 3;
+      var l = L[cur];
+      p.innerHTML = lineHTML(l, l.t.slice(0,pos));
+      if (pos >= l.t.length){
+        p.classList.remove('typing-line');
+        cur = queue.shift();
+        if (cur === undefined){clearInterval(typer); typer=null; ty.textContent=''; return;}
+        pos = 0; p = box.querySelector('p[data-i="'+cur+'"]'); p.classList.add('typing-line');
+      }
+    }, 16);
+  }
+  var msg = L.map(function(l){return l.t;}).join('\n');
+  document.getElementById('waBtn').href = 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  var now = new Date();
+  document.getElementById('bTime').textContent = String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+}
+
+function renderSim(){
+  // coherencia
+  if (state.acc){ state.tipo='premium'; if (state.personas>3) state.personas=3; }
+  var t = T(state.tipo);
+  if (state.personas > t.cap) state.personas = t.cap;
+  if (state.outD <= state.inD) state.outD = addDays(state.inD,1);
+  fIn.value = state.inD; fOut.value = state.outD; fOut.min = addDays(state.inD,1);
+  document.getElementById('pOut').textContent = state.personas;
+  var maxP = state.acc ? 3 : 6;
+  document.getElementById('pMas').disabled = state.personas >= maxP;
+  document.getElementById('pMenos').disabled = state.personas <= 1;
+  var pn = document.getElementById('pNote');
+  if (state.acc){ pn.textContent = 'La adaptada es para hasta 3. ¿Son más? Consultá por una segunda cabaña.'; pn.className='sim-note warn'; }
+  else { pn.textContent = 'Máximo por cabaña: 6 (la Grande)'; pn.className='sim-note'; }
+  document.getElementById('fAcc').checked = state.acc;
+  tiposEl.querySelectorAll('button').forEach(function(b){
+    var tt = T(b.getAttribute('data-t'));
+    var ok = tt.cap >= state.personas && (!state.acc || tt.acc);
+    b.disabled = !ok;
+    b.setAttribute('aria-pressed', String(tt.id===state.tipo));
+  });
+  renderCals();
+  var c = calc();
+  var dh = '<table>';
+  var names = {}; TEMP.forEach(function(s){names[s.id]=s.name;});
+  Object.keys(c.det).forEach(function(k){
+    var d=c.det[k];
+    dh += '<tr><td>'+d.n+' noche'+(d.n>1?'s':'')+' · '+names[k]+' · '+money(d.r)+'</td><td>'+money(d.n*d.r)+ej()+'</td></tr>';
+  });
+  dh += '<tr class="tot"><td><b>Total '+c.t.short+'</b></td><td>'+money(c.total)+ej()+'</td></tr>';
+  dh += '<tr><td>Seña 30% · Mercado Pago (demo)</td><td>'+money(c.sena)+ej()+'</td></tr></table>';
+  if (rangeBusy(state.tipo, state.inD, state.outD)) dh += '<p class="sim-note warn" style="margin-top:6px">Algunas noches figuran ocupadas en la disponibilidad de ejemplo: el complejo te propone alternativa.</p>';
+  document.getElementById('desglose').innerHTML = dh;
+  renderBubble(c);
+}
+
+fIn.addEventListener('change', function(){ if(fIn.value){ state.inD = fIn.value < TODAY ? TODAY : fIn.value; if(state.outD<=state.inD) state.outD=addDays(state.inD,2); renderSim(); }});
+fOut.addEventListener('change', function(){ if(fOut.value){ state.outD = fOut.value; renderSim(); }});
+document.getElementById('pMas').addEventListener('click', function(){
+  state.personas++; var t=T(state.tipo);
+  if (state.personas > t.cap) state.tipo = suggest(state.personas, state.acc);
+  renderSim();
+});
+document.getElementById('pMenos').addEventListener('click', function(){ state.grupo=0; state.personas=Math.max(1,state.personas-1); renderSim(); });
+tiposEl.addEventListener('click', function(e){
+  var b=e.target.closest('button'); if(!b||b.disabled) return;
+  state.tipo=b.getAttribute('data-t'); renderSim();
+});
+document.getElementById('fAcc').addEventListener('change', function(e){
+  state.acc = e.target.checked; state.grupo = 0;
+  if (!state.acc) state.tipo = suggest(state.personas,false);
+  setQ(qP, state.acc, true);
+  renderSim();
+});
+var nameT=null;
+document.getElementById('fName').addEventListener('input', function(e){
+  state.name = e.target.value;
+  clearTimeout(nameT); nameT=setTimeout(renderSim, 250);
+});
+
+/* ---------- ¿Quiénes viajan? ---------- */
+var qP = 2, qAcc = false;
+var qRegla = document.getElementById('q-regla'), qSw = document.getElementById('q-acc');
+function setQ(p, acc, fromSim){
+  qP = p; qAcc = acc;
+  qRegla.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed', String(+b.getAttribute('data-p')===p));});
+  qSw.setAttribute('aria-checked', String(acc));
+  var tid = suggest(p, acc), t = T(tid);
+  document.getElementById('q-out').textContent = t.code+' · '+t.name;
+  document.getElementById('q-ver').setAttribute('href', '#'+t.code);
+  var note;
+  if (acc && p>3) note = 'La única adaptada es la Mediana Premium (hasta 3). Para '+p+' personas, se suma otra cabaña: consultalo por WhatsApp.';
+  else if (acc) note = 'Mediana Premium: adaptada para movilidad reducida, con baño adaptado y sommier King.';
+  else if (tid==='chica') note = 'Para '+p+(p===1?' persona':' personas')+': suite en un ambiente con sommier Queen.';
+  else if (tid==='mediana') note = 'Para 3: dormitorio aparte + sofá cama. También entra la Mediana Premium.';
+  else note = 'Para '+p+': tres ambientes y dos dormitorios, con galería y parrilla.';
+  document.getElementById('q-note').textContent = note;
+  document.querySelectorAll('.lamina').forEach(function(l){l.classList.toggle('match', l.getAttribute('data-t')===tid);});
+  document.querySelectorAll('.indice tr[data-t]').forEach(function(r){r.classList.toggle('match', r.getAttribute('data-t')===tid);});
+  if (!fromSim){
+    state.acc = acc; state.personas = acc ? Math.min(p,3) : p; state.tipo = tid; state.grupo = (acc && p>3) ? p : 0;
+    renderSim();
+  }
+}
+qRegla.addEventListener('click', function(e){var b=e.target.closest('button'); if(b) setQ(+b.getAttribute('data-p'), qAcc);});
+qSw.addEventListener('click', function(){ setQ(qP, !qAcc); });
+
+/* ---------- Panel del dueño ---------- */
+var owner = document.getElementById('owner'), lastFocus=null;
+function openOwner(){ lastFocus=document.activeElement; owner.hidden=false; owner.classList.add('open'); document.body.style.overflow='hidden'; document.getElementById('owClose').focus(); }
+function closeOwner(){ owner.classList.remove('open'); owner.hidden=true; document.body.style.overflow=''; if(lastFocus) lastFocus.focus(); }
+document.querySelectorAll('[data-open-owner]').forEach(function(b){b.addEventListener('click', openOwner);});
+document.getElementById('owClose').addEventListener('click', closeOwner);
+owner.addEventListener('click', function(e){ if(e.target===owner) closeOwner(); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape' && owner.classList.contains('open')) closeOwner(); });
+
+(function(){
+  var ejemplos = [
+    {who:'Lucía', inD:'2026-12-19', outD:'2026-12-22', p:2, t:'chica', acc:false, hora:'09:12', est:['ok','Seña cobrada']},
+    {who:'Martín', inD:'2027-01-04', outD:'2027-01-09', p:5, t:'grande', acc:false, hora:'11:40', est:['pe','Esperando seña']},
+    {who:'Graciela', inD:'2027-02-06', outD:'2027-02-09', p:3, t:'premium', acc:true, hora:'18:05', est:['ok','Seña cobrada']}
+  ];
+  var h='';
+  ejemplos.forEach(function(x){
+    var t=T(x.t), n=Math.round((parse(x.outD)-parse(x.inD))/86400000), tot=0;
+    for(var i=0;i<n;i++) tot+=rate(t, seasonOf(addDays(x.inD,i)));
+    var lines=['Hola, soy '+x.who+'. Quiero consultar por una cabaña en '+NEG+'.','Llegada: '+fmt(x.inD),'Salida: '+fmt(x.outD)+' ('+n+' noches)','Personas: '+x.p,'Cabaña: '+t.name+' ('+t.code+', hasta '+t.cap+')'];
+    if (x.acc) lines.push('Necesitamos la cabaña adaptada (movilidad reducida).');
+    lines.push('Viajamos sin mascotas.');
+    h += '<div class="bubble"><div class="who">'+x.who+'</div>'+lines.map(function(l){return '<p>'+esc(l)+'</p>';}).join('')+
+      '<p>Total: '+money(tot)+ej()+'</p><p>Seña 30% por Mercado Pago: '+money(Math.round(tot*0.3/100)*100)+ej()+'</p>'+
+      '<div class="meta"><span>'+x.hora+'</span></div><span class="estado '+x.est[0]+'">'+x.est[1]+'</span></div>';
+  });
+  document.getElementById('owCons').innerHTML = h;
+
+  var dias=['Lun 30','Mar 1','Mié 2','Jue 3','Vie 4','Sáb 5','Dom 6'];
+  var plan = [
+    ['','','','r','r','r',''],
+    ['b','b','','','r','r','r'],
+    ['','','','','s','s',''],
+    ['r','r','r','','b','b',''],
+    ['','','','','r','r','r'],
+    ['','','b','b','b','s','s']
+  ];
+  var lbl={r:'Directa',b:'Booking',s:'Seña pend.'};
+  var a='<thead><tr><th>Unidad</th>'+dias.map(function(d){return '<th>'+d+'</th>';}).join('')+'</tr></thead><tbody>';
+  plan.forEach(function(row,i){
+    a+='<tr><td class="u">Cabaña '+(i+1)+'</td>'+row.map(function(c){return '<td class="'+c+'">'+(c?lbl[c]:'libre')+'</td>';}).join('')+'</tr>';
+  });
+  document.getElementById('owAgenda').innerHTML = a+'</tbody>';
+
+  var senas=[['Lucía · A-01 · 19 al 22 dic',99900],['Graciela · A-03 · Carnaval',162900],['Familia Paz · A-04 · 2 al 7 ene',331500],['Diego · A-02 · 5 y 6 dic',50100]];
+  document.getElementById('owSenas').innerHTML = senas.map(function(s){return '<li><span>'+s[0]+'</span><span><b>'+money(s[1])+'</b>'+ej()+'</span></li>';}).join('');
+  var directas = 2310000, com = Math.round(directas*0.15);
+  document.getElementById('owAhorro').innerHTML =
+    '<tr><td>Reservas directas del mes</td><td>'+money(directas)+ej()+'</td></tr>'+
+    '<tr><td>Comisión que cobraría Booking (~15%)</td><td>'+money(com)+ej()+'</td></tr>'+
+    '<tr><td>Comisión por reserva directa</td><td>$ 0'+ej()+'</td></tr>'+
+    '<tr class="tot"><td><b>Queda en el complejo</b></td><td>'+money(com)+ej()+'</td></tr>';
+})();
+
+/* inicio */
+setQ(2, false);
+})();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Cabañas Arcángeles de Tandil"></script>
+</body>
+</html>
