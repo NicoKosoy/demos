@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Open Close · Aberturas a medida en Venado Tuerto (prototipo)</title>
+<meta name="description" content="Prototipo de cotizador para Open Close, fábrica de aberturas de aluminio en Venado Tuerto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* Fallback de fotos: ilustración propia en la paleta (nunca un recuadro vacío) */
+(function(){
+  function svg(kind){
+    var sky='<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12313B"/><stop offset=".62" stop-color="#2B4D52"/><stop offset=".86" stop-color="#E0662B"/><stop offset="1" stop-color="#F1A877"/></linearGradient></defs>';
+    var base='<rect width="600" height="450" fill="url(#g)"/><circle cx="430" cy="372" r="34" fill="#F3B07E" opacity=".85"/><rect y="372" width="600" height="78" fill="#0d262e"/><path d="M0 372 H600" stroke="#9FC7BE" stroke-width="1.5" opacity=".6"/>';
+    var mol='<g stroke="#0d262e" stroke-width="3" fill="none"><path d="M120 372 L132 250 L144 372"/><path d="M132 250 l0 -26 M132 250 l24 -10 M132 250 l-24 -10 M132 250 l16 20 M132 250 l-16 20"/></g>';
+    var f;
+    if(kind===0){ /* corrediza */
+      f='<g fill="none" stroke="#B9BEC1"><rect x="60" y="60" width="480" height="330" stroke-width="16"/><rect x="74" y="74" width="240" height="302" stroke-width="10"/><rect x="286" y="74" width="240" height="302" stroke-width="10"/></g><rect x="79" y="79" width="230" height="292" fill="#9FC7BE" opacity=".28"/><path d="M110 340 L200 110 M140 340 L230 110" stroke="#F3F0E8" stroke-width="3" opacity=".35"/>';
+    }else if(kind===1){ /* galería */
+      f='<rect x="20" y="40" width="560" height="22" fill="#B9BEC1"/><rect x="20" y="62" width="16" height="320" fill="#B9BEC1"/><rect x="564" y="62" width="16" height="320" fill="#B9BEC1"/><g fill="#9FC7BE" opacity=".26">'+[0,1,2,3,4].map(function(i){return '<rect x="'+(40+i*105)+'" y="66" width="110" height="312"/>'}).join('')+'</g><g fill="none" stroke="#B9BEC1" stroke-width="6">'+[0,1,2,3,4].map(function(i){return '<rect x="'+(40+i*105)+'" y="66" width="110" height="312"/>'}).join('')+'</g>';
+    }else{ /* puerta */
+      f='<rect x="0" y="0" width="600" height="450" fill="#F3F0E8" opacity=".08"/><g fill="none" stroke="#B9BEC1"><rect x="200" y="40" width="200" height="340" stroke-width="14"/></g><rect x="222" y="62" width="156" height="150" fill="#9FC7BE" opacity=".3"/><circle cx="372" cy="236" r="7" fill="#E0662B"/>';
+    }
+    var t='<text x="30" y="430" font-family="monospace" font-size="15" fill="#F3F0E8" opacity=".7" letter-spacing="2">OPEN CLOSE · VENADO TUERTO</text>';
+    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice">'+sky+base+mol+f+t+'</svg>');
+  }
+  window.FALLBACKS=[svg(0),svg(1),svg(2)];
+  window.fotoFallo=function(img){img.onerror=null;var i=+(img.getAttribute('data-i')||0);img.src=window.FALLBACKS[i%3];img.classList.add('is-ilus');var f=img.closest('figure');if(f)f.classList.add('ilus');};
+})();
+</script>
+<style>
+:root{
+  --noche:#12313B;
+  --noche-2:#0B232B;
+  --noche-3:#1C4350;
+  --cal:#F3F0E8;
+  --cal-2:#E9E4D7;
+  --cal-3:#DCD5C4;
+  --alu:#B9BEC1;
+  --alu-2:#8C9396;
+  --vidrio:#9FC7BE;
+  --naranja:#E0662B;
+  --naranja-2:#B94B17;
+  --tinta:#12313B;
+  --tinta-2:#4B6168;
+  --wa:#DCF8C6;
+  --wa-fondo:#ECE5DD;
+  --display:"Bebas Neue",Impact,"Arial Narrow",sans-serif;
+  --serif:"IBM Plex Serif",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--cal);color:var(--tinta);font-family:var(--serif);font-size:17px;line-height:1.5;overflow-x:hidden}
+img{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--naranja);outline-offset:3px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 28px}
+@media (max-width:640px){.wrap{padding:0 16px}}
+.mono{font-family:var(--mono)}
+.pe{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--naranja-2);white-space:nowrap;margin-left:6px;vertical-align:middle}
+.dark .pe,.pe.on-dark{color:#F4A57C}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-2)}
+
+/* ---------- firma ---------- */
+.firma{font-family:var(--mono);font-size:11.5px;color:#9DB2B6;background:var(--noche-2);padding:7px 0;letter-spacing:.02em}
+.firma .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ---------- header ---------- */
+.top{background:var(--noche);color:var(--cal);position:sticky;top:0;z-index:30;border-bottom:1px solid #24505d}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:30px;letter-spacing:.04em;line-height:1}
+.marca .riel{width:3px;height:26px;background:var(--alu);position:relative}
+.marca .riel::after{content:"";position:absolute;left:-3px;top:9px;width:9px;height:8px;background:var(--naranja)}
+.marca small{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--alu);margin-left:6px;align-self:flex-end;padding-bottom:3px}
+.top nav{display:flex;gap:22px;align-items:center;font-family:var(--mono);font-size:13px}
+.top nav a{text-decoration:none;color:#C9D6D8}
+.top nav a:hover{color:#fff}
+.btn-duenio{white-space:nowrap;background:transparent;border:1px solid var(--alu);color:var(--cal);padding:8px 14px;cursor:pointer;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;display:inline-flex;gap:8px;align-items:center}
+.btn-duenio:hover{border-color:var(--naranja);color:#fff}
+.btn-duenio i{width:8px;height:8px;background:var(--naranja);display:inline-block}
+@media (max-width:860px){.top nav a{display:none}.marca small{display:none}}
+@media (max-width:520px){.marca{font-size:24px;gap:7px}.marca .riel{height:20px}.marca .riel::after{top:6px}.btn-duenio{padding:7px 10px;font-size:11.5px}.top .wrap{gap:8px}}
+
+/* ---------- hero ---------- */
+.hero{background:var(--noche);color:var(--cal);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(64px,8.6vw,128px);line-height:.86;letter-spacing:.01em;margin:14px 0 18px}
+.hero h1 em{font-style:normal;color:var(--naranja)}
+.hero .bajada{font-size:20px;line-height:1.4;max-width:30ch;margin:0 0 22px;color:#E2E9E8}
+.cita{border-left:3px solid var(--vidrio);padding:2px 0 2px 14px;margin:0 0 28px;font-size:15px;color:#BFD1D0;max-width:44ch}
+.cita q{font-style:italic;color:#EAF1EF}
+.cita span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#86A2A6;margin-top:4px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;border:0;padding:15px 22px;font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.03em}
+.btn-naranja{background:var(--naranja);color:#fff}
+.btn-naranja:hover{background:#c9561f}
+.btn-linea{background:transparent;color:var(--cal);border:1px solid #4F7480}
+.btn-linea:hover{border-color:var(--cal)}
+.hero .eyebrow{color:#9FC7BE}
+
+.vano-wrap{position:relative}
+.vano{position:relative;aspect-ratio:7/5;border:14px solid var(--alu);border-bottom-width:20px;box-shadow:inset 0 0 0 2px #7f878a,0 30px 60px -30px #000;background:var(--noche-2);overflow:hidden;user-select:none;-webkit-user-select:none}
+.vano::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:#8E9598;z-index:5}
+.vano svg.paisaje{position:absolute;inset:0;width:100%;height:100%}
+.pano{position:absolute;top:6px;bottom:0;width:50%;border:10px solid #C9CDCF;border-top-width:12px;background:linear-gradient(115deg,rgba(159,199,190,.42) 0%,rgba(159,199,190,.30) 38%,rgba(255,255,255,.22) 41%,rgba(159,199,190,.30) 44%,rgba(159,199,190,.36) 62%,rgba(255,255,255,.16) 64%,rgba(159,199,190,.32) 66%,rgba(159,199,190,.4) 100%);backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pano span{font-family:var(--display);font-size:clamp(54px,9vw,140px);color:rgba(243,240,232,.78);letter-spacing:.02em;text-shadow:0 1px 0 rgba(0,0,0,.15);line-height:1}
+.pano-a{left:0;z-index:2;box-shadow:inset -2px 0 0 #9aa1a4;cursor:grab;touch-action:none}
+.pano-a:active{cursor:grabbing}
+.pano-a span{transform:translateX(18%)}
+.pano-b{right:0;z-index:3;box-shadow:inset 2px 0 0 #9aa1a4}
+.pano-b span{transform:translateX(-26%)}
+.manija{position:absolute;right:10px;top:50%;width:8px;height:64px;margin-top:-32px;background:var(--naranja);border-radius:2px}
+.vano-pie{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-family:var(--mono);font-size:12px;color:#9DB2B6;flex-wrap:wrap}
+.vano-pie b{color:var(--cal);font-weight:500}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:30px;padding-top:34px;padding-bottom:44px}
+  .hero h1{font-size:clamp(58px,17vw,92px)}
+  .vano{border-width:10px;border-bottom-width:14px}
+  .pano{border-width:7px}
+}
+
+/* ---------- qué fabrican ---------- */
+.fabrican{background:var(--noche-2);color:var(--cal);border-top:1px solid #24505d}
+.fabrican ul{list-style:none;margin:0;padding:16px 0;display:flex;flex-wrap:wrap;gap:6px 0;font-family:var(--mono);font-size:13px;letter-spacing:.04em}
+.fabrican li{padding:0 16px;border-left:1px solid #3B6470;white-space:nowrap}
+.fabrican li:first-child{border-left:0;padding-left:0;color:var(--vidrio)}
+@media (max-width:640px){.fabrican li{white-space:normal;padding:0 10px}}
+
+/* ---------- secciones ---------- */
+section.blk{padding:84px 0}
+.titulo{font-family:var(--display);font-weight:400;font-size:clamp(46px,6vw,86px);line-height:.9;margin:8px 0 14px;letter-spacing:.01em}
+.titulo em{font-style:normal;color:var(--naranja)}
+.sub{max-width:58ch;margin:0;color:var(--tinta-2)}
+@media (max-width:640px){section.blk{padding:56px 0}}
+
+/* ---------- cotizador ---------- */
+#cotizar{background:var(--cal)}
+.cot-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:26px}
+.productos{display:flex;gap:0;overflow-x:auto;border:1px solid var(--cal-3);background:#fff;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.prod{flex:1 0 auto;min-width:132px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px 14px 12px;border:0;border-right:1px solid var(--cal-3);background:transparent;cursor:pointer;text-align:left;font-family:var(--mono);font-size:12px;line-height:1.25;color:var(--tinta-2);position:relative}
+.prod:last-child{border-right:0}
+.prod svg{width:40px;height:30px;stroke:currentColor;fill:none;stroke-width:1.6}
+.prod:hover{color:var(--tinta);background:#FBFAF6}
+.prod[aria-pressed="true"]{color:var(--tinta);background:var(--cal)}
+.prod[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--naranja)}
+.prod .firma-tag{font-size:9.5px;letter-spacing:.1em;color:var(--naranja-2);text-transform:uppercase}
+
+.tablero{margin-top:18px;background:#FBFAF6;border:1px solid var(--cal-3);position:relative}
+.tablero-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--cal-3);font-family:var(--mono);font-size:12px;color:var(--tinta-2);flex-wrap:wrap}
+.tablero-top b{color:var(--tinta);font-weight:600}
+.acciones-plano{display:flex;gap:6px}
+.acciones-plano button{background:#fff;border:1px solid var(--cal-3);padding:6px 10px;font-family:var(--mono);font-size:11.5px;cursor:pointer}
+.acciones-plano button:hover{border-color:var(--tinta)}
+#plano{width:100%;height:auto;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#plano .hoja{cursor:grab;touch-action:none}
+#plano .hoja.fija{cursor:default}
+#plano.arrastrando .hoja{cursor:grabbing}
+.tablero-pie{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-top:1px solid var(--cal-3);font-family:var(--mono);font-size:12px;color:var(--tinta-2);flex-wrap:wrap}
+.tablero-pie b{color:var(--tinta)}
+
+.cot-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;margin-top:28px;align-items:start}
+@media (max-width:980px){.cot-grid{grid-template-columns:1fr}}
+.controles{display:grid;gap:0;border-top:2px solid var(--tinta)}
+.ctl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--cal-3);align-items:center}
+.ctl>label,.ctl>.lab{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2)}
+@media (max-width:640px){.ctl{grid-template-columns:1fr;gap:8px;padding:14px 0}}
+.medida{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:center}
+.medida input[type=number]{width:100%;padding:8px 10px;border:1px solid var(--cal-3);background:#fff;font-family:var(--mono);font-size:15px;text-align:right}
+.medida .u{position:relative}
+.medida .u::after{content:"cm";position:absolute;right:-1px;top:50%;transform:translate(100%,-50%);font-family:var(--mono);font-size:11px;color:var(--tinta-2);padding-left:4px}
+.medida{padding-right:22px}
+input[type=range]{width:100%;accent-color:var(--naranja);margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--cal-3);background:#fff;padding:8px 12px;font-family:var(--mono);font-size:12.5px;cursor:pointer;line-height:1.2}
+.seg button:hover{border-color:var(--tinta-2)}
+.seg button[aria-pressed="true"]{background:var(--tinta);color:var(--cal);border-color:var(--tinta)}
+.seg button:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.seg button .sw{display:inline-block;width:11px;height:11px;margin-right:7px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}
+.nota{font-family:var(--mono);font-size:11px;color:var(--tinta-2);margin-top:6px}
+.fila2{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.check{display:inline-flex;gap:8px;align-items:center;font-family:var(--mono);font-size:13px;cursor:pointer}
+.check input{accent-color:var(--naranja);width:17px;height:17px}
+.cant{display:inline-flex;border:1px solid var(--cal-3);background:#fff}
+.cant button{width:36px;border:0;background:transparent;cursor:pointer;font-family:var(--mono);font-size:16px}
+.cant output{min-width:36px;text-align:center;font-family:var(--mono);padding:7px 0;border-left:1px solid var(--cal-3);border-right:1px solid var(--cal-3)}
+.txt{width:100%;padding:10px 12px;border:1px solid var(--cal-3);background:#fff;font-family:var(--serif);font-size:16px}
+
+/* precio + chat */
+.lado{position:sticky;top:78px;display:grid;gap:14px}
+@media (max-width:980px){.lado{position:static}}
+.precio{background:var(--noche);color:var(--cal);padding:20px 22px}
+.precio .eyebrow{color:var(--vidrio)}
+.precio .monto{font-family:var(--display);font-size:clamp(40px,4.6vw,56px);line-height:1;margin:8px 0 4px;letter-spacing:.01em}
+@media (max-width:520px){.precio .monto{font-size:34px}.precio{padding:18px 16px}}
+.precio .monto .pe{font-size:11px;letter-spacing:.02em}
+.desglose{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid #2E5866;font-family:var(--mono);font-size:12px;display:grid;gap:5px;color:#C4D3D4}
+.desglose li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.desglose li span:last-child{text-align:right}
+.desglose .pe{font-size:9.5px}
+.chat{background:var(--wa-fondo);border:1px solid #d6cdc1;overflow:hidden}
+.chat-top{background:#075E54;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.chat-top .av{width:34px;height:34px;border-radius:50%;background:var(--cal);color:var(--noche);display:grid;place-items:center;font-family:var(--display);font-size:15px;letter-spacing:.02em}
+.chat-top b{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:600;font-size:15px;display:block;line-height:1.2}
+.chat-top small{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;opacity:.8}
+.chat-body{padding:16px 14px 14px;min-height:200px;background-image:radial-gradient(rgba(18,49,59,.05) 1px,transparent 1.2px);background-size:14px 14px}
+.burbuja{background:var(--wa);margin-left:auto;max-width:94%;padding:9px 11px 20px;border-radius:9px 0 9px 9px;position:relative;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14.2px;line-height:1.42;color:#111;box-shadow:0 1px 0 rgba(0,0,0,.12);white-space:normal;word-wrap:break-word}
+.burbuja::before{content:"";position:absolute;right:-8px;top:0;border-left:9px solid var(--wa);border-bottom:9px solid transparent}
+.burbuja .hora{position:absolute;right:9px;bottom:4px;font-size:11px;color:#667781}
+.burbuja .hora i{font-style:normal;color:#53BDEB;margin-left:3px}
+.caret{display:inline-block;width:2px;height:1em;background:#128C7E;vertical-align:-2px;margin-left:1px;animation:parp .8s steps(1) infinite}
+@keyframes parp{50%{opacity:0}}
+.chat-pie{padding:12px 14px 14px;background:#F0EBE3;border-top:1px solid #d6cdc1}
+.btn-wa{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;background:#1FA855;color:#fff;text-decoration:none;font-family:var(--mono);font-weight:600;font-size:14px;padding:14px;letter-spacing:.02em}
+.btn-wa:hover{background:#178c46}
+.chat-pie p{margin:8px 0 0;font-family:var(--mono);font-size:11px;color:var(--tinta-2);text-align:center}
+
+/* ---------- cómo funciona ---------- */
+.como{background:var(--cal-2)}
+.pasos{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--tinta);counter-reset:p}
+.pasos li{padding:22px 20px 6px 0;position:relative;counter-increment:p}
+.pasos li::before{content:"0" counter(p);font-family:var(--display);font-size:56px;line-height:1;color:var(--naranja);display:block;margin-bottom:8px}
+.pasos li::after{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;background:var(--cal-2);border:2px solid var(--tinta)}
+.pasos h3{font-family:var(--display);font-weight:400;font-size:28px;letter-spacing:.02em;margin:0 0 8px;line-height:1}
+.pasos ul{margin:0;padding-left:18px;font-size:15.5px;color:var(--tinta-2)}
+.pasos ul li{padding:0;counter-increment:none}
+.pasos ul li::before,.pasos ul li::after{content:none}
+@media (max-width:860px){.pasos{grid-template-columns:1fr 1fr;row-gap:20px}}
+@media (max-width:520px){.pasos{grid-template-columns:1fr}}
+
+/* ---------- trabajos ---------- */
+.trabajos{background:var(--noche);color:var(--cal);padding-bottom:70px}
+.trabajos .sub{color:#B5C7C8}
+.riel-fotos{margin-top:34px;position:relative}
+.riel-fotos::before,.riel-fotos::after{content:"";position:absolute;left:0;right:0;height:8px;background:var(--alu);z-index:1;pointer-events:none}
+.riel-fotos::before{top:0}
+.riel-fotos::after{bottom:0}
+.pista{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0;scrollbar-width:none;cursor:grab}
+.pista::-webkit-scrollbar{display:none}
+.pista figure{flex:0 0 auto;margin:0;height:400px;scroll-snap-align:start;border-left:10px solid #C9CDCF;border-right:10px solid #C9CDCF;position:relative;background:var(--noche-2)}
+.pista figure:nth-child(odd){width:320px}
+.pista figure:nth-child(even){width:440px}
+.pista figure:nth-child(3n){width:380px}
+.pista img{width:100%;height:100%;object-fit:cover;color:transparent}
+.pista figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(11,35,43,.88));font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:#D9E3E3}
+.pista figure.ilus figcaption::after{content:" · ilustración (la foto no cargó)"}
+@media (max-width:640px){.pista figure{height:300px}.pista figure:nth-child(n){width:78vw}}
+.riel-ctl{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-family:var(--mono);font-size:12px;color:#9DB2B6;gap:10px;flex-wrap:wrap}
+.riel-ctl button{background:transparent;border:1px solid #4F7480;color:var(--cal);width:42px;height:36px;cursor:pointer;font-family:var(--mono)}
+.riel-ctl button:hover{border-color:var(--cal)}
+
+/* ---------- precios (cajetín) ---------- */
+.precios-sec{background:var(--cal)}
+.cajetin{margin-top:30px;border:2px solid var(--tinta);background:#FBFAF6}
+.caj-head{display:grid;grid-template-columns:1fr auto;border-bottom:2px solid var(--tinta)}
+.caj-head div{padding:12px 16px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.caj-head div+div{border-left:2px solid var(--tinta);color:var(--naranja-2);font-weight:600}
+.caj-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+@media (max-width:860px){.caj-grid{grid-template-columns:1fr}}
+.caj-grid>div{padding:6px 16px 16px}
+.caj-grid>div+div{border-left:1px solid var(--cal-3)}
+@media (max-width:860px){.caj-grid>div+div{border-left:0;border-top:2px solid var(--tinta)}}
+table.tp{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px}
+.tp caption{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-2);padding:12px 0 8px}
+.tp th,.tp td{padding:8px 6px;border-bottom:1px dashed var(--cal-3);text-align:left;vertical-align:middle}
+.tp thead th{font-weight:500;color:var(--tinta-2);font-size:11px;border-bottom:1px solid var(--tinta)}
+.tp td.n{text-align:right}
+.tp input{width:118px;max-width:100%;padding:6px 8px;border:1px solid var(--cal-3);background:#fff;font-family:var(--mono);font-size:13px;text-align:right}
+.tp input:focus{border-color:var(--naranja);outline:0;background:#FFF8F2}
+.tp .pe{display:block;margin:3px 0 0;text-align:right}
+.tp td.sm input{width:76px}
+@media (max-width:520px){
+  .tp input{width:96px}
+  .tp td.sm input{width:64px}
+  .tp th,.tp td{padding:7px 3px}
+}
+.caj-pie{border-top:2px solid var(--tinta);padding:10px 16px;font-family:var(--mono);font-size:11.5px;color:var(--tinta-2);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.flash{animation:flash .9s ease}
+@keyframes flash{0%{background:#FFE3D2}100%{background:transparent}}
+
+/* ---------- para vos ---------- */
+.paravos{background:var(--naranja);color:#fff}
+.paravos .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+@media (max-width:860px){.paravos .wrap{grid-template-columns:1fr;gap:18px}}
+.paravos .titulo em{color:var(--noche)}
+.paravos ul{list-style:none;margin:0;padding:0;border-top:2px solid rgba(255,255,255,.7)}
+.paravos li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.4);font-size:18px;line-height:1.35}
+.paravos li b{font-weight:600}
+.paravos li span.n{font-family:var(--display);font-size:30px;line-height:.9;color:var(--noche)}
+.paravos .btn{background:var(--noche);color:var(--cal);margin-top:22px}
+.paravos .btn:hover{background:var(--noche-2)}
+
+/* ---------- contacto / pie ---------- */
+.contacto{background:var(--noche-2);color:var(--cal);padding:56px 0}
+.contacto .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:end}
+@media (max-width:760px){.contacto .wrap{grid-template-columns:1fr}}
+.contacto .grande{font-family:var(--display);font-size:clamp(54px,8vw,110px);line-height:.85;margin:0}
+.contacto .grande span{color:var(--naranja)}
+.datos{list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:14px;border-top:1px solid #2E5866}
+.datos li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid #2E5866}
+.datos li span{color:#86A2A6;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+.datos a{text-decoration:none;word-break:break-all}
+.datos a:hover{color:var(--naranja)}
+footer{background:#071A20;color:#7F9A9E;font-family:var(--mono);font-size:11.5px;padding:18px 0;text-align:center}
+footer .wrap{line-height:1.6}
+
+/* ---------- panel del dueño ---------- */
+.velo{position:fixed;inset:0;background:rgba(7,26,32,.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
+.velo.on{opacity:1;pointer-events:auto}
+.duenio{position:fixed;top:0;right:0;bottom:0;width:min(620px,100%);background:var(--cal);z-index:61;transform:translateX(102%);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;border-left:12px solid var(--alu);box-shadow:-30px 0 60px -30px rgba(0,0,0,.5)}
+.duenio.on{transform:none}
+.duenio-top{background:var(--noche);color:var(--cal);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.duenio-top h2{font-family:var(--display);font-weight:400;font-size:34px;margin:0;line-height:1;letter-spacing:.02em}
+.duenio-top .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--naranja);color:#fff;padding:4px 8px;display:inline-block;margin-top:6px}
+.cerrar{background:transparent;border:1px solid #4F7480;color:var(--cal);font-family:var(--mono);font-size:12px;padding:8px 12px;cursor:pointer}
+.duenio-body{overflow-y:auto;padding:6px 20px 30px;flex:1}
+@media (max-width:520px){.duenio{border-left-width:6px}.duenio-top,.duenio-body{padding-left:14px;padding-right:14px}}
+.d-sec{padding:20px 0;border-bottom:1px solid var(--cal-3)}
+.d-sec h3{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px;color:var(--tinta-2);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.d-sec h3 small{color:var(--naranja-2);letter-spacing:.06em}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--cal-3);background:#fff}
+.kpis div{padding:12px;border-left:1px solid var(--cal-3)}
+.kpis div:first-child{border-left:0}
+.kpis b{display:block;font-family:var(--display);font-size:34px;font-weight:400;line-height:1}
+.kpis span{font-family:var(--mono);font-size:11px;color:var(--tinta-2)}
+@media (max-width:420px){.kpis{grid-template-columns:1fr}.kpis div{border-left:0;border-top:1px solid var(--cal-3)}.kpis div:first-child{border-top:0}}
+.consulta{margin-bottom:12px}
+.consulta .quien{font-family:var(--mono);font-size:11.5px;color:var(--tinta-2);margin-bottom:5px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.consulta .quien b{color:var(--tinta)}
+.consulta .quien .nueva{background:#1FA855;color:#fff;padding:1px 6px;font-size:10px;letter-spacing:.06em}
+.consulta .burbuja{margin-left:0;max-width:100%;border-radius:0 9px 9px 9px;background:#fff;font-size:13.2px}
+.consulta .burbuja::before{left:-8px;right:auto;border-left:0;border-right:9px solid #fff}
+.agenda{display:grid;gap:0;border-top:1px solid var(--tinta)}
+.dia{display:grid;grid-template-columns:78px minmax(0,1fr) minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px dashed var(--cal-3);align-items:center;font-family:var(--mono);font-size:12px}
+.dia .d b{display:block;font-size:13px}
+.dia .d span{color:var(--tinta-2);font-size:11px}
+.cupos{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.cupos i{width:20px;height:14px;border:1px solid var(--tinta-2);display:inline-block}
+.cupos i.lleno{background:var(--tinta);border-color:var(--tinta)}
+.cupos i.col{border-color:var(--naranja)}
+.cupos i.col.lleno{background:var(--naranja)}
+.cupos em{font-style:normal;font-size:10.5px;color:var(--tinta-2);margin-left:4px}
+.agenda-leyenda{display:flex;gap:14px;margin-top:8px;font-family:var(--mono);font-size:11px;color:var(--tinta-2);flex-wrap:wrap}
+.senias{list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:12.5px}
+.senias li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--cal-3);flex-wrap:wrap}
+.senias li.tot{border-bottom:0;border-top:1px solid var(--tinta);font-weight:600}
+.ahorro{display:grid;gap:10px;font-family:var(--mono);font-size:12.5px}
+.barra{height:12px;background:var(--cal-2);position:relative}
+.barra i{position:absolute;left:0;top:0;bottom:0;background:var(--naranja)}
+.ahorro-fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.ahorro-fila .barra{grid-column:1/-1}
+
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);background:var(--noche);color:var(--cal);padding:10px 16px;font-family:var(--mono);font-size:12.5px;z-index:80;transition:transform .3s;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="firma"><div class="wrap"><span>Prototipo preparado para Open Close · 1 de diciembre de 2026</span><span>Venado Tuerto, Santa Fe</span></div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Open Close, inicio">OPEN<span class="riel" aria-hidden="true"></span>CLOSE<small>ABERTURAS</small></a>
+    <nav aria-label="Secciones">
+      <a href="#cotizar">Cotizar</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#precios">Precios</a>
+      <button class="btn-duenio" type="button" data-abrir-duenio><i aria-hidden="true"></i>Ver como dueño</button>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Fábrica de aberturas de aluminio · Venado Tuerto</div>
+      <h1>Alta prestación,<br><em>a medida.</em></h1>
+      <p class="bajada">Balcones, galerías y quinchos cerrados en Venado Tuerto. Cargá tu medida y mirá cómo queda.</p>
+      <p class="cita"><q>Fábrica de aberturas de alta prestaciones, a medida, vidrios, mamparas de baño, balcones</q><span>Así figuran en las guías locales</span></p>
+      <div class="ctas">
+        <a class="btn btn-naranja" href="#cotizar">Cerrá tu galería →</a>
+        <a class="btn btn-linea" href="#cotizar" data-ir-prod="corrediza">Cotizar una ventana</a>
+      </div>
+    </div>
+    <div class="vano-wrap">
+      <div class="vano" id="vano" aria-label="Paño corredizo de ejemplo: arrastralo para abrir y cerrar" role="img">
+        <svg class="paisaje" viewBox="0 0 700 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0B232B"/><stop offset=".5" stop-color="#1C4350"/><stop offset=".78" stop-color="#7C5A4A"/><stop offset=".9" stop-color="#E0662B"/><stop offset="1" stop-color="#F2A270"/>
+            </linearGradient>
+          </defs>
+          <rect width="700" height="500" fill="url(#cielo)"/>
+          <g fill="#F3F0E8" opacity=".55"><circle cx="90" cy="60" r="1.3"/><circle cx="210" cy="34" r="1"/><circle cx="300" cy="90" r="1.2"/><circle cx="520" cy="50" r="1"/><circle cx="620" cy="110" r="1.3"/><circle cx="440" cy="130" r="1"/></g>
+          <circle cx="520" cy="418" r="44" fill="#F6B488" opacity=".9"/>
+          <rect y="414" width="700" height="86" fill="#0B232B"/>
+          <path d="M0 414 H700" stroke="#9FC7BE" stroke-width="1.2" opacity=".5"/>
+          <g stroke="#0B232B" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M600 414 L614 300 L628 414"/><path d="M604 380 H624 M608 345 H620"/><path d="M614 300 v-34 M614 300 l30 -14 M614 300 l-30 -14 M614 300 l20 26 M614 300 l-22 24"/></g>
+          <g fill="#0B232B"><ellipse cx="80" cy="410" rx="48" ry="26"/><rect x="76" y="404" width="6" height="14"/></g>
+          <text x="175" y="330" text-anchor="middle" font-family="Bebas Neue, Impact, sans-serif" font-size="170" fill="#F3F0E8" textLength="270" lengthAdjust="spacingAndGlyphs">OPEN</text>
+        </svg>
+        <div class="pano pano-a" id="panoA"><span>CLO</span><i class="manija" aria-hidden="true"></i></div>
+        <div class="pano pano-b"><span>SE</span></div>
+      </div>
+      <div class="vano-pie"><span>Paño corredizo · <b>arrastralo</b></span><span id="vanoEstado">Abierto <b>0%</b></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="fabrican" aria-label="Qué fabrican">
+  <div class="wrap">
+    <ul>
+      <li>Fábrica de aberturas de aluminio</li>
+      <li>A medida</li>
+      <li>Vidrios y DVH</li>
+      <li>Mamparas de baño</li>
+      <li>Balcones</li>
+      <li>Cerramientos de galerías y quinchos</li>
+      <li>Puertas interiores</li>
+    </ul>
+  </div>
+</div>
+
+<section class="blk" id="cotizar">
+  <div class="wrap">
+    <div class="cot-head">
+      <div>
+        <div class="eyebrow">Cotizador en vivo</div>
+        <h2 class="titulo">Cerrá tu <em>galería</em>.<br>O cualquier abertura.</h2>
+        <ul class="sub" style="padding-left:18px;margin:0">
+          <li>Cargá ancho y alto del vano: el plano reparte los paños solo.</li>
+          <li>Arrastrá los paños para ver cuánto paso libre te queda.</li>
+          <li>El pedido le llega armado a Open Close por WhatsApp.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="productos" role="group" aria-label="Tipo de abertura" id="productos"></div>
+
+    <div class="tablero">
+      <div class="tablero-top">
+        <span id="planoTitulo"><b>Cerramiento de galería / quincho</b> · vista desde afuera</span>
+        <div class="acciones-plano">
+          <button type="button" id="btnAbrir">Abrir</button>
+          <button type="button" id="btnCerrar">Cerrar</button>
+        </div>
+      </div>
+      <svg id="plano" viewBox="0 0 1000 560" role="img" aria-label="Plano de la abertura con cotas"></svg>
+      <div class="tablero-pie"><span id="pieIzq"></span><span id="pieDer"></span></div>
+    </div>
+
+    <div class="cot-grid">
+      <div class="controles" id="controles">
+        <div class="ctl">
+          <label for="inAncho">Ancho del vano</label>
+          <div class="medida"><input type="range" id="rgAncho" aria-label="Ancho (control deslizante)"><span class="u"><input type="number" id="inAncho" inputmode="numeric"></span></div>
+        </div>
+        <div class="ctl">
+          <label for="inAlto">Alto del vano</label>
+          <div class="medida"><input type="range" id="rgAlto" aria-label="Alto (control deslizante)"><span class="u"><input type="number" id="inAlto" inputmode="numeric"></span></div>
+        </div>
+        <div class="ctl">
+          <span class="lab" id="labVar">Sistema</span>
+          <div><div class="seg" id="segVar" role="group" aria-labelledby="labVar"></div><div class="nota" id="notaVar"></div></div>
+        </div>
+        <div class="ctl">
+          <span class="lab" id="labLinea">Línea</span>
+          <div><div class="seg" id="segLinea" role="group" aria-labelledby="labLinea"></div><div class="nota">Nombres de ejemplo: las líneas reales las define Open Close.</div></div>
+        </div>
+        <div class="ctl">
+          <span class="lab" id="labVidrio">Vidrio</span>
+          <div><div class="seg" id="segVidrio" role="group" aria-labelledby="labVidrio"></div><div class="nota" id="notaVidrio"></div></div>
+        </div>
+        <div class="ctl">
+          <span class="lab" id="labColor">Color del perfil</span>
+          <div class="seg" id="segColor" role="group" aria-labelledby="labColor"></div>
+        </div>
+        <div class="ctl">
+          <span class="lab">Extras</span>
+          <div class="fila2">
+            <label class="check" id="wrapMosq"><input type="checkbox" id="chkMosq"> Mosquitero</label>
+            <label class="check"><input type="checkbox" id="chkInst" checked> Colocación en obra</label>
+          </div>
+        </div>
+        <div class="ctl">
+          <span class="lab">Cantidad</span>
+          <div class="cant"><button type="button" id="menos" aria-label="Una menos">−</button><output id="outCant">1</output><button type="button" id="mas" aria-label="Una más">+</button></div>
+        </div>
+        <div class="ctl">
+          <label for="inNombre">Tu nombre</label>
+          <input class="txt" id="inNombre" autocomplete="given-name" placeholder="Ej.: Martín">
+        </div>
+        <div class="ctl">
+          <label for="inLoc">Localidad</label>
+          <input class="txt" id="inLoc" value="Venado Tuerto" autocomplete="address-level2">
+        </div>
+      </div>
+
+      <aside class="lado" aria-label="Precio y mensaje">
+        <div class="precio">
+          <div class="eyebrow">Precio estimado</div>
+          <div class="monto" id="monto">—</div>
+          <ul class="desglose" id="desglose"></ul>
+        </div>
+        <div class="chat">
+          <div class="chat-top"><span class="av">OC</span><span><b>Open Close</b><small>Así le llega tu pedido</small></span></div>
+          <div class="chat-body"><div class="burbuja" id="burbuja" aria-live="polite"></div></div>
+          <div class="chat-pie">
+            <a class="btn-wa" id="btnWa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+            <p>Se abre WhatsApp con este mismo texto, listo para mandar.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="blk como" id="como">
+  <div class="wrap">
+    <div class="eyebrow">Cómo funciona</div>
+    <h2 class="titulo">Del vano<br>a la <em>colocación</em>.</h2>
+    <ol class="pasos">
+      <li><h3>Armás el pedido</h3><ul><li>Tipo, medidas, vidrio, color</li><li>Ves el plano y un precio estimado</li></ul></li>
+      <li><h3>Llega por WhatsApp</h3><ul><li>Con todos los datos ordenados</li><li>Sin ida y vuelta de preguntas</li></ul></li>
+      <li><h3>Medición y seña</h3><ul><li>Turno de medición en obra</li><li>La seña confirma la fabricación</li></ul></li>
+      <li><h3>Fabricación</h3><ul><li>Hecha a la medida tomada</li><li>Colocación coordinada</li></ul></li>
+    </ol>
+  </div>
+</section>
+
+<section class="blk trabajos" id="trabajos">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#9FC7BE">Trabajos publicados</div>
+    <h2 class="titulo">Lo que sale<br>de la <em>fábrica</em>.</h2>
+    <ul class="sub" style="padding-left:18px;margin:0">
+      <li>Fotos de sus publicaciones en guías locales.</li>
+      <li>Puertas interiores, balcón corredizo, galerías y quinchos cerrados, DVH.</li>
+    </ul>
+    <div class="riel-fotos">
+      <div class="pista" id="pista">
+        <figure><img data-i="0" src="https://www.infovenado.com.ar/wp-content/uploads/2023/11/Foto001-5.jpg" alt="Trabajo de Open Close (foto publicada)" loading="lazy" referrerpolicy="no-referrer" onerror="fotoFallo(this)"><figcaption>Open Close · foto 1 · vía InfoVenado</figcaption></figure>
+        <figure><img data-i="1" src="https://www.infovenado.com.ar/wp-content/uploads/2023/11/Foto002-3.jpg" alt="Trabajo de Open Close (foto publicada)" loading="lazy" referrerpolicy="no-referrer" onerror="fotoFallo(this)"><figcaption>Open Close · foto 2 · vía InfoVenado</figcaption></figure>
+        <figure><img data-i="2" src="https://www.infovenado.com.ar/wp-content/uploads/2023/11/Foto003-3.jpg" alt="Trabajo de Open Close (foto publicada)" loading="lazy" referrerpolicy="no-referrer" onerror="fotoFallo(this)"><figcaption>Open Close · foto 3 · vía InfoVenado</figcaption></figure>
+        <figure><img data-i="3" src="https://www.infovenado.com.ar/wp-content/uploads/2023/11/Foto004-3.jpg" alt="Trabajo de Open Close (foto publicada)" loading="lazy" referrerpolicy="no-referrer" onerror="fotoFallo(this)"><figcaption>Open Close · foto 4 · vía InfoVenado</figcaption></figure>
+        <figure><img data-i="4" src="https://www.infovenado.com.ar/wp-content/uploads/2023/11/Foto005-3.jpg" alt="Trabajo de Open Close (foto publicada)" loading="lazy" referrerpolicy="no-referrer" onerror="fotoFallo(this)"><figcaption>Open Close · foto 5 · vía InfoVenado</figcaption></figure>
+        <figure><img data-i="5" src="https://www.infovenado.com.ar/wp-content/uploads/2023/11/Foto006-3.jpg" alt="Trabajo de Open Close (foto publicada)" loading="lazy" referrerpolicy="no-referrer" onerror="fotoFallo(this)"><figcaption>Open Close · foto 6 · vía InfoVenado</figcaption></figure>
+      </div>
+    </div>
+    <div class="riel-ctl"><span>Deslizá como un paño →</span><span><button type="button" id="fotoPrev" aria-label="Foto anterior">←</button> <button type="button" id="fotoNext" aria-label="Foto siguiente">→</button></span></div>
+  </div>
+</section>
+
+<section class="blk precios-sec" id="precios">
+  <div class="wrap">
+    <div class="eyebrow">Tabla de precios</div>
+    <h2 class="titulo">Tus precios,<br><em>en un minuto</em>.</h2>
+    <ul class="sub" style="padding-left:18px;margin:0">
+      <li>Son precios de ejemplo: los cambian ustedes.</li>
+      <li>Cada cambio recalcula al instante el cotizador y el panel.</li>
+    </ul>
+    <div class="cajetin">
+      <div class="caj-head"><div>Open Close · lista de precios · ARS</div><div>Precios de ejemplo</div></div>
+      <div class="caj-grid">
+        <div>
+          <table class="tp" id="tablaBase">
+            <caption>Precio base por línea (ejemplo)</caption>
+            <thead><tr><th scope="col">Abertura</th><th scope="col" class="n">Línea tradicional</th><th scope="col" class="n">Línea alta prest.</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div>
+          <table class="tp" id="tablaExtras">
+            <caption>Adicionales</caption>
+            <thead><tr><th scope="col">Concepto</th><th scope="col" class="n">Valor</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="caj-pie"><span>Rango mostrado al cliente: ±7% del cálculo</span><span>Última edición: <b id="ultEd">sin cambios</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk paravos" id="para-vos">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" style="color:#fff">Lo que cambia en el día a día</div>
+      <h2 class="titulo">Para vos,<br><em>Open Close</em>.</h2>
+      <button class="btn" type="button" data-abrir-duenio>Ver como dueño →</button>
+    </div>
+    <ul>
+      <li><span class="n">01</span><span><b>Menos “¿cuánto sale?”.</b> El cliente ve un precio estimado antes de escribir.</span></li>
+      <li><span class="n">02</span><span><b>Pedido listo para medir.</b> Llega con medidas, línea, vidrio y color.</span></li>
+      <li><span class="n">03</span><span><b>Agenda de mediciones con cupos</b> y seña que entra antes de confirmar la fabricación.</span></li>
+      <li><span class="n">04</span><span><b>Precios que cambian ustedes en un minuto</b>, sin comisión por pedido.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="wrap">
+    <p class="grande">Abrí.<br>Cerrá.<br><span>Medí.</span></p>
+    <ul class="datos">
+      <li><span>WhatsApp</span><a href="https://wa.me/5493462613192" target="_blank" rel="noopener">3462 613192</a></li>
+      <li><span>Mail</span><a href="mailto:openclouseaberturas@gmail.com">openclouseaberturas@gmail.com</a></li>
+      <li><span>Instagram</span><a href="https://www.instagram.com/open_close_aberturas/" target="_blank" rel="noopener">@open_close_aberturas</a></li>
+      <li><span>Dónde</span><b style="font-weight:400">Venado Tuerto, Santa Fe</b></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Prototipo de demostración preparado para Open Close por Resolviendo Kos · No es la web oficial</div></footer>
+
+<!-- Panel del dueño -->
+<div class="velo" id="velo"></div>
+<aside class="duenio" id="duenio" aria-label="Panel del dueño (ejemplo)" aria-hidden="true">
+  <div class="duenio-top">
+    <div><h2>Panel de Open Close</h2><span class="tag">Panel de ejemplo</span></div>
+    <button class="cerrar" type="button" id="cerrarDuenio">Cerrar ✕</button>
+  </div>
+  <div class="duenio-body" id="duenioBody"></div>
+</aside>
+
+
+<script>
+(function(){
+"use strict";
+var WA='5493462613192';
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var fmt=function(n){return '$ '+Math.round(n).toLocaleString('es-AR')};
+var PE='<span class="pe">Precio de ejemplo</span>';
+var money=function(n){return fmt(n)+PE};
+var m2=function(cm){return (cm/100).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2})};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
+/* ---------------- datos ---------------- */
+var PROD={
+  cerramiento:{nombre:'Cerramiento de galería / quincho',corto:'Galería / quincho',firma:true,precio:'ml',w:600,h:240,wMin:200,wMax:1500,hMin:180,hMax:320,
+    varLab:'Sistema',vars:[{n:'Corredizo 2 rieles',f:1,rieles:2,ancho:115},{n:'Corredizo 3 rieles',f:1.1,rieles:3,ancho:105},{n:'Apilable',f:1.18,apil:true,ancho:80}],
+    vidrios:['simple','lam','dvh'],mosq:false,piso:true,escena:'galeria'},
+  corrediza:{nombre:'Ventana corrediza',corto:'Ventana corrediza',precio:'m2',w:150,h:110,wMin:60,wMax:400,hMin:40,hMax:220,
+    varLab:'Hojas',vars:[{n:'2 hojas',f:1,hojas:2,rieles:2},{n:'3 hojas',f:1.06,hojas:3,rieles:3},{n:'4 hojas',f:1.1,hojas:4,rieles:2}],
+    vidrios:['simple','lam','dvh'],mosq:true,escena:'ventana'},
+  abrir:{nombre:'Ventana de abrir / oscilobatiente',corto:'Ventana de abrir',precio:'m2',w:60,h:110,wMin:40,wMax:180,hMin:40,hMax:200,
+    varLab:'Apertura',vars:[{n:'1 hoja de abrir',f:1,hojas:1},{n:'2 hojas de abrir',f:1.08,hojas:2},{n:'Oscilobatiente',f:1.25,hojas:1,osc:true}],
+    vidrios:['simple','lam','dvh'],mosq:true,escena:'ventana'},
+  balcon:{nombre:'Puerta balcón corrediza',corto:'Puerta balcón',precio:'m2',w:180,h:220,wMin:120,wMax:500,hMin:190,hMax:270,
+    varLab:'Hojas',vars:[{n:'2 hojas',f:1,hojas:2,rieles:2},{n:'3 hojas',f:1.06,hojas:3,rieles:3},{n:'4 hojas',f:1.1,hojas:4,rieles:2}],
+    vidrios:['simple','lam','dvh'],mosq:true,piso:true,escena:'balcon'},
+  mampara:{nombre:'Mampara de baño',corto:'Mampara de baño',precio:'m2',w:120,h:190,wMin:60,wMax:200,hMin:150,hMax:210,
+    varLab:'Apertura',vars:[{n:'Corrediza (fija + móvil)',f:1,hojas:2,rieles:2,mamp:true},{n:'Rebatible',f:1.12,hojas:1,reb:true}],
+    vidrios:['lam'],mosq:false,piso:true,escena:'banio',notaVidrio:'En mampara va laminado 3+3 por seguridad.'},
+  interior:{nombre:'Puerta interior',corto:'Puerta interior',precio:'m2',w:80,h:200,wMin:60,wMax:100,hMin:190,hMax:220,
+    varLab:'Hoja',vars:[{n:'Ciega',f:1,ciega:true},{n:'Con paño vidriado',f:1.1}],
+    vidrios:['simple','lam'],mosq:false,piso:true,escena:'interior'}
+};
+var ORDEN=['cerramiento','corrediza','abrir','balcon','mampara','interior'];
+var ICON={
+  cerramiento:'<svg viewBox="0 0 40 30"><path d="M2 5h36M4 5v23M36 5v23M1 28h38"/><path d="M6 8h7v18H6zM13.5 8h7v18h-7zM21 8h7v18h-7zM28.5 8h6v18h-6z"/></svg>',
+  corrediza:'<svg viewBox="0 0 40 30"><rect x="5" y="5" width="30" height="20"/><path d="M8 8h13v14H8zM19 8h13v14H19z"/><path d="M11 15h6M14 13l-3 2 3 2"/></svg>',
+  abrir:'<svg viewBox="0 0 40 30"><rect x="10" y="3" width="20" height="24"/><path d="M13 6h14v18H13z"/><path d="M27 6L13 15l14 9" stroke-dasharray="2 2"/></svg>',
+  balcon:'<svg viewBox="0 0 40 30"><path d="M1 28h38"/><rect x="6" y="2" width="28" height="26"/><path d="M9 5h12v23H9zM19 5h12v23H19z"/></svg>',
+  mampara:'<svg viewBox="0 0 40 30"><path d="M4 26h32v2H4z"/><path d="M8 4v22M8 4h26v22"/><path d="M10 6h11v20H10zM19 6h13v20H19z" stroke-dasharray="0"/><path d="M25 14v4"/></svg>',
+  interior:'<svg viewBox="0 0 40 30"><path d="M1 28h38"/><rect x="12" y="2" width="16" height="26"/><circle cx="25" cy="16" r="1.2"/></svg>'
+};
+var VIDRIO={simple:'Simple',lam:'Laminado 3+3',dvh:'DVH'};
+var COLORES=[{k:'blanco',n:'Blanco',c:'#F7F6F2',sw:'#FFFFFF'},{k:'negro',n:'Negro',c:'#26292B',sw:'#1E2022'},{k:'gris',n:'Gris aluminio',c:'#A7ADB0',sw:'#A7ADB0'},{k:'madera',n:'Símil madera',c:'#8A5A36',sw:'#8A5A36'}];
+var LINEAS=[{k:'trad',n:'Línea tradicional'},{k:'alta',n:'Línea alta prestación'}];
+
+var P={
+  base:{
+    cerramiento:{trad:520000,alta:760000},
+    corrediza:{trad:260000,alta:390000},
+    abrir:{trad:300000,alta:450000},
+    balcon:{trad:280000,alta:420000},
+    mampara:{trad:240000,alta:320000},
+    interior:{trad:220000,alta:300000}
+  },
+  vid:{simple:0,lam:55000,dvh:105000},
+  col:{blanco:0,negro:8,gris:8,madera:15},
+  mosq:48000,inst:10,senia:30
+};
+
+/* ---------------- estado ---------------- */
+var S={prod:'cerramiento',linea:'alta',vidrio:'dvh',color:'negro',mosq:false,inst:true,cant:1,nombre:'',loc:'Venado Tuerto',dim:{}};
+ORDEN.forEach(function(k){S.dim[k]={w:PROD[k].w,h:PROD[k].h,v:k==='cerramiento'?1:0}});
+var pos=[];       /* posiciones de hojas en cm (corredizos) */
+var apil=0;       /* apertura apilable 0..1 */
+var geo=null;     /* geometría actual */
+
+function cur(){var p=PROD[S.prod],d=S.dim[S.prod];return {p:p,d:d,v:p.vars[d.v]}}
+
+/* hojas de un sistema corredizo */
+function hojasDe(c){
+  var p=c.p,v=c.v,W=c.d.w;
+  if(S.prod==='cerramiento'){
+    if(v.apil){var n=Math.max(3,Math.ceil(W/v.ancho));return {n:n,lw:W/n,rieles:1,solape:0}}
+    var r=v.rieles,n2=Math.max(r,Math.ceil(W/v.ancho));
+    var sol=6;return {n:n2,lw:(W+sol*(n2-1))/n2,rieles:r,solape:sol};
+  }
+  if(v.hojas&&v.rieles){var s=5;return {n:v.hojas,lw:(W+s*(v.hojas-1))/v.hojas,rieles:v.rieles,solape:s}}
+  return null;
+}
+function homePos(h){var a=[];for(var i=0;i<h.n;i++)a.push(i*(h.lw-h.solape));return a}
+function railOf(i,h){
+  if(h.rieles===1)return 0;
+  return i%h.rieles;
+}
+
+/* ---------------- cálculo ---------------- */
+function calc(prod,d,o){
+  o=o||{};
+  var p=PROD[prod],v=p.vars[d.v];
+  var linea=o.linea||S.linea,vidrio=o.vidrio||S.vidrio,color=o.color||S.color;
+  var mosq=('mosq' in o)?o.mosq:S.mosq,inst=('inst' in o)?o.inst:S.inst,cant=o.cant||S.cant;
+  if(p.vidrios.indexOf(vidrio)<0)vidrio=p.vidrios[p.vidrios.length-1];
+  var area=Math.max(.5,d.w*d.h/1e4);
+  var base;
+  if(p.precio==='ml')base=P.base[prod][linea]*(d.w/100)*Math.max(.85,d.h/240)*v.f;
+  else base=P.base[prod][linea]*area*v.f;
+  var vid=0;
+  if(!(prod==='interior'&&v.ciega)){var ga=area*(prod==='interior'?.45:.85);vid=(P.vid[vidrio]||0)*ga}
+  var col=base*(P.col[color]||0)/100;
+  var hojasMov=v.hojas?(v.mamp?1:v.hojas):1;
+  var mq=(p.mosq&&mosq)?P.mosq*hojasMov:0;
+  var unit=base+vid+col+mq;
+  var sub=unit*cant;
+  var ins=inst?sub*P.inst/100:0;
+  var tot=sub+ins;
+  var r=function(x){return Math.round(x/1000)*1000};
+  return {base:base,vid:vid,col:col,mq:mq,unit:unit,sub:sub,ins:ins,tot:tot,min:r(tot*.93),max:r(tot*1.07),vidrio:vidrio,cant:cant,linea:linea,color:color,mosq:p.mosq&&mosq,inst:inst};
+}
+
+/* ---------------- controles ---------------- */
+function seg(el,items,act,onSel){
+  el.innerHTML=items.map(function(it){return '<button type="button" data-k="'+it.k+'" aria-pressed="'+(it.k===act)+'"'+(it.dis?' disabled':'')+'>'+(it.sw?'<span class="sw" style="background:'+it.sw+'"></span>':'')+esc(it.n)+'</button>'}).join('');
+  $$('button',el).forEach(function(b){b.onclick=function(){onSel(b.getAttribute('data-k'))}});
+}
+function buildProductos(){
+  $('#productos').innerHTML=ORDEN.map(function(k){var p=PROD[k];return '<button type="button" class="prod" data-k="'+k+'" aria-pressed="'+(k===S.prod)+'">'+ICON[k]+'<span>'+p.corto+'</span>'+(p.firma?'<span class="firma-tag">Arrastrá los paños</span>':'')+'</button>'}).join('');
+  $$('.prod').forEach(function(b){b.onclick=function(){setProd(b.getAttribute('data-k'))}});
+}
+function setProd(k){
+  S.prod=k;
+  var p=PROD[k];
+  if(p.vidrios.indexOf(S.vidrio)<0)S.vidrio=p.vidrios.indexOf('dvh')>=0?'dvh':p.vidrios[0];
+  $$('.prod').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-k')===k)});
+  resetHojas();syncInputs();update();
+}
+function syncInputs(){
+  var c=cur();
+  [['Ancho','w','wMin','wMax'],['Alto','h','hMin','hMax']].forEach(function(a){
+    var rg=$('#rg'+a[0]),inp=$('#in'+a[0]);
+    rg.min=inp.min=c.p[a[2]];rg.max=inp.max=c.p[a[3]];rg.step=inp.step=c.p.precio==='ml'?5:1;
+    rg.value=inp.value=c.d[a[1]];
+  });
+  $('#labVar').textContent=c.p.varLab;
+}
+function renderControls(){
+  var c=cur(),p=c.p;
+  seg($('#segVar'),p.vars.map(function(v,i){return {k:String(i),n:v.n}}),String(c.d.v),function(k){c.d.v=+k;resetHojas();update()});
+  seg($('#segLinea'),LINEAS.map(function(l){return {k:l.k,n:l.n+' (ej.)'}}),S.linea,function(k){S.linea=k;update()});
+  var ciega=S.prod==='interior'&&c.v.ciega;
+  seg($('#segVidrio'),['simple','lam','dvh'].map(function(k){return {k:k,n:VIDRIO[k],dis:ciega||p.vidrios.indexOf(k)<0}}),ciega?'':S.vidrio,function(k){S.vidrio=k;update()});
+  $('#notaVidrio').textContent=ciega?'Hoja ciega: sin vidrio.':(p.notaVidrio||(S.vidrio==='dvh'?'DVH: doble vidrio con cámara de aire, aísla frío, calor y ruido.':''));
+  seg($('#segColor'),COLORES.map(function(x){return {k:x.k,n:x.n,sw:x.sw}}),S.color,function(k){S.color=k;update()});
+  $('#wrapMosq').hidden=!p.mosq;
+  $('#outCant').textContent=S.cant;
+  var nv='';
+  if(S.prod==='cerramiento'){var h=hojasDe(c);nv=h.n+' paños de '+Math.round(h.lw)+' cm'+(c.v.apil?' · se apilan en un extremo':' · '+h.rieles+' rieles');}
+  else if(c.v.osc)nv='Abre como puerta y bascula arriba para ventilar.';
+  $('#notaVar').textContent=nv;
+}
+function bindInputs(){
+  ['Ancho','Alto'].forEach(function(a){
+    var key=a==='Ancho'?'w':'h';
+    var rg=$('#rg'+a),inp=$('#in'+a);
+    rg.addEventListener('input',function(){S.dim[S.prod][key]=+rg.value;inp.value=rg.value;resetHojas();update()});
+    inp.addEventListener('input',function(){var c=cur(),v=+inp.value;if(!v)return;var mn=c.p[key+'Min'],mx=c.p[key+'Max'];if(v<mn||v>mx)return;S.dim[S.prod][key]=v;rg.value=v;resetHojas();update()});
+    inp.addEventListener('change',function(){var c=cur(),v=+inp.value||c.d[key];v=Math.min(c.p[key+'Max'],Math.max(c.p[key+'Min'],v));S.dim[S.prod][key]=v;inp.value=rg.value=v;resetHojas();update()});
+  });
+  $('#chkMosq').onchange=function(){S.mosq=this.checked;update()};
+  $('#chkInst').onchange=function(){S.inst=this.checked;update()};
+  $('#menos').onclick=function(){S.cant=Math.max(1,S.cant-1);update()};
+  $('#mas').onclick=function(){S.cant=Math.min(50,S.cant+1);update()};
+  $('#inNombre').oninput=function(){S.nombre=this.value.trim();update(true)};
+  $('#inLoc').oninput=function(){S.loc=this.value.trim();update(true)};
+}
+
+/* ---------------- plano SVG ---------------- */
+var svg=$('#plano');
+function resetHojas(){var c=cur(),h=hojasDe(c);pos=h?homePos(h):[];apil=0;cancelAnim()}
+var anim=null;function cancelAnim(){if(anim){cancelAnimationFrame(anim);anim=null}}
+
+function colorPerfil(){for(var i=0;i<COLORES.length;i++)if(COLORES[i].k===S.color)return COLORES[i].c;return '#ccc'}
+function oscuro(hex,f){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return 'rgb('+Math.round(r*f)+','+Math.round(g*f)+','+Math.round(b*f)+')'}
+
+function dibujar(){
+  var c=cur(),p=c.p,d=c.d,v=c.v;
+  var cw=svg.clientWidth||1000,mob=cw<620;
+  var VW=mob?640:1000,VH=mob?600:560;
+  var mL=mob?70:90,mR=mob?30:60,mT=mob?78:84,mB=mob?120:110;
+  var aW=VW-mL-mR,aH=VH-mT-mB;
+  var s=Math.min(aW/d.w,aH/d.h);
+  var W=d.w*s,H=d.h*s;
+  var ox=mL+(aW-W)/2,floorY=mT+aH;
+  var oy=p.piso?floorY-H:mT+(aH-H)/2-(mob?0:6);
+  var FS=mob?20:15,FSs=mob?17:12.5;
+  var prof=colorPerfil(),profD=oscuro(prof.charAt(0)==='#'?prof:'#cccccc',.78);
+  var ft=Math.max(6,Math.min(16,5.5*s));          /* espesor marco */
+  var hp=Math.max(5,Math.min(13,4.2*s));          /* perfil de hoja */
+  var vid=S.vidrio, vOp={simple:.16,lam:.24,dvh:.3}[vid]||.3;
+  geo={s:s,ox:ox,oy:oy,W:W,H:H,ft:ft};
+  var o=[];
+  o.push('<defs>'+
+    '<linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12313B"/><stop offset=".55" stop-color="#2B4D52"/><stop offset=".85" stop-color="#C9682F"/><stop offset="1" stop-color="#F2A270"/></linearGradient>'+
+    '<pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V10" stroke="#D8D1BF" stroke-width="1.2"/></pattern>'+
+    '<pattern id="azul" width="'+(mob?28:22)+'" height="'+(mob?28:22)+'" patternUnits="userSpaceOnUse"><rect width="'+(mob?28:22)+'" height="'+(mob?28:22)+'" fill="#E4EEEC"/><path d="M0 0H'+(mob?28:22)+'M0 0V'+(mob?28:22)+'" stroke="#C8D8D5" stroke-width="1.5"/></pattern>'+
+    '<pattern id="mosq" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H4M0 0V4" stroke="#12313B" stroke-width=".6" opacity=".45"/></pattern>'+
+    '<clipPath id="clipVano"><rect x="'+ox+'" y="'+oy+'" width="'+W+'" height="'+H+'"/></clipPath>'+
+  '</defs>');
+  /* fondo / pared */
+  var esc_=p.escena;
+  if(esc_==='galeria'){
+    o.push('<rect width="'+VW+'" height="'+VH+'" fill="#FBFAF6"/>');
+  }else if(esc_==='banio'){
+    o.push('<rect width="'+VW+'" height="'+VH+'" fill="url(#azul)"/>');
+  }else{
+    o.push('<rect width="'+VW+'" height="'+VH+'" fill="#FBFAF6"/><rect x="'+(ox-60)+'" y="'+(Math.max(8,oy-60))+'" width="'+(W+120)+'" height="'+((p.piso?floorY:oy+H+60)-Math.max(8,oy-60))+'" fill="url(#hatch)"/>');
+  }
+  /* paisaje dentro del vano */
+  if(esc_==='banio'){
+    o.push('<rect x="'+ox+'" y="'+oy+'" width="'+W+'" height="'+H+'" fill="url(#azul)"/>');
+  }else if(esc_==='interior'){
+    o.push('<rect x="'+ox+'" y="'+oy+'" width="'+W+'" height="'+H+'" fill="#DCD5C4"/><rect x="'+ox+'" y="'+(oy+H*.82)+'" width="'+W+'" height="'+(H*.18)+'" fill="#CFC6B1"/>');
+  }else{
+    var hz=oy+H*.8;
+    o.push('<g clip-path="url(#clipVano)"><rect x="'+ox+'" y="'+oy+'" width="'+W+'" height="'+H+'" fill="url(#dusk)"/>'+
+      '<circle cx="'+(ox+W*.72)+'" cy="'+hz+'" r="'+Math.max(14,H*.09)+'" fill="#F6B488" opacity=".9"/>'+
+      '<rect x="'+ox+'" y="'+hz+'" width="'+W+'" height="'+(oy+H-hz)+'" fill="#0B232B"/>'+
+      '<path d="M'+ox+' '+hz+'H'+(ox+W)+'" stroke="#9FC7BE" stroke-width="1" opacity=".5"/>'+
+      molino(ox+W*.18,hz,Math.max(40,H*.32))+
+    '</g>');
+  }
+  /* estructura galería */
+  if(esc_==='galeria'){
+    var col=Math.max(12,Math.min(22,14*s));
+    o.push('<path d="M'+(ox-col-40)+' '+(oy-26)+' L'+(ox+W/2)+' '+(oy-64)+' L'+(ox+W+col+40)+' '+(oy-26)+'" fill="none" stroke="#C8C0AC" stroke-width="2"/>');
+    o.push('<rect x="'+(ox-col-24)+' " y="'+(oy-26)+'" width="'+(W+2*col+48)+'" height="22" fill="#D9D2C0" stroke="#B5AD98"/>');
+    o.push('<rect x="'+(ox-col-4)+'" y="'+(oy-4)+'" width="'+col+'" height="'+(H+4)+'" fill="#D9D2C0" stroke="#B5AD98"/><rect x="'+(ox+W+4)+'" y="'+(oy-4)+'" width="'+col+'" height="'+(H+4)+'" fill="#D9D2C0" stroke="#B5AD98"/>');
+  }
+  if(p.piso){
+    o.push('<path d="M10 '+floorY+'H'+(VW-10)+'" stroke="#12313B" stroke-width="2"/>');
+    for(var hx=14;hx<VW-10;hx+=14)o.push('<path d="M'+hx+' '+(floorY+1)+'l-9 9" stroke="#B5AD98" stroke-width="1"/>');
+  }else{
+    o.push('<rect x="'+(ox-14)+'" y="'+(oy+H)+'" width="'+(W+28)+'" height="'+Math.max(6,4*s)+'" fill="#CFC6B1" stroke="#B5AD98"/>');
+  }
+  if(esc_==='banio'){
+    o.push('<rect x="'+(ox-6)+'" y="'+(floorY-Math.max(6,5*s))+'" width="'+(W+12)+'" height="'+Math.max(6,5*s)+'" fill="#F7F6F2" stroke="#9aa"/>');
+  }
+
+  /* marco */
+  o.push('<rect x="'+(ox+ft/2)+'" y="'+(oy+ft/2)+'" width="'+(W-ft)+'" height="'+(H-(p.piso?ft/2:ft))+'" fill="none" stroke="'+prof+'" stroke-width="'+ft+'"/>');
+  o.push('<rect x="'+ox+'" y="'+oy+'" width="'+W+'" height="'+H+'" fill="none" stroke="#12313B" stroke-width="1" opacity=".55"/>');
+
+  /* hojas */
+  var info='',h=hojasDe(c);
+  var iy=oy+ft, ih=H-ft-(p.piso?ft*.4:ft);
+  function hoja(x,y,w,hh,opt){
+    opt=opt||{};
+    var a=[];
+    var pr=opt.atras?profD:prof;
+    a.push('<g class="hoja'+(opt.fija?' fija':'')+'"'+(opt.idx!=null?' data-i="'+opt.idx+'"':'')+'>');
+    a.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" fill="'+pr+'" stroke="#12313B" stroke-width=".8" stroke-opacity=".5"/>');
+    var gx=x+hp,gy=y+hp,gw=Math.max(1,w-2*hp),gh=Math.max(1,hh-2*hp);
+    if(opt.ciega){
+      a.push('<rect x="'+gx+'" y="'+gy+'" width="'+gw+'" height="'+gh+'" fill="'+pr+'" stroke="#12313B" stroke-opacity=".25"/>');
+      a.push('<rect x="'+(gx+gw*.12)+'" y="'+(gy+gh*.06)+'" width="'+(gw*.76)+'" height="'+(gh*.4)+'" fill="none" stroke="#12313B" stroke-opacity=".2"/><rect x="'+(gx+gw*.12)+'" y="'+(gy+gh*.52)+'" width="'+(gw*.76)+'" height="'+(gh*.4)+'" fill="none" stroke="#12313B" stroke-opacity=".2"/>');
+    }else{
+      if(opt.vidrioArriba){gh=gh*.5;a.push('<rect x="'+gx+'" y="'+(gy+gh)+'" width="'+gw+'" height="'+(hh-2*hp-gh)+'" fill="'+pr+'" stroke="#12313B" stroke-opacity=".25"/>')}
+      a.push('<rect x="'+gx+'" y="'+gy+'" width="'+gw+'" height="'+gh+'" fill="#9FC7BE" fill-opacity="'+(opt.atras?vOp+.08:vOp)+'" stroke="#12313B" stroke-opacity=".35"/>');
+      if(vid==='dvh'&&!opt.vidrioArriba){var k=Math.max(2.5,1.2*s);a.push('<rect x="'+(gx+k)+'" y="'+(gy+k)+'" width="'+Math.max(1,gw-2*k)+'" height="'+Math.max(1,gh-2*k)+'" fill="none" stroke="#F3F0E8" stroke-width="1" stroke-opacity=".7"/>')}
+      if(vid==='lam'&&!opt.vidrioArriba)a.push('<path d="M'+(gx+3)+' '+(gy+gh-3)+'H'+(gx+gw-3)+'" stroke="#F3F0E8" stroke-opacity=".6" stroke-dasharray="3 3"/>');
+      var r1=Math.min(gw,gh);
+      a.push('<path d="M'+(gx+gw*.18)+' '+(gy+gh*.62)+' l'+(r1*.3)+' '+(-r1*.3)+' M'+(gx+gw*.18)+' '+(gy+gh*.78)+' l'+(r1*.42)+' '+(-r1*.42)+'" stroke="#fff" stroke-opacity=".45" stroke-width="1.4"/>');
+      if(opt.mosq)a.push('<rect x="'+gx+'" y="'+gy+'" width="'+gw+'" height="'+gh+'" fill="url(#mosq)"/>');
+    }
+    if(opt.manija)a.push('<rect x="'+(opt.manija==='izq'?x+hp*.2:x+w-hp*.8)+'" y="'+(y+hh/2-Math.max(14,12*s)/2)+'" width="'+Math.max(3,hp*.6)+'" height="'+Math.max(14,12*s)+'" fill="#E0662B" rx="1"/>');
+    if(opt.flecha&&w>40){var cx=x+w/2,cy=y+hh*.5,L=Math.min(w*.28,46);a.push('<path d="M'+(cx-L)+' '+cy+'H'+(cx+L)+'M'+(cx-L+7)+' '+(cy-5)+'L'+(cx-L)+' '+cy+'L'+(cx-L+7)+' '+(cy+5)+'M'+(cx+L-7)+' '+(cy-5)+'L'+(cx+L)+' '+cy+'L'+(cx+L-7)+' '+(cy+5)+'" fill="none" stroke="#12313B" stroke-width="1.6" stroke-opacity=".75"/>')}
+    if(opt.extra)a.push(opt.extra);
+    a.push('</g>');
+    return a.join('');
+  }
+  geo.hojas=h;
+  if(h&&!c.v.apil){
+    geo.mode='corr';
+    var orden=[];for(var i=0;i<h.n;i++)orden.push(i);
+    orden.sort(function(a,b){return railOf(b,h)-railOf(a,h)});
+    var railGap=Math.max(1.5,.9*s);
+    orden.forEach(function(i){
+      var r=railOf(i,h),fija=!!(c.v.mamp&&i===0);
+      var x=ox+ft+pos[i]*s*((W-2*ft)/W), w=h.lw*s*((W-2*ft)/W);
+      o.push(hoja(x,iy+r*railGap,w,ih-r*railGap,{idx:fija?null:i,fija:fija,atras:r>0,flecha:!fija,manija:fija?null:(i<h.n/2?'der':'izq'),mosq:S.mosq&&p.mosq&&i===h.n-1}));
+    });
+    /* rieles marcados */
+    o.push('<g opacity=".7">');for(var rr=0;rr<h.rieles;rr++)o.push('<path d="M'+(ox+ft)+' '+(oy+H-(p.piso?ft*.4:ft)+2+rr*2.5)+'H'+(ox+W-ft)+'" stroke="#12313B" stroke-width=".8"/>');o.push('</g>');
+    info=h.n+' '+(S.prod==='cerramiento'?'paños':'hojas')+' de '+Math.round(h.lw)+' cm';
+  }else if(h&&c.v.apil){
+    geo.mode='apil';
+    var n=h.n,lw=h.lw,slab=Math.max(5,4.5*s),inW=W-2*ft;
+    var st=apil*n,full=Math.floor(st),frac=st-full;if(full>=n){full=n;frac=0}
+    var sc=inW/W;
+    for(var j=0;j<n;j++){
+      var k=n-1-j; /* desde la derecha */
+      var homeX=ox+ft+j*lw*s*sc, wpx=lw*s*sc;
+      var stackX=ox+W-ft-(k+1)*slab;
+      if(k<full){o.push('<rect class="hoja" data-i="'+j+'" x="'+stackX+'" y="'+iy+'" width="'+slab+'" height="'+ih+'" fill="'+prof+'" stroke="#12313B" stroke-opacity=".6"/><rect x="'+(stackX+slab*.3)+'" y="'+iy+'" width="'+(slab*.4)+'" height="'+ih+'" fill="#9FC7BE" opacity=".5" pointer-events="none"/>')}
+      else if(k===full&&frac>0){var xx=homeX+(stackX-homeX)*frac,ww=wpx+(slab-wpx)*frac;o.push(hoja(xx,iy,ww,ih,{idx:j}))}
+      else o.push(hoja(homeX,iy,wpx,ih,{idx:j,flecha:false,extra:'<path d="M'+(homeX+wpx-hp/2)+' '+(iy+8)+'v'+(ih-16)+'" stroke="#E0662B" stroke-width="2" stroke-dasharray="4 5"/>'}));
+    }
+    o.push('<path d="M'+(ox+ft)+' '+(oy+ft*.6)+'H'+(ox+W-ft)+'" stroke="#12313B" stroke-width="1.4" stroke-dasharray="2 3"/>');
+    info=n+' paños apilables de '+Math.round(lw)+' cm';
+  }else if(S.prod==='abrir'){
+    geo.mode='fijo';
+    var nh=v.hojas,lw2=(W-2*ft)/nh;
+    for(var q=0;q<nh;q++){
+      var x0=ox+ft+q*lw2,bis=(nh===2?(q===0?'izq':'der'):'izq');
+      var ex='',gx2=x0+hp,gy2=iy+hp,gw2=lw2-2*hp,gh2=ih-2*hp;
+      var ap=bis==='izq'?'M'+(gx2+gw2)+' '+gy2+'L'+gx2+' '+(gy2+gh2/2)+'L'+(gx2+gw2)+' '+(gy2+gh2):'M'+gx2+' '+gy2+'L'+(gx2+gw2)+' '+(gy2+gh2/2)+'L'+gx2+' '+(gy2+gh2);
+      ex+='<path d="'+ap+'" fill="none" stroke="#12313B" stroke-width="1.3" stroke-dasharray="7 5" opacity=".8"/>';
+      if(v.osc)ex+='<path d="M'+gx2+' '+(gy2+gh2)+'L'+(gx2+gw2/2)+' '+gy2+'L'+(gx2+gw2)+' '+(gy2+gh2)+'" fill="none" stroke="#E0662B" stroke-width="1.3" stroke-dasharray="7 5"/>';
+      o.push(hoja(x0,iy,lw2,ih,{fija:true,manija:bis==='izq'?'der':'izq',mosq:S.mosq&&p.mosq,extra:ex}));
+    }
+    info=v.osc?'Oscilobatiente: abre y bascula':(nh+(nh>1?' hojas':' hoja')+' de abrir · línea punteada = lado de apertura');
+  }else if(S.prod==='mampara'){
+    geo.mode='fijo';
+    var ex2='<path d="M'+(ox+W-ft-hp)+' '+(iy+hp)+'L'+(ox+ft+hp)+' '+(iy+ih/2)+'L'+(ox+W-ft-hp)+' '+(iy+ih-hp)+'" fill="none" stroke="#12313B" stroke-width="1.3" stroke-dasharray="7 5" opacity=".8"/>';
+    o.push(hoja(ox+ft,iy,W-2*ft,ih,{fija:true,manija:'der',extra:ex2}));
+    info='Hoja rebatible con bisagras';
+  }else if(S.prod==='interior'){
+    geo.mode='fijo';
+    var ex3='<circle cx="'+(ox+W-ft-hp*2.2)+'" cy="'+(iy+ih*.52)+'" r="'+Math.max(4,2.4*s)+'" fill="#E0662B"/>';
+    ex3+='<path d="M'+(ox+W-ft-2)+' '+(iy+2)+'L'+(ox+ft+2)+' '+(iy+ih/2)+'L'+(ox+W-ft-2)+' '+(iy+ih-2)+'" fill="none" stroke="#12313B" stroke-width="1.2" stroke-dasharray="7 5" opacity=".55"/>';
+    o.push(hoja(ox+ft,iy,W-2*ft,ih,{fija:true,ciega:v.ciega,vidrioArriba:!v.ciega,extra:ex3}));
+    info=v.ciega?'Hoja ciega':'Hoja con paño vidriado';
+  }
+  /* cotas */
+  o.push(cotaH(ox,ox+W,oy-(esc_==='galeria'?84:40),d.w+' cm',FS,true));
+  o.push(cotaV(ox-(esc_==='galeria'?44:34),oy,oy+H,d.h+' cm',FS));
+  if(h&&h.n>1&&!c.v.apil&&S.prod==='cerramiento'||h&&c.v.apil){
+    var cy=(p.piso?floorY:oy+H)+(mob?34:28),lwpx=(W)/h.n;
+    if(lwpx>(mob?46:36))for(var z=0;z<h.n;z++)o.push(cotaH(ox+z*lwpx,ox+(z+1)*lwpx,cy,Math.round(h.lw)+'',FSs,false));
+  }
+  o.push('<text x="'+(mob?14:18)+'" y="'+(VH-(mob?16:16))+'" font-family="IBM Plex Mono,monospace" font-size="'+(mob?17:12)+'" fill="#4B6168" letter-spacing="1">'+esc(info.toUpperCase())+'</text>');
+  svg.setAttribute('viewBox','0 0 '+VW+' '+VH);
+  svg.innerHTML=o.join('');
+  geo.VW=VW;
+  pieInfo();
+}
+function molino(x,y,h){
+  return '<g stroke="#0B232B" stroke-width="'+Math.max(2,h*.04)+'" fill="none" stroke-linecap="round"><path d="M'+(x-h*.13)+' '+y+'L'+x+' '+(y-h*.8)+'L'+(x+h*.13)+' '+y+'"/><path d="M'+x+' '+(y-h*.8)+'l0 '+(-h*.22)+'M'+x+' '+(y-h*.8)+'l'+(h*.2)+' '+(-h*.1)+'M'+x+' '+(y-h*.8)+'l'+(-h*.2)+' '+(-h*.1)+'M'+x+' '+(y-h*.8)+'l'+(h*.13)+' '+(h*.17)+'M'+x+' '+(y-h*.8)+'l'+(-h*.14)+' '+(h*.16)+'"/></g>';
+}
+function cotaH(x1,x2,y,t,fs,big){
+  var tw=t.length*fs*.62+12;
+  return '<g font-family="IBM Plex Mono,monospace"><path d="M'+x1+' '+(y-8)+'V'+(y+8)+'M'+x2+' '+(y-8)+'V'+(y+8)+'M'+x1+' '+y+'H'+x2+'M'+(x1-5)+' '+(y+5)+'l10 -10M'+(x2-5)+' '+(y+5)+'l10 -10" stroke="'+(big?'#E0662B':'#4B6168')+'" stroke-width="'+(big?1.5:1)+'" fill="none"/>'+
+    '<rect x="'+((x1+x2)/2-tw/2)+'" y="'+(y-fs*.75)+'" width="'+tw+'" height="'+(fs*1.5)+'" fill="#FBFAF6"/><text x="'+((x1+x2)/2)+'" y="'+(y+fs*.36)+'" text-anchor="middle" font-size="'+fs+'" fill="'+(big?'#B94B17':'#4B6168')+'" font-weight="'+(big?600:400)+'">'+t+'</text></g>';
+}
+function cotaV(x,y1,y2,t,fs){
+  var tw=t.length*fs*.62+12,cy=(y1+y2)/2;
+  return '<g font-family="IBM Plex Mono,monospace"><path d="M'+(x-8)+' '+y1+'H'+(x+8)+'M'+(x-8)+' '+y2+'H'+(x+8)+'M'+x+' '+y1+'V'+y2+'M'+(x-5)+' '+(y1+5)+'l10 -10M'+(x-5)+' '+(y2+5)+'l10 -10" stroke="#E0662B" stroke-width="1.5" fill="none"/>'+
+    '<g transform="rotate(-90 '+x+' '+cy+')"><rect x="'+(x-tw/2)+'" y="'+(cy-fs*.75)+'" width="'+tw+'" height="'+(fs*1.5)+'" fill="#FBFAF6"/><text x="'+x+'" y="'+(cy+fs*.36)+'" text-anchor="middle" font-size="'+fs+'" fill="#B94B17" font-weight="600">'+t+'</text></g></g>';
+}
+function pasoLibre(){
+  var c=cur(),h=geo&&geo.hojas,W=c.d.w;
+  if(!h)return null;
+  if(c.v.apil){var n=h.n,st=apil*n,slabCm=4.5;var cub=(n-st)*h.lw+st*slabCm;return Math.max(0,W-cub)}
+  var iv=pos.map(function(x){return [x,x+h.lw]}).sort(function(a,b){return a[0]-b[0]});
+  var cov=0,cs=-1,ce=-1;iv.forEach(function(r){if(r[0]>ce){if(ce>cs)cov+=ce-cs;cs=r[0];ce=r[1]}else ce=Math.max(ce,r[1])});if(ce>cs)cov+=ce-cs;
+  return Math.max(0,W-Math.min(W,cov));
+}
+function pieInfo(){
+  var c=cur(),pl=pasoLibre();
+  $('#planoTitulo').innerHTML='<b>'+esc(c.p.nombre)+'</b> · '+esc(c.v.n)+' · vista desde afuera';
+  $('#pieIzq').innerHTML='Superficie <b>'+(c.d.w*c.d.h/1e4).toLocaleString('es-AR',{maximumFractionDigits:2})+' m²</b>'+(c.p.precio==='ml'?' · <b>'+m2(c.d.w)+' m lineales</b>':'');
+  $('#pieDer').innerHTML=pl==null?'Medidas en cm · vista exterior':'Paso libre <b>'+m2(pl)+' m</b> ('+Math.round(pl/c.d.w*100)+'%)';
+  var mov=geo&&(geo.mode==='corr'||geo.mode==='apil');
+  $('#btnAbrir').parentNode.style.visibility=mov?'visible':'hidden';
+}
+
+/* arrastre en el plano */
+var drag=null;
+function svgX(e){var pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var m=svg.getScreenCTM();return m?pt.matrixTransform(m.inverse()).x:e.clientX}
+svg.addEventListener('pointerdown',function(e){
+  var g=e.target.closest&&e.target.closest('.hoja');
+  if(!g||g.classList.contains('fija')||!geo||(geo.mode!=='corr'&&geo.mode!=='apil'))return;
+  cancelAnim();
+  var i=+g.getAttribute('data-i');
+  drag={i:i,x0:svgX(e),p0:geo.mode==='corr'?pos[i]:apil};
+  svg.setPointerCapture(e.pointerId);svg.classList.add('arrastrando');e.preventDefault();
+});
+svg.addEventListener('pointermove',function(e){
+  if(!drag)return;
+  var c=cur(),h=geo.hojas,W=c.d.w;
+  var dcm=(svgX(e)-drag.x0)/geo.s*(W/(W-2*geo.ft/geo.s));
+  if(geo.mode==='corr'){
+    var i=drag.i,r=railOf(i,h),lo=0,hi=W-h.lw;
+    for(var j=0;j<h.n;j++){if(j===i||railOf(j,h)!==r)continue;if(j<i)lo=Math.max(lo,pos[j]+h.lw-h.solape*0);else hi=Math.min(hi,pos[j]-h.lw)}
+    pos[i]=Math.min(hi,Math.max(lo,drag.p0+dcm));
+  }else{
+    apil=Math.min(1,Math.max(0,drag.p0+dcm/W*1.2));
+  }
+  dibujar();
+});
+function finDrag(){if(drag){drag=null;svg.classList.remove('arrastrando');pieInfo()}}
+svg.addEventListener('pointerup',finDrag);svg.addEventListener('pointercancel',finDrag);
+
+function animarA(target,targetApil){
+  cancelAnim();
+  var p0=pos.slice(),a0=apil,t0=performance.now(),dur=700;
+  (function step(t){
+    var k=Math.min(1,(t-t0)/dur);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    if(target)pos=p0.map(function(x,i){return x+(target[i]-x)*k});
+    if(targetApil!=null)apil=a0+(targetApil-a0)*k;
+    dibujar();
+    if(k<1)anim=requestAnimationFrame(step);else anim=null;
+  })(t0);
+}
+$('#btnCerrar').onclick=function(){var c=cur(),h=hojasDe(c);if(!h)return;if(c.v.apil)animarA(null,0);else animarA(homePos(h))};
+$('#btnAbrir').onclick=function(){
+  var c=cur(),h=hojasDe(c);if(!h)return;
+  if(c.v.apil){animarA(null,1);return}
+  var W=c.d.w,t=pos.slice(),left={},right={};
+  var mid=(h.n-1)/2;
+  for(var i=0;i<h.n;i++){var r=railOf(i,h);if(c.v.mamp){t[i]=i===0?0:0;continue}if(i<=mid&&!(h.n%2===1&&i===mid&&h.rieles>1&&false)){left[r]=left[r]||0;t[i]=left[r]*h.lw;left[r]++}}
+  for(var i2=h.n-1;i2>=0;i2--){if(c.v.mamp)continue;var r2=railOf(i2,h);if(i2>mid){right[r2]=right[r2]||0;right[r2]++;t[i2]=W-right[r2]*h.lw}}
+  animarA(t);
+};
+
+/* ---------------- precio + mensaje ---------------- */
+function textoPedido(){
+  var c=cur(),k=calc(S.prod,c.d),h=hojasDe(c);
+  var L=[];
+  L.push('Hola Open Close! Soy '+(S.nombre||'[tu nombre]')+', de '+(S.loc||'[localidad]')+'.');
+  L.push('Quiero presupuesto para:');
+  L.push('');
+  L.push('*'+(S.cant>1?S.cant+' × ':'')+c.p.nombre+'*');
+  L.push('• Medida: '+c.d.w+' × '+c.d.h+' cm'+(c.p.precio==='ml'?' ('+m2(c.d.w)+' m lineales)':''));
+  L.push('• '+c.p.varLab+': '+c.v.n+(S.prod==='cerramiento'&&h?' · '+h.n+' paños de '+Math.round(h.lw)+' cm':''));
+  L.push('• '+(S.linea==='alta'?'Línea alta prestación':'Línea tradicional'));
+  if(!(S.prod==='interior'&&c.v.ciega))L.push('• Vidrio: '+VIDRIO[k.vidrio]);
+  L.push('• Color: '+COLORES.filter(function(x){return x.k===S.color})[0].n);
+  if(k.mosq)L.push('• Con mosquitero');
+  L.push('• '+(S.inst?'Con colocación':'Sin colocación (retiro en fábrica)'));
+  L.push('');
+  L.push('*Total estimado: '+fmt(k.min)+' a '+fmt(k.max)+'* (precio de ejemplo de la web)');
+  L.push('');
+  L.push('¿Cuándo pueden venir a medir?');
+  return L.join('\n');
+}
+function render_md(t){return esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
+var shown='',target='',typing=null;
+function hora(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function pintaBurbuja(caret){$('#burbuja').innerHTML=render_md(shown)+(caret?'<span class="caret"></span>':'')+'<span class="hora">'+hora()+'<i>✓✓</i></span>'}
+function escribir(t,inst){
+  target=t;
+  if(inst||matchMedia('(prefers-reduced-motion: reduce)').matches){shown=t;pintaBurbuja(false);return}
+  if(typing)return;
+  (function tick(){
+    if(shown===target){typing=null;pintaBurbuja(false);return}
+    if(target.indexOf(shown)!==0){
+      var cp=0;while(cp<shown.length&&shown[cp]===target[cp])cp++;
+      shown=shown.slice(0,Math.max(cp,shown.length-8));
+    }else shown=target.slice(0,shown.length+4);
+    pintaBurbuja(true);
+    typing=requestAnimationFrame(tick);
+  })();
+}
+function update(fast){
+  renderControls();
+  dibujar();
+  var c=cur(),k=calc(S.prod,c.d);
+  $('#monto').innerHTML='<span style="white-space:nowrap">'+fmt(k.min)+' –</span> <span style="white-space:nowrap">'+fmt(k.max)+'</span>'+'<span class="pe on-dark">Precio de ejemplo</span>';
+  var ds=[];
+  ds.push(['Abertura base'+(S.cant>1?' × '+S.cant:''),k.base*S.cant]);
+  if(k.vid)ds.push(['Vidrio '+VIDRIO[k.vidrio],k.vid*S.cant]);
+  if(k.col)ds.push(['Color '+COLORES.filter(function(x){return x.k===S.color})[0].n,k.col*S.cant]);
+  if(k.mq)ds.push(['Mosquitero',k.mq*S.cant]);
+  if(k.ins)ds.push(['Colocación ('+P.inst+'%)',k.ins]);
+  ds.push(['Seña para fabricar ('+P.senia+'%)',k.tot*P.senia/100]);
+  $('#desglose').innerHTML=ds.map(function(r){return '<li><span>'+esc(r[0])+'</span><span>'+fmt(r[1])+'<span class="pe on-dark">Precio de ejemplo</span></span></li>'}).join('');
+  var t=textoPedido();
+  escribir(t,fast);
+  $('#btnWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+  if($('#duenio').classList.contains('on'))renderDuenio();
+}
+
+/* ---------------- tabla de precios ---------------- */
+function buildTabla(){
+  var tb=$('#tablaBase tbody');
+  tb.innerHTML=ORDEN.map(function(k){var p=PROD[k];return '<tr><th scope="row" style="font-weight:400">'+p.corto+'<br><span style="color:#4B6168;font-size:10.5px">por '+(p.precio==='ml'?'metro lineal (alto 2,40 m)':'m²')+'</span></th>'+
+    ['trad','alta'].map(function(l){return '<td class="n"><input type="number" step="1000" min="0" data-ruta="base.'+k+'.'+l+'" value="'+P.base[k][l]+'" aria-label="'+p.corto+' '+l+'"><span class="pe">Precio de ejemplo</span></td>'}).join('')+'</tr>'}).join('');
+  var ex=[
+    ['Vidrio laminado 3+3 (por m²)','vid.lam','$'],['Vidrio DVH (por m²)','vid.dvh','$'],
+    ['Color negro','col.negro','%'],['Color gris aluminio','col.gris','%'],['Color símil madera','col.madera','%'],
+    ['Mosquitero (por hoja)','mosq','$'],['Colocación','inst','%'],['Seña para fabricar','senia','%']
+  ];
+  $('#tablaExtras tbody').innerHTML=ex.map(function(r){var v=leer(r[1]);return '<tr><th scope="row" style="font-weight:400">'+r[0]+'</th><td class="n'+(r[2]==='%'?' sm':'')+'"><input type="number" step="'+(r[2]==='%'?1:1000)+'" min="0" data-ruta="'+r[1]+'" value="'+v+'" aria-label="'+r[0]+'"> '+(r[2]==='%'?'%':'')+(r[2]==='$'?'<span class="pe">Precio de ejemplo</span>':'')+'</td></tr>'}).join('');
+  $$('.tp input').forEach(function(inp){inp.addEventListener('input',function(){
+    var v=+inp.value;if(isNaN(v)||v<0)return;escribirRuta(inp.getAttribute('data-ruta'),v);
+    $('#ultEd').textContent='recién, '+hora();
+    var m=$('#monto');m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash');
+    update(true);
+  })});
+}
+function leer(r){return r.split('.').reduce(function(o,k){return o[k]},P)}
+function escribirRuta(r,v){var a=r.split('.'),o=P;for(var i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v}
+
+/* ---------------- panel del dueño ---------------- */
+var EJ=[
+  {quien:'Martín',loc:'Venado Tuerto',prod:'cerramiento',d:{w:720,h:240,v:1},o:{linea:'alta',vidrio:'dvh',color:'negro',inst:true,cant:1,mosq:false},hace:'hace 25 min'},
+  {quien:'Carla',loc:'Firmat',prod:'balcon',d:{w:200,h:220,v:0},o:{linea:'trad',vidrio:'lam',color:'blanco',inst:true,cant:1,mosq:true},hace:'hoy 10:12'},
+  {quien:'Sofía',loc:'Murphy',prod:'corrediza',d:{w:150,h:110,v:0},o:{linea:'alta',vidrio:'dvh',color:'gris',inst:true,cant:3,mosq:true},hace:'ayer 19:40'},
+  {quien:'Diego',loc:'Rufino',prod:'mampara',d:{w:120,h:190,v:0},o:{linea:'trad',vidrio:'lam',color:'blanco',inst:false,cant:1,mosq:false},hace:'ayer 11:05'}
+];
+function txtEj(e){
+  var p=PROD[e.prod],v=p.vars[e.d.v],k=calc(e.prod,e.d,e.o);
+  return 'Hola Open Close! Soy '+e.quien+', de '+e.loc+'.\n*'+(e.o.cant>1?e.o.cant+' × ':'')+p.nombre+'*\n• '+e.d.w+' × '+e.d.h+' cm · '+v.n+'\n• '+(e.o.linea==='alta'?'Línea alta prestación':'Línea tradicional')+' · '+VIDRIO[k.vidrio]+'\n*Total estimado: '+fmt(k.min)+' a '+fmt(k.max)+'*';
+}
+function renderDuenio(){
+  var c=cur(),k=calc(S.prod,c.d);
+  var senias=[{q:'Martín · galería',e:EJ[0]},{q:'Carla · puerta balcón',e:EJ[1]},{q:'Sofía · 3 ventanas',e:EJ[2]}];
+  var totS=0;
+  var sh=senias.map(function(s){var t=calc(s.e.prod,s.e.d,s.e.o).tot*P.senia/100;totS+=t;return '<li><span>'+s.q+'</span><span>'+money(t)+'</span></li>'}).join('');
+  var dias=[['Lun','30/11',[3,1],[1,1]],['Mar','1/12',[2,0],[1,1]],['Mié','2/12',[1,0],[0,1]],['Jue','3/12',[3,1],[1,1]],['Vie','4/12',[0,0],[0,1]],['Sáb','5/12',[1,0],[0,0]]];
+  var ag=dias.map(function(d){
+    var med='',col='';for(var i=0;i<3;i++)med+='<i class="'+(i<d[2][0]?'lleno':'')+'"></i>';
+    var libres=3-d[2][0];
+    for(var j=0;j<d[3][1];j++)col+='<i class="col'+(j<d[3][0]?' lleno':'')+'"></i>';
+    return '<div class="dia"><div class="d"><b>'+d[0]+'</b><span>'+d[1]+'</span></div><div class="cupos">'+med+'<em>'+(libres?libres+' libre'+(libres>1?'s':''):'completo')+'</em></div><div class="cupos">'+(d[3][1]?col+'<em>'+(d[3][0]?'colocación':'libre')+'</em>':'<em>sin colocación</em>')+'</div></div>';
+  }).join('');
+  var comision=(calc(EJ[0].prod,EJ[0].d,EJ[0].o).tot+calc(EJ[1].prod,EJ[1].d,EJ[1].o).tot+calc(EJ[2].prod,EJ[2].d,EJ[2].o).tot)*.1;
+  var yo='<div class="consulta"><div class="quien"><span><b>Consulta de '+esc(S.nombre||'(sin nombre)')+'</b> · '+esc(S.loc||'—')+'</span><span class="nueva">RECIÉN ENTRADA</span></div><div class="burbuja">'+render_md(target)+'</div></div>';
+  var lst=EJ.map(function(e){return '<div class="consulta"><div class="quien"><span><b>Consulta de '+e.quien+'</b> · '+e.loc+'</span><span>'+e.hace+'</span></div><div class="burbuja">'+render_md(txtEj(e))+'<span class="pe" style="display:block;margin:4px 0 0">Precio de ejemplo</span></div></div>'}).join('');
+  $('#duenioBody').innerHTML=
+    '<div class="d-sec"><h3>Esta semana <small>Panel de ejemplo</small></h3><div class="kpis"><div><b>14</b><span>consultas con medidas</span></div><div><b>9</b><span>mediciones agendadas</span></div><div><b>5</b><span>señas cobradas</span></div></div></div>'+
+    '<div class="d-sec"><h3>Consultas que entraron <small>Panel de ejemplo</small></h3>'+yo+lst+'</div>'+
+    '<div class="d-sec"><h3>Agenda 30/11 al 5/12 <small>Panel de ejemplo</small></h3><div class="agenda"><div class="dia" style="color:#4B6168;font-size:10.5px;letter-spacing:.08em"><span>DÍA</span><span>MEDICIONES (3 CUPOS)</span><span>COLOCACIONES</span></div>'+ag+'</div><div class="agenda-leyenda"><span>■ ocupado</span><span>□ cupo libre</span><span style="color:#B94B17">■ colocación</span></div></div>'+
+    '<div class="d-sec"><h3>Señas cobradas ('+P.senia+'%) <small>Panel de ejemplo</small></h3><ul class="senias">'+sh+'<li class="tot"><span>Total señas</span><span>'+money(totS)+'</span></li></ul></div>'+
+    '<div class="d-sec"><h3>Lo que te ahorrás <small>Panel de ejemplo</small></h3><div class="ahorro">'+
+      '<div class="ahorro-fila"><span>Horas sin contestar “¿cuánto sale?”</span><b>≈ 6 h / semana</b><div class="barra"><i style="width:60%"></i></div></div>'+
+      '<div class="ahorro-fila"><span>Viajes a medir que no cierran</span><b>−4 por semana</b><div class="barra"><i style="width:40%"></i></div></div>'+
+      '<div class="ahorro-fila"><span>Comisión que cobraría un intermediario (10%) sobre 3 pedidos</span><b>'+money(comision)+'</b><div class="barra"><i style="width:100%;background:#12313B"></i></div></div>'+
+      '<div class="ahorro-fila"><span>Comisión acá</span><b>$ 0 por pedido</b></div>'+
+    '</div></div>';
+}
+function abrirDuenio(){renderDuenio();$('#duenio').classList.add('on');$('#velo').classList.add('on');$('#duenio').setAttribute('aria-hidden','false');$('#cerrarDuenio').focus()}
+function cerrarDuenio(){$('#duenio').classList.remove('on');$('#velo').classList.remove('on');$('#duenio').setAttribute('aria-hidden','true')}
+$$('[data-abrir-duenio]').forEach(function(b){b.onclick=abrirDuenio});
+$('#cerrarDuenio').onclick=cerrarDuenio;$('#velo').onclick=cerrarDuenio;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrarDuenio()});
+$$('[data-ir-prod]').forEach(function(a){a.addEventListener('click',function(){setProd(a.getAttribute('data-ir-prod'))})});
+
+/* ---------------- portada: paño corredizo ---------------- */
+var A=$('#panoA'),vano=$('#vano'),hp_=0;
+function setHero(p){hp_=Math.min(1,Math.max(0,p));A.style.transform='translateX('+(hp_*100)+'%)';A.firstChild.style.opacity=String(Math.max(0,1-hp_*1.6));$('#vanoEstado').innerHTML='Abierto <b>'+Math.round(hp_*50)+'%</b> · '+(hp_>.5?'OPEN':'CLOSE')}
+var hd=null;
+A.addEventListener('pointerdown',function(e){hd={x:e.clientX,p:hp_};A.setPointerCapture(e.pointerId);if(heroAnim)cancelAnimationFrame(heroAnim);e.preventDefault()});
+A.addEventListener('pointermove',function(e){if(!hd)return;setHero(hd.p+(e.clientX-hd.x)/A.offsetWidth)});
+A.addEventListener('pointerup',function(){hd=null});A.addEventListener('pointercancel',function(){hd=null});
+var heroAnim=null;
+function heroA(to,dur){var f=hp_,t0=performance.now();(function st(t){var k=Math.min(1,(t-t0)/dur);k=1-Math.pow(1-k,3);setHero(f+(to-f)*k);if(k<1)heroAnim=requestAnimationFrame(st)})(t0)}
+setHero(0);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)setHero(1);else setTimeout(function(){heroA(1,1600)},700);
+
+/* ---------------- fotos ---------------- */
+var pista=$('#pista');
+$('#fotoNext').onclick=function(){pista.scrollBy({left:pista.clientWidth*.7,behavior:'smooth'})};
+$('#fotoPrev').onclick=function(){pista.scrollBy({left:-pista.clientWidth*.7,behavior:'smooth'})};
+$$('#pista figure').forEach(function(f,i){f.style.background='#0B232B url("'+window.FALLBACKS[i%3]+'") center/cover no-repeat'});
+$$('#pista img').forEach(function(img){if(img.complete&&img.naturalWidth===0&&img.getAttribute('src').indexOf('data:')!==0)fotoFallo(img)});
+
+/* ---------------- init ---------------- */
+buildProductos();buildTabla();bindInputs();resetHojas();syncInputs();update(true);
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(dibujar,120)});
+window.__oc={S:S,P:P,calc:calc,textoPedido:textoPedido};
+})();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Open Close"></script>
+</body>
+</html>
