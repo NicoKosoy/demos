@@ -208,3 +208,17 @@ def test_compra_en_china_suma_arancel_agente_y_flete():
     assert p2.agente_pct == 0 and p2.arancel_pct == 0 and p2.envio_local_usd == 0.5  # flete mínimo
     p3 = armar_producto({"costo_usd": 10, "fuente_compra": "amazon"}, g)
     assert p3.sales_tax_pct == 8.25 and p3.arancel_pct == 0
+
+
+def test_tanda_02_china(tmp_path):
+    from pathlib import Path as _P
+    from mlglobal import candidatos
+    from mlglobal.analisis import armar_producto
+    con = db.conectar(tmp_path / "b.sqlite")
+    assert candidatos.cargar(con, _P(__file__).resolve().parent.parent / "candidatos" / "tanda-02.json") == (20, 0)
+    filas = analizar_todo(con)
+    assert {f["fuente_compra"] for f in filas} == {"1688", "alibaba"}
+    assert all(f["dias_a_declarar"] == 0 for f in filas)  # stock en Texas
+    g = {**GENERAL, "arancel_china_pct": 45, "agente_1688_pct": 7, "flete_china_usd_kg": 7}
+    prod = next(p for p in db.todos(con, "productos") if p["fuente_compra"] == "1688")
+    assert armar_producto(prod, g).costo_total > prod["costo_usd"] * 1.5
