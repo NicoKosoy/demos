@@ -7,14 +7,36 @@ from .margen import Producto, calcular, precio_competitivo, precio_minimo
 from .puntaje import calcular_puntaje
 
 
+FUENTES_CHINA = {"1688", "alibaba", "aliexpress"}
+
+
+def _vacio(v) -> bool:
+    return v is None or v == ""
+
+
 def armar_producto(prod: dict, general: dict) -> Producto:
-    """Producto con el sales tax de compra y, si va al depósito de Texas, el almacenaje."""
-    tax = prod.get("sales_tax_pct")
-    almacenaje = 0.0
+    """Producto con los recargos de compra que corresponden según dónde se compra.
+
+    - EE.UU. (Amazon, eBay, Walmart, mayoristas): sales tax.
+    - China (1688, Alibaba, AliExpress): arancel de importación a EE.UU., comisión del agente (solo 1688)
+      y flete aéreo por kilo si no se cargó el envío.
+    """
+    fuente = (prod.get("fuente_compra") or "").lower()
+    china = fuente in FUENTES_CHINA
+    datos = dict(prod)
+    if _vacio(prod.get("sales_tax_pct")):
+        datos["sales_tax_pct"] = 0 if china else general.get("sales_tax_compra_pct", 0)
+    if _vacio(prod.get("arancel_pct")):
+        datos["arancel_pct"] = general.get("arancel_china_pct", 0) if china else 0
+    datos["agente_pct"] = general.get("agente_1688_pct", 0) if fuente == "1688" else 0
     if (prod.get("ruta") or "").lower() == "full":
-        almacenaje = float(general.get("full_almacenaje_usd_mes", 0)) * float(general.get("full_meses_stock", 0))
-    return Producto.desde_dict({**prod, "almacenaje_usd": almacenaje,
-                                "sales_tax_pct": general.get("sales_tax_compra_pct", 0) if tax in (None, "") else tax})
+        datos["almacenaje_usd"] = float(general.get("full_almacenaje_usd_mes", 0)) * float(general.get("full_meses_stock", 0))
+    p = Producto.desde_dict(datos)
+    if china and not p.envio_local_usd:
+        from .margen import peso_facturable
+        p.envio_local_usd = round(max(0.5, peso_facturable(p, general.get("divisor_volumetrico", 5000))
+                                      * float(general.get("flete_china_usd_kg", 0))), 2)
+    return p
 
 
 def analizar_producto(prod: dict, prov: dict | None, mercado_por_pais: dict, paises_cfg: dict,

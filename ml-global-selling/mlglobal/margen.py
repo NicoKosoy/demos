@@ -28,6 +28,8 @@ class Producto:
     ancho_cm: float = 0.0
     alto_cm: float = 0.0
     sales_tax_pct: float = 0.0     # impuesto de compra en EE.UU. (Amazon/eBay/Walmart lo cobran según el estado)
+    arancel_pct: float = 0.0       # arancel de importación a EE.UU. (compras en China)
+    agente_pct: float = 0.0        # comisión del agente de compras (1688)
     almacenaje_usd: float = 0.0    # depósito de ML en Texas, por unidad
 
     @classmethod
@@ -36,8 +38,8 @@ class Producto:
 
     @property
     def costo_total(self) -> float:
-        return (self.costo_usd * (1 + self.sales_tax_pct / 100) + self.envio_local_usd + self.prep_usd
-                + self.almacenaje_usd)
+        recargos = (self.sales_tax_pct + self.arancel_pct + self.agente_pct) / 100
+        return self.costo_usd * (1 + recargos) + self.envio_local_usd + self.prep_usd + self.almacenaje_usd
 
 
 def peso_volumetrico(p: Producto, divisor: float = 5000) -> float:

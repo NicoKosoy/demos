@@ -60,6 +60,8 @@ CREATE TABLE IF NOT EXISTS productos (
     fuente_compra TEXT,
     condicion TEXT DEFAULT 'nuevo',
     sales_tax_pct REAL,
+    arancel_pct REAL,
+    moq INTEGER,
     precio_venta_usd REAL,
     busqueda TEXT,
     riesgo TEXT,
@@ -110,7 +112,7 @@ TABLAS = {"proveedores", "productos", "precios_mercado", "contactos", "publicaci
 # Columnas agregadas después de la primera versión: se suman solas a bases ya creadas.
 MIGRACIONES = {
     "productos": {"fuente_compra": "TEXT", "condicion": "TEXT DEFAULT 'nuevo'", "sales_tax_pct": "REAL",
-                  "titulo_en": "TEXT", "modelo": "TEXT"},
+                  "titulo_en": "TEXT", "modelo": "TEXT", "arancel_pct": "REAL", "moq": "INTEGER"},
 }
 
 # Tiendas de EE.UU. de donde se compra. Se crean solas; los días son estimados y se editan en Proveedores.

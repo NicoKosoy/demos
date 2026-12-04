@@ -6,7 +6,7 @@ from pathlib import Path
 
 from . import db
 
-TIENDAS = {"amazon": "Amazon", "ebay": "eBay", "walmart": "Walmart"}
+TIENDAS = {"amazon": "Amazon", "ebay": "eBay", "walmart": "Walmart"}  # las tandas de China traen su proveedor
 
 
 def cargar(con, ruta: str | Path) -> tuple[int, int]:

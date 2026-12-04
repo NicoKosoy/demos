@@ -196,3 +196,15 @@ def test_tanda_01_carga_completa(tmp_path):
     assert db.proveedor_por_nombre(con, "Sweetwater")["dias_preparacion"] == 1
     filas = analizar_todo(con)
     assert all(f["equilibrio_usd"] and f["equilibrio_usd"] > f["costo_compra_usd"] for f in filas)
+
+
+def test_compra_en_china_suma_arancel_agente_y_flete():
+    from mlglobal.analisis import armar_producto
+    g = {**GENERAL, "arancel_china_pct": 45, "agente_1688_pct": 7, "flete_china_usd_kg": 7, "sales_tax_compra_pct": 8.25}
+    p = armar_producto({"costo_usd": 10, "peso_kg": 0.2, "fuente_compra": "1688"}, g)
+    assert p.sales_tax_pct == 0 and p.arancel_pct == 45 and p.agente_pct == 7
+    assert p.envio_local_usd == 1.4 and math.isclose(p.costo_total, 10 * 1.52 + 1.4)
+    p2 = armar_producto({"costo_usd": 10, "peso_kg": 0.05, "fuente_compra": "alibaba", "arancel_pct": 0}, g)
+    assert p2.agente_pct == 0 and p2.arancel_pct == 0 and p2.envio_local_usd == 0.5  # flete mínimo
+    p3 = armar_producto({"costo_usd": 10, "fuente_compra": "amazon"}, g)
+    assert p3.sales_tax_pct == 8.25 and p3.arancel_pct == 0

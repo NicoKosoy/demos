@@ -34,7 +34,8 @@ VEREDICTOS = ["Publicar", "Confirmar demora", "Revisar", "No conviene", "Pierde 
 RUTAS = {"3pl": "Compro por pedido → prep center → ML", "full": "Stock en el depósito de ML en Texas",
          "directo": "El proveedor despacha con etiqueta ML"}
 FUENTES_COMPRA = {"amazon": "Amazon", "ebay": "eBay", "walmart": "Walmart", "proveedor": "Proveedor mayorista",
-                  "otro": "Otra tienda"}
+                  "1688": "1688 (China, vía agente)", "alibaba": "Alibaba.com (China)",
+                  "aliexpress": "AliExpress (China)", "otro": "Otra tienda"}
 CONDICIONES = ["nuevo", "reacondicionado", "usado"]
 
 
@@ -133,7 +134,7 @@ def tabla_detalle(filas: list[dict]) -> pd.DataFrame:
         ("Cobro / retiro (USD)", lambda f: -f["_detalle"]["resultado"]["payout_usd"]),
         ("Reserva reclamos (USD)", lambda f: -f["_detalle"]["resultado"]["reserva_usd"]),
         ("Publicidad (USD)", lambda f: -f["publicidad_usd"]),
-        ("Producto con sales tax + envío + prep (USD)", lambda f: -f["costo_producto_usd"]),
+        ("Producto con impuestos/aranceles + envío + prep (USD)", lambda f: -f["costo_producto_usd"]),
         ("GANANCIA (USD)", lambda f: f["ganancia_usd"]),
         ("Margen sobre precio", lambda f: f"{f['margen_pct']:.1f} %"),
         ("ROI sobre costo", lambda f: f"{f['_detalle']['resultado']['roi_pct']:.0f} %"),
@@ -401,6 +402,9 @@ def form_producto(clave: str, datos: dict | None = None) -> dict | None:
         tax_actual = d.get("sales_tax_pct")
         tax = c3.number_input("Sales tax de compra (%) — vacío = el general", 0.0, 15.0,
                               value=None if tax_actual in (None, "") else float(tax_actual))
+        arancel_actual = d.get("arancel_pct")
+        arancel = st.number_input("Arancel de importación a EE.UU. (%) — vacío = el general para compras en China", 0.0,
+                                  200.0, value=None if arancel_actual in (None, "") else float(arancel_actual))
         c1, c2, c3 = st.columns(3)
         sku = c1.text_input("SKU / ASIN / item de eBay", d.get("sku") or "")
         marca = c2.text_input("Marca", d.get("marca") or "")
@@ -432,7 +436,8 @@ def form_producto(clave: str, datos: dict | None = None) -> dict | None:
                     "prep_usd": prep, "precio_venta_usd": precio or None, "peso_kg": peso, "largo_cm": largo or None,
                     "ancho_cm": ancho or None, "alto_cm": alto or None, "ruta": ruta, "busqueda": busqueda,
                     "url_proveedor": url, "notas": notas, "activo": int(activo), "fuente_compra": fuente,
-                    "condicion": condicion, "sales_tax_pct": tax, "titulo_en": titulo_en, "modelo": modelo}
+                    "condicion": condicion, "sales_tax_pct": tax, "titulo_en": titulo_en, "modelo": modelo,
+                    "arancel_pct": arancel}
     return None
 
 
@@ -755,6 +760,13 @@ def pagina_configuracion():
         meses = c2.number_input("Meses que tarda en venderse", 0.0, 24.0, float(g["full_meses_stock"]))
         bmin = c3.number_input("Buscar desde (USD)", 0.0, value=float(g["costo_min_busqueda_usd"]))
         bmax = c4.number_input("Buscar hasta (USD)", 0.0, value=float(g["costo_max_busqueda_usd"]))
+        st.markdown("**Compras en China**")
+        c1, c2, c3 = st.columns(3)
+        arancel = c1.number_input("Arancel de importación a EE.UU. (%)", 0.0, 200.0, float(g.get("arancel_china_pct", 45)),
+                                  help="Section 301 + aranceles extra + derecho base. Varía por producto: confirmalo con "
+                                       "un despachante por código HTS.")
+        agente = c2.number_input("Comisión del agente de 1688 (%)", 0.0, 30.0, float(g.get("agente_1688_pct", 7)))
+        flete = c3.number_input("Flete aéreo China → EE.UU. (USD por kg)", 0.0, 50.0, float(g.get("flete_china_usd_kg", 7)))
         c1, c2 = st.columns(2)
         empresa = c1.text_input("Nombre de tu empresa (para los mensajes)", g["empresa"])
         firma = c2.text_input("Firma (para los mensajes)", g["firma"])
@@ -768,7 +780,8 @@ def pagina_configuracion():
                 "max_dias_recomendado": dmax, "empresa": empresa, "firma": firma, "paises_activos": activos,
                 "sales_tax_compra_pct": tax, "publicidad_pct": publicidad, "prep_por_unidad_usd": prep_u,
                 "zip_prep_center": zip_prep.strip(), "full_almacenaje_usd_mes": alm, "full_meses_stock": meses,
-                "costo_min_busqueda_usd": bmin, "costo_max_busqueda_usd": bmax})
+                "costo_min_busqueda_usd": bmin, "costo_max_busqueda_usd": bmax, "arancel_china_pct": arancel,
+                "agente_1688_pct": agente, "flete_china_usd_kg": flete})
             avisar("Configuración general guardada.")
 
     with t_paises:
