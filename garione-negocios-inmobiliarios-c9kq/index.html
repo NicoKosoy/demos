@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Garione Negocios Inmobiliarios · Prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lino:#F1EADB;      /* fondo */
+  --papel:#FAF6EC;
+  --trigo:#D9B86C;
+  --asfalto:#24262A;
+  --asfalto2:#3A3D42;
+  --verde:#4F6B3A;     /* verde lote */
+  --senal:#F2C230;     /* señal vial */
+  --ladrillo:#B4532F;
+  --gris:#8A877E;
+  --linea:#CFC5AE;
+  --wa:#DCF8C6;
+  --wabg:#E9E2D3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--lino);color:var(--asfalto);font-family:"Alegreya",Georgia,serif;font-size:18px;line-height:1.45;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select{font:inherit}
+.disp{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+
+/* firma */
+.firma{font-size:13px;color:var(--gris);padding:6px 0;border-bottom:1px solid var(--linea);text-align:center}
+.firma b{color:var(--asfalto2);font-weight:500}
+
+/* header */
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marca img{width:46px;height:46px;object-fit:cover;border-radius:50%;border:2px solid var(--asfalto)}
+.marca .nm{font-family:"Archivo Black";font-size:20px;line-height:1}
+.marca .sb{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--asfalto2)}
+.vista{display:flex;background:var(--asfalto);border-radius:999px;padding:4px}
+.vista button{border:0;background:transparent;color:#fff;padding:8px 14px;border-radius:999px;cursor:pointer;font-size:15px;white-space:nowrap}
+.vista button.on{background:var(--senal);color:var(--asfalto);font-weight:700}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:36px;padding:28px 0 36px;border-bottom:3px solid var(--asfalto)}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:.95;margin:0 0 18px}
+.hero h1 em{font-style:normal;background:var(--senal);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero>div ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.hero>div li{padding-left:22px;position:relative}
+.hero>div li:before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--verde);transform:rotate(45deg)}
+.cartel{background:var(--verde);color:#fff;border-radius:10px;padding:18px;border:3px solid #fff;outline:3px solid var(--verde);align-self:start}
+.cartel .km{font-family:"Archivo Black";font-size:13px;letter-spacing:.1em;opacity:.85}
+.cartel ol{list-style:none;margin:10px 0 0;padding:0}
+.cartel li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px dashed rgba(255,255,255,.45);cursor:pointer}
+.cartel li:hover span:first-child{text-decoration:underline}
+.cartel li b{font-family:"Archivo Black";font-weight:400}
+.cartel small{display:block;margin-top:10px;opacity:.85;font-size:13px}
+
+/* barra paradas */
+.barra{position:sticky;top:0;z-index:20;background:var(--asfalto);color:#fff;margin:0 -16px;padding:10px 16px;display:flex;gap:10px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.barra::-webkit-scrollbar{display:none}
+.barra .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;white-space:nowrap}
+.chip{border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:6px;padding:5px 11px;cursor:pointer;white-space:nowrap;font-size:15px}
+.chip.on{background:var(--senal);border-color:var(--senal);color:var(--asfalto);font-weight:700}
+.sep{width:1px;height:24px;background:rgba(255,255,255,.3);flex:none}
+
+/* layout principal */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:36px;padding-top:28px}
+.lado{position:sticky;top:64px;align-self:start;scroll-margin-top:70px}
+
+/* línea */
+.linea{position:relative;padding-left:56px}
+.linea:before{content:"";position:absolute;left:19px;top:10px;bottom:10px;width:8px;background:var(--asfalto);border-radius:4px}
+.parada{position:relative;margin-bottom:34px;scroll-margin-top:70px}
+.parada>h2{margin:0 0 4px;font-size:30px;line-height:1.05;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.parada>h2 small{font-family:"Alegreya";font-size:16px;color:var(--asfalto2)}
+.parada .nodo{position:absolute;left:-49px;top:2px;width:30px;height:30px;border-radius:50%;background:var(--lino);border:7px solid var(--asfalto)}
+.parada.vacia{opacity:.45}
+.parada .nota{font-size:15px;color:var(--asfalto2);margin:0 0 12px}
+.prop{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;background:var(--papel);border:1.5px solid var(--linea);border-radius:10px;padding:12px;margin:12px 0}
+.prop:before{content:"";position:absolute;left:-38px;top:36px;width:38px;height:3px;background:var(--asfalto)}
+.prop.ancha{grid-template-columns:300px minmax(0,1fr)}
+.foto{position:relative;border-radius:7px;overflow:hidden;background:var(--trigo);aspect-ratio:4/3}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto .ilu{position:absolute;inset:0;display:none}
+.foto.sin img{display:none}.foto.sin .ilu{display:block}
+.foto .cont{position:absolute;right:6px;bottom:6px;background:rgba(36,38,42,.82);color:#fff;font-size:12px;padding:2px 7px;border-radius:4px}
+.tipo{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--verde);font-weight:700}
+.prop h3{margin:2px 0 6px;font-family:"Archivo Black";font-weight:400;font-size:20px;line-height:1.15}
+.prop ul{margin:0 0 8px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.prop ul li{font-size:15px;background:var(--lino);border-radius:4px;padding:2px 8px}
+.badge-ha{display:inline-block;background:var(--senal);color:var(--asfalto);font-family:"Archivo Black";padding:3px 9px;border-radius:4px;font-size:15px;margin-right:6px}
+.precio{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.precio .pc{font-style:italic;color:var(--asfalto2)}
+.btn{border:0;cursor:pointer;border-radius:6px;padding:8px 14px;font-weight:700}
+.btn.amar{background:var(--senal);color:var(--asfalto)}
+.btn.osc{background:var(--asfalto);color:#fff}
+.btn.verde{background:#1f9d55;color:#fff}
+.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--ladrillo);outline-offset:2px}
+.prop.sel{border-color:var(--asfalto);box-shadow:4px 4px 0 var(--senal)}
+
+/* consulta + burbuja */
+.panel{background:var(--asfalto);color:#fff;border-radius:12px;padding:16px}
+.panel h3{margin:0 0 4px;font-family:"Archivo Black";font-weight:400;font-size:20px}
+.panel .sub{font-size:14px;opacity:.75;margin:0 0 12px}
+.panel label{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin:10px 0 4px}
+.panel select,.panel input{width:100%;padding:8px 10px;border-radius:6px;border:0;background:#fff;color:var(--asfalto)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:15px}
+.seg button.on{background:var(--senal);color:var(--asfalto);border-color:var(--senal);font-weight:700}
+.chat{background:var(--wabg);border-radius:10px;padding:12px;margin-top:14px;color:#111}
+.chat .cab{display:flex;align-items:center;gap:8px;font-size:13px;color:#555;margin-bottom:8px}
+.chat .cab i{width:26px;height:26px;border-radius:50%;background:var(--verde);display:inline-block}
+.burbuja{background:var(--wa);border-radius:8px 0 8px 8px;padding:9px 11px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14.5px;line-height:1.4;white-space:pre-wrap;position:relative;margin-left:22px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.burbuja:after{content:"";position:absolute;right:-8px;top:0;border:8px solid transparent;border-top-color:var(--wa);border-left-color:var(--wa)}
+.burbuja .hr{display:block;text-align:right;font-size:11px;color:#667;margin-top:4px}
+.cursor{display:inline-block;width:7px;height:15px;background:#1f9d55;vertical-align:-2px;animation:t 1s steps(1) infinite}
+@keyframes t{50%{opacity:0}}
+.enviar{width:100%;margin-top:12px;display:flex;justify-content:center;gap:8px;align-items:center;text-decoration:none;padding:11px}
+
+/* comparador */
+.seccion{padding:44px 0;border-top:3px solid var(--asfalto)}
+.seccion>h2{font-size:clamp(28px,4vw,44px);line-height:1;margin:0 0 6px}
+.seccion .bajada{margin:0 0 18px;color:var(--asfalto2)}
+.comp{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.comp h3{font-family:"Archivo Black";font-weight:400;font-size:18px;margin:0 0 10px}
+.fila{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.barra-m{height:22px;background:var(--linea);border-radius:3px;position:relative;overflow:hidden}
+.barra-m span{position:absolute;left:0;top:0;bottom:0;background:var(--verde);transition:width .6s}
+.barra-m span.cub{background:var(--ladrillo)}
+.barra-m em{position:absolute;right:6px;top:1px;font-style:normal;font-size:13px;font-weight:700}
+.leyenda{display:flex;gap:14px;font-size:14px;margin-top:8px;flex-wrap:wrap}
+.leyenda i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px}
+.cancha{font-size:14px;color:var(--asfalto2);margin-top:10px}
+
+/* tasación */
+.tasa{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.lista{margin:0;padding:0;list-style:none;counter-reset:n}
+.lista li{counter-increment:n;padding:8px 0 8px 44px;position:relative;border-bottom:1px dashed var(--linea)}
+.lista li:before{content:counter(n);position:absolute;left:0;top:6px;width:30px;height:30px;border-radius:50%;background:var(--asfalto);color:var(--senal);font-family:"Archivo Black";display:grid;place-items:center;font-size:14px}
+
+/* dueño */
+#duenio{display:none;padding:28px 0 40px}
+body.modo-duenio #cliente{display:none}
+body.modo-duenio #duenio{display:block}
+.ej{display:inline-block;background:var(--senal);color:var(--asfalto);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:4px}
+.dgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:16px}
+.caja{background:var(--papel);border:1.5px solid var(--linea);border-radius:10px;padding:16px}
+.caja h3{font-family:"Archivo Black";font-weight:400;font-size:18px;margin:0 0 10px}
+.inbox .burbuja{margin:0 0 10px 0;border-radius:0 8px 8px 8px;background:#fff}
+.inbox .burbuja:after{left:-8px;right:auto;border-top-color:#fff;border-left-color:transparent;border-right-color:#fff}
+.inbox .quien{font-size:13px;color:var(--asfalto2);margin:0 0 3px 2px}
+.agenda{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.dia{background:var(--lino);border-radius:6px;padding:6px;min-height:92px;font-size:13px}
+.dia b{display:block;font-family:"Archivo Black";font-weight:400;font-size:13px;margin-bottom:4px}
+.dia span{display:block;background:var(--verde);color:#fff;border-radius:4px;padding:2px 5px;margin-bottom:4px;line-height:1.2}
+.dia span.t{background:var(--ladrillo)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--asfalto2)}
+.pe{font-size:11px;color:var(--gris);font-style:italic;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:var(--asfalto);color:#fff;border-radius:8px;padding:10px}
+.kpi b{display:block;font-family:"Archivo Black";font-weight:400;font-size:24px;color:var(--senal)}
+.kpi small{font-size:13px;opacity:.85}
+.paravos{background:var(--verde);color:#fff;border-radius:12px;padding:20px;margin-top:24px}
+.paravos h3{font-family:"Archivo Black";font-weight:400;margin:0 0 10px;font-size:24px}
+.paravos ul{margin:0;padding-left:20px;display:grid;gap:6px}
+
+footer{border-top:3px solid var(--asfalto);padding:22px 0 40px;font-size:15px}
+footer .disc{font-size:13px;color:var(--gris);margin-top:10px}
+.ocu{display:none!important}
+
+@media (max-width:980px){
+  .main{grid-template-columns:1fr}
+  .lado{position:static}
+  .hero{grid-template-columns:1fr}
+  .comp,.tasa,.dgrid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  body{font-size:17px}
+  .linea{padding-left:38px}
+  .linea:before{left:11px;width:6px}
+  .parada .nodo{left:-37px;width:26px;height:26px;border-width:6px}
+  .prop,.prop.ancha{grid-template-columns:1fr}
+  .prop:before{left:-24px;width:24px}
+  .marca .sb{display:none}
+  .vista button{padding:7px 10px;font-size:14px}
+  .fila{grid-template-columns:100px minmax(0,1fr)}
+  .agenda{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kpis{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="firma">Prototipo preparado para <b>Garione Negocios Inmobiliarios</b> · 4 de diciembre de 2026</div>
+
+<div class="wrap">
+<header class="top">
+  <a class="marca" href="#">
+    <img src="https://static.wixstatic.com/media/2e1379_8ba1d6e92ec54e968435f433dfc6afbf~mv2.jpg" alt="Logo Garione" onerror="this.style.display='none'">
+    <span><span class="nm">GARIONE</span><br><span class="sb">Negocios inmobiliarios</span></span>
+  </a>
+  <div class="vista" role="tablist">
+    <button class="on" id="bCliente" role="tab">Catálogo</button>
+    <button id="bDuenio" role="tab">Ver como dueño</button>
+  </div>
+</header>
+</div>
+
+<div id="cliente">
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1 class="disp">De un monoambiente a <em>129 hectáreas</em>, de Sunchales a Sauce Viejo.</h1>
+      <ul>
+        <li>30 propiedades publicadas hoy: casas, departamentos, lotes, campos y nichos</li>
+        <li>Stefania Carla Garione · corredora inmobiliaria · CCI 628</li>
+        <li>Elegí una parada, mirá la propiedad y consultá por WhatsApp con la ficha ya indicada</li>
+      </ul>
+    </div>
+    <aside class="cartel">
+      <div class="km">LÍNEA GARIONE · PARADAS</div>
+      <ol id="cartel"></ol>
+      <small>Tocá una parada para ir directo.</small>
+    </aside>
+  </section>
+
+  <nav class="barra" aria-label="Filtros">
+    <span class="lbl">Parada</span>
+    <div id="fParada" style="display:flex;gap:6px"></div>
+    <span class="sep"></span>
+    <span class="lbl">Tipo</span>
+    <div id="fTipo" style="display:flex;gap:6px"></div>
+  </nav>
+
+  <div class="main">
+    <div class="linea" id="linea"></div>
+
+    <aside class="lado" id="consulta">
+      <div class="panel">
+        <h3>Consultá precio</h3>
+        <p class="sub">El mensaje se arma mientras elegís. Así le llega a Stefania.</p>
+        <label for="cProp">Propiedad</label>
+        <select id="cProp"></select>
+        <label>Qué querés saber</label>
+        <div class="seg" id="cQue">
+          <button data-v="precio" class="on">Precio</button>
+          <button data-v="visita">Visita</button>
+          <button data-v="financiacion">Financiación</button>
+        </div>
+        <label>Día para visitar o llamar</label>
+        <div class="seg" id="cDia"></div>
+        <label for="cNom">Tu nombre</label>
+        <input id="cNom" placeholder="Ej.: Mariana" autocomplete="off">
+        <div class="chat">
+          <div class="cab"><i></i>Garione Negocios Inmobiliarios · WhatsApp</div>
+          <div class="burbuja" id="burbuja"></div>
+        </div>
+        <a class="btn verde enviar" id="enviar" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      </div>
+    </aside>
+  </div>
+
+  <section class="seccion" id="comparador">
+    <h2 class="disp">Comparador de superficie</h2>
+    <p class="bajada">Todo a la misma escala, para entender de un vistazo qué es grande y qué no.</p>
+    <div class="comp">
+      <div>
+        <h3>Lotes y casas, en m²</h3>
+        <div id="cmpM"></div>
+        <div class="leyenda"><span><i style="background:var(--verde)"></i>Terreno</span><span><i style="background:var(--ladrillo)"></i>Cubierto</span></div>
+        <p class="cancha">Referencia: una cancha de fútbol 5 tiene entre 600 y 800 m².</p>
+      </div>
+      <div>
+        <h3>Campos, en hectáreas</h3>
+        <div id="cmpH"></div>
+        <p class="cancha">1 hectárea = 10.000 m². El campo de 129 ha equivale a unas 129 manzanas de 100 × 100 m.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="tasacion">
+    <div class="tasa">
+      <div>
+        <h2 class="disp">¿Vendés una casa, un lote o un campo?</h2>
+        <p class="bajada">Pedí la tasación en tres pasos:</p>
+        <ol class="lista">
+          <li>Elegí qué tenés y en qué localidad</li>
+          <li>Stefania te escribe para coordinar la visita</li>
+          <li>Recibís el valor sugerido y cómo publicarlo</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Tasá tu propiedad o campo</h3>
+        <label for="tTipo">Qué tenés</label>
+        <select id="tTipo"><option>Casa</option><option>Departamento</option><option>Lote</option><option>Campo</option><option>Local</option></select>
+        <label for="tLoc">Localidad</label>
+        <select id="tLoc"><option>Sunchales</option><option>Ataliva</option><option>Esperanza</option><option>Monte Vera</option><option>Sauce Viejo</option><option>Otra</option></select>
+        <label for="tSup">Superficie aproximada</label>
+        <input id="tSup" placeholder="Ej.: lote 15 x 30 o 50 ha">
+        <button class="btn amar enviar" id="tBtn" type="button">Pasar a la consulta de WhatsApp</button>
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+
+<div id="duenio">
+<div class="wrap">
+  <span class="ej">Panel de ejemplo</span>
+  <h2 class="disp" style="font-size:clamp(28px,4vw,44px);margin:10px 0 0;line-height:1">Así lo vería Stefania un lunes a la mañana.</h2>
+  <div class="dgrid">
+    <div class="caja inbox">
+      <h3>Consultas que entraron <span class="ej">Ejemplo</span></h3>
+      <p class="quien">Lucía · hoy 9:12</p>
+      <div class="burbuja">Hola Stefania, soy Lucía. Te consulto por la Casa en Barrio Cuatro Estaciones (Sunchales). Quiero saber el precio. Puedo el miércoles. ¡Gracias!</div>
+      <p class="quien">Martín · hoy 8:40</p>
+      <div class="burbuja">Hola Stefania, soy Martín. Te consulto por el Campo de 129 ha al este de Sunchales. Me interesa la financiación. Puedo el jueves. ¡Gracias!</div>
+      <p class="quien">Carla · ayer 19:05</p>
+      <div class="burbuja">Hola Stefania, soy Carla. Te consulto por el Departamento en Esperanza. Quiero coordinar una visita. Puedo el sábado. ¡Gracias!</div>
+    </div>
+    <div class="caja">
+      <h3>Visitas de la semana <span class="ej">Ejemplo</span></h3>
+      <div class="agenda">
+        <div class="dia"><b>Lun</b><span>10:00 San Martín 571</span></div>
+        <div class="dia"><b>Mar</b><span class="t">Tasación campo Ataliva</span></div>
+        <div class="dia"><b>Mié</b><span>11:00 Cuatro Estaciones</span><span>17:30 Belgrano 660</span></div>
+        <div class="dia"><b>Jue</b><span>9:00 Campo 129 ha</span></div>
+        <div class="dia"><b>Vie</b><span>18:00 Lote Ciudad Verde</span></div>
+        <div class="dia"><b>Sáb</b><span>10:30 Depto Esperanza</span></div>
+      </div>
+      <h3 style="margin-top:16px">Reservas y señas <span class="ej">Ejemplo</span></h3>
+      <table>
+        <tr><th>Propiedad</th><th>Estado</th><th>Seña</th></tr>
+        <tr><td>Lote Ciudad Verde</td><td>Seña cobrada</td><td>USD 2.000 <span class="pe">Precio de ejemplo</span></td></tr>
+        <tr><td>Monoambiente J. Ingenieros 865</td><td>Reservado</td><td>USD 1.000 <span class="pe">Precio de ejemplo</span></td></tr>
+        <tr><td>Casa J. Ingenieros 339</td><td>Esperando seña</td><td>—</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="caja" style="margin-top:24px">
+    <h3>Lo que se ahorra frente al portal <span class="ej">Ejemplo</span></h3>
+    <div class="kpis">
+      <div class="kpi"><b>$ 900.000</b><small>plan de portal por mes <span class="pe" style="color:#ddd">Precio de ejemplo</span></small></div>
+      <div class="kpi"><b>$ 60.000</b><small>abono mensual de la web propia <span class="pe" style="color:#ddd">Precio de ejemplo</span></small></div>
+      <div class="kpi"><b>0</b><small>competidores al lado de cada ficha</small></div>
+    </div>
+  </div>
+  <div class="paravos">
+    <h3>Para vos, Stefania</h3>
+    <ul>
+      <li>Menos mensajes repetidos: la consulta llega con la propiedad y lo que quieren saber</li>
+      <li>Agenda de visitas por día, sin ir y venir de mensajes</li>
+      <li>Señas y reservas a la vista antes de confirmar</li>
+      <li>Sin comisión por consulta ni por reserva: el catálogo es tuyo</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><b>Garione Negocios Inmobiliarios</b> · Stefania Carla Garione · CCI 628 · Sunchales y Monte Vera (Santa Fe) · 3493 419641 · <a href="https://instagram.com/inmobiliariagarione" target="_blank" rel="noopener">@inmobiliariagarione</a></div>
+    <div class="disc">Prototipo de demostración preparado para Garione Negocios Inmobiliarios por Resolviendo Kos · No es la web oficial. Propiedades y fotos tomadas de su catálogo público; los precios no están publicados y se muestran como "a consultar".</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+var W='https://static.wixstatic.com/media/';
+var PARADAS=[
+ {id:'sunchales',n:'Sunchales',nota:'Centro, Barrio Cuatro Estaciones y campo al este'},
+ {id:'ruta34',n:'Sobre Ruta 34',nota:'Campos y lotes con frente a la ruta'},
+ {id:'ataliva',n:'Ataliva',nota:'Lote'},
+ {id:'esperanza',n:'Esperanza',nota:'Departamento'},
+ {id:'montevera',n:'Monte Vera',nota:'Lote en el Km 18'},
+ {id:'sauceviejo',n:'Sauce Viejo',nota:'Lote'},
+ {id:'otras',n:'Más de la cartera',nota:'Ubicación a confirmar en la ficha'}
+];
+var P=[
+ {id:'cuatro',p:'sunchales',t:'casa',tt:'Casa',titulo:'Casa en Barrio Privado Cuatro Estaciones',d:['Lote 18,85 × 40,65','~200 m² cubiertos','3 dormitorios','Suite con vestidor','Toilette','Living con hogar','Galería con asador'],img:['2e1379_fddef09676ef41edb189815a0a31c37d~mv2.jpg','2e1379_1a59461b6c234ecd8beaa3dd19553469~mv2.jpg'],ancha:1},
+ {id:'belgrano',p:'sunchales',t:'casa',tt:'Casa + local',titulo:'Casa Av. Belgrano 660 · Centro',d:['Lote 15 × 30','187 m² cubiertos','2 dormitorios','1 baño','Local comercial','Garage doble','Patio amplio'],img:['2e1379_c497cb00b9324e6bb4568103fd9c2140~mv2.jpg','2e1379_82e32a1c11fe42808d07bc65ec0df5a3~mv2.jpg']},
+ {id:'sanmartin',p:'sunchales',t:'casa',tt:'Casa',titulo:'Casa San Martín 571 · Céntrica',d:['3 dormitorios','1 baño','Living y comedor','Comedor diario','Patio','Garage'],img:['2e1379_5e69e1ff4ad647d2833a3960261df347~mv2.jpeg','2e1379_5134bab8c93d4b1c90b2fd78e4268e03~mv2.jpeg']},
+ {id:'ing339',p:'sunchales',t:'casa',tt:'Casa',titulo:'Casa José Ingenieros 339',d:['Detalle en la ficha']},
+ {id:'ing865',p:'sunchales',t:'depto',tt:'Monoambiente',titulo:'Monoambiente José Ingenieros 865',d:['Monoambiente','Detalle en la ficha']},
+ {id:'campo129',p:'sunchales',t:'campo',tt:'Campo',ha:129,titulo:'Campo de 129 ha al este de Sunchales',d:['Suelo clase 2 INTA','129 hectáreas'],img:['2e1379_b0124c26881d444395490f90b6835911~mv2.jpeg','2e1379_d0d855784770439ba2fcb6739ddf0b0a~mv2.jpeg'],ancha:1},
+ {id:'campo56',p:'ruta34',t:'campo',tt:'Campo',ha:56,titulo:'Campo de 56 ha sobre Ruta 34',d:['56 hectáreas','Frente a Ruta 34']},
+ {id:'campo19',p:'ruta34',t:'campo',tt:'Campo',ha:19,titulo:'Campo de 19 ha sobre Ruta 34',d:['19 hectáreas','Frente a Ruta 34']},
+ {id:'autodromo',p:'ruta34',t:'lote',tt:'Lote',titulo:'Lote en Ruta 34 · Villa Autódromo',d:['Detalle en la ficha']},
+ {id:'ataliva',p:'ataliva',t:'lote',tt:'Lote',titulo:'Lote en Ataliva',d:['Detalle en la ficha']},
+ {id:'esperanza',p:'esperanza',t:'depto',tt:'Departamento',titulo:'Departamento en Esperanza',d:['1 dormitorio','Baño','Cocina-comedor','Balcón','Cochera'],img:['2e1379_db9f8213989d4b89ae8b89b37e75ce88~mv2.jpeg']},
+ {id:'km18',p:'montevera',t:'lote',tt:'Lote',titulo:'Lote en Km 18 · Monte Vera',d:['Detalle en la ficha']},
+ {id:'sauce',p:'sauceviejo',t:'lote',tt:'Lote',titulo:'Lote en Sauce Viejo',d:['Detalle en la ficha']},
+ {id:'ciudadverde',p:'otras',t:'lote',tt:'Lote en esquina',titulo:'Lote en esquina · Ciudad Verde (Lote 11, Mz 25)',d:['14,87 × 42,55','~633 m²','Luz','Agua','Cloacas'],img:['2e1379_7edee1dcd12743149ad859bcdf24af3f~mv2.jpg','2e1379_b469838c2b0e464f992f89acb745a403~mv2.jpg']},
+ {id:'complejo',p:'otras',t:'depto',tt:'Complejo',titulo:'Complejo de 4 departamentos',d:['Accesos independientes','Pileta','A refaccionar','Calle de ripio'],img:['2e1379_00118227e2504691b40f74dac7250d7a~mv2.jpeg','2e1379_68857dde12cc4ece9268a49e61e8f26d~mv2.jpeg'],ancha:1},
+ {id:'altos',p:'otras',t:'lote',tt:'Lote',titulo:'Lote en Altos de la Villa',d:['Detalle en la ficha']}
+];
+var TIPOS=[['todo','Todo'],['casa','Casas'],['depto','Deptos'],['lote','Lotes'],['campo','Campos']];
+var fP='todo',fT='todo';
+var $=function(s){return document.querySelector(s)};
+
+function ilu(t){
+  var g={
+   casa:'<path d="M60 150 L160 70 L260 150 V230 H60Z" fill="#F1EADB" stroke="#24262A" stroke-width="6"/><rect x="140" y="170" width="40" height="60" fill="#24262A"/><rect x="85" y="160" width="36" height="30" fill="#F2C230" stroke="#24262A" stroke-width="4"/><rect x="200" y="160" width="36" height="30" fill="#F2C230" stroke="#24262A" stroke-width="4"/>',
+   depto:'<rect x="105" y="45" width="110" height="185" fill="#F1EADB" stroke="#24262A" stroke-width="6"/>'+[0,1,2,3].map(function(i){return '<rect x="122" y="'+(62+i*40)+'" width="28" height="22" fill="#F2C230"/><rect x="170" y="'+(62+i*40)+'" width="28" height="22" fill="#F2C230"/>'}).join(''),
+   lote:'<path d="M50 200 L140 120 L280 140 L210 225Z" fill="#4F6B3A" stroke="#24262A" stroke-width="5" stroke-dasharray="10 7"/><path d="M140 120 v-40" stroke="#24262A" stroke-width="5"/><path d="M140 80 h40 l-10 10 l10 10 h-40z" fill="#F2C230" stroke="#24262A" stroke-width="3"/>',
+   campo:'<path d="M0 150 Q160 120 320 150 V240 H0Z" fill="#4F6B3A"/>'+[0,1,2,3,4,5].map(function(i){return '<path d="M'+(i*60-20)+' 240 Q160 150 '+(i*30+80)+' 150" stroke="#D9B86C" stroke-width="4" fill="none"/>'}).join('')+'<circle cx="250" cy="70" r="26" fill="#F2C230"/>'
+  };
+  return '<svg class="ilu" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice"><rect width="320" height="240" fill="#D9B86C"/>'+(g[t]||g.lote)+'</svg>';
+}
+function foto(x){
+  var src=x.img&&x.img.length?W+x.img[0]:'';
+  var cls=src?'foto':'foto sin';
+  return '<div class="'+cls+'">'+(src?'<img loading="lazy" src="'+src+'" alt="'+x.titulo+'" onerror="this.parentNode.classList.add(\'sin\')">':'')+ilu(x.t)+(x.img&&x.img.length>1?'<span class="cont">'+x.img.length+' fotos</span>':'')+'</div>';
+}
+function render(){
+  var h='';
+  PARADAS.forEach(function(pa){
+    if(fP!=='todo'&&fP!==pa.id)return;
+    var items=P.filter(function(x){return x.p===pa.id&&(fT==='todo'||x.t===fT)});
+    h+='<section class="parada'+(items.length?'':' vacia')+'" id="p-'+pa.id+'"><span class="nodo"></span><h2 class="disp">'+pa.n+' <small>'+items.length+' en esta parada</small></h2><p class="nota">'+pa.nota+'</p>';
+    items.forEach(function(x){
+      h+='<article class="prop'+(x.ancha?' ancha':'')+'" id="x-'+x.id+'">'+foto(x)+'<div><div class="tipo">'+x.tt+'</div><h3>'+(x.ha?'<span class="badge-ha">'+x.ha+' ha</span>':'')+x.titulo+'</h3><ul>'+x.d.map(function(d){return '<li>'+d+'</li>'}).join('')+'</ul><div class="precio"><span class="pc">Precio a consultar</span><button class="btn amar" data-c="'+x.id+'">Consultá precio</button></div></div></article>';
+    });
+    h+='</section>';
+  });
+  $('#linea').innerHTML=h;
+}
+function chips(){
+  $('#fParada').innerHTML=[['todo','Todas']].concat(PARADAS.map(function(p){return [p.id,p.n]})).map(function(c){return '<button class="chip'+(fP===c[0]?' on':'')+'" data-p="'+c[0]+'">'+c[1]+'</button>'}).join('');
+  $('#fTipo').innerHTML=TIPOS.map(function(c){return '<button class="chip'+(fT===c[0]?' on':'')+'" data-t="'+c[0]+'">'+c[1]+'</button>'}).join('');
+}
+$('#cartel').innerHTML=PARADAS.map(function(p){var n=P.filter(function(x){return x.p===p.id}).length;return '<li data-go="'+p.id+'"><span>'+p.n+'</span><b>'+n+'</b></li>'}).join('');
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-p]');if(b){fP=b.dataset.p;chips();render();return}
+  b=e.target.closest('[data-t]');if(b){fT=b.dataset.t;chips();render();return}
+  b=e.target.closest('[data-go]');if(b){fP='todo';chips();render();var el=document.getElementById('p-'+b.dataset.go);if(el)el.scrollIntoView({behavior:'smooth'});return}
+  b=e.target.closest('[data-c]');if(b){selProp(b.dataset.c);document.getElementById('consulta').scrollIntoView({behavior:'smooth',block:'start'});return}
+});
+chips();render();
+
+/* consulta */
+var st={prop:'cuatro',que:'precio',dia:'',nom:'',tasa:null};
+$('#cProp').innerHTML=P.map(function(x){return '<option value="'+x.id+'">'+x.titulo+'</option>'}).join('');
+var dias=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+$('#cDia').innerHTML=dias.map(function(d){return '<button data-v="'+d+'">'+d.slice(0,3)+'</button>'}).join('');
+function selProp(id){st.prop=id;st.tasa=null;$('#cProp').value=id;document.querySelectorAll('.prop.sel').forEach(function(n){n.classList.remove('sel')});var el=document.getElementById('x-'+id);if(el)el.classList.add('sel');msg()}
+$('#cProp').onchange=function(){selProp(this.value)};
+$('#cQue').onclick=function(e){var b=e.target.closest('button');if(!b)return;st.que=b.dataset.v;st.tasa=null;this.querySelectorAll('button').forEach(function(n){n.classList.toggle('on',n===b)});msg()};
+$('#cDia').onclick=function(e){var b=e.target.closest('button');if(!b)return;st.dia=b.dataset.v;this.querySelectorAll('button').forEach(function(n){n.classList.toggle('on',n===b)});msg()};
+$('#cNom').oninput=function(){st.nom=this.value.trim();msg()};
+$('#tBtn').onclick=function(){st.tasa={t:$('#tTipo').value,l:$('#tLoc').value,s:$('#tSup').value.trim()};msg();document.getElementById('consulta').scrollIntoView({behavior:'smooth'})};
+var QUE={precio:'Quiero saber el precio.',visita:'Quiero coordinar una visita.',financiacion:'Me interesa saber si hay financiación o permuta.'};
+var texto='';
+function msg(){
+  var x=P.filter(function(p){return p.id===st.prop})[0];
+  var t='Hola Stefania'+(st.nom?', soy '+st.nom:'')+'. ';
+  if(st.tasa){t+='Quiero tasar un/a '+st.tasa.t.toLowerCase()+' en '+st.tasa.l+(st.tasa.s?' ('+st.tasa.s+')':'')+'.';}
+  else{t+='Te consulto por: '+x.titulo+'. '+QUE[st.que];}
+  if(st.dia)t+=' Puedo el '+st.dia.toLowerCase()+'.';
+  t+=' ¡Gracias!';
+  texto=t;typeTo(t);
+  $('#enviar').href='https://wa.me/5493493419641?text='+encodeURIComponent(t);
+}
+var shown='',tm=null;
+function typeTo(t){
+  clearInterval(tm);
+  var i=0;while(i<shown.length&&i<t.length&&shown[i]===t[i])i++;
+  shown=shown.slice(0,i);
+  tm=setInterval(function(){
+    if(shown.length<t.length){shown=t.slice(0,shown.length+2);}else{clearInterval(tm)}
+    var now=new Date();var hh=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2);
+    var b=$('#burbuja');b.textContent=shown;
+    var c=document.createElement('span');c.className='cursor';if(shown.length<t.length)b.appendChild(c);
+    var s=document.createElement('span');s.className='hr';s.textContent=hh+' ✓✓';b.appendChild(s);
+  },18);
+}
+selProp('cuatro');
+
+/* comparador */
+var M=[
+ {n:'Cuatro Estaciones',lote:766,cub:200},
+ {n:'Ciudad Verde',lote:633,cub:0},
+ {n:'Belgrano 660',lote:450,cub:187}
+];
+var mx=800;
+$('#cmpM').innerHTML=M.map(function(m){return '<div class="fila"><span>'+m.n+'</span><div class="barra-m"><span style="width:'+(m.lote/mx*100)+'%"></span>'+(m.cub?'<span class="cub" style="width:'+(m.cub/mx*100)+'%"></span>':'')+'<em>'+m.lote+' m²'+(m.cub?' · '+m.cub+' cub.':'')+'</em></div></div>'}).join('');
+var H=[{n:'Este de Sunchales',h:129},{n:'Ruta 34',h:56},{n:'Ruta 34',h:19}];
+$('#cmpH').innerHTML=H.map(function(m){return '<div class="fila"><span>'+m.n+'</span><div class="barra-m"><span style="width:'+(m.h/129*100)+'%;background:var(--trigo)"></span><em>'+m.h+' ha</em></div></div>'}).join('');
+
+/* vista */
+function vista(d){document.body.classList.toggle('modo-duenio',d);$('#bDuenio').classList.toggle('on',d);$('#bCliente').classList.toggle('on',!d);window.scrollTo(0,0)}
+$('#bDuenio').onclick=function(){vista(true)};
+$('#bCliente').onclick=function(){vista(false)};
+})();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Garione Negocios Inmobiliarios"></script>
+</body>
+</html>
