@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Silvina Torres Inmobiliaria · Tandil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2E2B28; --granito:#57524C; --piedra:#E9E4DA; --papel:#F6F3EC; --blanco:#FFFDF8;
+  --verde:#3F5B45; --liquen:#A9B48E; --sol:#D9692F; --lago:#5E8C9A; --linea:#D3CCBF;
+  --wa:#DCF8C6; --wabg:#ECE5DD;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--papel);color:var(--ink);font-family:"Albert Sans",system-ui,sans-serif;font-size:16px;line-height:1.45;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:"Caprasimo",Georgia,serif;font-weight:400;letter-spacing:.2px}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.firma{font-size:12.5px;color:var(--granito);padding:7px 0;border-bottom:1px solid var(--linea);background:var(--papel)}
+.firma .wrap{display:flex;gap:6px;flex-wrap:wrap}
+header.top{position:sticky;top:0;z-index:30;background:rgba(246,243,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--linea)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .logo{width:44px;height:44px;border-radius:50%;background:var(--verde);color:var(--papel);display:grid;place-items:center;overflow:hidden;font-family:"Caprasimo";font-size:18px;flex:none}
+.brand .logo{position:relative}
+.brand .logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.brand b{display:block;font-family:"Caprasimo";font-weight:400;font-size:18px;line-height:1.1}
+.brand small{font-size:12px;color:var(--granito)}
+.tabs{display:flex;background:var(--piedra);border-radius:999px;padding:4px}
+.tabs button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;color:var(--granito);white-space:nowrap}
+.tabs button.on{background:var(--ink);color:var(--papel)}
+
+/* HERO MAPA */
+.hero{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:28px;padding:28px 0 18px}
+.hero h1{font-size:clamp(30px,3.6vw,46px);line-height:1.04;margin:0 0 12px}
+.hero h1 em{font-style:normal;color:var(--sol)}
+.facts{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px;font-size:15px}
+.facts li{display:flex;gap:8px;align-items:baseline}
+.facts li:before{content:"";width:8px;height:8px;border-radius:2px;background:var(--verde);flex:none;transform:translateY(-1px)}
+.counts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.counts span{font-size:13px;border:1px solid var(--linea);background:var(--blanco);padding:4px 9px;border-radius:6px}
+.counts b{font-weight:700}
+.ctrl{background:var(--blanco);border:1px solid var(--linea);border-radius:14px;padding:14px}
+.ctrl label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--granito);font-weight:600;display:block;margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--linea);background:var(--papel);padding:6px 11px;border-radius:999px;font-size:14px}
+.chip.on{background:var(--verde);border-color:var(--verde);color:#fff}
+.range{display:flex;align-items:center;gap:10px}
+.range input{flex:1;accent-color:var(--sol)}
+.range output{font-weight:700;min-width:96px;text-align:right;font-size:14px}
+.toggle{display:inline-flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden;margin-top:12px}
+.toggle button{border:0;background:transparent;padding:7px 14px;font-weight:600;font-size:14px}
+.toggle button.on{background:var(--ink);color:var(--papel)}
+.res{font-size:13px;color:var(--granito);margin-top:10px}
+
+.stage{position:relative;min-width:0}
+.mapbox{background:#E3DDCF;border-radius:18px;overflow:hidden;border:1px solid var(--linea);position:relative}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapnote{position:absolute;left:12px;bottom:10px;font-size:11.5px;background:rgba(255,253,248,.9);padding:3px 8px;border-radius:6px;color:var(--granito)}
+.pin{cursor:pointer}
+.pin circle.dot{fill:var(--sol);stroke:var(--blanco);stroke-width:3;transition:r .15s}
+.pin text{fill:#fff;font:700 13px "Albert Sans",sans-serif;pointer-events:none}
+.pin:hover circle.dot,.pin.on circle.dot{fill:var(--ink)}
+.pin.off{opacity:.18;pointer-events:none}
+.pin .lbl{opacity:0;transition:opacity .15s}
+.pin:hover .lbl,.pin.on .lbl{opacity:1}
+.lbl rect{fill:var(--ink)}
+.lbl text{fill:var(--papel);font:600 12px "Albert Sans",sans-serif}
+
+.list{display:none;background:var(--blanco);border:1px solid var(--linea);border-radius:18px;overflow:hidden}
+.stage.lista .mapbox{display:none}
+.stage.lista .list{display:block}
+.row{display:grid;grid-template-columns:34px 92px 1fr auto;gap:14px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--linea);cursor:pointer}
+.row:last-child{border-bottom:0}
+.row:hover{background:var(--papel)}
+.row.off{display:none}
+.num{width:28px;height:28px;border-radius:50%;background:var(--sol);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.row img{width:92px;height:64px;object-fit:cover;border-radius:8px;background:var(--piedra)}
+.row h4{margin:0;font-size:15.5px}
+.row p{margin:2px 0 0;font-size:13px;color:var(--granito)}
+.price{font-weight:700;white-space:nowrap;text-align:right}
+.ej{display:inline-block;font-size:10.5px;font-weight:600;color:var(--granito);background:var(--piedra);border-radius:4px;padding:1px 5px;margin-left:5px;vertical-align:middle;letter-spacing:.02em;white-space:nowrap}
+
+/* FICHA */
+.scrim{position:fixed;inset:0;background:rgba(46,43,40,.45);z-index:50;display:none}
+.scrim.on{display:block}
+.ficha{position:fixed;top:0;right:0;height:100%;width:min(560px,100%);background:var(--papel);z-index:51;transform:translateX(105%);transition:transform .28s ease;overflow-y:auto;box-shadow:-10px 0 30px rgba(0,0,0,.15)}
+.ficha.on{transform:none}
+.ficha .ph{position:relative;aspect-ratio:4/3;background:var(--piedra)}
+.ficha .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ficha .close{position:absolute;top:12px;right:12px;border:0;background:var(--blanco);width:38px;height:38px;border-radius:50%;font-size:20px;line-height:1}
+.ficha .tag{position:absolute;left:12px;top:12px;background:var(--sol);color:#fff;font-weight:700;font-size:13px;border-radius:6px;padding:4px 9px}
+.fbody{padding:20px 22px 30px}
+.fbody h2{margin:0 0 4px;font-size:28px;line-height:1.1}
+.fbody .addr{color:var(--granito);margin:0 0 12px}
+.fprice{font-size:26px;font-weight:700;margin:0 0 14px}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.specs div{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:8px 10px}
+.specs small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--granito)}
+.specs b{font-size:17px}
+.fbody ul.det{margin:0 0 16px;padding-left:18px}
+.fbody ul.det li{margin:3px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px;text-decoration:none}
+.btn.wa{background:#1f8f4e;color:#fff}
+.btn.dark{background:var(--ink);color:var(--papel)}
+.btn.line{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.par h3{font-size:20px;margin:24px 0 4px}
+.par p.sub{margin:0 0 10px;font-size:13px;color:var(--granito)}
+.parl{display:grid;gap:8px}
+.pi{display:grid;grid-template-columns:70px 1fr;gap:10px;align-items:center;background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:8px;cursor:pointer;text-align:left}
+.pi img{width:70px;height:52px;object-fit:cover;border-radius:6px}
+.pi b{display:block;font-size:14px}
+.pi span{font-size:12.5px;color:var(--granito)}
+
+/* SECCIONES */
+section.blk{padding:40px 0;border-top:1px solid var(--linea)}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--verde);margin:0 0 6px}
+section.blk h2{font-size:clamp(26px,3vw,36px);margin:0 0 16px;line-height:1.08}
+.consulta{display:grid;grid-template-columns:1fr 400px;gap:28px;align-items:start}
+.form{display:grid;gap:14px}
+.form .f label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--granito);font-weight:600;display:block;margin-bottom:6px}
+select,input[type=text],input[type=number]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--linea);border-radius:10px;background:var(--blanco);color:var(--ink)}
+.days{display:flex;gap:6px;flex-wrap:wrap}
+.days button{border:1px solid var(--linea);background:var(--blanco);border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.15;text-align:center;min-width:58px}
+.days button b{display:block;font-size:16px}
+.days button.on{background:var(--verde);color:#fff;border-color:var(--verde)}
+.phone{background:var(--wabg);border-radius:22px;border:8px solid var(--ink);overflow:hidden;position:sticky;top:90px}
+.phone .bar{background:#075E54;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.phone .bar .av{width:34px;height:34px;border-radius:50%;background:var(--liquen);display:grid;place-items:center;font-family:"Caprasimo";color:var(--ink)}
+.phone .bar b{display:block;font-size:14.5px}
+.phone .bar small{font-size:11.5px;opacity:.85}
+.chat{padding:16px 12px;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.bub{align-self:flex-end;max-width:92%;background:var(--wa);border-radius:10px 10px 2px 10px;padding:8px 10px 18px;position:relative;font-size:14.5px;white-space:pre-wrap;box-shadow:0 1px 1px rgba(0,0,0,.08);word-wrap:break-word}
+.bub .tm{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#667}
+.caret{display:inline-block;width:2px;height:15px;background:#075E54;vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.typing{align-self:flex-start;font-size:12px;color:#557;background:#fff;border-radius:10px;padding:4px 9px}
+.phone .act{padding:12px;background:#f0ece6}
+.phone .act .btn{width:100%}
+.phone .act small{display:block;text-align:center;font-size:11.5px;color:var(--granito);margin-top:6px}
+
+.tasa{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.tasa ul{margin:0;padding-left:18px}
+.tasa li{margin:5px 0}
+.tasa .box{background:var(--verde);color:#fff;border-radius:18px;padding:20px}
+.tasa .box label{color:#dfe6da;font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;display:block;margin:10px 0 6px}
+.tasa .box .btn{margin-top:14px;background:var(--sol);color:#fff;width:100%}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--linea);border-radius:14px;overflow:hidden;background:var(--blanco)}
+.how div{padding:14px;border-right:1px solid var(--linea)}
+.how div:last-child{border-right:0}
+.how b{font-family:"Caprasimo";font-weight:400;color:var(--sol);font-size:22px;display:block}
+.how span{font-size:14px}
+
+/* DUEÑO */
+#dueno{display:none}
+body.owner #cliente{display:none}
+body.owner #dueno{display:block}
+.ejbadge{display:inline-block;background:var(--sol);color:#fff;font-weight:700;font-size:12px;padding:3px 9px;border-radius:6px;letter-spacing:.04em}
+.dgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;margin-top:16px}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:16px;padding:16px}
+.card h3{font-size:19px;margin:0 0 10px}
+.inbox{background:var(--wabg);border-radius:12px;padding:10px;display:grid;gap:8px}
+.inbox .bub{align-self:stretch;max-width:100%;font-size:13.5px}
+.inbox .who{font-weight:700;font-size:12px;color:#075E54;display:block;margin-bottom:2px;white-space:normal}
+.agenda{width:100%;border-collapse:collapse;font-size:13px}
+.agenda th,.agenda td{border:1px solid var(--linea);padding:6px;text-align:left;vertical-align:top}
+.agenda th{background:var(--piedra);font-weight:600}
+.agenda td.v{background:#e7eedf}
+.agenda td.v b{display:block;font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kpis div{background:var(--papel);border-radius:10px;padding:10px}
+.kpis b{font-size:22px;display:block;font-family:"Caprasimo";font-weight:400}
+.kpis small{font-size:12px;color:var(--granito)}
+.seq{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:14px}
+.seq li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--linea);padding-bottom:6px}
+.ahorro{display:grid;gap:10px}
+.ahorro .out{background:var(--verde);color:#fff;border-radius:12px;padding:12px}
+.ahorro .out b{font-family:"Caprasimo";font-weight:400;font-size:26px}
+.paravos{background:var(--ink);color:var(--papel);border-radius:18px;padding:22px;margin-top:22px}
+.paravos h3{font-size:24px;margin:0 0 10px}
+.paravos ul{margin:0;padding-left:18px;display:grid;gap:6px}
+footer{border-top:1px solid var(--linea);padding:24px 0 40px;font-size:13.5px;color:var(--granito)}
+footer .cols{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:12px}
+footer .disc{font-size:12px}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:16px;padding-top:18px}
+  .consulta,.tasa,.dgrid{grid-template-columns:1fr}
+  .phone{position:static}
+  .how{grid-template-columns:1fr 1fr}
+  .how div:nth-child(2){border-right:0}
+  .how div:nth-child(-n+2){border-bottom:1px solid var(--linea)}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .brand b{font-size:15px}
+  .brand small{display:none}
+  .brand .logo{width:38px;height:38px}
+  .tabs button{padding:7px 10px;font-size:13px}
+  .row{grid-template-columns:28px 70px 1fr;gap:10px}
+  .row img{width:70px;height:54px}
+  .row .price{grid-column:2/4;text-align:left}
+  .specs{grid-template-columns:repeat(3,1fr)}
+  .kpis{grid-template-columns:1fr 1fr 1fr}
+  .kpis b{font-size:18px}
+  .agenda{font-size:11.5px}
+  .agenda th,.agenda td{padding:4px}
+}
+</style>
+</head>
+<body>
+<div class="firma"><div class="wrap"><span>Prototipo preparado para Silvina Torres Inmobiliaria · 4 de diciembre de 2026</span></div></div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#" onclick="setView('cliente');return false">
+    <span class="logo"><img src="https://www.casasdehoy.com.ar/logos/silvina_torres.gif" alt="Silvina Torres Inmobiliaria" onerror="this.remove()"><span aria-hidden="true">ST</span></span>
+    <span><b>Silvina Torres</b><small>Inmobiliaria · Tandil · Mat. 1591</small></span>
+  </a>
+  <nav class="tabs" aria-label="Vista">
+    <button id="tCli" class="on" onclick="setView('cliente')">Buscar</button>
+    <button id="tDue" onclick="setView('dueno')">Ver como dueño</button>
+  </nav>
+</div></header>
+
+<main id="cliente">
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1>64 propiedades en Tandil. <em>Una sola oficina:</em> Rodríguez 941.</h1>
+      <ul class="facts">
+        <li>55 en venta y 9 en alquiler, publicadas entre agosto y septiembre</li>
+        <li>Tocá un número del plano para abrir la ficha</li>
+        <li>Consulta directa por WhatsApp con la propiedad ya indicada</li>
+      </ul>
+      <div class="counts"><span><b>18</b> lotes</span><span><b>18</b> deptos</span><span><b>15</b> casas</span><span><b>2</b> locales</span><span><b>2</b> cabañas</span></div>
+      <div class="ctrl">
+        <label>Tipo</label>
+        <div class="chips" id="chips"></div>
+        <label for="pmax">Hasta</label>
+        <div class="range"><input type="range" id="pmax" min="60000" max="215000" step="5000" value="215000"><output id="pout">U$S 215.000</output></div>
+        <div class="toggle" role="tablist"><button id="vMap" class="on" onclick="setMode('mapa')">Mapa</button><button id="vList" onclick="setMode('lista')">Lista</button></div>
+        <div class="res" id="res"></div>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="mapbox">
+        <svg viewBox="0 0 800 560" role="img" aria-label="Plano esquemático de Tandil con las propiedades">
+          <defs>
+            <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#cfc6b5" stroke-width="1.2"/></pattern>
+          </defs>
+          <rect width="800" height="560" fill="#E3DDCF"/>
+          <!-- campo -->
+          <path d="M0 0H800V90C700 110 640 70 560 95S420 80 340 70 120 100 0 80Z" fill="#d9d6be"/>
+          <!-- sierras -->
+          <path d="M0 470 C80 430 140 455 200 420 S300 440 360 470 L430 500 C500 455 540 430 600 445 S700 410 800 430 V560 H0Z" fill="#8f9a78"/>
+          <path d="M0 505 C90 480 160 500 240 485 S380 520 460 515 S640 480 800 490 V560 H0Z" fill="#6f7d5e"/>
+          <!-- Centinela -->
+          <g transform="translate(610 440)">
+            <path d="M-6 0 L-2 -34 Q4 -44 9 -34 L12 0Z" fill="#57524C"/>
+            <circle cx="3" cy="-46" r="9" fill="#57524C"/>
+            <text x="22" y="-34" font-family="Albert Sans" font-size="13" font-weight="600" fill="#2E2B28">Cerro El Centinela</text>
+          </g>
+          <!-- Parque Independencia -->
+          <path d="M175 330 C200 285 270 280 300 315 C320 345 300 385 255 392 C210 398 160 370 175 330Z" fill="#a9b48e"/>
+          <circle cx="240" cy="335" r="9" fill="#57524C"/>
+          <text x="178" y="414" font-family="Albert Sans" font-size="13" font-weight="600" fill="#2E2B28">Parque Independencia</text>
+          <!-- Lago del Fuerte -->
+          <path d="M330 420 C350 395 420 392 460 405 C490 416 485 445 450 452 C410 460 345 452 330 420Z" fill="#5E8C9A"/>
+          <text x="352" y="430" font-family="Albert Sans" font-size="13" font-weight="600" fill="#fff">Lago del Fuerte</text>
+          <!-- centro cuadricula -->
+          <rect x="300" y="150" width="210" height="180" fill="url(#grid)"/>
+          <rect x="300" y="150" width="210" height="180" fill="none" stroke="#b9ae99" stroke-width="2"/>
+          <rect x="388" y="222" width="34" height="34" fill="#a9b48e"/>
+          <text x="452" y="348" font-family="Albert Sans" font-size="12" font-weight="700" fill="#57524C" letter-spacing="1.5">CENTRO</text>
+          <!-- avenidas -->
+          <path d="M120 240 H300 M510 240 H720" stroke="#fffdf8" stroke-width="6" stroke-linecap="round"/>
+          <path d="M405 60 V150 M405 330 V392" stroke="#fffdf8" stroke-width="6" stroke-linecap="round"/>
+          <path d="M510 150 L640 100 L760 130" stroke="#fffdf8" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <text x="660" y="160" font-family="Albert Sans" font-size="12.5" fill="#57524C" font-weight="600">hacia La Elena →</text>
+          <!-- oficina -->
+          <g transform="translate(470 178)">
+            <rect x="-11" y="-11" width="22" height="22" rx="4" fill="#3F5B45" stroke="#fffdf8" stroke-width="3"/>
+            <rect x="-176" y="-34" width="158" height="24" rx="5" fill="#3F5B45"/>
+            <text x="-167" y="-17" font-family="Albert Sans" font-size="12" font-weight="700" fill="#fff">Oficina · Rodríguez 941</text>
+          </g>
+          <g id="pins"></g>
+        </svg>
+        <span class="mapnote">Plano esquemático · ubicaciones aproximadas</span>
+      </div>
+      <div class="list" id="list"></div>
+    </div>
+  </section>
+
+  <section class="blk" id="consulta">
+    <p class="kicker">Consulta en 30 segundos</p>
+    <h2>Elegí la propiedad y el horario. El mensaje se escribe solo.</h2>
+    <div class="consulta">
+      <div class="form">
+        <div class="f"><label for="sProp">Propiedad</label><select id="sProp"></select></div>
+        <div class="f"><label>Quiero</label>
+          <div class="chips" id="sOp" style="margin:0">
+            <button class="chip on" data-v="visita">Coordinar visita</button>
+            <button class="chip" data-v="info">Más información</button>
+            <button class="chip" data-v="credito">Saber si es apto crédito</button>
+          </div></div>
+        <div class="f"><label>Día de visita</label><div class="days" id="sDay"></div></div>
+        <div class="f"><label>Franja</label>
+          <div class="chips" id="sFr" style="margin:0">
+            <button class="chip on" data-v="a la mañana (9 a 12)">Mañana</button>
+            <button class="chip" data-v="a la tarde (16 a 19)">Tarde</button>
+          </div></div>
+        <div class="f"><label for="sName">Tu nombre</label><input type="text" id="sName" placeholder="Ej.: Laura" maxlength="40"></div>
+        <div class="how">
+          <div><b>1</b><span>Elegís propiedad y horario</span></div>
+          <div><b>2</b><span>Le llega a Silvina con todo armado</span></div>
+          <div><b>3</b><span>Confirma la visita por el mismo chat</span></div>
+          <div><b>4</b><span>Reserva con seña antes de bajar el cartel</span></div>
+        </div>
+      </div>
+      <div class="phone" aria-live="polite">
+        <div class="bar"><span class="av">ST</span><span><b>Silvina Torres Inmobiliaria</b><small>en línea</small></span></div>
+        <div class="chat" id="chat"><span class="typing" id="typing">escribiendo…</span><div class="bub" id="bub"><span id="btxt"></span><span class="caret"></span><span class="tm">10:24</span></div></div>
+        <div class="act"><a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a><small>Le llega este mismo texto a Silvina</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="tasar">
+    <p class="kicker">Para propietarios</p>
+    <h2>Tasá tu propiedad en Tandil</h2>
+    <div class="tasa">
+      <ul>
+        <li>Visita y tasación con martillera matriculada (Mat. 1591)</li>
+        <li>Casas, departamentos, lotes, locales y cabañas</li>
+        <li>Publicación con fotos en el catálogo propio y en redes</li>
+        <li>Respuesta por WhatsApp, sin formularios largos</li>
+      </ul>
+      <div class="box">
+        <label for="tTipo">Qué querés tasar</label>
+        <select id="tTipo"><option>Casa</option><option>Departamento</option><option>Lote</option><option>Local</option><option>Cabaña</option></select>
+        <label for="tZona">Dirección o barrio</label>
+        <input type="text" id="tZona" placeholder="Ej.: Sarmiento al 700" maxlength="60">
+        <button class="btn" onclick="tasar()">Pedir tasación por WhatsApp</button>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<main id="dueno"><div class="wrap">
+  <section class="blk" style="border-top:0">
+    <span class="ejbadge">Panel de ejemplo</span>
+    <h2 style="margin-top:10px">Lo que vería Silvina cada mañana</h2>
+    <div class="kpis">
+      <div><b>12</b><small>consultas esta semana</small></div>
+      <div><b>7</b><small>visitas agendadas</small></div>
+      <div><b>1</b><small>reserva con seña</small></div>
+    </div>
+    <div class="dgrid">
+      <div class="card">
+        <h3>Consultas que entraron</h3>
+        <div class="inbox" id="inbox"></div>
+      </div>
+      <div style="display:grid;gap:22px">
+        <div class="card">
+          <h3>Visitas de la semana</h3>
+          <div style="overflow-x:auto"><table class="agenda">
+            <tr><th></th><th>Lun 7</th><th>Mar 8</th><th>Mié 9</th><th>Jue 10</th><th>Vie 11</th></tr>
+            <tr><th>Mañana</th><td class="v"><b>Pinto 456</b>10 h</td><td></td><td class="v"><b>Sarmiento 400</b>11 h</td><td></td><td class="v"><b>San Martín 577</b>9:30 h</td></tr>
+            <tr><th>Tarde</th><td></td><td class="v"><b>La Elena</b>17 h</td><td class="v"><b>Peyrel 1200</b>16 h</td><td class="v"><b>Mitre y Alberdi</b>18 h</td><td></td></tr>
+          </table></div>
+        </div>
+        <div class="card">
+          <h3>Reservas y señas</h3>
+          <ul class="seq">
+            <li><span>Pinto 456, 5º · reserva</span><b>U$S 1.000 <span class="ej">Precio de ejemplo</span></b></li>
+            <li><span>Alquiler · depósito + 1er mes</span><b>pendiente</b></li>
+          </ul>
+        </div>
+        <div class="card ahorro">
+          <h3 style="margin:0">Ahorro frente al portal</h3>
+          <div class="f"><label for="aPortal" style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--granito);font-weight:600">Lo que pagás hoy por mes en portales (ARS)</label>
+          <input type="number" id="aPortal" value="450000" min="0" step="10000"></div>
+          <div class="out">Por año: <b id="aOut"></b><br><small>contra un abono de ARS 60.000 por mes <span class="ej" style="background:#ffffff33;color:#fff">Precio de ejemplo</span></small></div>
+        </div>
+      </div>
+    </div>
+    <div class="paravos">
+      <h3>Para vos, Silvina</h3>
+      <ul>
+        <li>Menos “¿sigue disponible?” y “¿cuánto sale?”: la consulta llega con propiedad, precio y horario</li>
+        <li>Agenda de visitas por franja, sin ida y vuelta de mensajes con Lucio</li>
+        <li>La reserva con seña entra antes de bajar el cartel</li>
+        <li>Sin pagar comisión por consulta ni por aviso: el catálogo es tuyo</li>
+      </ul>
+    </div>
+  </section>
+</div></main>
+
+<div class="scrim" id="scrim" onclick="closeF()"></div>
+<aside class="ficha" id="ficha" aria-hidden="true"></aside>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <span><b>Silvina Torres Inmobiliaria</b></span>
+    <span>Silvina Lorena Torres · Martillera Mat. 1591 (T°VI F°182 D.J.A.)</span>
+    <span>Rodríguez 941, Tandil</span>
+    <span>Tel. 0249 442-5366</span>
+    <span>WhatsApp Silvina 249 462-0166 · Lucio 249 467-0087</span>
+    <span>silvinatorresinmobiliaria@hotmail.com</span>
+  </div>
+  <div class="disc">Prototipo de demostración preparado para Silvina Torres Inmobiliaria por Resolviendo Kos · No es la web oficial</div>
+</div></footer>
+
+<script>
+const PH="https://www.casasdehoy.com.ar/fotos_nuevas/";
+const P=[
+ {id:1,t:"Galpón + casa con pileta",tipo:"Galpón y casa",k:"casa",a:"Peyrel 1200",u:215000,m:"307",lote:"809 m²",d:2,b:2,x:560,y:120,f:"media_1788882520WhatsApp Image 20260905 at 215215jpeg.jpeg",det:["Galpón y casa en el mismo lote","Pileta","Lote de 809 m²","Ideal inversión o vivienda con trabajo"]},
+ {id:2,t:"Casa para reciclar",tipo:"Casa",k:"casa",a:"Peyrel 1200",u:60000,m:"—",lote:"10 × 19,50",d:2,b:1,x:592,y:150,f:"media_1788795975WhatsApp Image 20260905 at 212210jpeg.jpeg",det:["A reciclar","Lote de 10 × 19,50 m","2 dormitorios y 1 baño"]},
+ {id:3,t:"Casa céntrica",tipo:"Casa",k:"casa",a:"Sarmiento 400",u:105000,m:"129",lote:"—",d:2,b:2,x:452,y:262,f:"media_1788794959WhatsApp Image 20260826 at 100847jpeg.jpeg",det:["Ubicación céntrica","129 m²","2 dormitorios y 2 baños"]},
+ {id:4,t:"Casa con local en planta baja",tipo:"Casa + local",k:"casa",a:"Mitre y Alberdi",u:160000,m:"275",lote:"—",d:3,b:2,x:338,y:282,f:"media_1788793891WhatsApp Image 20260905 at 230122jpeg.jpeg",det:["Local de 100 m² en planta baja","Vivienda de 3 dormitorios","275 m² en total"]},
+ {id:5,t:"Casa quinta con pileta y parque",tipo:"Quinta",k:"quinta",a:"La Elena",u:189000,m:"112",lote:"—",d:2,b:2,x:745,y:92,f:"media_1788795344WhatsApp Image 20260825 at 110944jpeg.jpeg",det:["Pileta","Parque","112 m² cubiertos","2 dormitorios y 2 baños"]},
+ {id:6,t:"Departamento céntrico, 5º piso",tipo:"Departamento",k:"depto",a:"Pinto 456, 5º",u:140000,m:"120",lote:"—",d:3,b:2,x:408,y:208,f:"media_1788793663WhatsApp Image 20260905 at 210419jpeg.jpeg",det:["Quinto piso","120 m²","3 dormitorios y 2 baños","A metros de la plaza"]},
+ {id:7,t:"Departamento céntrico",tipo:"Departamento",k:"depto",a:"San Martín 577",u:60000,m:"—",lote:"—",d:1,b:1,x:360,y:190,f:"media_1792160340WhatsApp Image 20260915 at 114353jpeg.jpeg",det:["1 dormitorio","Ubicación céntrica"]},
+ {id:8,t:"Departamento de 2 dormitorios",tipo:"Departamento",k:"depto",a:"Alberdi 400",u:135000,m:"76",lote:"—",d:2,b:1,x:318,y:312,f:"",det:["76 m²","2 dormitorios"]},
+ {id:9,t:"Casa de 2 dormitorios",tipo:"Casa",k:"casa",a:"Los Huesos 100",u:148000,m:"100",lote:"—",d:2,b:1,x:505,y:395,f:"",det:["100 m²","2 dormitorios"]}
+];
+P.forEach(p=>{p.b=p.id===8||p.id===9?null:p.b;});
+const usd=n=>"U$S "+n.toLocaleString("es-AR");
+const EJ='<span class="ej">Precio de ejemplo</span>';
+function ill(k){
+  const sky="#E9E4DA",hill="#8f9a78",ink="#57524C",acc="#D9692F";
+  let shape;
+  if(k==="depto") shape=`<rect x="150" y="70" width="100" height="150" fill="${ink}"/><g fill="${sky}">${[0,1,2,3,4].map(r=>[0,1,2].map(c=>`<rect x="${162+c*28}" y="${84+r*26}" width="18" height="14"/>`).join("")).join("")}</g><rect x="186" y="${84+4*26}" width="18" height="14" fill="${acc}"/>`;
+  else if(k==="quinta") shape=`<rect x="70" y="190" width="120" height="20" rx="4" fill="#5E8C9A"/><path d="M190 140 L250 100 L310 140 V215 H190Z" fill="${ink}"/><rect x="238" y="170" width="24" height="45" fill="${acc}"/><circle cx="110" cy="130" r="34" fill="#6f7d5e"/><rect x="106" y="150" width="8" height="40" fill="${ink}"/>`;
+  else shape=`<path d="M120 140 L200 85 L280 140 V215 H120Z" fill="${ink}"/><rect x="186" y="165" width="28" height="50" fill="${acc}"/><rect x="140" y="150" width="28" height="22" fill="${sky}"/><rect x="232" y="150" width="28" height="22" fill="${sky}"/>`;
+  const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="${sky}"/><path d="M0 230 C80 180 150 210 220 175 S330 190 400 170 V300 H0Z" fill="${hill}"/>${shape}<rect y="215" width="400" height="85" fill="#a9b48e" opacity=".55"/></svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);
+}
+function src(p){return p.f?PH+encodeURI(p.f):ill(p.k)}
+function fb(img,k){img.onerror=null;img.src=ill(k)}
+const imgTag=(p,cls="")=>`<img ${cls} src="${src(p)}" alt="${p.t}, ${p.a}" loading="lazy" onerror="fb(this,'${p.k}')">`;
+
+/* filtros */
+const TIPOS=[["todas","Todas"],["casa","Casas"],["depto","Deptos"],["quinta","Quintas"]];
+let fTipo="todas",fMax=215000,current=null;
+const chips=document.getElementById("chips");
+chips.innerHTML=TIPOS.map(([v,l])=>`<button class="chip${v==="todas"?" on":""}" data-v="${v}">${l}</button>`).join("");
+chips.onclick=e=>{const b=e.target.closest("button");if(!b)return;fTipo=b.dataset.v;[...chips.children].forEach(c=>c.classList.toggle("on",c===b));apply()};
+const pmax=document.getElementById("pmax"),pout=document.getElementById("pout");
+pmax.oninput=()=>{fMax=+pmax.value;pout.textContent=usd(fMax);apply()};
+const vis=p=>(fTipo==="todas"||p.k===fTipo)&&p.u<=fMax;
+
+/* pins y lista */
+const pins=document.getElementById("pins");
+pins.innerHTML=P.map(p=>{const w=p.a.length*7.2+20;const lx=p.x>620?-w-16:16;return `<g class="pin" data-id="${p.id}" transform="translate(${p.x} ${p.y})" tabindex="0" role="button" aria-label="${p.a}">
+ <circle class="dot" r="14"/><text text-anchor="middle" y="4.5">${p.id}</text>
+ <g class="lbl"><rect x="${lx}" y="-13" width="${w}" height="26" rx="6"/><text x="${lx+10}" y="4">${p.a}</text></g></g>`}).join("");
+pins.addEventListener("click",e=>{const g=e.target.closest(".pin");if(g)openF(+g.dataset.id)});
+pins.addEventListener("keydown",e=>{const g=e.target.closest(".pin");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openF(+g.dataset.id)}});
+const list=document.getElementById("list");
+list.innerHTML=P.map(p=>`<div class="row" data-id="${p.id}"><span class="num">${p.id}</span>${imgTag(p)}<div><h4>${p.t}</h4><p>${p.a} · ${p.d} dorm.${p.m!=="—"?" · "+p.m+" m²":""}</p></div><div class="price">${usd(p.u)}${EJ}</div></div>`).join("");
+list.onclick=e=>{const r=e.target.closest(".row");if(r)openF(+r.dataset.id)};
+function apply(){let n=0;P.forEach(p=>{const v=vis(p);if(v)n++;pins.querySelector(`[data-id="${p.id}"]`).classList.toggle("off",!v);list.querySelector(`[data-id="${p.id}"]`).classList.toggle("off",!v)});document.getElementById("res").textContent=`${n} de ${P.length} propiedades de muestra · Vista ${mode}`}
+let mode="mapa";
+function setMode(m){mode=m;document.getElementById("stage").classList.toggle("lista",m==="lista");document.getElementById("vMap").classList.toggle("on",m==="mapa");document.getElementById("vList").classList.toggle("on",m==="lista");apply()}
+
+/* ficha */
+const ficha=document.getElementById("ficha"),scrim=document.getElementById("scrim");
+function parecidas(p){
+  return P.filter(q=>q.id!==p.id).map(q=>{let s=0,why=[];if(q.k===p.k){s+=2;why.push("mismo tipo")}const dif=Math.abs(q.u-p.u)/p.u;if(dif<=.3){s+=2;why.push(dif<.005?"mismo precio":(q.u>p.u?"+":"−")+Math.round(dif*100)+"% de precio")}if(q.d===p.d){s+=1;why.push(q.d+" dorm.")}return{q,s,why}}).filter(o=>o.s>=2).sort((a,b)=>b.s-a.s).slice(0,3);
+}
+function openF(id){
+  const p=P.find(x=>x.id===id);current=p;
+  pins.querySelectorAll(".pin").forEach(g=>g.classList.toggle("on",+g.dataset.id===id));
+  const par=parecidas(p);
+  ficha.innerHTML=`<div class="ph">${imgTag(p)}<span class="tag">N.º ${p.id} · Venta</span><button class="close" onclick="closeF()" aria-label="Cerrar">×</button></div>
+  <div class="fbody"><h2>${p.t}</h2><p class="addr">${p.a}, Tandil · ${p.tipo}</p>
+  <p class="fprice">${usd(p.u)}${EJ}</p>
+  <div class="specs"><div><small>Cubierto</small><b>${p.m!=="—"?p.m+" m²":"s/d"}</b></div><div><small>Dorm.</small><b>${p.d}</b></div><div><small>${p.lote!=="—"?"Lote":"Baños"}</small><b>${p.lote!=="—"?p.lote:(p.b??"s/d")}</b></div></div>
+  <ul class="det">${p.det.map(d=>`<li>${d}</li>`).join("")}</ul>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn wa" onclick="consultar(${p.id})">Consultar por esta</button><button class="btn line" onclick="window.print()">Imprimir ficha</button></div>
+  <div class="par"><h3>Propiedades parecidas</h3><p class="sub">Por tipo, precio (±30%) y dormitorios</p><div class="parl">${par.length?par.map(o=>`<button class="pi" onclick="openF(${o.q.id})">${imgTag(o.q)}<span><b>${o.q.a} · ${usd(o.q.u)}</b><span>${o.why.join(" · ")}</span> ${EJ}</span></button>`).join(""):'<p class="sub">No hay otra parecida en esta muestra.</p>'}</div></div></div>`;
+  ficha.classList.add("on");scrim.classList.add("on");ficha.setAttribute("aria-hidden","false");ficha.scrollTop=0;
+}
+function closeF(){ficha.classList.remove("on");scrim.classList.remove("on");ficha.setAttribute("aria-hidden","true");pins.querySelectorAll(".pin").forEach(g=>g.classList.remove("on"))}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeF()});
+function consultar(id){closeF();sProp.value=id;S.prop=id;S.tasa=null;render();document.getElementById("consulta").scrollIntoView({behavior:"smooth"})}
+
+/* consulta + burbuja */
+const sProp=document.getElementById("sProp");
+sProp.innerHTML=P.map(p=>`<option value="${p.id}">${p.id}. ${p.a} · ${p.t} · ${usd(p.u)} (precio de ejemplo)</option>`).join("");
+const DAYS=[["Sáb","5"],["Lun","7"],["Mar","8"],["Mié","9"],["Jue","10"],["Vie","11"]];
+const sDay=document.getElementById("sDay");
+sDay.innerHTML=DAYS.map(([d,n],i)=>`<button class="${i===1?"on":""}" data-v="${d==="Sáb"?"sábado":d==="Lun"?"lunes":d==="Mar"?"martes":d==="Mié"?"miércoles":d==="Jue"?"jueves":"viernes"} ${n}"><small>${d}</small><b>${n}</b></button>`).join("");
+const S={prop:6,op:"visita",day:"lunes 7",fr:"a la mañana (9 a 12)",name:"",tasa:null};
+sProp.value=6;
+function group(el,key){el.onclick=e=>{const b=e.target.closest("button");if(!b)return;S[key]=b.dataset.v;S.tasa=null;[...el.children].forEach(c=>c.classList.toggle("on",c===b));render()}}
+group(document.getElementById("sOp"),"op");group(sDay,"day");group(document.getElementById("sFr"),"fr");
+sProp.onchange=()=>{S.prop=+sProp.value;S.tasa=null;render()};
+document.getElementById("sName").oninput=e=>{S.name=e.target.value.trim();render()};
+function msg(){
+  if(S.tasa) return `Hola Silvina${S.name?", soy "+S.name:""}. Quiero tasar mi ${S.tasa.tipo.toLowerCase()}${S.tasa.zona?" en "+S.tasa.zona:""}, en Tandil. ¿Cuándo podrían venir a verla?`;
+  const p=P.find(x=>x.id===S.prop);
+  const head=`Hola Silvina${S.name?", soy "+S.name:""}. Vi en su catálogo la propiedad N.º ${p.id}: ${p.t.toLowerCase()} en ${p.a} (${usd(p.u)}).`;
+  if(S.op==="visita") return `${head}\nMe gustaría visitarla el ${S.day} ${S.fr}. ¿Está disponible?`;
+  if(S.op==="credito") return `${head}\n¿Es apta crédito hipotecario? Podría verla el ${S.day} ${S.fr}.`;
+  return `${head}\n¿Me pasan más fotos y detalles? Si sirve, puedo ir el ${S.day} ${S.fr}.`;
+}
+const btxt=document.getElementById("btxt"),typing=document.getElementById("typing"),waBtn=document.getElementById("waBtn");
+let timer=null,shown="";
+function render(){
+  const full=msg();
+  waBtn.href="https://wa.me/5492494620166?text="+encodeURIComponent(full);
+  clearInterval(timer);typing.style.visibility="visible";
+  let i=0;while(i<shown.length&&i<full.length&&shown[i]===full[i])i++;
+  timer=setInterval(()=>{i=Math.min(full.length,i+3);shown=full.slice(0,i);btxt.textContent=shown;if(i>=full.length){clearInterval(timer);typing.style.visibility="hidden"}},16);
+}
+function tasar(){S.tasa={tipo:document.getElementById("tTipo").value,zona:document.getElementById("tZona").value.trim()};render();document.getElementById("consulta").scrollIntoView({behavior:"smooth"})}
+
+/* dueño */
+const INBOX=[
+ ["Consulta de ejemplo · hoy 9:12","Hola Silvina, soy Laura. Vi en su catálogo la propiedad N.º 6: departamento céntrico, 5º piso en Pinto 456 (U$S 140.000).\nMe gustaría visitarla el lunes 7 a la mañana (9 a 12). ¿Está disponible?"],
+ ["Consulta de ejemplo · ayer 18:40","Hola Silvina, soy Martín. Vi en su catálogo la propiedad N.º 5: casa quinta con pileta y parque en La Elena (U$S 189.000).\nMe gustaría visitarla el martes 8 a la tarde (16 a 19). ¿Está disponible?"],
+ ["Consulta de ejemplo · ayer 11:05","Hola Silvina, soy Carla. Quiero tasar mi lote en Sarmiento al 1300, en Tandil. ¿Cuándo podrían venir a verlo?"]
+];
+document.getElementById("inbox").innerHTML=INBOX.map(([w,t])=>`<div class="bub"><span class="who">${w}</span>${t.replace(/U\$S [\d.]+/g,m=>m+" "+EJ)}<span class="tm">✓✓</span></div>`).join("");
+const aP=document.getElementById("aPortal"),aO=document.getElementById("aOut");
+function ah(){const v=Math.max(0,(+aP.value||0)-60000)*12;aO.textContent="ARS "+v.toLocaleString("es-AR")}
+aP.oninput=ah;ah();
+function setView(v){document.body.classList.toggle("owner",v==="dueno");document.getElementById("tCli").classList.toggle("on",v!=="dueno");document.getElementById("tDue").classList.toggle("on",v==="dueno");closeF();window.scrollTo(0,0)}
+
+apply();render();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Silvina Torres Inmobiliaria"></script>
+</body>
+</html>
