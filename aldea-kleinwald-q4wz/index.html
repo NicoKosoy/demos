@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aldea Kleinwald Cabañas y Apart Hotel · Villa General Belgrano</title>
+<meta name="description" content="Prototipo de demostración de web de reservas directas para Aldea Kleinwald, Villa General Belgrano.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teachers:ital,wght@0,400..800;1,400..800&family=Wittgenstein:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --crema:#f4efe3; --papel:#faf6ec; --abeto:#1f3b2d; --musgo:#6b7f4a; --teja:#b2442f; --tinta:#1a1a17;
+  --linea:#cfc6ae; --suave:#4a4a40; --wa-fondo:#e5ddd5; --wa-burbuja:#dcf8c6;
+  --display:"Wittgenstein", Georgia, serif; --texto:"Teachers", system-ui, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--crema);color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.5;
+  background-image:repeating-linear-gradient(0deg, rgba(31,59,45,.025) 0 1px, transparent 1px 4px);}
+img{max-width:100%}
+a{color:var(--abeto)}
+:focus-visible{outline:3px solid var(--teja);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;color:var(--abeto)}
+.pe{display:inline-block;font-family:var(--texto);font-size:11px;font-weight:500;letter-spacing:.02em;color:var(--suave);
+  border:1px solid var(--linea);border-radius:3px;padding:0 4px;line-height:1.5;vertical-align:middle;white-space:nowrap;background:var(--papel)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* firma */
+.firma{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between;padding:7px 24px;
+  font-size:13px;color:var(--suave);border-bottom:1px solid var(--linea)}
+.firma b{color:var(--abeto);font-weight:600}
+.firma .estrella{color:var(--teja)}
+.btn-duenio-mini{font:inherit;font-size:13px;background:none;border:1px solid var(--abeto);color:var(--abeto);border-radius:20px;padding:2px 12px;cursor:pointer}
+.btn-duenio-mini:hover{background:var(--abeto);color:var(--crema)}
+
+/* arquitectura centro / bosque */
+.wrap{display:grid;grid-template-columns:232px minmax(0,1fr)}
+.sendero{position:sticky;top:0;align-self:start;height:100vh;padding:28px 18px 20px 24px;border-right:1px solid var(--linea);display:flex;flex-direction:column;gap:22px}
+.exlibris{border:1px solid var(--abeto);padding:4px}
+.exlibris div{border:3px double var(--abeto);padding:10px 8px;text-align:center}
+.exlibris small{display:block;font-size:10px;letter-spacing:.25em;color:var(--musgo);text-transform:uppercase}
+.exlibris strong{display:block;font-family:var(--display);font-size:22px;color:var(--abeto);line-height:1.05;margin:4px 0}
+.exlibris em{font-size:12px;color:var(--suave)}
+.sendero ol{list-style:none;margin:0;padding:0 0 0 6px;position:relative}
+.sendero ol::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;border-left:2px dotted var(--musgo)}
+.sendero li{position:relative;margin:0 0 6px}
+.sendero a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--tinta);padding:6px 4px;border-radius:4px;font-size:15px}
+.sendero a .n{flex:none;width:20px;height:20px;border-radius:50%;background:var(--crema);border:2px solid var(--abeto);display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--abeto);position:relative;z-index:1}
+.sendero a:hover .n,.sendero a.activo .n{background:var(--abeto);color:var(--crema)}
+.sendero a.activo{font-weight:700;color:var(--abeto)}
+.sendero a.dueno .n{border-color:var(--teja);color:var(--teja)}
+.sendero a.dueno.activo .n,.sendero a.dueno:hover .n{background:var(--teja);color:#fff}
+.sendero .pie-s{margin-top:auto;font-size:12px;color:var(--suave)}
+.sendero .pie-s a{display:inline;padding:0;font-size:12px;color:var(--abeto)}
+
+main{padding:0 48px 40px;max-width:1000px;min-width:0}
+section{padding:56px 0 8px}
+.rotulo{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;border-bottom:1px solid var(--abeto);padding-bottom:8px}
+.rotulo .num{font-family:var(--display);color:var(--teja);font-size:18px;font-weight:700}
+.rotulo h2{font-size:clamp(28px,3.4vw,40px)}
+.bajada{color:var(--suave);max-width:60ch;margin:0 0 18px}
+
+/* corte */
+.corte{padding-top:28px}
+.corte .kicker{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--musgo);font-weight:600}
+.corte h1{font-size:clamp(38px,5.6vw,72px);font-weight:700;letter-spacing:-.01em;margin:6px 0 10px;max-width:15ch}
+.corte h1 span{color:var(--teja)}
+.corte .lead{font-size:19px;max-width:54ch;margin:0 0 16px}
+.corte .lead i{font-family:var(--display)}
+.corte-fig{margin:10px 0 0;border:1px solid var(--abeto);padding:5px;background:var(--papel)}
+.corte-fig > div{border:3px double var(--abeto)}
+.corte-fig svg{display:block;width:100%;height:auto}
+.corte-fig figcaption{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--suave);padding:6px 4px 0;flex-wrap:wrap}
+.datos{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0;padding:0;list-style:none;font-size:15px}
+.datos li{display:flex;align-items:center;gap:7px}
+.datos svg{flex:none}
+
+/* selector */
+.toca{margin-top:34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:26px;align-items:start}
+.toca h2{font-size:clamp(28px,3vw,36px);margin-bottom:6px}
+.toca fieldset{border:0;padding:0;margin:14px 0 0}
+.toca legend{font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--musgo);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--abeto);border-radius:999px;padding:7px 14px;font-weight:600;font-size:15px;background:var(--papel);cursor:pointer}
+.chips input:checked + span{background:var(--abeto);color:var(--crema)}
+.chips input:focus-visible + span{outline:3px solid var(--teja);outline-offset:2px}
+.receta{border:1px solid var(--abeto);padding:5px;background:var(--papel)}
+.receta > div{border:3px double var(--abeto);padding:18px 20px}
+.receta .te{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--teja);font-weight:700}
+.receta h3{font-size:30px;margin:4px 0 10px}
+.receta ul{margin:0 0 12px;padding-left:20px}
+.receta li{margin:3px 0}
+.receta .pre{font-size:14px;color:var(--suave);border-top:1px dashed var(--linea);padding-top:10px;margin:0 0 12px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:16px;border-radius:4px;padding:11px 18px;cursor:pointer;text-decoration:none;border:2px solid var(--abeto);background:var(--abeto);color:var(--crema)}
+.btn:hover{background:#163024}
+.btn.claro{background:transparent;color:var(--abeto)}
+.btn.teja{background:var(--teja);border-color:var(--teja);color:#fff}
+.btn.wa{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
+.btn.wa:hover{background:#17623d}
+
+/* llegar */
+.llegar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.plano{border:1px solid var(--abeto);padding:5px;background:var(--papel)}
+.plano > div{border:3px double var(--abeto)}
+.plano svg{display:block;width:100%;height:auto}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:grid;grid-template-columns:20px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--linea)}
+.lista li:last-child{border-bottom:0}
+.lista svg{margin-top:4px}
+.lista b{color:var(--abeto)}
+.lista small{color:var(--suave)}
+h3.sub{font-size:22px;margin:0 0 6px}
+.resenas{margin-top:30px;border-top:3px double var(--abeto);padding-top:14px}
+.resenas ol{list-style:none;padding:0;margin:8px 0 0;counter-reset:r}
+.resenas li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px dotted var(--musgo)}
+.resenas q{font-family:var(--display);font-size:21px;color:var(--abeto);font-style:italic}
+.resenas .f{font-size:13px;color:var(--suave);white-space:nowrap}
+.resenas .nota{font-size:14px;color:var(--suave);margin:8px 0 0}
+.calif{font-family:var(--display);font-size:34px;color:var(--teja);font-weight:700;line-height:1}
+
+/* láminas */
+.lamina{border:1px solid var(--tinta);padding:6px;background:var(--papel);margin:0 0 30px}
+.lamina > .in{border:3px double var(--abeto);padding:22px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;align-items:start}
+.lamina:nth-of-type(even) > .in{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.lamina:nth-of-type(even) .fotos{order:2}
+.fotos figure{margin:0}
+.fotos .principal img,.fotos .principal .ill{display:block;width:100%;height:auto;border:1px solid var(--abeto)}
+.fotos .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;align-items:start}
+.fotos .mini img,.fotos .mini .ill{display:block;width:100%;height:auto;border:1px solid var(--linea)}
+.fotos figcaption{font-size:12px;color:var(--suave);margin-top:6px}
+.ill{background:var(--papel);aspect-ratio:4/3}
+.ill svg{display:block;width:100%;height:100%}
+.lamina .plancha{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--musgo);font-weight:700}
+.lamina h3{font-size:clamp(26px,2.6vw,32px);margin:4px 0 8px}
+.cap{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;margin-bottom:10px;flex-wrap:wrap}
+.lamina ul{margin:0 0 14px;padding-left:18px}
+.lamina li{margin:2px 0}
+.lamina .desde{font-size:15px;border-top:1px dashed var(--linea);padding-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.lamina .desde strong{font-family:var(--display);font-size:24px;color:var(--abeto)}
+.servicios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;list-style:none;padding:0;margin:0}
+.servicios li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--linea)}
+.servicios svg{flex:none;margin-top:3px}
+
+/* temporadas */
+.tabla{border:1px solid var(--abeto);background:var(--papel)}
+.trow{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));border-bottom:1px solid var(--linea)}
+.trow:last-child{border-bottom:0}
+.trow > div{padding:10px 10px}
+.trow.cab{background:var(--abeto);color:var(--crema);font-size:13px;font-weight:700}
+.trow .t b{display:block;color:var(--abeto)}
+.trow .t small{color:var(--suave);font-size:13px}
+.trow .p{font-variant-numeric:tabular-nums;font-weight:700}
+.trow .p .u{display:none}
+.trow .p .pe{display:block;width:max-content;margin-top:2px}
+.trow.alta .t b::after{content:" · alta";color:var(--teja);font-size:12px}
+.aviso-sync{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--suave);margin:8px 0 0}
+.cal-wrap{margin-top:30px;display:grid;grid-template-columns:minmax(0,440px) 240px;gap:22px;align-items:start}
+.cal-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.cal-tabs button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--abeto);background:var(--papel);color:var(--abeto);border-radius:4px;padding:5px 10px;cursor:pointer}
+.cal-tabs button[aria-pressed="true"]{background:var(--abeto);color:var(--crema)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:440px}
+.cal .dw{font-size:12px;text-align:center;color:var(--suave);font-weight:700}
+.cal button{font:inherit;font-size:14px;aspect-ratio:1/1;border:1px solid var(--linea);background:var(--papel);border-radius:3px;cursor:pointer;padding:0;color:var(--tinta)}
+.cal button.ocup{background:repeating-linear-gradient(135deg,#d7d0bd 0 2px,var(--papel) 2px 6px);color:#8a836f;cursor:not-allowed;text-decoration:line-through}
+.cal button.libre:hover{border-color:var(--abeto);background:#e9efe1}
+.cal button.sel{background:var(--abeto);color:var(--crema);border-color:var(--abeto)}
+.ref{font-size:13px;color:var(--suave);list-style:none;padding:0;margin:0}
+.ref li{display:flex;gap:8px;align-items:center;margin:6px 0}
+.ref i{display:inline-block;width:16px;height:16px;border:1px solid var(--linea);background:var(--papel)}
+.ref i.o{background:repeating-linear-gradient(135deg,#d7d0bd 0 2px,var(--papel) 2px 6px)}
+.ref i.s{background:var(--abeto)}
+
+/* reservar */
+.reserva{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.form{border:1px solid var(--abeto);padding:5px;background:var(--papel)}
+.form > div{border:3px double var(--abeto);padding:18px}
+.campo{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.campo label,.campo .lab{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--musgo)}
+.campo input,.campo select{font:inherit;font-size:16px;padding:9px 10px;border:1.5px solid var(--abeto);border-radius:4px;background:#fff;color:var(--tinta);width:100%;min-width:0}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:15px;margin:2px 0 12px}
+.check input{width:18px;height:18px;margin-top:3px;accent-color:var(--abeto)}
+.resumen{list-style:none;margin:6px 0 0;padding:10px 0 0;border-top:1px dashed var(--linea);font-size:15px}
+.resumen li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0;flex-wrap:wrap}
+.resumen li strong{font-variant-numeric:tabular-nums}
+.alerta{font-size:14px;color:var(--teja);font-weight:600;min-height:0;margin:4px 0 0}
+.chat{background:var(--wa-fondo);border-radius:10px;overflow:hidden;border:1px solid #cbbfb1;position:sticky;top:16px}
+.chat-top{display:flex;align-items:center;gap:10px;background:#075e54;color:#fff;padding:10px 14px}
+.chat-top .av{width:36px;height:36px;border-radius:50%;background:var(--crema);display:grid;place-items:center;flex:none}
+.chat-top b{display:block;font-size:15px}
+.chat-top small{font-size:12px;opacity:.85}
+.chat-body{padding:16px 12px 18px;min-height:280px;background-color:var(--wa-fondo);
+  background-image:radial-gradient(rgba(0,0,0,.035) 1px, transparent 1px);background-size:14px 14px}
+.burbuja{background:var(--wa-burbuja);border-radius:8px 0 8px 8px;padding:8px 10px 6px;margin-left:auto;max-width:94%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14.5px;line-height:1.42;color:#111;box-shadow:0 1px 1px rgba(0,0,0,.12);position:relative;white-space:pre-wrap;word-wrap:break-word}
+.burbuja::after{content:"";position:absolute;right:-8px;top:0;border-left:8px solid var(--wa-burbuja);border-bottom:10px solid transparent}
+.burbuja .meta{display:flex;justify-content:flex-end;align-items:center;gap:3px;font-size:11px;color:#667;margin-top:2px}
+.burbuja.flash{animation:flash .5s}
+@keyframes flash{from{box-shadow:0 0 0 3px rgba(31,122,77,.35)}to{box-shadow:0 1px 1px rgba(0,0,0,.12)}}
+.escribiendo{font-size:12px;color:#556;margin:0 0 6px;text-align:right;height:16px}
+.chat-pie{padding:12px;background:#f0f0f0;display:flex;flex-direction:column;gap:6px}
+.chat-pie small{font-size:12px;color:#555}
+
+/* faq */
+.faq details{border-bottom:1px solid var(--linea);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;padding:10px 0;color:var(--abeto);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--display);font-size:22px;line-height:1;color:var(--teja)}
+.faq details[open] summary::after{content:"–"}
+.faq ul{margin:0 0 12px;padding-left:20px}
+.faq li{margin:3px 0}
+
+/* dueño */
+.duenio-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.paravos{margin-top:22px;border:1px solid var(--teja);padding:5px}
+.paravos > div{border:3px double var(--teja);padding:16px 20px}
+.paravos h3{color:var(--teja);font-size:26px;margin-bottom:8px}
+.paravos ul{margin:0;padding-left:20px}
+.paravos li{margin:5px 0}
+#panel{margin-top:24px;background:#fffdf7;border:1px solid var(--abeto);padding:5px}
+#panel[hidden]{display:none}
+#panel > div{border:3px double var(--abeto);padding:18px;background-image:repeating-linear-gradient(0deg, transparent 0 27px, rgba(107,127,74,.13) 27px 28px)}
+.sello{display:inline-block;transform:rotate(-2deg);border:2px solid var(--teja);color:var(--teja);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:12px;padding:3px 10px;margin-bottom:10px;background:#fffdf7}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.pbox h4{font-family:var(--display);font-size:21px;color:var(--abeto);margin:0 0 8px;font-weight:600}
+.consultas{display:flex;flex-direction:column;gap:10px;background:var(--wa-fondo);padding:12px;border-radius:8px}
+.consultas .burbuja{margin-left:0;border-radius:0 8px 8px 8px;background:#fff;font-size:13.5px;max-width:100%}
+.consultas .burbuja::after{right:auto;left:-8px;border-left:0;border-right:8px solid #fff}
+.consultas .acc{display:flex;gap:6px;margin-top:6px;white-space:normal}
+.consultas .acc span{font-size:11px;font-weight:700;border-radius:3px;padding:2px 6px;background:#e7f3ec;color:#1f7a4d}
+.consultas .acc span.p{background:#fbeae6;color:var(--teja)}
+.agenda{width:100%;border-collapse:collapse;font-size:13px;background:#fffdf7}
+.agenda th,.agenda td{border:1px solid var(--linea);padding:5px 4px;text-align:center}
+.agenda th:first-child,.agenda td:first-child{text-align:left;font-weight:700;white-space:nowrap}
+.agenda td.o{background:var(--abeto);color:var(--crema)}
+.agenda td.s{background:#fbeae6;color:var(--teja);font-weight:700}
+.agenda-wrap{overflow-x:auto}
+.senas{list-style:none;margin:0;padding:0;font-size:14px}
+.senas li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dotted var(--musgo);flex-wrap:wrap}
+.senas li span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+.ahorro{margin-top:4px;font-size:15px}
+.ahorro .fila{display:flex;justify-content:space-between;gap:10px;padding:5px 0;flex-wrap:wrap;align-items:center}
+.ahorro .fila.tot{border-top:2px solid var(--abeto);margin-top:4px;padding-top:8px;font-weight:800;color:var(--teja);font-size:17px}
+
+footer{border-top:3px double var(--abeto);margin-top:50px;padding:24px 0 10px;font-size:15px}
+.contacto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.contacto b{display:block;font-family:var(--display);color:var(--abeto);font-size:18px;font-weight:600}
+.legal{font-size:12.5px;color:var(--suave);border-top:1px solid var(--linea);padding-top:12px}
+
+@media (max-width:980px){
+  main{padding:0 28px 40px}
+  .toca,.llegar,.reserva,.pgrid,.cal-wrap{grid-template-columns:minmax(0,1fr)}
+  .chat{position:static}
+}
+@media (max-width:860px){
+  .wrap{display:block}
+  .sendero{position:sticky;top:0;z-index:20;height:auto;padding:0;border-right:0;border-bottom:1px solid var(--abeto);background:var(--crema);display:block}
+  .sendero .exlibris,.sendero .pie-s{display:none}
+  .sendero ol{display:flex;overflow-x:auto;padding:8px 16px;gap:4px;scrollbar-width:none;white-space:nowrap}
+  .sendero ol::-webkit-scrollbar{display:none}
+  .sendero ol::before{left:28px;right:28px;top:50%;bottom:auto;border-left:0;border-top:2px dotted var(--musgo)}
+  .sendero li{margin:0}
+  .sendero a{font-size:14px;gap:6px;padding:4px 8px 4px 2px;background:var(--crema)}
+  html{scroll-padding-top:60px}
+  main{padding:0 16px 30px}
+  .firma{padding:7px 16px}
+  .lamina > .in,.lamina:nth-of-type(even) > .in{grid-template-columns:minmax(0,1fr);padding:14px}
+  .lamina:nth-of-type(even) .fotos{order:0}
+  .servicios{grid-template-columns:minmax(0,1fr)}
+  .duenio-intro{grid-template-columns:minmax(0,1fr)}
+  .contacto{grid-template-columns:minmax(0,1fr)}
+  .trow{grid-template-columns:1fr 1fr}
+  .trow.cab{display:none}
+  .trow .t{grid-column:1/-1;padding-bottom:2px}
+  .trow .p{padding-top:4px}
+  .trow .p .u{display:block;font-weight:500;font-size:12px;color:var(--suave)}
+  .resenas li{grid-template-columns:1fr;gap:2px}
+  section{padding-top:44px}
+}
+@media (max-width:420px){
+  .dos{grid-template-columns:1fr}
+  .receta > div,.form > div{padding:14px}
+  .chips span{padding:6px 11px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.burbuja.flash{animation:none}}
+</style>
+<script>
+/* Ilustración de respaldo (grabado de bosque) si la foto no carga */
+function ilustracion(v){
+  v = (v||0) % 4;
+  var fir = function(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M20 0 34 26H26L38 48H28L42 70H-2L12 48H2L14 26H6Z" fill="#1f3b2d"/><path d="M20 6V68" stroke="#f4efe3" stroke-width=".8" opacity=".5"/><rect x="18" y="70" width="4" height="8" fill="#1a1a17"/></g>';};
+  var hatch='<defs><pattern id="h'+v+'" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="6" stroke="#6b7f4a" stroke-width="1"/></pattern></defs>';
+  var s='<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+hatch+'<rect width="400" height="300" fill="#faf6ec"/>';
+  s+='<path d="M0 170 Q70 '+(110+v*8)+' 150 150 T300 140 T400 '+(150-v*6)+' V300 H0Z" fill="url(#h'+v+')" opacity=".55"/>';
+  var cx=[150,90,230,170][v];
+  s+=fir(20,120,1.4)+fir(70,140,1.1)+fir(300,115,1.5)+fir(350,140,1.15)+fir(265,150,.9);
+  s+='<g transform="translate('+cx+' 160)"><path d="M0 50 L45 0 L90 50Z" fill="#b2442f"/><path d="M8 50h74v52H8z" fill="#f4efe3" stroke="#1a1a17" stroke-width="2"/><path d="M38 72h14v30H38z" fill="#1f3b2d"/><path d="M16 60h14v12H16zM60 60h14v12H60z" fill="none" stroke="#1a1a17" stroke-width="2"/><path d="M45 0 L90 50" stroke="#1a1a17" stroke-width="2"/><path d="M45 0 L0 50" stroke="#1a1a17" stroke-width="2"/></g>';
+  s+='<path d="M0 262 q25 -8 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#1f3b2d" stroke-width="2"/><path d="M0 276 q25 -8 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#6b7f4a" stroke-width="1.5"/>';
+  s+='<text x="200" y="294" text-anchor="middle" font-family="Teachers,sans-serif" font-size="11" fill="#4a4a40" letter-spacing="2">ALDEA KLEINWALD · ILUSTRACIÓN</text></svg>';
+  return s;
+}
+function fb(img){
+  if(!img || !img.parentNode) return;
+  var d=document.createElement('div');
+  d.className='ill';
+  d.setAttribute('role','img');
+  d.setAttribute('aria-label',(img.alt||'Foto del complejo')+' (ilustración: la foto no cargó)');
+  d.innerHTML=ilustracion(+img.getAttribute('data-v')||0);
+  img.replaceWith(d);
+}
+</script>
+</head>
+<body>
+
+<div class="firma">
+  <span>Prototipo preparado para <b>Aldea Kleinwald Cabañas y Apart Hotel</b> · 4 dic 2026 · <span class="estrella">4,7 ★</span> en TripAdvisor</span>
+  <button class="btn-duenio-mini" type="button" data-abrir-panel>Ver como dueño</button>
+</div>
+
+<div class="wrap">
+  <nav class="sendero" aria-label="Índice del sendero">
+    <div class="exlibris" aria-hidden="true"><div>
+      <small>Ex libris</small>
+      <strong>Aldea Kleinwald</strong>
+      <em>«Kleinwald» = bosquecito</em>
+    </div></div>
+    <ol>
+      <li><a href="#llegar"><span class="n">1</span>Llegar</a></li>
+      <li><a href="#casas"><span class="n">2</span>Las casas</a></li>
+      <li><a href="#temporadas"><span class="n">3</span>Temporadas</a></li>
+      <li><a href="#reservar"><span class="n">4</span>Reservar</a></li>
+      <li><a href="#preguntas"><span class="n">5</span>Preguntas</a></li>
+      <li><a href="#duenio" class="dueno" data-abrir-panel><span class="n">6</span>Ver como dueño</a></li>
+    </ol>
+    <p class="pie-s">25 de Mayo 170 · Villa General Belgrano<br><a href="tel:+5493546402737">+54 9 3546 40-2737</a></p>
+  </nav>
+
+  <main id="contenido">
+
+    <!-- CORTE -->
+    <header class="corte">
+      <div class="kicker">Villa General Belgrano · Córdoba</div>
+      <h1>Un bosque a <span>dos cuadras</span> de la peatonal.</h1>
+      <p class="lead"><i>Kleinwald</i> quiere decir «bosquecito» en alemán. Cabañas y apart frente al arroyo, en una calle tranquila de tierra, a pasos del centro.</p>
+
+      <figure class="corte-fig">
+        <div>
+        <svg viewBox="0 0 960 330" role="img" aria-labelledby="corte-t">
+          <title id="corte-t">Corte: el centro de la Villa a la izquierda y el bosquecito de Aldea Kleinwald con el arroyo a la derecha, separados por unas dos cuadras.</title>
+          <defs>
+            <pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="7" stroke="#6b7f4a" stroke-width="1.1"/></pattern>
+            <pattern id="hy" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" stroke="#1a1a17" stroke-width=".6"/></pattern>
+            <symbol id="pino" viewBox="-2 0 44 80"><path d="M20 0 34 26H26L38 48H28L42 70H-2L12 48H2L14 26H6Z" fill="#1f3b2d"/><path d="M20 8V66M20 30 30 44M20 30 10 44M20 50 32 64M20 50 8 64" stroke="#f4efe3" stroke-width=".9" opacity=".45"/><rect x="18" y="70" width="4" height="10" fill="#1a1a17"/></symbol>
+            <symbol id="casa" viewBox="0 0 60 70"><path d="M2 30 30 2 58 30Z" fill="#b2442f" stroke="#1a1a17" stroke-width="1.5"/><path d="M8 30h44v40H8z" fill="#faf6ec" stroke="#1a1a17" stroke-width="1.5"/><path d="M8 44h44M22 30v40M38 30v40M8 30 22 44M52 30 38 44" stroke="#1a1a17" stroke-width="1"/><path d="M26 52h8v18h-8z" fill="#1f3b2d"/></symbol>
+          </defs>
+          <rect width="960" height="330" fill="#faf6ec"/>
+          <!-- sierras -->
+          <path d="M0 170 C90 120 160 150 240 125 S400 90 500 120 S700 80 800 110 S920 100 960 115 V250 H0Z" fill="url(#hx)" opacity=".5"/>
+          <!-- suelo -->
+          <path d="M0 250 H960" stroke="#1a1a17" stroke-width="2"/>
+          <!-- Villa -->
+          <g>
+            <use href="#casa" x="30" y="178" width="66" height="74"/>
+            <use href="#casa" x="100" y="160" width="80" height="92"/>
+            <g transform="translate(192 92)">
+              <path d="M20 0 36 40H4Z" fill="#b2442f" stroke="#1a1a17" stroke-width="1.5"/>
+              <path d="M6 40h28v118H6z" fill="#faf6ec" stroke="#1a1a17" stroke-width="1.5"/>
+              <circle cx="20" cy="62" r="8" fill="none" stroke="#1a1a17" stroke-width="1.5"/>
+              <path d="M20 56v6l4 3" stroke="#1a1a17" stroke-width="1.2" fill="none"/>
+              <path d="M14 90h12v22H14z M14 130h12v28H14z" fill="#1f3b2d"/>
+            </g>
+            <use href="#casa" x="240" y="172" width="70" height="80"/>
+            <use href="#casa" x="312" y="186" width="56" height="66"/>
+            <path d="M30 250h340" stroke="url(#hy)" stroke-width="0"/>
+          </g>
+          <text x="30" y="278" font-family="Teachers,sans-serif" font-size="17" font-weight="700" fill="#1a1a17" letter-spacing="2">CENTRO · PEATONAL JULIO A. ROCA</text>
+          <!-- calle de tierra -->
+          <path d="M390 250 H520" stroke="#1a1a17" stroke-width="2" stroke-dasharray="3 6"/>
+          <!-- bosque -->
+          <g>
+            <use href="#pino" x="520" y="150" width="50" height="100"/>
+            <use href="#pino" x="560" y="120" width="66" height="130"/>
+            <use href="#pino" x="616" y="160" width="44" height="90"/>
+            <use href="#pino" x="770" y="110" width="70" height="140"/>
+            <use href="#pino" x="830" y="150" width="50" height="100"/>
+            <use href="#pino" x="872" y="128" width="62" height="122"/>
+            <use href="#pino" x="918" y="170" width="40" height="80"/>
+            <g transform="translate(668 166)">
+              <path d="M0 40 47 0 94 40Z" fill="#b2442f" stroke="#1a1a17" stroke-width="2"/>
+              <path d="M8 40h78v44H8z" fill="#faf6ec" stroke="#1a1a17" stroke-width="2"/>
+              <path d="M8 40h78v6H8z" fill="url(#hy)"/>
+              <path d="M40 58h14v26H40z" fill="#1f3b2d"/>
+              <path d="M16 54h14v12H16zM64 54h14v12H64z" fill="none" stroke="#1a1a17" stroke-width="1.6"/>
+              <path d="M70 6v20h8V12" fill="#faf6ec" stroke="#1a1a17" stroke-width="1.6"/>
+            </g>
+          </g>
+          <!-- arroyo -->
+          <path d="M560 262 q20 -7 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#1f3b2d" stroke-width="2.2"/>
+          <path d="M580 274 q20 -7 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#6b7f4a" stroke-width="1.6"/>
+          <text x="944" y="298" text-anchor="end" font-family="Teachers,sans-serif" font-size="17" font-weight="700" fill="#1f3b2d" letter-spacing="2">ALDEA KLEINWALD · FRENTE AL ARROYO</text>
+          <!-- regla -->
+          <g>
+            <path d="M226 318 H715" stroke="#b2442f" stroke-width="2.5"/>
+            <path d="M226 308 V328 M715 308 V328" stroke="#b2442f" stroke-width="2.5"/>
+            <path d="M267 313v10M308 313v10M349 313v10M390 313v10M431 313v10M512 313v10M553 313v10M594 313v10M635 313v10M675 313v10" stroke="#b2442f" stroke-width="1.5"/>
+            <rect x="404" y="303" width="134" height="27" fill="#faf6ec"/>
+            <text x="471" y="323" text-anchor="middle" font-family="Wittgenstein,Georgia,serif" font-size="21" font-style="italic" font-weight="700" fill="#b2442f">≈ 2 cuadras</text>
+          </g>
+        </svg>
+        </div>
+        <figcaption><span>Corte esquemático, no a escala.</span><span>Huéspedes cuentan: «a dos cuadras» o «cuadra y media» del centro.</span></figcaption>
+      </figure>
+
+      <ul class="datos">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" fill="#b2442f"/></svg>25 de Mayo 170</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16c3-3 5 3 8 0s5 3 8 0 3-1 4 0M2 11c3-3 5 3 8 0s5 3 8 0 3-1 4 0" fill="none" stroke="#1f3b2d" stroke-width="2"/></svg>Pileta climatizada al aire libre, oct a mar</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l9-6 9 6v11h-6v-6H9v6Z" fill="#1f3b2d"/></svg>Cabañas, apart y suite con jacuzzi doble</li>
+      </ul>
+
+      <!-- ¿Qué casa te toca? -->
+      <div class="toca" id="toca">
+        <div>
+          <h2>¿Qué casa te toca?</h2>
+          <p class="bajada" style="margin:0">Elegí con quién venís y cuándo. Te decimos qué unidad conviene y por qué.</p>
+          <fieldset>
+            <legend>Venimos</legend>
+            <div class="chips">
+              <label><input type="radio" name="grupo" value="pareja" checked><span>En pareja</span></label>
+              <label><input type="radio" name="grupo" value="familia"><span>Familia con chicos</span></label>
+              <label><input type="radio" name="grupo" value="grupo"><span>Grupo de 6 o más</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>En</legend>
+            <div class="chips">
+              <label><input type="radio" name="estacion" value="verano" checked><span>Verano</span></label>
+              <label><input type="radio" name="estacion" value="invierno"><span>Otoño o invierno</span></label>
+              <label><input type="radio" name="estacion" value="primavera"><span>Primavera</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="receta" aria-live="polite"><div>
+          <div class="te">Te toca</div>
+          <h3 id="toca-unidad">Suite matrimonial con jacuzzi doble</h3>
+          <ul id="toca-por"></ul>
+          <p class="pre" id="toca-pre"></p>
+          <a class="btn" href="#reservar" id="toca-ir">Ver el mensaje de reserva
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+        </div></div>
+      </div>
+    </header>
+
+    <!-- 1 LLEGAR -->
+    <section id="llegar" aria-labelledby="h-llegar">
+      <div class="rotulo"><span class="num">I</span><h2 id="h-llegar">Llegar</h2></div>
+      <div class="llegar">
+        <div>
+          <div class="plano"><div>
+            <svg viewBox="0 0 420 300" role="img" aria-labelledby="plano-t">
+              <title id="plano-t">Esquema: Aldea Kleinwald en 25 de Mayo 170, junto al arroyo, cerca del centro.</title>
+              <rect width="420" height="300" fill="#faf6ec"/>
+              <g stroke="#cfc6ae" stroke-width="10" fill="none">
+                <path d="M0 80H420M0 190H420M90 0V300M220 0V300M340 0V300"/>
+              </g>
+              <path d="M0 80H420" stroke="#1a1a17" stroke-width="1.2" stroke-dasharray="1 0" opacity=".25"/>
+              <path d="M10 255 C80 240 140 275 220 255 S360 235 420 250" fill="none" stroke="#1f3b2d" stroke-width="3"/>
+              <path d="M10 266 C80 251 140 286 220 266 S360 246 420 261" fill="none" stroke="#6b7f4a" stroke-width="1.5"/>
+              <text x="410" y="290" text-anchor="end" font-family="Teachers,sans-serif" font-size="13" fill="#1f3b2d" font-style="italic">arroyo</text>
+              <rect x="20" y="20" width="58" height="50" fill="url(#hx)" stroke="#1a1a17"/>
+              <rect x="100" y="20" width="110" height="50" fill="url(#hx)" stroke="#1a1a17"/>
+              <text x="155" y="105" text-anchor="middle" font-family="Teachers,sans-serif" font-size="14" font-weight="700" fill="#1a1a17">CENTRO</text>
+              <g fill="#1f3b2d">
+                <path d="M250 200 260 182 270 200Z M262 210 274 186 286 210Z M300 205 310 186 320 205Z M318 214 328 196 338 214Z M240 222 250 204 260 222Z"/>
+              </g>
+              <path d="M280 232 C 280 214 300 214 300 232 C 300 244 290 252 290 258 C 290 252 280 244 280 232Z" fill="#b2442f" stroke="#1a1a17"/>
+              <circle cx="290" cy="231" r="5" fill="#faf6ec"/>
+              <text x="290" y="175" text-anchor="middle" font-family="Wittgenstein,serif" font-size="16" font-weight="700" fill="#b2442f">Kleinwald</text>
+              <text x="230" y="140" font-family="Teachers,sans-serif" font-size="12" fill="#4a4a40">25 de Mayo</text>
+              <path d="M180 110 Q240 150 280 205" fill="none" stroke="#b2442f" stroke-width="2" stroke-dasharray="4 5"/>
+              <text x="12" y="294" font-family="Teachers,sans-serif" font-size="11" fill="#4a4a40">Esquema, no a escala</text>
+            </svg>
+          </div></div>
+          <p style="margin:12px 0 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+            <a class="btn claro" href="https://www.google.com/maps/search/?api=1&amp;query=25+de+Mayo+170%2C+Villa+General+Belgrano%2C+C%C3%B3rdoba" target="_blank" rel="noopener">Abrir en Google Maps</a>
+            <span style="font-size:14px;color:var(--suave)">25 de Mayo 170, Villa General Belgrano</span>
+          </p>
+        </div>
+        <div>
+          <h3 class="sub">Cerca, caminando o en auto</h3>
+          <ul class="lista">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#b2442f"/></svg><span><b>Peatonal y centro</b> (calle Julio A. Roca) <small>· a unas dos cuadras, sin sacar el auto</small></span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14c3-3 5 3 8 0s5 3 8 0 3-1 4 0" fill="none" stroke="#1f3b2d" stroke-width="2.5"/></svg><span><b>Arroyo El Sauce</b> <small>· el complejo está frente al arroyo</small></span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l-1 16H8Z" fill="none" stroke="#1f3b2d" stroke-width="2"/><path d="M8 9h8" stroke="#1f3b2d" stroke-width="2"/></svg><span><b>Fiesta Nacional de la Cerveza</b> <small>· octubre; volvés a pie</small></span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 8l4 6 3-4 6 10Z" fill="#6b7f4a"/></svg><span><b>Cerro de la Virgen</b></span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 18 14H6Z M12 9 19 21H5Z" fill="#1f3b2d"/></svg><span><b>La Cumbrecita</b> <small>· a 40 km</small></span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="9" ry="5" fill="none" stroke="#1f3b2d" stroke-width="2"/></svg><span><b>Lago Los Molinos</b> y <b>Villa Rumipal</b> <small>· para un día de agua</small></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="resenas">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <span class="calif">4,7</span>
+          <span><b>en TripAdvisor</b><br><small style="color:var(--suave)">Calificación mostrada en Welcome Argentina</small></span>
+        </div>
+        <ol>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 18 14H6Z M12 9 19 21H5Z" fill="#1f3b2d"/></svg><q>Un bosque en el centro de la Villa</q><span class="f">TripAdvisor · enero 2020</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 18 14H6Z M12 9 19 21H5Z" fill="#1f3b2d"/></svg><q>La mejor atención en el mejor lugar de la Villa!!!</q><span class="f">TripAdvisor · marzo 2021</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 18 14H6Z M12 9 19 21H5Z" fill="#1f3b2d"/></svg><q>Ideal para un buen descanso</q><span class="f">TripAdvisor · noviembre 2022</span></li>
+        </ol>
+        <p class="nota">Títulos textuales de reseñas. La de noviembre 2022 destaca la pileta con hidromasaje y los quinchos.</p>
+      </div>
+    </section>
+
+    <!-- 2 LAS CASAS -->
+    <section id="casas" aria-labelledby="h-casas">
+      <div class="rotulo"><span class="num">II</span><h2 id="h-casas">Las casas</h2></div>
+      <p class="bajada">Cuatro tipos de unidad. Todas con cocina o kitchenette, calefacción y aire acondicionado. Las fotos son del complejo.</p>
+
+      <article class="lamina" id="u-suite"><div class="in">
+        <div class="fotos">
+          <figure class="principal"><img src="https://www.welcomeargentina.com/plantillas/webp/grandes/41331-00Gr.webp" alt="Foto del complejo Aldea Kleinwald" data-v="0" loading="lazy" onerror="fb(this)"></figure>
+          <div class="mini">
+            <img src="https://www.welcomeargentina.com/plantillas/webp/grandes/41331-01Gr.webp" alt="Foto del complejo Aldea Kleinwald" data-v="1" loading="lazy" onerror="fb(this)">
+            <img src="https://www.welcomeargentina.com/plantillas/webp/grandes/41331-02Gr.webp" alt="Foto del complejo Aldea Kleinwald" data-v="2" loading="lazy" onerror="fb(this)">
+          </div>
+          <figcaption>Fotos del complejo</figcaption>
+        </div>
+        <div>
+          <div class="plancha">Lámina I · para dos</div>
+          <h3>Suite matrimonial con jacuzzi doble</h3>
+          <div class="cap">Cama matrimonial · 2 personas</div>
+          <ul>
+            <li>Jacuzzi doble</li>
+            <li>Kitchenette con heladera, microondas, cafetera y vajilla</li>
+            <li>Calefacción y aire acondicionado</li>
+            <li>TV por cable y wifi de banda ancha</li>
+          </ul>
+          <div class="desde">Desde <strong>$70.000</strong> la noche <span class="pe">Precio de ejemplo</span></div>
+        </div>
+      </div></article>
+
+      <article class="lamina" id="u-apto"><div class="in">
+        <div class="fotos">
+          <figure class="principal"><img src="https://www.welcomeargentina.com/plantillas/webp/grandes/41331-03Gr.webp" alt="Foto del complejo Aldea Kleinwald" data-v="3" loading="lazy" onerror="fb(this)"></figure>
+          <div class="mini">
+            <img src="https://www.welcomeargentina.com/plantillas/webp/grandes/41331-04Gr.webp" alt="Foto del complejo Aldea Kleinwald" data-v="0" loading="lazy" onerror="fb(this)">
+            <img src="https://www.welcomeargentina.com/plantillas/webp/grandes/41331-05Gr.webp" alt="Foto del complejo Aldea Kleinwald" data-v="1" loading="lazy" onerror="fb(this)">
+          </div>
+          <figcaption>Fotos del complejo</figcaption>
+        </div>
+        <div>
+          <div class="plancha">Lámina II · apart</div>
+          <h3>Apartamento de dos ambientes</h3>
+          <div class="cap">Hasta 4 personas <span class="pe">Capacidad de ejemplo</span></div>
+          <ul>
+            <li>Dos ambientes</li>
+            <li>Cocina o kitchenette, heladera, microondas, cafetera y vajilla</li>
+            <li>Calefacción y aire acondicionado</li>
+            <li>TV por cable y wifi de banda ancha</li>
+          </ul>
+          <div class="desde">Desde <strong>$75.000</strong> la noche <span class="pe">Precio de ejemplo</span></div>
+        </div>
+      </div></article>
+
+      <article class="lamina" id="u-cab2"><div class="in">
+        <div class="fotos">
+          <figure class="principal"><img src="https://www.welcomeargentina.com/plantillas/webp/grandes/41331-06Gr.webp" alt="Foto del complejo Aldea Kleinwald" data-v="2" loading="lazy" onerror="fb(this)"></figure>
+          <div class="mini">
+            <img src="https://www.welcomeargentina.com/plantillas/webp/grandes/41331-07Gr.webp" alt="Foto del complejo Aldea Kleinwald" data-v="3" loading="lazy" onerror="fb(this)">
+            <img src="https://www.welcomeargentina.com/plantillas/webp/grandes/41331-08Gr.webp" alt="Foto del complejo Aldea Kleinwald" data-v="0" loading="lazy" onerror="fb(this)">
+          </div>
+          <figcaption>Fotos del complejo</figcaption>
+        </div>
+        <div>
+          <div class="plancha">Lámina III · familia</div>
+          <h3>Cabaña de 2 dormitorios</h3>
+          <div class="cap">Hasta 5 personas <span class="pe">Capacidad de ejemplo</span></div>
+          <ul>
+            <li>Dos dormitorios</li>
+            <li>Cocina con heladera, microondas, cafetera y vajilla</li>
+            <li>Cuna o practicuna, silla alta y bañerita a pedido (avisar antes)</li>
+            <li>Calefacción, aire acondicionado y TV por cable</li>
+          </ul>
+          <div class="desde">Desde <strong>$95.000</strong> la noche <span class="pe">Precio de ejemplo</span></div>
+        </div>
+      </div></article>
+
+      <article class="lamina" id="u-cab3"><div class="in">
+        <div class="fotos">
+          <figure class="principal"><img src="https://www.welcomeargentina.com/plantillas/webp/grandes/41331-09Gr.webp" alt="Foto del complejo Aldea Kleinwald" data-v="1" loading="lazy" onerror="fb(this)"></figure>
+          <div class="mini">
+            <img src="https://www.welcomeargentina.com/plantillas/webp/grandes/41331-10Gr.webp" alt="Foto del complejo Aldea Kleinwald" data-v="2" loading="lazy" onerror="fb(this)">
+          </div>
+          <figcaption>Fotos del complejo</figcaption>
+        </div>
+        <div>
+          <div class="plancha">Lámina IV · grupo</div>
+          <h3>Cabaña de 3 dormitorios</h3>
+          <div class="cap">Hasta 7 personas <span class="pe">Capacidad de ejemplo</span></div>
+          <ul>
+            <li>Tres dormitorios</li>
+            <li>Cocina con heladera, microondas, cafetera y vajilla</li>
+            <li>Parrillas y cochera cubierta en el complejo</li>
+            <li>Calefacción, aire acondicionado y TV por cable</li>
+          </ul>
+          <div class="desde">Desde <strong>$125.000</strong> la noche <span class="pe">Precio de ejemplo</span></div>
+        </div>
+      </div></article>
+
+      <h3 class="sub" style="margin-top:6px">En el complejo</h3>
+      <ul class="servicios">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16c3-3 5 3 8 0s5 3 8 0 3-1 4 0M2 11c3-3 5 3 8 0s5 3 8 0 3-1 4 0" fill="none" stroke="#1f3b2d" stroke-width="2"/></svg><span>Pileta climatizada al aire libre <b>(octubre a marzo)</b></span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3Z" fill="none" stroke="#1f3b2d" stroke-width="2"/><path d="M7 20v-5h10v5" stroke="#1f3b2d" stroke-width="2" fill="none"/></svg><span>Cochera cubierta</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-2 6H6Z" fill="#1f3b2d"/><path d="M8 16l-2 5M16 16l2 5M9 6c0-2 2-2 2-4M13 6c0-2 2-2 2-4" stroke="#1f3b2d" stroke-width="2" fill="none"/></svg><span>Parrillas</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0" fill="none" stroke="#1f3b2d" stroke-width="2"/><circle cx="12" cy="20" r="1.6" fill="#1f3b2d"/></svg><span>Wifi de banda ancha</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5M20 21V5M4 7h16M10 7v8a2 2 0 0 0 4 0V7" fill="none" stroke="#1f3b2d" stroke-width="2"/></svg><span>Juegos para chicos</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v8H3zM5 18v3M19 18v3M3 6v4M21 6v4" fill="none" stroke="#1f3b2d" stroke-width="2"/></svg><span>Cuna o practicuna, ropa de cuna, silla alta y bañerita a pedido</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h8a4 4 0 0 1 0 8H6ZM10 12v8" fill="none" stroke="#1f3b2d" stroke-width="2"/></svg><span>Secador de pelo</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#1f3b2d" stroke-width="2"/><path d="M12 10v7M12 7v.5" stroke="#1f3b2d" stroke-width="2.4"/></svg><span>Información turística</span></li>
+      </ul>
+    </section>
+
+    <!-- 3 TEMPORADAS -->
+    <section id="temporadas" aria-labelledby="h-temp">
+      <div class="rotulo"><span class="num">III</span><h2 id="h-temp">Temporadas</h2></div>
+      <p class="bajada">Tarifa por noche, por unidad. Fechas reales de la Villa; montos de ejemplo.</p>
+      <div class="tabla" role="table" aria-label="Tarifas por temporada" id="tabla-tarifas"></div>
+      <p class="aviso-sync"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5M18 3v4h-4M6 21v-4h4" fill="none" stroke="#1f3b2d" stroke-width="2"/></svg>La disponibilidad se sincroniza con Booking y Airbnb: no hay dobles reservas.</p>
+
+      <div class="cal-wrap">
+        <div>
+          <h3 class="sub">Disponibilidad · enero 2027 <span class="pe">Calendario de ejemplo</span></h3>
+          <div class="cal-tabs" role="group" aria-label="Unidad del calendario" id="cal-tabs"></div>
+          <div class="cal" id="cal" aria-live="polite"></div>
+        </div>
+        <ul class="ref">
+          <li><i></i>Libre: tocá el día para elegir la entrada</li>
+          <li><i class="o"></i>Ocupado</li>
+          <li><i class="s"></i>Tu entrada</li>
+          <li style="margin-top:12px">Pileta abierta todo enero.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4 RESERVAR -->
+    <section id="reservar" aria-labelledby="h-res">
+      <div class="rotulo"><span class="num">IV</span><h2 id="h-res">Reservar</h2></div>
+      <ul class="bajada" style="padding-left:20px">
+        <li>Elegís fechas y unidad: el mensaje se arma solo.</li>
+        <li>Lo mandás por WhatsApp; el complejo confirma.</li>
+        <li>Seña del 30% por Mercado Pago y queda reservada.</li>
+      </ul>
+      <div class="reserva">
+        <form class="form" id="form" onsubmit="return false"><div>
+          <div class="dos">
+            <div class="campo"><label for="f-in">Entrada</label><input type="date" id="f-in" value="2027-01-08" min="2026-12-04"></div>
+            <div class="campo"><label for="f-out">Salida</label><input type="date" id="f-out" value="2027-01-11" min="2026-12-05"></div>
+          </div>
+          <div class="campo"><label for="f-u">Unidad</label>
+            <select id="f-u">
+              <option value="suite">Suite matrimonial con jacuzzi doble</option>
+              <option value="apto">Apartamento de dos ambientes</option>
+              <option value="cab2" selected>Cabaña de 2 dormitorios</option>
+              <option value="cab3">Cabaña de 3 dormitorios</option>
+            </select></div>
+          <div class="dos">
+            <div class="campo"><label for="f-a">Adultos</label><input type="number" id="f-a" min="1" max="10" value="2" inputmode="numeric"></div>
+            <div class="campo"><label for="f-c">Chicos</label><input type="number" id="f-c" min="0" max="8" value="2" inputmode="numeric"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="f-cuna"> Necesito cuna o practicuna, silla alta o bañerita</label>
+          <div class="campo"><label for="f-n">Tu nombre</label><input type="text" id="f-n" placeholder="Ej.: Carolina" autocomplete="given-name" value="Carolina"></div>
+          <p class="alerta" id="alerta" role="status"></p>
+          <ul class="resumen">
+            <li><span id="r-noches">3 noches</span><strong id="r-temp"></strong></li>
+            <li><span>Total</span><span><strong id="r-total">$0</strong> <span class="pe">Precio de ejemplo</span></span></li>
+            <li><span>Seña 30% por Mercado Pago</span><span><strong id="r-sena">$0</strong> <span class="pe">Precio de ejemplo</span></span></li>
+          </ul>
+        </div></form>
+
+        <div class="chat" aria-label="Vista previa del mensaje de WhatsApp">
+          <div class="chat-top">
+            <span class="av"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 19 13h-4l5 8H4l5-8H5Z" fill="#1f3b2d"/></svg></span>
+            <span><b>Aldea Kleinwald</b><small>Así le llega al complejo</small></span>
+          </div>
+          <div class="chat-body">
+            <p class="escribiendo" id="escribiendo" aria-hidden="true"></p>
+            <div class="burbuja" id="burbuja" aria-live="polite"><span id="msg"></span><span class="meta"><span id="hora">10:00</span>
+              <svg width="16" height="11" viewBox="0 0 16 11" aria-label="leído"><path d="M1 6l3 3 6-7M6 9l1 1 7-8" fill="none" stroke="#34b7f1" stroke-width="1.6"/></svg></span></div>
+          </div>
+          <div class="chat-pie">
+            <a class="btn wa" id="btn-wa" href="#" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4Zm-3.2 4c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3 2 3.1 4.9 4.3c2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4l-.5-.3-1.8-.9c-.3-.1-.5-.1-.7.1l-.8 1c-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.1-.3 0-.4.1-.6l.5-.5.3-.5v-.5l-.8-2c-.2-.5-.4-.5-.6-.5Z" fill="#fff"/></svg>
+              Enviar este mensaje por WhatsApp</a>
+            <small>Abre WhatsApp al +54 9 3546 40-2737 con este mismo texto. La seña por Mercado Pago es parte de la demo.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 PREGUNTAS -->
+    <section id="preguntas" aria-labelledby="h-faq">
+      <div class="rotulo"><span class="num">V</span><h2 id="h-faq">Preguntas</h2></div>
+      <div class="faq">
+        <details open><summary>¿Qué tan cerca queda del centro?</summary>
+          <ul><li>A unas dos cuadras de la peatonal (algunos huéspedes dicen cuadra y media).</li><li>Calle tranquila de tierra, frente al arroyo.</li></ul></details>
+        <details><summary>¿Cuándo está abierta la pileta?</summary>
+          <ul><li>Pileta climatizada al aire libre.</li><li>Abre de octubre a marzo.</li></ul></details>
+        <details><summary>Viajamos con un bebé, ¿qué hay?</summary>
+          <ul><li>Cuna o practicuna y ropa de cuna.</li><li>Silla alta y bañerita.</li><li>Todo a pedido: avisá antes de llegar (podés marcarlo en el simulador).</li></ul></details>
+        <details><summary>¿Qué trae cada unidad?</summary>
+          <ul><li>Cocina o kitchenette, heladera, microondas, cafetera y vajilla.</li><li>Calefacción, aire acondicionado y TV por cable.</li><li>Wifi de banda ancha; secador de pelo.</li></ul></details>
+        <details><summary>¿Hay lugar para el auto?</summary>
+          <ul><li>Sí, cochera cubierta.</li></ul></details>
+        <details><summary>¿Cómo queda confirmada la reserva?</summary>
+          <ul><li>Mandás el mensaje armado por WhatsApp.</li><li>El complejo confirma la disponibilidad.</li><li>Pagás la seña del 30% por Mercado Pago (demo) y queda reservada.</li></ul></details>
+        <details><summary>¿Puedo llamar o escribir un mail?</summary>
+          <ul><li>Celular y WhatsApp: <a href="tel:+5493546402737">+54 9 3546 40-2737</a></li><li>Fijo: <a href="tel:+543546463833">(03546) 46-3833</a></li><li>Mail: <a href="mailto:complejokleinwald@gmail.com">complejokleinwald@gmail.com</a></li></ul></details>
+      </div>
+    </section>
+
+    <!-- 6 DUEÑO -->
+    <section id="duenio" aria-labelledby="h-due">
+      <div class="rotulo"><span class="num">VI</span><h2 id="h-due">Ver como dueño</h2></div>
+      <div class="duenio-intro">
+        <p class="bajada" style="margin:0">Lo que ves del otro lado: las consultas ya armadas, la semana por unidad y las señas que entraron.</p>
+        <button class="btn teja" type="button" id="btn-panel" aria-expanded="false" aria-controls="panel">Ver como dueño</button>
+      </div>
+
+      <div id="panel" hidden><div>
+        <span class="sello">Panel de ejemplo</span>
+        <div class="pgrid">
+          <div class="pbox">
+            <h4>Consultas que entraron</h4>
+            <div class="consultas" id="consultas"></div>
+          </div>
+          <div class="pbox">
+            <h4>Semana del 4 al 10 de enero</h4>
+            <div class="agenda-wrap">
+              <table class="agenda" id="agenda"></table>
+            </div>
+            <p style="font-size:13px;color:var(--suave);margin:6px 0 16px">Verde abeto: ocupado · Rojo: seña pendiente · Vacío: libre. Sincronizado con Booking y Airbnb.</p>
+            <h4>Señas cobradas por Mercado Pago</h4>
+            <ul class="senas" id="senas"></ul>
+          </div>
+        </div>
+        <div class="pbox" style="margin-top:20px">
+          <h4>Lo que te ahorrás frente a Booking</h4>
+          <div class="ahorro" id="ahorro"></div>
+        </div>
+      </div></div>
+
+      <div class="paravos"><div>
+        <h3>Para vos, Aldea Kleinwald</h3>
+        <ul>
+          <li><b>Menos mensajes repetidos:</b> nadie más te pregunta «¿tenés libre del 10 al 15?»; llega la consulta con fechas, personas y total.</li>
+          <li><b>Agenda con cupos</b> sincronizada con Booking y Airbnb: sin dobles reservas.</li>
+          <li><b>La seña entra antes de confirmar</b>, por Mercado Pago.</li>
+          <li><b>Sin comisión</b> por cada reserva directa.</li>
+        </ul>
+      </div></div>
+    </section>
+
+    <footer>
+      <div class="contacto">
+        <div><b>Dónde</b>25 de Mayo 170<br>Villa General Belgrano, Córdoba</div>
+        <div><b>Teléfonos</b><a href="https://wa.me/5493546402737" target="_blank" rel="noopener">+54 9 3546 40-2737</a> (WhatsApp)<br><a href="tel:+543546463833">(03546) 46-3833</a></div>
+        <div><b>Mail</b><a href="mailto:complejokleinwald@gmail.com">complejokleinwald@gmail.com</a></div>
+      </div>
+      <p class="legal">Prototipo de demostración preparado para Aldea Kleinwald Cabañas y Apart Hotel por Resolviendo Kos · No es la web oficial. Precios, capacidades, calendario y panel son de ejemplo. Fotos: publicadas del complejo en Welcome Argentina.</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var WA='5493546402737';
+  var U={
+    suite:{n:'Suite matrimonial con jacuzzi doble',c:'Suite',cap:2},
+    apto:{n:'Apartamento de dos ambientes',c:'Apart',cap:4},
+    cab2:{n:'Cabaña de 2 dormitorios',c:'Cabaña 2 dorm.',cap:5},
+    cab3:{n:'Cabaña de 3 dormitorios',c:'Cabaña 3 dorm.',cap:7}
+  };
+  // tarifas por noche (precios de ejemplo)
+  var T=[
+    {k:'nav',n:'Navidad y Año Nuevo',f:'20 dic 2026 – 1 ene 2027',d:'2026-12-20',h:'2027-01-01',alta:1,p:{suite:105000,apto:110000,cab2:140000,cab3:180000}},
+    {k:'ver',n:'Verano',f:'2 ene – 28 feb 2027',d:'2027-01-02',h:'2027-02-28',alta:1,p:{suite:110000,apto:115000,cab2:150000,cab3:190000}},
+    {k:'ss',n:'Semana Santa y Fiesta del Chocolate Alpino',f:'25 – 28 mar 2027',d:'2027-03-25',h:'2027-03-28',alta:1,p:{suite:100000,apto:105000,cab2:135000,cab3:170000}},
+    {k:'inv',n:'Vacaciones de invierno en Córdoba',f:'julio 2027',d:'2027-07-01',h:'2027-07-31',p:{suite:90000,apto:95000,cab2:120000,cab3:155000}},
+    {k:'cer',n:'Fiesta Nacional de la Cerveza',f:'octubre 2027',d:'2027-10-01',h:'2027-10-31',alta:1,p:{suite:100000,apto:105000,cab2:135000,cab3:170000}},
+    {k:'baja',n:'Temporada baja',f:'el resto del año',p:{suite:70000,apto:75000,cab2:95000,cab3:125000}}
+  ];
+  var MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var DIA=['dom','lun','mar','mié','jue','vie','sáb'];
+  function $(id){return document.getElementById(id);}
+  function plata(n){return '$'+Math.round(n).toLocaleString('es-AR');}
+  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function parse(s){var p=(s||'').split('-');if(p.length!==3)return null;var d=new Date(+p[0],+p[1]-1,+p[2]);return isNaN(d)?null:d;}
+  function lindo(d){return DIA[d.getDay()]+' '+d.getDate()+' '+MES[d.getMonth()]+' '+d.getFullYear();}
+  function temp(s){for(var i=0;i<T.length-1;i++){if(s>=T[i].d&&s<=T[i].h)return T[i];}return T[T.length-1];}
+  function cotizar(inS,outS,u){
+    var a=parse(inS),b=parse(outS);if(!a||!b||b<=a)return null;
+    var tot=0,n=0,temps={};var d=new Date(a);
+    while(d<b&&n<60){var t=temp(iso(d));tot+=t.p[u];temps[t.n]=1;n++;d.setDate(d.getDate()+1);}
+    return {a:a,b:b,n:n,tot:tot,sena:Math.round(tot*.3/100)*100,temps:Object.keys(temps)};
+  }
+  window.KW={cotizar:cotizar};
+
+  /* tabla de tarifas */
+  var tb=$('tabla-tarifas');
+  var h='<div class="trow cab" role="row"><div role="columnheader">Temporada</div>';
+  ['suite','apto','cab2','cab3'].forEach(function(k){h+='<div role="columnheader">'+U[k].c+'</div>';});
+  h+='</div>';
+  T.forEach(function(t){
+    h+='<div class="trow'+(t.alta?' alta':'')+'" role="row"><div class="t" role="rowheader"><b>'+t.n+'</b><small>'+t.f+'</small></div>';
+    ['suite','apto','cab2','cab3'].forEach(function(k){h+='<div class="p" role="cell"><span class="u">'+U[k].c+'</span>'+plata(t.p[k])+'<span class="pe">Precio de ejemplo</span></div>';});
+    h+='</div>';
+  });
+  tb.innerHTML=h;
+
+  /* formulario + burbuja */
+  var fIn=$('f-in'),fOut=$('f-out'),fU=$('f-u'),fA=$('f-a'),fC=$('f-c'),fN=$('f-n'),fCuna=$('f-cuna');
+  var ultimo='';var timer;
+  function texto(){
+    var u=fU.value,q=cotizar(fIn.value,fOut.value,u);
+    var a=Math.max(1,parseInt(fA.value,10)||1),c=Math.max(0,parseInt(fC.value,10)||0),p=a+c;
+    var nom=(fN.value||'').trim();
+    var al='';
+    if(!q){al='La salida tiene que ser después de la entrada.';}
+    else if(p>U[u].cap){al='Son '+p+' personas: para '+U[u].n.toLowerCase()+' la capacidad de ejemplo es '+U[u].cap+'. Mirá '+(p<=7?'la cabaña de 3 dormitorios':'dos unidades')+'.';}
+    $('alerta').textContent=al;
+    var L=[];
+    L.push('Hola Aldea Kleinwald! Soy '+(nom||'[tu nombre]')+'.');
+    L.push('Quiero reservar *'+U[u].n+'*');
+    if(q){
+      L.push('Entrada: '+lindo(q.a));
+      L.push('Salida: '+lindo(q.b)+' ('+q.n+(q.n===1?' noche':' noches')+')');
+    }else{L.push('Fechas: a definir');}
+    L.push('Personas: '+p+' ('+a+(a===1?' adulto':' adultos')+(c?', '+c+(c===1?' chico':' chicos'):'')+')');
+    if(fCuna.checked)L.push('Necesitamos cuna/practicuna, silla alta o bañerita.');
+    if(q){
+      L.push('Total: '+plata(q.tot)+' (precio de ejemplo)');
+      L.push('Seña 30% por Mercado Pago: '+plata(q.sena)+' (precio de ejemplo)');
+    }
+    L.push('¿Me confirmás disponibilidad? Gracias!');
+    $('r-noches').textContent=q?(q.n+(q.n===1?' noche':' noches')):'Revisá las fechas';
+    $('r-temp').textContent=q?q.temps.join(' + '):'';
+    $('r-total').textContent=q?plata(q.tot):'—';
+    $('r-sena').textContent=q?plata(q.sena):'—';
+    return L.join('\n');
+  }
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function actualizar(){
+    var t=texto();
+    $('msg').innerHTML=esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>');
+    $('btn-wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+    if(t!==ultimo){
+      var b=$('burbuja');b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');
+      $('escribiendo').textContent=((fN.value||'').trim()||'El huésped')+' está escribiendo…';
+      clearTimeout(timer);timer=setTimeout(function(){$('escribiendo').textContent='';},900);
+      ultimo=t;
+    }
+    pintarCal();
+  }
+  var ahora=new Date();$('hora').textContent=String(ahora.getHours()).padStart(2,'0')+':'+String(ahora.getMinutes()).padStart(2,'0');
+  [fIn,fOut,fU,fA,fC,fN,fCuna].forEach(function(el){el.addEventListener('input',actualizar);el.addEventListener('change',actualizar);});
+  fIn.addEventListener('change',function(){var a=parse(fIn.value),b=parse(fOut.value);if(a&&(!b||b<=a)){var n=new Date(a);n.setDate(n.getDate()+2);fOut.value=iso(n);actualizar();}});
+
+  /* calendario de ejemplo */
+  var calU='cab2';
+  var OCUP={suite:[1,2,3,9,10,16,17,18,23,24,30,31],apto:[2,3,4,5,12,13,14,20,21,27,28],cab2:[1,2,3,4,5,14,15,16,17,22,23,29,30,31],cab3:[1,2,3,4,5,6,7,15,16,17,18,19,26,27,28]};
+  var tabs=$('cal-tabs');
+  ['suite','apto','cab2','cab3'].forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=U[k].c;b.setAttribute('aria-pressed',k===calU);b.onclick=function(){calU=k;[].forEach.call(tabs.children,function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');pintarCal();};tabs.appendChild(b);});
+  function pintarCal(){
+    var c=$('cal');var h='';['lun','mar','mié','jue','vie','sáb','dom'].forEach(function(d){h+='<div class="dw">'+d+'</div>';});
+    var off=(new Date(2027,0,1).getDay()+6)%7;for(var i=0;i<off;i++)h+='<div></div>';
+    var sel=fIn.value;
+    for(var d=1;d<=31;d++){
+      var s='2027-01-'+String(d).padStart(2,'0');var oc=OCUP[calU].indexOf(d)>-1;
+      var cls=oc?'ocup':'libre';if(!oc&&s===sel&&fU.value===calU)cls+=' sel';
+      h+='<button type="button" class="'+cls+'" data-d="'+s+'" '+(oc?'aria-disabled="true"':'')+' aria-label="'+d+' de enero, '+(oc?'ocupado':'libre')+'">'+d+'</button>';
+    }
+    c.innerHTML=h;
+  }
+  $('cal').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b||b.classList.contains('ocup'))return;
+    var a=parse(b.getAttribute('data-d'));var o=new Date(a);o.setDate(o.getDate()+3);
+    fIn.value=iso(a);fOut.value=iso(o);fU.value=calU;actualizar();
+    document.getElementById('reservar').scrollIntoView({behavior:'smooth'});
+  });
+
+  /* ¿Qué casa te toca? */
+  var RECETA={
+    pareja:{u:'suite',a:2,c:0,por:{
+      verano:['Jacuzzi doble en la suite matrimonial','Pileta climatizada al aire libre abierta (octubre a marzo)','Salís a cenar caminando: el centro está a dos cuadras'],
+      invierno:['Jacuzzi doble para las noches frías','Calefacción en la unidad','Centro y peatonal a dos cuadras, sin sacar el auto'],
+      primavera:['Jacuzzi doble en la suite matrimonial','En octubre ya abre la pileta climatizada','Fiesta de la Cerveza en octubre: volvés a pie']}},
+    familia:{u:'cab2',a:2,c:2,cuna:1,por:{
+      verano:['Dos dormitorios: los chicos en su cuarto','Pileta climatizada al aire libre (octubre a marzo) y juegos para chicos','Cuna o practicuna, silla alta y bañerita a pedido (avisando antes)'],
+      invierno:['Dos dormitorios y cocina completa','Calefacción, TV por cable y wifi para los días adentro','Cuna o practicuna, silla alta y bañerita a pedido (avisando antes)'],
+      primavera:['Dos dormitorios: los chicos en su cuarto','Pileta abierta desde octubre y juegos para chicos','Cuna o practicuna, silla alta y bañerita a pedido (avisando antes)']}},
+    grupo:{u:'cab3',a:6,c:0,por:{
+      verano:['Tres dormitorios para repartirse','Parrillas para el asado y pileta climatizada (oct a mar)','Cochera cubierta para los autos del grupo'],
+      invierno:['Tres dormitorios y calefacción','Parrillas en el complejo','A dos cuadras del centro: nadie maneja a la noche'],
+      primavera:['Tres dormitorios para repartirse','Fiesta Nacional de la Cerveza en octubre: el centro a dos cuadras','Parrillas y cochera cubierta']}}
+  };
+  var FECHAS={verano:['2027-01-08','2027-01-11'],invierno:['2027-07-12','2027-07-15'],primavera:['2027-10-08','2027-10-11']};
+  function receta(){
+    var g=document.querySelector('input[name=grupo]:checked').value,e=document.querySelector('input[name=estacion]:checked').value;
+    var r=RECETA[g];
+    $('toca-unidad').textContent=U[r.u].n;
+    $('toca-por').innerHTML=r.por[e].map(function(x){return '<li>'+x+'</li>';}).join('');
+    fU.value=r.u;fA.value=r.a;fC.value=r.c;fCuna.checked=!!r.cuna;fIn.value=FECHAS[e][0];fOut.value=FECHAS[e][1];
+    var q=cotizar(fIn.value,fOut.value,r.u);
+    $('toca-pre').innerHTML='Ya cargué el simulador: '+(r.a+r.c)+' personas, '+lindo(q.a)+' al '+lindo(q.b)+' ('+q.n+' noches). Total '+plata(q.tot)+' <span class="pe">Precio de ejemplo</span>';
+    calU=r.u;[].forEach.call(tabs.children,function(x,i){x.setAttribute('aria-pressed',['suite','apto','cab2','cab3'][i]===calU);});
+    actualizar();
+  }
+  document.querySelectorAll('#toca input').forEach(function(i){i.addEventListener('change',receta);});
+
+  /* panel del dueño */
+  var RES=[
+    {n:'Lucía',u:'suite',i:'2027-01-04',o:'2027-01-08',a:2,c:0,e:'seña'},
+    {n:'Martín',u:'cab3',i:'2027-01-08',o:'2027-01-12',a:6,c:0,e:'pend'},
+    {n:'Gabriela',u:'cab2',i:'2027-01-05',o:'2027-01-10',a:2,c:2,e:'seña',cuna:1},
+    {n:'Diego',u:'apto',i:'2027-01-06',o:'2027-01-09',a:3,c:0,e:'seña'},
+    {n:'Sofía',u:'cab2',i:'2026-12-27',o:'2027-01-03',a:2,c:3,e:'seña'},
+    {n:'Pablo',u:'cab3',i:'2027-01-02',o:'2027-01-05',a:5,c:2,e:'seña'}
+  ];
+  RES.forEach(function(r){r.q=cotizar(r.i,r.o,r.u);});
+  function msgDe(r){
+    var p=r.a+r.c;
+    return 'Hola Aldea Kleinwald! Soy '+r.n+'.\nQuiero reservar <b>'+U[r.u].n+'</b>\nEntrada: '+lindo(r.q.a)+'\nSalida: '+lindo(r.q.b)+' ('+r.q.n+' noches)\nPersonas: '+p+(r.cuna?'\nNecesitamos cuna/practicuna.':'')+'\nTotal: '+plata(r.q.tot)+' <span class="pe">Precio de ejemplo</span>\nSeña 30%: '+plata(r.q.sena)+' <span class="pe">Precio de ejemplo</span>';
+  }
+  $('consultas').innerHTML=RES.slice(0,3).map(function(r){
+    return '<div class="burbuja">'+msgDe(r)+'<span class="acc">'+(r.e==='seña'?'<span>Seña cobrada</span>':'<span class="p">Esperando seña</span>')+'</span></div>';
+  }).join('');
+  var dias=['2027-01-04','2027-01-05','2027-01-06','2027-01-07','2027-01-08','2027-01-09','2027-01-10'];
+  var ag='<thead><tr><th scope="col">Unidad</th>'+dias.map(function(d){var x=parse(d);return '<th scope="col">'+DIA[x.getDay()]+'<br>'+x.getDate()+'</th>';}).join('')+'</tr></thead><tbody>';
+  ['suite','apto','cab2','cab3'].forEach(function(k){
+    ag+='<tr><td>'+U[k].c+'</td>';
+    dias.forEach(function(d){
+      var cell='',cl='';
+      RES.forEach(function(r){if(r.u===k&&d>=r.i&&d<r.o){cl=r.e==='seña'?'o':'s';cell=r.n.charAt(0);}});
+      ag+='<td class="'+cl+'"'+(cl?' title="'+(cl==='o'?'Ocupado':'Seña pendiente')+'"':'')+'>'+cell+'</td>';
+    });
+    ag+='</tr>';
+  });
+  $('agenda').innerHTML=ag+'</tbody>';
+  var cob=RES.filter(function(r){return r.e==='seña';});
+  var sumS=0;
+  $('senas').innerHTML=cob.map(function(r){sumS+=r.q.sena;return '<li><span>'+r.n+' · '+U[r.u].c+' · '+r.q.a.getDate()+' '+MES[r.q.a.getMonth()]+'</span><span>'+plata(r.q.sena)+' <span class="pe">Precio de ejemplo</span></span></li>';}).join('')+
+    '<li><span><b>Total en señas</b></span><span>'+plata(sumS)+' <span class="pe">Precio de ejemplo</span></span></li>';
+  var tot=RES.reduce(function(s,r){return s+r.q.tot;},0);
+  $('ahorro').innerHTML=
+    '<div class="fila"><span>'+RES.length+' reservas directas de ejemplo (total)</span><span><b>'+plata(tot)+'</b> <span class="pe">Precio de ejemplo</span></span></div>'+
+    '<div class="fila"><span>Si entraban por Booking: comisión ~15%</span><span>– '+plata(tot*.15)+' <span class="pe">Precio de ejemplo</span></span></div>'+
+    '<div class="fila"><span>Comisión por reserva directa</span><span>$0</span></div>'+
+    '<div class="fila tot"><span>Te quedás de más</span><span>'+plata(tot*.15)+' <span class="pe">Precio de ejemplo</span></span></div>';
+
+  var panel=$('panel'),bp=$('btn-panel');
+  function abrir(scroll){panel.hidden=false;bp.setAttribute('aria-expanded','true');bp.textContent='Ocultar panel';if(scroll)document.getElementById('duenio').scrollIntoView({behavior:'smooth'});}
+  bp.addEventListener('click',function(){if(panel.hidden)abrir(false);else{panel.hidden=true;bp.setAttribute('aria-expanded','false');bp.textContent='Ver como dueño';}});
+  document.querySelectorAll('[data-abrir-panel]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();abrir(true);});});
+
+  /* sendero activo */
+  var links=[].slice.call(document.querySelectorAll('.sendero a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){links.forEach(function(l){var on=l.getAttribute('href')==='#'+x.target.id;l.classList.toggle('activo',on);if(on){l.setAttribute('aria-current','true');if(window.innerWidth<=860&&l.scrollIntoView){var ol=l.closest('ol');ol.scrollTo({left:l.offsetLeft-16,behavior:'smooth'});}}else l.removeAttribute('aria-current');});}});},{rootMargin:'-40% 0px -55% 0px'});
+    ['llegar','casas','temporadas','reservar','preguntas','duenio'].forEach(function(id){io.observe(document.getElementById(id));});
+  }
+
+  receta();
+})();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Aldea Kleinwald"></script>
+</body>
+</html>
