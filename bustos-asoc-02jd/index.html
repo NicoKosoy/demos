@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bustos &amp; Asoc. · Planilla de propiedades · Río Cuarto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Encode+Sans+Condensed:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#FBF8F1; --hoja:#FFFEFA; --tinta:#1D2B4A; --tinta2:#43506B; --rojo:#B3362C; --verde:#DCE8D6; --verde-osc:#2F5A3C;
+  --ocre:#C89B3C; --renglon:#E6E1D3; --gris:#6E6B62; --wa:#DCF8C6; --wa-fondo:#EAE4D9;
+  --ser:"PT Serif",Georgia,serif; --con:"Encode Sans Condensed","Arial Narrow",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--papel);color:var(--tinta);font-family:var(--con);font-size:16px;line-height:1.45;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.firma{font-size:12px;color:var(--gris);padding:6px 0}
+.firma .wrap{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ej{font-family:var(--con);font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--rojo);white-space:nowrap;margin-left:6px}
+
+/* membrete */
+.membrete{border-top:6px double var(--tinta);border-bottom:1px solid var(--tinta);background:var(--hoja)}
+.membrete .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding-top:18px;padding-bottom:18px}
+.sello{width:74px;height:74px;border:2px solid var(--rojo);border-radius:50%;display:grid;place-items:center;color:var(--rojo);font-family:var(--ser);font-weight:700;font-size:26px;transform:rotate(-8deg);position:relative}
+.sello::after{content:"";position:absolute;inset:5px;border:1px dashed var(--rojo);border-radius:50%}
+.membrete h1{font-family:var(--ser);font-size:clamp(24px,3.4vw,36px);line-height:1.05}
+.membrete .sub{font-size:14px;color:var(--tinta2);margin-top:4px}
+.vista{display:flex;border:1.5px solid var(--tinta)}
+.vista button{border:0;background:none;padding:8px 14px;cursor:pointer;font-weight:600;font-size:14px}
+.vista button[aria-selected="true"]{background:var(--tinta);color:var(--hoja)}
+
+/* resumen tipo asiento */
+.asiento{padding:28px 0 8px}
+.asiento .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:end}
+.asiento h2{font-family:var(--ser);font-weight:400;font-size:clamp(26px,3.8vw,44px);line-height:1.1}
+.asiento h2 b{color:var(--rojo)}
+.totales{border:1.5px solid var(--tinta);background:var(--hoja)}
+.totales div{display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--renglon);font-size:15px}
+.totales div:last-child{border-bottom:0;border-top:3px double var(--tinta);font-weight:800}
+.totales span:last-child{font-variant-numeric:tabular-nums}
+
+/* planilla */
+.barra{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:20px 0 10px}
+.barra label{font-size:13px;font-weight:600;color:var(--tinta2);display:flex;align-items:center;gap:6px}
+.barra select,.barra input{border:1px solid var(--tinta);background:var(--hoja);padding:5px 8px;font-size:14px;min-width:0}
+.barra .n{margin-left:auto;font-size:13px;color:var(--gris)}
+.planilla{border:1.5px solid var(--tinta);background:var(--hoja)}
+table.pl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.pl th{position:sticky;top:0;background:var(--tinta);color:var(--hoja);text-align:left;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:9px 10px;cursor:pointer;white-space:nowrap;user-select:none}
+.pl th[data-sort]::after{content:" ↕";opacity:.5}
+.pl th.asc::after{content:" ↑";opacity:1}.pl th.desc::after{content:" ↓";opacity:1}
+.pl td{padding:10px;border-bottom:1px solid var(--renglon);font-size:15px;vertical-align:middle}
+.pl td.num{text-align:right}
+.pl tr.fila{cursor:pointer}
+.pl tr.fila:hover td{background:#F4EFE2}
+.pl tr.fila.abierta td{background:var(--verde)}
+.pl .ref{font-family:var(--ser);font-style:italic;color:var(--rojo)}
+.pl .tit{font-family:var(--ser);font-weight:700}
+.pl .mini{width:58px;height:42px;position:relative;overflow:hidden;border:1px solid var(--tinta);background:#EEE8D8}
+.pl .mini img,.pl .mini svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.det td{padding:0;background:var(--hoja)!important}
+.ficha{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;padding:16px;border-left:6px solid var(--rojo)}
+.fotos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:6px;height:280px}
+.fotos .f{position:relative;overflow:hidden;border:1px solid var(--tinta);background:#EEE8D8}
+.fotos .f:first-child{grid-row:1/3}
+.fotos img,.fotos svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ficha h3{font-family:var(--ser);font-size:22px;line-height:1.15}
+.ficha ul{margin:8px 0 0 18px;font-size:15px}
+.ficha iframe{width:100%;height:170px;border:1px solid var(--tinta);margin-top:10px}
+.nota{font-size:12px;color:var(--gris)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1.5px solid var(--tinta);background:var(--tinta);color:var(--hoja);padding:8px 14px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;font-size:14px}
+.btn.sec{background:var(--hoja);color:var(--tinta)}
+.btn.rojo{background:var(--rojo);border-color:var(--rojo)}
+.tarjetas{display:none}
+
+/* consulta + chat */
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:34px 0}
+.bloque{background:var(--hoja);border:1.5px solid var(--tinta);padding:18px}
+.bloque h2{font-family:var(--ser);font-size:24px;margin-bottom:4px}
+.bloque .bajada{font-size:14px;color:var(--tinta2);margin-bottom:12px}
+.campos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.campo{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--tinta2)}
+.campo.full{grid-column:1/-1}
+.campo input,.campo select{border:0;border-bottom:1.5px solid var(--tinta);background:transparent;padding:6px 2px;font-size:16px;text-transform:none;letter-spacing:0;color:var(--tinta);min-width:0;width:100%}
+.chat{background:var(--wa-fondo);border:1.5px solid var(--tinta);padding:14px}
+.chat .quien{display:flex;justify-content:space-between;font-size:12px;color:var(--gris);margin-bottom:8px}
+.burbuja{background:var(--wa);border-radius:10px 10px 2px 10px;padding:10px 12px;font-size:15px;white-space:pre-wrap;margin-left:24px;box-shadow:0 1px 1px rgba(0,0,0,.15);min-height:80px}
+.burbuja .hora{display:block;text-align:right;font-size:11px;color:var(--gris)}
+.cursor{display:inline-block;width:7px;height:15px;background:var(--tinta);vertical-align:-2px;animation:t 1s steps(2) infinite}
+@keyframes t{50%{opacity:0}}
+.wa-btn{display:block;text-align:center;background:#1F8F4E;color:#fff;font-weight:800;padding:11px;margin-top:12px;text-decoration:none}
+
+/* calculadora */
+.calc{border-top:6px double var(--tinta);padding:30px 0}
+.calc .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:30px}
+.calc h2{font-family:var(--ser);font-size:30px;line-height:1.1}
+.calc ul{margin:10px 0 0 18px;font-size:15px}
+table.cuenta{width:100%;border-collapse:collapse;background:var(--hoja);border:1.5px solid var(--tinta);font-variant-numeric:tabular-nums}
+.cuenta td{padding:8px 10px;border-bottom:1px solid var(--renglon);font-size:15px}
+.cuenta td:last-child{text-align:right}
+.cuenta input{width:58px;border:1px solid var(--renglon);padding:2px 4px;text-align:right}
+.cuenta tr.tot td{border-top:3px double var(--tinta);font-weight:800;font-size:17px}
+
+/* tasación */
+.tasa{background:var(--tinta);color:var(--hoja);padding:30px 0}
+.tasa .wrap{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.tasa h2{font-family:var(--ser);font-size:28px}
+.tasa ul{margin:8px 0 0 18px}
+.tasa .campo{color:#C9CFDC}.tasa .campo input,.tasa .campo select{color:var(--hoja);border-color:var(--hoja)}
+.tasa .campo select option{color:var(--tinta)}
+
+/* dueño */
+#duenio{display:none}
+body.modo-duenio #cliente{display:none}
+body.modo-duenio #duenio{display:block}
+.panel{padding:26px 0 40px}
+.etq{display:inline-block;border:1.5px solid var(--rojo);color:var(--rojo);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;transform:rotate(-1.5deg)}
+.panel h2{font-family:var(--ser);font-size:30px;margin:10px 0 16px}
+.libro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--tinta);background:var(--hoja);margin-bottom:22px}
+.libro div{padding:12px;border-right:1px solid var(--renglon)}
+.libro div:last-child{border-right:0}
+.libro b{display:block;font-family:var(--ser);font-size:28px}
+.libro span{font-size:13px;color:var(--tinta2)}
+.consultas{display:flex;flex-direction:column;gap:10px}
+.agenda{width:100%;border-collapse:collapse;background:var(--hoja);border:1.5px solid var(--tinta);font-size:13px}
+.agenda th,.agenda td{border:1px solid var(--renglon);padding:6px;text-align:center}
+.agenda th{background:var(--tinta);color:var(--hoja);font-weight:600}
+.agenda td.oc{background:var(--verde);font-weight:800;color:var(--verde-osc)}
+.agenda td.li{color:var(--gris)}
+.paravos{margin-top:22px;border:1.5px solid var(--tinta);border-left:8px solid var(--rojo);background:var(--hoja);padding:18px}
+.paravos h3{font-family:var(--ser);font-size:24px;margin-bottom:8px}
+.paravos ul{margin-left:18px;display:flex;flex-direction:column;gap:5px}
+
+footer{border-top:6px double var(--tinta);padding:18px 0;font-size:13px;color:var(--tinta2)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .membrete .wrap{grid-template-columns:auto 1fr}
+  .vista{grid-column:1/-1;justify-self:start}
+  .asiento .wrap,.dos,.calc .wrap,.tasa .wrap,.ficha{grid-template-columns:minmax(0,1fr)}
+  .libro{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .libro div{border-bottom:1px solid var(--renglon)}
+}
+@media (max-width:680px){
+  .wrap{padding:0 16px}
+  .planilla{display:none}
+  .tarjetas{display:flex;flex-direction:column;gap:12px}
+  .tarj{background:var(--hoja);border:1.5px solid var(--tinta)}
+  .tarj .ft{position:relative;height:190px;overflow:hidden;background:#EEE8D8;border-bottom:1px solid var(--tinta)}
+  .tarj .ft img,.tarj .ft svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .tarj .cp{padding:12px}
+  .tarj .cp .tit{font-family:var(--ser);font-weight:700;font-size:18px}
+  .tarj .row{display:flex;justify-content:space-between;gap:8px;font-size:14px;border-bottom:1px solid var(--renglon);padding:4px 0}
+  .tarj .ficha{border-left:0;padding:12px;border-top:1px solid var(--tinta)}
+  .fotos{height:200px}
+  .campos{grid-template-columns:minmax(0,1fr)}
+  .barra .n{margin-left:0;width:100%}
+  .sello{width:56px;height:56px;font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="firma"><div class="wrap"><span>Prototipo preparado para Inmobiliaria Bustos &amp; Asoc. · 7 de diciembre de 2026</span><span>Sobremonte 581 · Río Cuarto</span></div></div>
+
+<header class="membrete">
+  <div class="wrap">
+    <div class="sello" aria-hidden="true">B&amp;A</div>
+    <div>
+      <h1>Inmobiliaria Bustos &amp; Asoc.</h1>
+      <div class="sub">Guillermo Bustos · Corredor Público Inmobiliario, CPI 6582 · Sobremonte 581, Río Cuarto</div>
+    </div>
+    <div class="vista" role="tablist">
+      <button role="tab" aria-selected="true" data-modo="cliente">Ver como cliente</button>
+      <button role="tab" aria-selected="false" data-modo="duenio">Ver como dueño</button>
+    </div>
+  </div>
+</header>
+
+<main id="cliente">
+<section class="asiento">
+  <div class="wrap">
+    <h2>Un departamento de <b>4 dormitorios</b> a metros de Plaza Roca y casas desde USD 70.000: toda la cartera, en una planilla que se ordena sola.</h2>
+    <div class="totales" aria-label="Resumen de cartera">
+      <div><span>Propiedades en venta</span><span>27</span></div>
+      <div><span>Propiedades en alquiler</span><span>2</span></div>
+      <div><span>Rango publicado</span><span>USD 40.000 – 160.000</span></div>
+      <div><span>Cartera total</span><span>29 propiedades</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="barra">
+    <label>Operación <select id="fOp"><option value="">Todas</option><option>Venta</option><option>Alquiler</option></select></label>
+    <label>Tipo <select id="fTipo"><option value="">Todos</option><option>Casa</option><option>Departamento</option></select></label>
+    <label>Dormitorios <select id="fDorm"><option value="0">Cualquiera</option><option value="2">2 o más</option><option value="3">3 o más</option><option value="4">4 o más</option></select></label>
+    <label>Hasta USD <select id="fMax"><option value="0">Sin tope</option><option value="70000">70.000</option><option value="80000">80.000</option><option value="90000">90.000</option></select></label>
+    <span class="n">Mostrando <b id="nRes">5</b> de 29 · muestra con 5 avisos reales · tocá el encabezado para ordenar</span>
+  </div>
+  <div class="planilla">
+    <table class="pl">
+      <thead><tr><th></th><th data-sort="id">Ref.</th><th data-sort="titulo">Propiedad</th><th data-sort="zona">Zona</th><th data-sort="dorm">Dorm.</th><th data-sort="m2n">m²</th><th data-sort="precio">Precio</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+  <div class="tarjetas" id="tarjetas"></div>
+</div>
+
+<div class="wrap dos" id="consulta">
+  <div class="bloque">
+    <h2>Consultar o visitar</h2>
+    <p class="bajada">Completás tres datos y Guillermo recibe el mensaje listo.</p>
+    <div class="campos">
+      <div class="campo full"><label for="cProp">Propiedad</label><select id="cProp"></select></div>
+      <div class="campo"><label for="cMot">Quiero</label><select id="cMot"><option>Visitarla</option><option>Más fotos y planos</option><option>Hacer una oferta</option></select></div>
+      <div class="campo"><label for="cDia">Día</label><select id="cDia"></select></div>
+      <div class="campo"><label for="cPago">Pago</label><select id="cPago"><option>Contado</option><option>Crédito bancario</option><option>Con financiación</option></select></div>
+      <div class="campo"><label for="cNom">Nombre</label><input id="cNom" placeholder="Ej.: Lucía" autocomplete="name"></div>
+    </div>
+  </div>
+  <div class="chat">
+    <div class="quien"><span>Vista previa · así le llega a Bustos &amp; Asoc.</span><span>WhatsApp</span></div>
+    <div class="burbuja" id="burbuja"></div>
+    <a class="wa-btn" id="waBtn" href="#" target="_blank" rel="noopener">Enviar este mensaje por WhatsApp</a>
+  </div>
+</div>
+
+<section class="calc" id="calc">
+  <div class="wrap">
+    <div>
+      <h2>¿Cuánto necesito en total para comprar?</h2>
+      <ul>
+        <li>Elegís una propiedad de la planilla.</li>
+        <li>Ajustás los porcentajes si querés.</li>
+        <li>El total va directo a la consulta.</li>
+      </ul>
+      <p class="nota" style="margin-top:10px">Porcentajes de ejemplo, editables. El valor exacto lo confirma la inmobiliaria y la escribanía.</p>
+    </div>
+    <table class="cuenta">
+      <tr><td colspan="2"><select id="kProp" style="width:100%;border:1px solid var(--renglon);padding:5px"></select></td></tr>
+      <tr><td>Precio de la propiedad <span class="ej">Precio de ejemplo</span></td><td id="kPrecio"></td></tr>
+      <tr><td>Honorarios inmobiliaria <input id="kHon" value="3" inputmode="decimal"> %</td><td id="kHonV"></td></tr>
+      <tr><td>Escritura y escribanía <input id="kEsc" value="2" inputmode="decimal"> %</td><td id="kEscV"></td></tr>
+      <tr><td>Sellos e impuestos <input id="kSel" value="1.5" inputmode="decimal"> %</td><td id="kSelV"></td></tr>
+      <tr class="tot"><td>Total estimado</td><td id="kTot"></td></tr>
+      <tr><td colspan="2"><button class="btn rojo" id="kUsar">Sumar este total a mi consulta</button></td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="tasa">
+  <div class="wrap">
+    <div>
+      <h2>Tasamos su propiedad en Río Cuarto</h2>
+      <ul>
+        <li>Corredor matriculado (CPI 6582).</li>
+        <li>Pedido directo por WhatsApp, con los datos ya cargados.</li>
+        <li>Sin compromiso de venta.</li>
+      </ul>
+    </div>
+    <div class="campos">
+      <div class="campo"><label for="tTipo">Tipo</label><select id="tTipo"><option>Casa</option><option>Departamento</option><option>Dúplex</option><option>Terreno</option><option>Local</option></select></div>
+      <div class="campo"><label for="tDorm">Dormitorios</label><select id="tDorm"><option>1</option><option selected>2</option><option>3</option><option>4 o más</option></select></div>
+      <div class="campo full"><label for="tDir">Dirección o barrio</label><input id="tDir" placeholder="Ej.: Banda Norte"></div>
+      <div class="campo full"><a class="btn rojo" id="tBtn" href="#" target="_blank" rel="noopener" style="text-align:center">Pedir tasación por WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<main id="duenio">
+  <div class="wrap panel">
+    <span class="etq">Panel de ejemplo · datos ficticios</span>
+    <h2>Libro de la semana</h2>
+    <div class="libro">
+      <div><b>17</b><span>consultas por la web</span></div>
+      <div><b>7</b><span>visitas agendadas</span></div>
+      <div><b>USD 2.000</b><span>seña cobrada antes de firmar</span></div>
+      <div><b>0 %</b><span>de comisión por consulta</span></div>
+    </div>
+    <div class="dos" style="padding-top:0">
+      <div>
+        <h3 style="font-family:var(--ser);font-size:20px;margin-bottom:10px">Consultas que entraron</h3>
+        <div class="consultas" id="consultas"></div>
+      </div>
+      <div>
+        <h3 style="font-family:var(--ser);font-size:20px;margin-bottom:10px">Visitas con cupo</h3>
+        <table class="agenda" id="agenda"></table>
+        <div class="bloque" style="margin-top:14px">
+          <b>Frente al portal</b>
+          <ul style="margin:6px 0 0 18px;font-size:14px">
+            <li>El portal muestra 50 inmobiliarias juntas; acá está solo su cartera.</li>
+            <li>Cada consulta llega con referencia, día y forma de pago.</li>
+            <li>Un link propio para mandar a cada cliente.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="paravos">
+      <h3>Para vos, Guillermo</h3>
+      <ul>
+        <li>Menos mensajes repetidos: la consulta llega con la propiedad y el día.</li>
+        <li>Agenda de visitas con cupos que vos abrís.</li>
+        <li>La seña entra antes de confirmar la operación.</li>
+        <li>Sin comisión por consulta ni por reserva: el catálogo es tuyo.</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>Prototipo de demostración preparado para Inmobiliaria Bustos &amp; Asoc. por Resolviendo Kos · No es la web oficial</span><span>Avisos tomados de su cartera pública</span></div></footer>
+
+<script>
+const WA="5493584184274";
+const P=[
+ {id:"BA-2759186",titulo:"Depto de 4 dormitorios a metros de Plaza Roca",op:"Venta",tipo:"Departamento",zona:"Centro · Plaza Roca",dir:"Constitución 840, piso 8",precio:160000,m2:"145 m²",m2n:145,dorm:4,banos:2,
+  rasgos:["Con cochera USD 160.000 · sin cochera USD 140.000","Expensas USD 58,88","Vista panorámica","Ascensor","Parquet","Placares"],fotos:[],mapa:"Constitución 840, Río Cuarto, Córdoba"},
+ {id:"BA-2679822",titulo:"Casa zona Paseo La Ribera",op:"Venta",tipo:"Casa",zona:"Paseo La Ribera",dir:"Granaderos 198",precio:70000,m2:"145 m² · parcela 235",m2n:145,dorm:3,banos:2,
+  rasgos:["3 patios","Galería / cochera","Cocina integrada","Parrilla","Jardín","Apta consultorio u oficina"],
+  fotos:["https://img.resemmedia.com/eyJidWNrZXQiOiJwcmQtbGlmdWxsY29ubmVjdC1iYWNrZW5kLWIyYi1pbWFnZXMiLCJrZXkiOiJwcm9wZXJ0aWVzLzEzYTI5MGU1LTJmNDAtNGMyZS1hMmUwLWU1ZWNiMjIxM2YzMy83MWU2Mjg5Zi1iNTUxLTRlYmYtOWU0Zi1iNzcxNjhiYmM4NzAucG5nIiwiYnJhbmQiOiJyZXNlbSIsImVkaXRzIjp7InJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpZHRoIjo4NDAsImhlaWdodCI6NjMwLCJmaXQiOiJjb3ZlciJ9fX0=","https://img.resemmedia.com/eyJidWNrZXQiOiJwcmQtbGlmdWxsY29ubmVjdC1iYWNrZW5kLWIyYi1pbWFnZXMiLCJrZXkiOiJwcm9wZXJ0aWVzLzEzYTI5MGU1LTJmNDAtNGMyZS1hMmUwLWU1ZWNiMjIxM2YzMy83NmQwNjA4ZC0wZjMwLTQ0NTktYTM4Yy0yODAzZWE3M2MzMTUucG5nIiwiYnJhbmQiOiJyZXNlbSIsImVkaXRzIjp7InJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpZHRoIjo4NDAsImhlaWdodCI6NjMwLCJmaXQiOiJjb3ZlciJ9fX0="],mapa:"Granaderos 198, Río Cuarto, Córdoba"},
+ {id:"BA-2688622",titulo:"Dúplex con cochera doble",op:"Venta",tipo:"Casa",zona:"Isabel de Guevara",dir:"Isabel de Guevara al 300",precio:70000,m2:"124 m² cubiertos",m2n:124,dorm:2,banos:2,
+  rasgos:["Dormitorios con balcón","Cochera doble usable como quincho con parrilla","Escriturado","Financiación hasta 50%"],
+  fotos:["https://img.resemmedia.com/eyJidWNrZXQiOiJwcmQtbGlmdWxsY29ubmVjdC1iYWNrZW5kLWIyYi1pbWFnZXMiLCJrZXkiOiJwcm9wZXJ0aWVzLzg2NDY4Njg4LWIzZDgtNGE1My05OWNiLTNkZjhmYmNkYThmNS9lODBiMDM1NC02YzMzLTQ1NmMtYjQ3Mi1lMmIwYmMyZWE4ZDUuanBnIiwiYnJhbmQiOiJyZXNlbSIsImVkaXRzIjp7InJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpZHRoIjo4NDAsImhlaWdodCI6NjMwLCJmaXQiOiJjb3ZlciJ9fX0=","https://img.resemmedia.com/eyJidWNrZXQiOiJwcmQtbGlmdWxsY29ubmVjdC1iYWNrZW5kLWIyYi1pbWFnZXMiLCJrZXkiOiJwcm9wZXJ0aWVzLzg2NDY4Njg4LWIzZDgtNGE1My05OWNiLTNkZjhmYmNkYThmNS9hMTEwYzVlMS00YWQwLTQ2ODItYTZmOC0wM2Q5ZjhlYTUyNWIuanBnIiwiYnJhbmQiOiJyZXNlbSIsImVkaXRzIjp7InJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpZHRoIjo4NDAsImhlaWdodCI6NjMwLCJmaXQiOiJjb3ZlciJ9fX0="],mapa:"Isabel de Guevara 300, Río Cuarto, Córdoba"},
+ {id:"BA-2704725",titulo:"Casa en Banda Norte, zona Hotel La Urumpta",op:"Venta",tipo:"Casa",zona:"Banda Norte",dir:"León Palliere, cerca de Av. Garibaldi",precio:80000,m2:"Lote de 530 m² (10 × 53)",m2n:530,dorm:3,banos:1,
+  rasgos:["Patio grande con depósito y parrilla","Cochera para 2 autos","Cocina amoblada","Precio negociable"],
+  fotos:["https://img.resemmedia.com/eyJidWNrZXQiOiJwcmQtbGlmdWxsY29ubmVjdC1iYWNrZW5kLWIyYi1pbWFnZXMiLCJrZXkiOiJwcm9wZXJ0aWVzLzA3YWM3MmRmLWY0YWQtNDI3Yy04YTFkLWY4Mjg5OWM3OTUzZS9lYzU2YWViYS1lNjY1LTRkMDAtYjM0OC1lOWIwNzE3MjU3MDkuanBnIiwiYnJhbmQiOiJyZXNlbSIsImVkaXRzIjp7InJvdGF0ZSI6bnVsbH19","https://img.resemmedia.com/eyJidWNrZXQiOiJwcmQtbGlmdWxsY29ubmVjdC1iYWNrZW5kLWIyYi1pbWFnZXMiLCJrZXkiOiJwcm9wZXJ0aWVzLzA3YWM3MmRmLWY0YWQtNDI3Yy04YTFkLWY4Mjg5OWM3OTUzZS8yMjk2ZDI4ZC0zMGFiLTQ4NGItYThjNS1lMDNhODM5NDM2MTIuanBnIiwiYnJhbmQiOiJyZXNlbSIsImVkaXRzIjp7InJvdGF0ZSI6bnVsbH19","https://img.resemmedia.com/eyJidWNrZXQiOiJwcmQtbGlmdWxsY29ubmVjdC1iYWNrZW5kLWIyYi1pbWFnZXMiLCJrZXkiOiJwcm9wZXJ0aWVzLzA3YWM3MmRmLWY0YWQtNDI3Yy04YTFkLWY4Mjg5OWM3OTUzZS81ZjkwMjljYS0zNWExLTQwMmQtODE2Yy1hNDAxYjBhZWJjMmYuanBnIiwiYnJhbmQiOiJyZXNlbSIsImVkaXRzIjp7InJvdGF0ZSI6bnVsbH19"],mapa:"León Palliere, Banda Norte, Río Cuarto, Córdoba"},
+ {id:"BA-2753086",titulo:"Dos casas juntas en liquidación",op:"Venta",tipo:"Casa",zona:"Suipacha",dir:"Suipacha al 900",precio:90000,m2:"Parcela de 650 m²",m2n:650,dorm:4,banos:2,
+  rasgos:["Dos viviendas de 2 dormitorios cada una","Una a reciclar","Una con cochera","Excelente ubicación"],fotos:[],mapa:"Suipacha 900, Río Cuarto, Córdoba"}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const usd=n=>"USD "+Math.round(n).toLocaleString("es-AR");
+function ilus(t){return `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#F1ECDD"/>${Array.from({length:10},(_,i)=>`<line x1="0" x2="300" y1="${20*i}" y2="${20*i}" stroke="#E2DBC7"/>`).join("")}${t==="Departamento"?`<rect x="105" y="30" width="90" height="150" fill="#FFFEFA" stroke="#1D2B4A" stroke-width="3"/>${Array.from({length:12},(_,i)=>`<rect x="${117+(i%3)*24}" y="${42+Math.floor(i/3)*30}" width="14" height="18" fill="${i===4?"#B3362C":"#DCE8D6"}" stroke="#1D2B4A"/>`).join("")}`:`<rect x="85" y="95" width="130" height="80" fill="#FFFEFA" stroke="#1D2B4A" stroke-width="3"/><path d="M75 97 L150 45 L225 97Z" fill="#B3362C" stroke="#1D2B4A" stroke-width="3"/><rect x="138" y="125" width="24" height="50" fill="#DCE8D6" stroke="#1D2B4A" stroke-width="2"/>`}<text x="150" y="194" text-anchor="middle" font-family="PT Serif,serif" font-style="italic" font-size="12" fill="#43506B">foto a cargar</text></svg>`}
+function img(src,t,alt){return `<img src="${src}" alt="${esc(alt)}" loading="lazy" onerror="this.outerHTML=ilus('${t}')">`}
+const pre=p=>`${usd(p.precio)}<span class="ej">Precio de ejemplo</span>`;
+let st={op:"",tipo:"",dorm:0,max:0,sort:null,dir:1,abierta:null};
+function datos(){let r=P.filter(p=>(!st.op||p.op===st.op)&&(!st.tipo||p.tipo===st.tipo)&&p.dorm>=st.dorm&&(!st.max||p.precio<=st.max));
+ if(st.sort)r=[...r].sort((a,b)=>(a[st.sort]>b[st.sort]?1:a[st.sort]<b[st.sort]?-1:0)*st.dir);return r}
+function ficha(p){const f=[0,1,2].map(i=>`<div class="f">${p.fotos[i]?img(p.fotos[i],p.tipo,p.titulo+" foto "+(i+1)):ilus(p.tipo)}</div>`).join("");
+ return `<div class="ficha"><div class="fotos">${f}</div><div><h3>${esc(p.titulo)}</h3><p class="nota">${esc(p.dir)}, Río Cuarto · Ref. ${p.id}</p>
+ <p style="font-weight:800;font-size:20px;margin-top:6px">${pre(p)}</p><ul><li>${esc(p.m2)}</li><li>${p.dorm} dormitorios · ${p.banos} baño(s)</li>${p.rasgos.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+ ${p.fotos.length?"":`<p class="nota" style="margin-top:6px">Este aviso no tiene fotos públicas: se cargan desde el panel.</p>`}
+ <iframe loading="lazy" title="Mapa" src="https://maps.google.com/maps?q=${encodeURIComponent(p.mapa)}&z=15&output=embed"></iframe><p class="nota">Ubicación aproximada.</p>
+ <div class="btns"><button class="btn" data-consultar="${p.id}">Consultar esta</button><button class="btn sec" data-calc="${p.id}">Calcular gastos</button></div></div></div>`}
+function pintar(){const r=datos();nRes.textContent=r.length;
+ tb.innerHTML=r.map(p=>`<tr class="fila ${st.abierta===p.id?"abierta":""}" data-id="${p.id}"><td><div class="mini">${p.fotos[0]?img(p.fotos[0],p.tipo,""):ilus(p.tipo)}</div></td><td class="ref">${p.id}</td><td class="tit">${esc(p.titulo)}</td><td>${esc(p.zona)}</td><td class="num">${p.dorm}</td><td class="num">${p.m2n}</td><td class="num"><b>${pre(p)}</b></td></tr>${st.abierta===p.id?`<tr class="det"><td colspan="7">${ficha(p)}</td></tr>`:""}`).join("")||`<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--gris)">Sin resultados con esos filtros.</td></tr>`;
+ tarjetas.innerHTML=r.map(p=>`<div class="tarj"><div class="ft">${p.fotos[0]?img(p.fotos[0],p.tipo,p.titulo):ilus(p.tipo)}</div><div class="cp"><div class="ref" style="font-family:var(--ser);font-style:italic;color:var(--rojo);font-size:13px">${p.id}</div><div class="tit">${esc(p.titulo)}</div>
+ <div class="row"><span>Zona</span><span>${esc(p.zona)}</span></div><div class="row"><span>Dormitorios</span><span>${p.dorm}</span></div><div class="row"><span>Superficie</span><span>${esc(p.m2)}</span></div><div class="row"><span>Precio</span><b>${pre(p)}</b></div>
+ <div class="btns"><button class="btn sec" data-abrir="${p.id}">${st.abierta===p.id?"Cerrar ficha":"Ver ficha"}</button><button class="btn" data-consultar="${p.id}">Consultar</button></div></div>${st.abierta===p.id?ficha(p):""}</div>`).join("")||`<p class="nota">Sin resultados con esos filtros.</p>`;
+ document.querySelectorAll(".pl th[data-sort]").forEach(th=>{th.classList.toggle("asc",st.sort===th.dataset.sort&&st.dir===1);th.classList.toggle("desc",st.sort===th.dataset.sort&&st.dir===-1)})}
+document.querySelectorAll(".pl th[data-sort]").forEach(th=>th.onclick=()=>{const k=th.dataset.sort;st.dir=st.sort===k?-st.dir:1;st.sort=k;pintar()});
+fOp.onchange=e=>{st.op=e.target.value;pintar()};fTipo.onchange=e=>{st.tipo=e.target.value;pintar()};fDorm.onchange=e=>{st.dorm=+e.target.value;pintar()};fMax.onchange=e=>{st.max=+e.target.value;pintar()};
+document.addEventListener("click",e=>{
+ const c=e.target.closest("[data-consultar]");if(c){cProp.value=c.dataset.consultar;msg();document.getElementById("consulta").scrollIntoView({behavior:"smooth"});return}
+ const k=e.target.closest("[data-calc]");if(k){kProp.value=k.dataset.calc;calc();document.getElementById("calc").scrollIntoView({behavior:"smooth"});return}
+ const a=e.target.closest("[data-abrir]");if(a){st.abierta=st.abierta===a.dataset.abrir?null:a.dataset.abrir;pintar();return}
+ const f=e.target.closest("tr.fila");if(f){st.abierta=st.abierta===f.dataset.id?null:f.dataset.id;pintar()}});
+// consulta
+const opts=P.map(p=>`<option value="${p.id}">${p.id} · ${esc(p.titulo)}</option>`).join("");cProp.innerHTML=opts;kProp.innerHTML=opts;
+const nd=["dom","lun","mar","mié","jue","vie","sáb"],dias=[];for(let i=1;dias.length<6;i++){const d=new Date(2026,11,7+i);if(d.getDay())dias.push(`${nd[d.getDay()]} ${d.getDate()}/12`)}
+cDia.innerHTML=dias.map(d=>`<option>${d}</option>`).join("");
+let extra="",tw;
+function texto(){const p=P.find(x=>x.id===cProp.value),n=cNom.value.trim()||"(tu nombre)";
+ return `Hola Guillermo, soy ${n}. Consulto por la ref. ${p.id}: ${p.titulo}, ${p.dir}, ${usd(p.precio)}.\nQuiero: ${cMot.value.toLowerCase()}, el ${cDia.value}.\nPago: ${cPago.value}.${extra}\n¿Me confirmás?`}
+function msg(){const t=texto(),b=burbuja;clearInterval(tw);let i=b.dataset.prev&&t.startsWith(b.dataset.prev)?b.dataset.prev.length:0;b.dataset.prev=t;
+ tw=setInterval(()=>{i=Math.min(t.length,i+3);b.innerHTML=esc(t.slice(0,i))+(i<t.length?'<span class="cursor"></span>':"")+`<span class="hora">${new Date().toTimeString().slice(0,5)} ✓✓</span>`;if(i>=t.length)clearInterval(tw)},18);
+ waBtn.href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`}
+[cProp,cMot,cDia,cPago].forEach(x=>x.onchange=()=>{if(x===cProp)extra="";msg()});cNom.oninput=msg;
+// calculadora
+let ultimoTot=0;
+function calc(){const p=P.find(x=>x.id===kProp.value);const v=[kHon,kEsc,kSel].map(x=>p.precio*(parseFloat(String(x.value).replace(",","."))||0)/100);
+ kPrecio.textContent=usd(p.precio);kHonV.textContent=usd(v[0]);kEscV.textContent=usd(v[1]);kSelV.textContent=usd(v[2]);ultimoTot=p.precio+v[0]+v[1]+v[2];kTot.textContent=usd(ultimoTot)}
+[kProp,kHon,kEsc,kSel].forEach(x=>{x.oninput=calc;x.onchange=calc});
+kUsar.onclick=()=>{cProp.value=kProp.value;extra=`\nCalculé un total estimado con gastos de ${usd(ultimoTot)}.`;msg();document.getElementById("consulta").scrollIntoView({behavior:"smooth"})};
+function tas(){tBtn.href=`https://wa.me/${WA}?text=${encodeURIComponent(`Hola Guillermo, quiero tasar: ${tTipo.value} de ${tDorm.value} dormitorio(s)${tDir.value?", en "+tDir.value:""}, Río Cuarto. ¿Cuándo podés venir?`)}`}
+[tTipo,tDorm].forEach(x=>x.onchange=tas);tDir.oninput=tas;
+// dueño
+const CONS=[["Lucía","BA-2759186","Depto de 4 dormitorios a metros de Plaza Roca","visitarla, el mar 8/12","Crédito bancario","hace 20 min"],["Ramiro","BA-2688622","Dúplex con cochera doble","hacer una oferta, el jue 10/12","Con financiación","hace 2 h"],["Analía","BA-2679822","Casa zona Paseo La Ribera","más fotos y planos, el vie 11/12","Contado","ayer"]];
+consultas.innerHTML=CONS.map(c=>`<div class="chat"><div class="quien"><span>${c[0]}</span><span>${c[5]}</span></div><div class="burbuja">Hola Guillermo, soy ${c[0]}. Consulto por la ref. ${c[1]}: ${c[2]}.\nQuiero: ${c[3]}.\nPago: ${c[4]}.\n¿Me confirmás?</div></div>`).join("");
+const hs=["9:30","11:00","17:30","19:00"],oc={"0-0":"Lucía","2-1":"Ramiro","3-2":"Analía","1-3":"Tasación","4-0":"Visita","4-2":"Visita","1-1":"Visita"};
+agenda.innerHTML=`<tr><th></th>${dias.slice(0,5).map(d=>`<th>${d}</th>`).join("")}</tr>`+hs.map((h,j)=>`<tr><th>${h}</th>${dias.slice(0,5).map((d,i)=>{const k=oc[i+"-"+j];return k?`<td class="oc">${k}</td>`:`<td class="li">libre</td>`}).join("")}</tr>`).join("");
+document.querySelectorAll(".vista button").forEach(b=>b.onclick=()=>{document.body.classList.toggle("modo-duenio",b.dataset.modo==="duenio");document.querySelectorAll(".vista button").forEach(x=>x.setAttribute("aria-selected",x===b));scrollTo({top:0})});
+pintar();msg();calc();tas();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Inmobiliaria Bustos &amp; Asoc."></script>
+</body>
+</html>
