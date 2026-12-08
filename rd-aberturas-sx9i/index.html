@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>RD Aberturas y Amoblamientos · Cotizador (prototipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rufina:wght@400;700&family=Asap:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3EDE1; --paper-2:#EAE2D2; --card:#FBF8F2;
+  --ink:#24301F; --ink-2:#5E6656; --line:#D6CCB8;
+  --olive:#3C4F2E; --olive-2:#2C3B21;
+  --sun:#C4572B; --sun-soft:#F2D9C8;
+  --glass:#C9DCD6; --glass-2:#9EC0B7; --plan-ink:#24301F; --cota:#C4572B;
+  --wa:#DCF8C6; --wa-bg:#ECE5DD;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Asap",system-ui,sans-serif;font-size:16px;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+h1,h2,h3,.serif{font-family:"Rufina",Georgia,serif;font-weight:700;letter-spacing:-.01em}
+
+.firma{font-size:12.5px;color:var(--ink-2);padding:9px 0;border-bottom:1px solid var(--line)}
+.firma .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.views{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.views button{border:0;background:none;padding:4px 12px;font-size:12.5px;cursor:pointer;color:var(--ink-2)}
+.views button[aria-pressed=true]{background:var(--olive);color:#fff}
+
+header.mast{padding:30px 0 10px}
+.mast .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:end}
+@media (max-width:860px){.mast .wrap{grid-template-columns:1fr}}
+.logo{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.logo b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--olive);color:var(--paper);font-family:"Rufina",serif;font-size:19px}
+.logo span{font-size:14px;line-height:1.25;color:var(--ink-2)}
+.logo strong{display:block;color:var(--ink);font-size:16px}
+h1{font-size:clamp(34px,5.6vw,64px);line-height:1.02;margin:0}
+h1 em{font-style:normal;color:var(--sun)}
+.quote{border-left:3px solid var(--sun);padding:4px 0 4px 16px;margin:0}
+.quote p{font-family:"Rufina",serif;font-size:19px;line-height:1.35;margin:0 0 6px}
+.quote cite{font-style:normal;font-size:13px;color:var(--ink-2)}
+
+/* Recorrido */
+.route{margin:26px 0 8px;display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.route li{list-style:none;padding:12px 12px 12px 0;font-size:14px;position:relative}
+.route li b{display:block;font-family:"Rufina",serif;font-size:17px}
+.route li span{color:var(--ink-2);font-size:13px}
+.route li.hl b{color:var(--sun)}
+@media (max-width:760px){.route{grid-template-columns:repeat(2,1fr)}.route li:last-child{grid-column:span 2}}
+.route{padding:0;margin-left:0}
+
+/* Tabs */
+.tabs{display:flex;gap:6px;margin:26px 0 0;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--card);padding:10px 16px;border-radius:10px 10px 0 0;cursor:pointer;font-weight:600;font-size:15px;border-bottom:0}
+.tabs button[aria-selected=true]{background:var(--olive);color:#fff;border-color:var(--olive)}
+
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:24px;align-items:start;padding-bottom:40px}
+@media (max-width:920px){.desk{grid-template-columns:1fr}}
+.sheet{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--olive);border-radius:0 12px 12px 12px;padding:22px}
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend{font-weight:700;font-size:15px;margin-bottom:10px;padding:0;display:flex;gap:8px;align-items:baseline}
+legend i{font-style:normal;font-family:"Rufina",serif;color:var(--sun);font-size:14px}
+.hint{font-size:13px;color:var(--ink-2);margin:-4px 0 10px}
+
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (max-width:480px){.types{grid-template-columns:repeat(2,1fr)}}
+.types input,.seg input{position:absolute;opacity:0;pointer-events:none}
+.types label{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer;font-size:13px;text-align:center;line-height:1.2;background:#fff}
+.types label svg{width:44px;height:44px}
+.types input:checked+label{border-color:var(--olive);background:#EEF1E6;font-weight:600}
+.types input:focus-visible+label,.seg input:focus-visible+label{outline:3px solid var(--sun);outline-offset:2px}
+
+.measures{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.num label{display:block;font-size:14px;margin-bottom:6px;color:var(--ink-2)}
+.num .field{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+.num input{width:100%;border:0;background:transparent;padding:10px 12px;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.num input:focus{outline:none}
+.num .field:focus-within{border-color:var(--olive)}
+.num span{padding-right:12px;color:var(--ink-2);font-size:14px}
+input[type=range]{width:100%;accent-color:var(--olive);margin-top:8px}
+
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{padding:8px 13px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer;font-size:14px;background:#fff;display:flex;align-items:center;gap:8px}
+.seg label small{color:var(--ink-2);font-size:12px}
+.seg input:checked+label{border-color:var(--olive);background:var(--olive);color:#fff}
+.seg input:checked+label small{color:#D8E0CC}
+.sw{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:inline-block}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.check{display:flex;gap:10px;align-items:center;cursor:pointer;font-size:15px}
+.check input{width:20px;height:20px;accent-color:var(--olive)}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+.qty button{border:0;background:none;width:38px;height:38px;font-size:20px;cursor:pointer}
+.qty output{min-width:28px;text-align:center;font-weight:700}
+
+/* Service tab */
+.probs{display:grid;gap:8px}
+.probs label{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.probs input{width:20px;height:20px;accent-color:var(--sun);margin-top:2px}
+.probs b{display:block;font-size:15px}
+.probs span{font-size:13px;color:var(--ink-2)}
+.badge{display:inline-block;background:var(--sun-soft);color:var(--sun);font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;margin-bottom:10px}
+
+/* Lado derecho */
+.side{position:sticky;top:14px;display:flex;flex-direction:column;gap:14px}
+@media (max-width:920px){.side{position:static}}
+.plan{background:#fff;border:1px solid var(--line);border-radius:12px;position:relative;
+  background-image:linear-gradient(#EFE8DA 1px,transparent 1px),linear-gradient(90deg,#EFE8DA 1px,transparent 1px);background-size:20px 20px}
+.plan svg{width:100%;height:auto;display:block}
+.plan .tag{position:absolute;left:14px;top:10px;font-size:13px;color:var(--ink-2);background:rgba(255,255,255,.85);padding:2px 6px;border-radius:4px}
+.price{background:var(--olive);color:#fff;border-radius:12px;padding:18px 20px}
+.price .lbl{font-size:13px;color:#C9D3BC;display:flex;justify-content:space-between;gap:8px}
+.ej{display:block;font-size:11px;font-weight:400;color:var(--ink-2);letter-spacing:.02em}
+.price .ej{color:#C9D3BC;display:inline}
+.price .amt{font-family:"Rufina",serif;font-size:clamp(28px,4vw,38px);line-height:1.1;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.price .sub{font-size:13px;color:#C9D3BC}
+.btn{border:0;border-radius:8px;padding:12px 18px;font-weight:600;cursor:pointer;font-size:15px}
+.btn-light{background:var(--paper);color:var(--ink)}
+.btn-sun{background:var(--sun);color:#fff}
+.btn-out{background:none;border:1.5px solid var(--line);color:var(--ink)}
+.price .btn{margin-top:14px}
+
+.list{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.list h3{margin:0;font-size:17px}
+.list .empty{color:var(--ink-2);font-size:14px;margin:4px 0 0}
+.list ul{list-style:none;margin:8px 0 0;padding:0}
+.list li{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.list li .mini{width:32px;height:32px}
+.list li .d{color:var(--ink-2);font-size:12.5px}
+.list li .p{font-weight:700;text-align:right;white-space:nowrap}
+.list li button{border:0;background:none;color:var(--ink-2);cursor:pointer;font-size:12.5px;text-decoration:underline}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);margin-top:4px;padding-top:10px;font-weight:700}
+
+/* WhatsApp */
+.chat{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.chat .hd{background:#075E54;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:14px}
+.chat .hd b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--paper);color:var(--olive);font-family:"Rufina",serif;font-size:13px}
+.chat .hd small{display:block;opacity:.8;font-size:12px}
+.chat .bd{background:var(--wa-bg);padding:14px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.who input,.who select{width:100%;padding:9px 10px;border:1px solid #CFC6B6;border-radius:8px;background:#fff;font-size:14px}
+.who .full{grid-column:span 2}
+.bubble{background:var(--wa);border-radius:10px 0 10px 10px;padding:10px 12px 18px;white-space:pre-wrap;font-size:13.5px;line-height:1.42;position:relative;margin-left:22px;box-shadow:0 1px 1px rgba(0,0,0,.12);max-height:340px;overflow:auto}
+.bubble time{position:absolute;right:10px;bottom:4px;font-size:11px;color:#6B7A6A}
+.chat .btn{width:100%;margin-top:10px;background:#25D366;color:#0B2E13}
+
+/* Dueño */
+.owner{padding:28px 0 50px}
+.owner h2{font-size:clamp(26px,3.6vw,40px);margin:0 0 4px}
+.sample{display:inline-block;background:var(--sun);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.03em}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{display:block;font-family:"Rufina",serif;font-size:28px;line-height:1.1}
+.kpi span{font-size:13px;color:var(--ink-2)}
+.ogrid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+@media (max-width:900px){.ogrid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel h3{margin:0 0 10px;font-size:19px}
+.inbox{display:grid;gap:10px}
+.inbox .bubble{margin-left:0;border-radius:0 10px 10px 10px;background:#fff;max-height:none;font-size:13px}
+.inbox .meta{font-size:12px;color:var(--ink-2);margin-bottom:3px}
+.week{width:100%;border-collapse:collapse;font-size:13.5px}
+.week th,.week td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.week th{font-weight:600;color:var(--ink-2);width:90px}
+.slot{display:inline-block;background:#EEF1E6;border-radius:6px;padding:2px 7px;margin:0 4px 4px 0;font-size:12.5px}
+.slot.s{background:var(--sun-soft)}
+.slot.free{background:none;border:1px dashed var(--line);color:var(--ink-2)}
+.foryou{background:var(--olive);color:#fff;border-radius:12px;padding:18px 20px;margin-top:18px}
+.foryou h3{margin:0 0 8px;font-size:22px}
+.foryou ul{margin:0;padding-left:18px}
+.foryou li{margin:4px 0}
+table.prices{width:100%;border-collapse:collapse;font-size:14px}
+table.prices th{text-align:left;font-weight:700;padding:10px 4px 4px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+table.prices td{padding:5px 4px;border-bottom:1px solid var(--line)}
+table.prices .r{text-align:right;white-space:nowrap}
+table.prices input{width:110px;padding:5px 8px;border:1.5px solid var(--line);border-radius:6px;text-align:right}
+table.prices span{display:inline-block;width:40px;text-align:left;font-size:12px;color:var(--ink-2)}
+.save{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+
+/* Quiénes */
+.about{border-top:1px solid var(--line);padding:34px 0}
+.about .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center}
+@media (max-width:820px){.about .wrap{grid-template-columns:1fr}}
+.about figure{margin:0;border-radius:12px;overflow:hidden;background:var(--paper-2);aspect-ratio:4/3}
+.about img{width:100%;height:100%;object-fit:cover;display:block}
+.about figcaption{font-size:12px;color:var(--ink-2);padding:6px 2px}
+.about h2{font-size:clamp(24px,3vw,34px);margin:0 0 10px}
+.about ul{margin:0;padding-left:18px}
+.about li{margin:5px 0}
+.illu{width:100%;height:100%;display:block}
+
+footer{border-top:2px solid var(--ink);padding:18px 0 26px;font-size:13px;color:var(--ink-2)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.mbar{display:none}
+@media (max-width:920px){
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--olive-2);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:12px}
+  .mbar .l{font-size:11px;color:#C9D3BC}
+  .mbar .v{font-weight:700;font-size:16px}
+  .mbar button{background:var(--sun);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:600;white-space:nowrap}
+  body{padding-bottom:70px}
+  body.is-owner{padding-bottom:0}
+  body.is-owner .mbar{display:none}
+}
+@media (max-width:520px){.tabs{flex-wrap:nowrap}.tabs button{flex:1;font-size:13.5px;padding:9px 8px}.sheet{padding:16px}.who{grid-template-columns:1fr}.who .full{grid-column:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="firma"><div class="wrap">
+  <span>Prototipo preparado para RD Aberturas y Amoblamientos · 8 de diciembre de 2026</span>
+  <span class="views" role="group" aria-label="Cambiar vista"><button type="button" data-view="client" aria-pressed="true">Vista cliente</button><button type="button" data-view="owner" aria-pressed="false">Ver como dueño</button></span>
+</div></div>
+
+<!-- ================= CLIENTE ================= -->
+<div id="clientView">
+<header class="mast"><div class="wrap">
+  <div>
+    <div class="logo"><b>RD</b><span><strong>RD Aberturas y Amoblamientos</strong>Av. Rioja Sur y Esquiú · San Juan</span></div>
+    <h1>Tu abertura a medida, cotizada hoy. <em>Y atendida después.</em></h1>
+  </div>
+  <blockquote class="quote">
+    <p>“Todo el mundo te vende una abertura, te la entrega y ahí se termina el vínculo.”</p>
+    <cite>Diego Fernández, RD Aberturas, en Diario Huarpe (30/07/2025). Por eso RD hace el mantenimiento después.</cite>
+  </blockquote>
+</div></header>
+
+<div class="wrap">
+  <ol class="route" aria-label="Cómo trabajamos">
+    <li><b>1 · Cotizás</b><span>acá, en un minuto</span></li>
+    <li><b>2 · Medimos</b><span>en tu casa</span></li>
+    <li><b>3 · Fabricamos</b><span>aluminio y PVC Wintech</span></li>
+    <li><b>4 · Instalamos</b><span>con equipo propio</span></li>
+    <li class="hl"><b>5 · Seguimos</b><span>ajustes y mantenimiento</span></li>
+  </ol>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-tab="new">Abertura nueva</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="svc">Service de una que ya tenés</button>
+  </div>
+
+  <div class="desk">
+    <div>
+      <form class="sheet" id="cfg" onsubmit="return false">
+        <div id="tabNew">
+          <fieldset><legend><i>01</i> Tipo de abertura</legend><div class="types" id="types"></div></fieldset>
+          <fieldset>
+            <legend><i>02</i> Medidas del vano</legend>
+            <p class="hint">Un aproximado alcanza. Las confirmamos cuando vamos a medir.</p>
+            <div class="measures">
+              <div class="num"><label for="w">Ancho</label><div class="field"><input id="w" type="number" inputmode="numeric" min="40" max="400" step="5" value="150"><span>cm</span></div><input type="range" id="wr" min="40" max="400" step="5" value="150" aria-label="Ancho"></div>
+              <div class="num"><label for="h">Alto</label><div class="field"><input id="h" type="number" inputmode="numeric" min="40" max="280" step="5" value="110"><span>cm</span></div><input type="range" id="hr" min="40" max="280" step="5" value="110" aria-label="Alto"></div>
+            </div>
+          </fieldset>
+          <fieldset><legend><i>03</i> Material</legend><div class="seg" id="lines"></div></fieldset>
+          <fieldset><legend><i>04</i> Vidrio</legend><div class="seg" id="glass"></div></fieldset>
+          <fieldset><legend><i>05</i> Color</legend><div class="seg" id="colors"></div></fieldset>
+          <fieldset style="margin-bottom:8px">
+            <legend><i>06</i> Extras</legend>
+            <div class="row">
+              <label class="check"><input type="checkbox" id="mosq"> Mosquitero</label>
+              <label class="check"><input type="checkbox" id="inst" checked> Con instalación</label>
+              <div class="qty" aria-label="Cantidad"><button type="button" id="qm" aria-label="Restar">−</button><output id="q">1</output><button type="button" id="qp" aria-label="Sumar">+</button></div>
+            </div>
+          </fieldset>
+          <fieldset style="margin:14px 0 0">
+            <legend><i>07</i> En la misma visita</legend>
+            <label class="check"><input type="checkbox" id="mueble"> También quiero cotizar placard, vestidor o mueble de cocina</label>
+          </fieldset>
+        </div>
+
+        <div id="tabSvc" hidden>
+          <span class="badge">También a aberturas que no hicimos nosotros</span>
+          <fieldset>
+            <legend><i>01</i> ¿Qué le pasa a tu abertura?</legend>
+            <div class="probs" id="probs">
+              <label><input type="checkbox" value="No cierra bien o roza (ajuste de herrajes)"><div><b>No cierra bien o roza</b><span>Ajuste de herrajes, ruedas y cierres</span></div></label>
+              <label><input type="checkbox" value="Entra aire o tierra (burletes y felpas)"><div><b>Entra aire o tierra</b><span>Cambio de burletes y felpas</span></div></label>
+              <label><input type="checkbox" value="Quiero agregar mosquitero"><div><b>Quiero agregar mosquitero</b><span>Fijo o corredizo, a medida</span></div></label>
+              <label><input type="checkbox" value="Vidrio roto o quiero pasar a DVH"><div><b>Vidrio roto o quiero DVH</b><span>Reposición o mejora de aislación</span></div></label>
+              <label><input type="checkbox" value="Mantenimiento general"><div><b>Mantenimiento general</b><span>Limpieza de rieles, lubricación y revisión</span></div></label>
+            </div>
+          </fieldset>
+          <fieldset style="margin:0">
+            <legend><i>02</i> ¿Cuántas aberturas?</legend>
+            <div class="qty" style="display:inline-flex"><button type="button" id="sm" aria-label="Restar">−</button><output id="sq">1</output><button type="button" id="sp" aria-label="Sumar">+</button></div>
+            <p class="hint" style="margin-top:10px">El service se presupuesta en la visita. Se suma al mensaje de la derecha.</p>
+          </fieldset>
+        </div>
+      </form>
+    </div>
+
+    <aside class="side" aria-live="polite">
+      <div class="plan"><span class="tag" id="planTag"></span><svg id="draw" viewBox="0 0 560 400" role="img" aria-label="Plano de la abertura elegida"></svg></div>
+      <div class="price">
+        <div class="lbl"><span>Precio estimado</span><span class="ej">precio de ejemplo</span></div>
+        <div class="amt" id="amt">—</div>
+        <div class="sub" id="sub"></div>
+        <button class="btn btn-light" id="add" type="button">Agregar al presupuesto</button>
+      </div>
+      <div class="list">
+        <h3>Tu presupuesto</h3>
+        <p class="empty" id="empty">Agregá una o varias aberturas. Si no agregás ninguna, se manda la que estás viendo.</p>
+        <ul id="items"></ul>
+        <div class="total" id="totalRow" hidden><span>Total estimado <span class="ej">precio de ejemplo</span></span><span id="total"></span></div>
+      </div>
+      <div class="chat" id="msgCard">
+        <div class="hd"><b>RD</b><div>RD Aberturas<small>Así nos llega tu pedido</small></div></div>
+        <div class="bd">
+          <div class="who">
+            <input id="name" placeholder="Tu nombre" autocomplete="given-name" aria-label="Tu nombre">
+            <input id="loc" placeholder="Barrio o departamento" aria-label="Barrio o departamento">
+            <select id="when" class="full" aria-label="Día para medir"></select>
+          </div>
+          <div class="bubble"><span id="waBubble"></span><time id="waTime"></time></div>
+          <button class="btn" type="button" data-send>Enviar por WhatsApp</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="about"><div class="wrap">
+  <figure>
+    <img src="https://pxbcdn.diariohuarpe.com/huarpe/042025/1743975769832/whatsapp-image-2025-07-29-at-10-30-44-jpeg..jpeg" alt="RD Aberturas y Amoblamientos en San Juan" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.getElementById('illu').content.cloneNode(true))">
+    <figcaption>Foto: Diario Huarpe</figcaption>
+  </figure>
+  <div>
+    <h2>Una empresa familiar con salón propio en Capital</h2>
+    <ul>
+      <li>Aberturas de aluminio y PVC Wintech, a medida</li>
+      <li>Placares, vestidores, vanitorys y muebles de cocina</li>
+      <li>Fabricación e instalación propias</li>
+      <li>Service y mantenimiento, también de aberturas de otros</li>
+      <li>Amplio salón de ventas en Av. Rioja Sur y Esquiú</li>
+    </ul>
+  </div>
+</div></section>
+</div>
+
+<template id="illu"><svg class="illu" viewBox="0 0 400 300" role="img" aria-label="Ilustración de una ventana"><rect width="400" height="300" fill="#EAE2D2"/><rect x="110" y="50" width="180" height="200" fill="#3C4F2E"/><rect x="122" y="62" width="74" height="176" fill="#C9DCD6"/><rect x="204" y="62" width="74" height="176" fill="#C9DCD6"/><circle cx="330" cy="70" r="26" fill="#C4572B"/><path d="M0 250h400v50H0z" fill="#D6CCB8"/></svg></template>
+
+<!-- ================= DUEÑO ================= -->
+<div id="ownerView" hidden>
+<section class="owner"><div class="wrap">
+  <span class="sample">PANEL DE EJEMPLO</span>
+  <h2>Lo que vería Diego cada mañana</h2>
+  <p style="color:var(--ink-2);margin:0">Datos inventados para mostrar cómo funciona. Con el sistema andando, se llena solo.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>14</b><span>pedidos esta semana, ya con medidas</span></div>
+    <div class="kpi"><b>6</b><span>mediciones agendadas</span></div>
+    <div class="kpi"><b>$2.480.000</b><span>en señas cobradas (precio de ejemplo)</span></div>
+    <div class="kpi"><b>≈ 5 h</b><span>menos armando presupuestos a mano</span></div>
+  </div>
+
+  <div class="ogrid">
+    <div class="panel">
+      <h3>Pedidos que entraron</h3>
+      <div class="inbox">
+        <div><div class="meta">Hoy 9:12 · Rivadavia</div><div class="bubble">Hola RD Aberturas! Soy Carolina, de Rivadavia. Armé este presupuesto en la web:
+
+1. Ventana corrediza (x3)
+   150 × 110 cm · PVC Wintech · DVH · blanco · con mosquitero, con instalación
+   Estimado: $2.150.000 a $2.520.000
+
+Seña para entrar en fabricación (50%): $1.168.000
+
+¿Pueden venir a medir el jueves 10 de diciembre?</div></div>
+        <div><div class="meta">Ayer 18:40 · Santa Lucía</div><div class="bubble">Hola RD Aberturas! Soy Martín, de Santa Lucía. Pido service:
+- No cierra bien o roza (ajuste de herrajes)
+- Quiero agregar mosquitero
+Aberturas a revisar: 4
+
+¿Cuándo pueden venir?</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="panel">
+        <h3>Mediciones y service de la semana</h3>
+        <table class="week">
+          <tr><th>Lunes</th><td><span class="slot">9:00 Rawson · 3 ventanas</span><span class="slot s">16:00 Service Chimbas</span></td></tr>
+          <tr><th>Martes</th><td><span class="slot">10:00 Capital · puerta balcón</span><span class="slot free">Tarde libre</span></td></tr>
+          <tr><th>Miércoles</th><td><span class="slot">9:30 Rivadavia · placard + 2 ventanas</span></td></tr>
+          <tr><th>Jueves</th><td><span class="slot">9:00 Rivadavia · 3 corredizas</span><span class="slot s">17:00 Service Santa Lucía</span></td></tr>
+          <tr><th>Viernes</th><td><span class="slot free">Mañana libre</span><span class="slot free">Tarde libre</span></td></tr>
+        </table>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <h3>Lo que se ahorra</h3>
+        <ul style="margin:0;padding-left:18px;font-size:14.5px">
+          <li>Sin comisión por pedido: los pedidos llegan directo a su WhatsApp</li>
+          <li>Cada consulta llega con medidas, material, vidrio y barrio</li>
+          <li>La seña se pide antes de fabricar, con el monto ya calculado</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="foryou">
+    <h3>Para vos, Diego</h3>
+    <ul>
+      <li>Menos “¿cuánto sale una ventana?” repetido por WhatsApp</li>
+      <li>Agenda de mediciones y service armada con los pedidos</li>
+      <li>Seña calculada antes de confirmar la fabricación</li>
+      <li>Sin comisión por pedido, y el service queda a la vista de todos</li>
+    </ul>
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <h3>Tabla de precios</h3>
+    <p style="margin:0 0 6px;font-size:14px;color:var(--ink-2)">Cambiás un valor, guardás, y el cotizador se actualiza. Todos son precios de ejemplo.</p>
+    <div id="priceTable"></div>
+    <div class="save"><button class="btn btn-out" type="button" id="resetPrices">Volver a los de ejemplo</button><button class="btn btn-sun" type="button" id="savePrices">Guardar precios</button></div>
+  </div>
+</div></section>
+</div>
+
+<footer><div class="wrap">
+  <span>Prototipo de demostración preparado para RD Aberturas y Amoblamientos por Resolviendo Kos · No es la web oficial</span>
+  <span>Precios de ejemplo. El valor final se confirma al medir.</span>
+</div></footer>
+
+<div class="mbar"><div><div class="l">Estimado · precio de ejemplo</div><div class="v" id="mamt"></div></div><button type="button" id="mgo">Ver mensaje</button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+window.CFG = {
+  greet:"RD Aberturas", wa:"5492646245520", storeKey:"rd_precios_v1",
+  planFont:"Asap, sans-serif", dvhId:"dvh", lamId:"lam", iconColor:"blanco",
+  start:{type:"corr", w:150, h:110, line:"pvc", glass:"simple", color:"blanco"},
+  types:[
+    {id:"corr", kind:"corr", name:"Ventana corrediza", mosq:true, preset:[150,110]},
+    {id:"bat",  kind:"bat",  name:"Ventana de abrir", mosq:true, preset:[100,110]},
+    {id:"osc",  kind:"osc",  name:"Oscilobatiente", mosq:true, preset:[90,120]},
+    {id:"fijo", kind:"fijo", name:"Paño fijo", mosq:false, preset:[120,100]},
+    {id:"balc", kind:"balc", name:"Puerta balcón", mosq:true, door:true, preset:[180,210]},
+    {id:"puer", kind:"puer", name:"Puerta de entrada", mosq:false, door:true, preset:[90,210]}
+  ],
+  lines:[
+    {id:"alu", name:"Aluminio", note:"estándar"},
+    {id:"alup", name:"Aluminio", note:"alta prestación"},
+    {id:"pvc", name:"PVC Wintech"}
+  ],
+  glass:[{id:"simple",name:"Float 4 mm"},{id:"lam",name:"Laminado 3+3"},{id:"dvh",name:"DVH"}],
+  colors:[
+    {id:"blanco",name:"Blanco",hex:"#F6F5F0",stroke:"#9AA09A"},
+    {id:"negro",name:"Negro",hex:"#2B2D2C",stroke:"#2B2D2C"},
+    {id:"madera",name:"Símil madera",hex:"#8C5A35",stroke:"#6A4326"},
+    {id:"natural",name:"Natural",hex:"#BAC0BF",stroke:"#7F8786"}
+  ],
+  prices:{
+    m2:{corr:250000, bat:290000, osc:360000, fijo:170000, balc:275000, puer:330000},
+    line:{alu:1, alup:1.4, pvc:1.7},
+    glass:{simple:0, lam:36000, dvh:88000},
+    colorPct:{blanco:0, negro:12, madera:18, natural:0},
+    mosqM2:42000, instPct:18, minM2:1, rangePct:8, senaPct:50
+  },
+  extraMsg:()=>{
+    let s = "";
+    if(document.getElementById("mueble").checked) s += "También quiero cotizar placard, vestidor o mueble de cocina en la misma visita.\n";
+    const pr = [...document.querySelectorAll("#probs input:checked")].map(i=>"- "+i.value);
+    if(pr.length) s += `\nY pido service:\n${pr.join("\n")}\nAberturas a revisar: ${document.getElementById("sq").textContent}\n`;
+    return s.trimEnd();
+  }
+};
+</script>
+<script>
+/* ===== Motor del cotizador (Resolviendo Kos) ===== */
+(function(){
+const C = window.CFG;
+const $ = id => document.getElementById(id);
+const byId = (arr,id) => arr.find(x=>x.id===id);
+const ars = n => "$" + Math.round(n).toLocaleString("es-AR");
+const round = n => Math.round(n/1000)*1000;
+const clone = o => JSON.parse(JSON.stringify(o));
+
+function load(){
+  try{ const s = localStorage.getItem(C.storeKey); if(s){ const o = JSON.parse(s); const b = clone(C.prices); for(const k in o){ if(typeof o[k]==="object") Object.assign(b[k],o[k]); else b[k]=o[k]; } return b; } }catch(e){}
+  return clone(C.prices);
+}
+function save(){ try{ localStorage.setItem(C.storeKey, JSON.stringify(P)); }catch(e){} }
+let P = load();
+
+const S = Object.assign({mosq:false, inst:true, q:1}, C.start);
+const items = [];
+
+function calc(st){
+  const area = Math.max((st.w/100)*(st.h/100), P.minM2);
+  let unit = area * P.m2[st.type] * P.line[st.line];
+  unit += area * P.glass[st.glass];
+  unit *= 1 + (P.colorPct[st.color]||0)/100;
+  if(st.mosq && byId(C.types,st.type).mosq) unit += area * P.mosqM2;
+  if(st.inst) unit *= 1 + P.instPct/100;
+  const total = unit * st.q, r = P.rangePct/100;
+  return {area, unit, lo:round(total*(1-r)), hi:round(total*(1+r)), mid:round(total)};
+}
+
+function drawWindow(st, opts={}){
+  const VW = opts.vw||560, VH = opts.vh||420, mini = !!opts.mini, uid = opts.uid||"";
+  const col = byId(C.colors, st.color);
+  const pad = mini ? 4 : 70;
+  const maxW = VW - pad*2, maxH = VH - pad*2 - (mini?0:10);
+  const scale = Math.min(maxW/st.w, maxH/st.h);
+  const W = st.w*scale, H = st.h*scale;
+  const x = (VW-W)/2 + (mini?0:10), y = (VH-H)/2 - (mini?0:8);
+  const fr = mini ? 2.5 : Math.max(8, Math.min(16, W*0.035));
+  const sw = mini ? 1 : 1.5;
+  const ink = "var(--plan-ink)";
+  const glassFill = st.glass===C.dvhId ? "var(--glass-2)" : "var(--glass)";
+  let g = `<defs>
+    <pattern id="mq${uid}" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0H5M0 0V5" stroke="#33414A" stroke-width=".5" opacity=".45"/></pattern>
+    <linearGradient id="gl${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>`;
+  g += `<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${col.hex}" stroke="${col.stroke}" stroke-width="${sw}" rx="${mini?1:2}"/>`;
+  const ix = x+fr, iy = y+fr, iW = W-fr*2, iH = H-fr*2;
+  const pane = (px,py,pw,ph,opt={}) => {
+    let s = `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="${glassFill}" stroke="${col.stroke}" stroke-width="${sw*.8}"/>`;
+    s += `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="url(#gl${uid})"/>`;
+    if(st.glass===C.dvhId && !mini) s += `<rect x="${px+4}" y="${py+4}" width="${Math.max(0,pw-8)}" height="${Math.max(0,ph-8)}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>`;
+    if(st.glass===C.lamId && !mini) s += `<line x1="${px+pw*.15}" y1="${py+ph*.85}" x2="${px+pw*.35}" y2="${py+ph*.65}" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>`;
+    if(opt.mq) s += `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="url(#mq${uid})"/>`;
+    return s;
+  };
+  const sash = (px,py,pw,ph) => `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="${col.hex}" stroke="${col.stroke}" stroke-width="${sw*.8}"/>`;
+  const openLine = pts => `<polyline points="${pts}" fill="none" stroke="${ink}" stroke-width="${mini?.8:1.2}" stroke-dasharray="${mini?'2.5 2':'6 5'}" opacity=".7"/>`;
+  const handle = (hx,hy) => mini ? "" : `<rect x="${hx-2}" y="${hy-12}" width="4" height="24" rx="2" fill="${ink}" opacity=".8"/>`;
+  const ty = byId(C.types, st.type), kind = ty.kind;
+  const mq = st.mosq && ty.mosq;
+  if(kind==="corr" || kind==="balc"){
+    const ov = mini?1:6, hw = iW/2, s1 = fr*.6;
+    g += sash(ix, iy, hw+ov, iH) + pane(ix+s1, iy+s1, hw+ov-s1*2, iH-s1*2);
+    g += sash(ix+hw-ov, iy, hw+ov, iH) + pane(ix+hw-ov+s1, iy+s1, hw+ov-s1*2, iH-s1*2, {mq});
+    if(!mini){
+      const ay = iy+iH/2, ax = ix+hw*.5, bx = ix+hw*1.5;
+      g += `<path d="M${ax-22} ${ay}H${ax+22}M${ax+14} ${ay-7}L${ax+22} ${ay}L${ax+14} ${ay+7}" stroke="${ink}" stroke-width="1.5" fill="none" opacity=".75"/>`;
+      g += `<path d="M${bx+22} ${ay}H${bx-22}M${bx-14} ${ay-7}L${bx-22} ${ay}L${bx-14} ${ay+7}" stroke="${ink}" stroke-width="1.5" fill="none" opacity=".75"/>`;
+      g += handle(ix+hw-ov-s1/2-3, ay);
+    }
+  } else if(kind==="bat" || kind==="osc"){
+    const n = st.w >= 110 ? 2 : 1, pw = iW/n, s1 = fr*.6;
+    for(let i=0;i<n;i++){
+      const px = ix+pw*i, hingeLeft = (n===1) || i===0;
+      g += sash(px, iy, pw, iH) + pane(px+s1, iy+s1, pw-s1*2, iH-s1*2, {mq: mq && i===n-1});
+      if(hingeLeft) g += openLine(`${px+pw-s1},${iy+s1} ${px+s1},${iy+iH/2} ${px+pw-s1},${iy+iH-s1}`);
+      else g += openLine(`${px+s1},${iy+s1} ${px+pw-s1},${iy+iH/2} ${px+s1},${iy+iH-s1}`);
+      if(kind==="osc") g += openLine(`${px+s1},${iy+s1} ${px+pw/2},${iy+iH-s1} ${px+pw-s1},${iy+s1}`);
+      g += handle(hingeLeft ? px+pw-s1-6 : px+s1+6, iy+iH/2);
+    }
+  } else if(kind==="fijo"){
+    g += pane(ix, iy, iW, iH);
+    if(!mini) g += `<text x="${ix+iW/2}" y="${iy+iH/2+5}" text-anchor="middle" font-size="15" fill="${ink}" opacity=".55" font-family="${C.planFont}">F</text>`;
+  } else if(kind==="pleg"){
+    const n = Math.max(3, Math.min(6, Math.round(st.w/70))), pw = iW/n, s1 = fr*.5;
+    for(let i=0;i<n;i++){ const px = ix+pw*i; g += sash(px, iy, pw, iH) + pane(px+s1, iy+s1, pw-s1*2, iH-s1*2);
+      if(!mini && i<n-1) g += `<path d="M${px+pw} ${iy+iH+6} l${-pw/2} 14 l${pw/2} 0" fill="none" stroke="${ink}" stroke-width="1" opacity=".5"/>`; }
+  } else if(kind==="puer"){
+    const s1 = fr*.6, gh = iH*.55;
+    g += sash(ix, iy, iW, iH);
+    g += pane(ix+s1*2, iy+s1*2, iW-s1*4, gh-s1*2);
+    g += `<rect x="${ix+s1*2}" y="${iy+gh+s1}" width="${iW-s1*4}" height="${iH-gh-s1*3}" fill="none" stroke="${col.stroke}" stroke-width="${sw*.8}"/>`;
+    g += openLine(`${ix+iW-s1},${iy+s1} ${ix+s1},${iy+iH/2} ${ix+iW-s1},${iy+iH-s1}`);
+    g += handle(ix+iW-s1*3, iy+iH*.55);
+  } else if(kind==="mamp"){
+    const s1 = fr*.4, hw = iW/2;
+    g += pane(ix, iy, hw+3, iH) + pane(ix+hw-3, iy, hw+3, iH);
+    if(!mini) g += `<line x1="${ix}" y1="${iy-4}" x2="${ix+iW}" y2="${iy-4}" stroke="${col.stroke}" stroke-width="3"/>`;
+  }
+  if(!mini){
+    const c = "var(--cota)", yb = y+H+26, xl = x-26;
+    g += `<g stroke="${c}" stroke-width="1" fill="${c}" font-family="${C.planFont}" font-size="14" font-weight="600">
+      <line x1="${x}" y1="${y+H+6}" x2="${x}" y2="${yb+6}"/><line x1="${x+W}" y1="${y+H+6}" x2="${x+W}" y2="${yb+6}"/>
+      <line x1="${x}" y1="${yb}" x2="${x+W}" y2="${yb}"/>
+      <line x1="${x-4}" y1="${yb+4}" x2="${x+4}" y2="${yb-4}" stroke-width="1.6"/><line x1="${x+W-4}" y1="${yb+4}" x2="${x+W+4}" y2="${yb-4}" stroke-width="1.6"/>
+      <text x="${x+W/2}" y="${yb+20}" text-anchor="middle" stroke="none">${st.w} cm</text>
+      <line x1="${x-6}" y1="${y}" x2="${xl-6}" y2="${y}"/><line x1="${x-6}" y1="${y+H}" x2="${xl-6}" y2="${y+H}"/>
+      <line x1="${xl}" y1="${y}" x2="${xl}" y2="${y+H}"/>
+      <line x1="${xl-4}" y1="${y+4}" x2="${xl+4}" y2="${y-4}" stroke-width="1.6"/><line x1="${xl-4}" y1="${y+H+4}" x2="${xl+4}" y2="${y+H-4}" stroke-width="1.6"/>
+      <text x="${xl-10}" y="${y+H/2}" text-anchor="middle" stroke="none" transform="rotate(-90 ${xl-10} ${y+H/2})">${st.h} cm</text>
+    </g>`;
+  }
+  return g;
+}
+
+function icon(t){
+  const door = t.door;
+  return `<svg viewBox="0 0 60 60" aria-hidden="true">${drawWindow({type:t.id, w:door?40:(t.kind==="pleg"?80:70), h:door?60:(t.kind==="pleg"?50:50), line:C.lines[0].id, glass:C.glass[0].id, color:C.iconColor, mosq:false},{vw:60,vh:60,mini:true,uid:"i"+t.id})}</svg>`;
+}
+
+/* ---- UI ---- */
+$("types").innerHTML = C.types.map(t=>`<input type="radio" name="type" id="t-${t.id}" value="${t.id}" ${t.id===S.type?"checked":""}><label for="t-${t.id}">${icon(t)}<span>${t.name}</span></label>`).join("");
+const seg = (el,name,arr,key,extra=()=>"") => $(el).innerHTML = arr.map(o=>`<input type="radio" name="${name}" id="${name}-${o.id}" value="${o.id}" ${o.id===S[key]?"checked":""}><label for="${name}-${o.id}">${extra(o)}${o.name}${o.note?`<small>${o.note}</small>`:""}</label>`).join("");
+seg("lines","line",C.lines,"line");
+seg("glass","glass",C.glass,"glass");
+seg("colors","color",C.colors,"color",o=>`<span class="sw" style="background:${o.hex}"></span>`);
+
+function bindPair(num, rng, key){
+  const set = v => { v = Math.max(+num.min, Math.min(+num.max, Math.round(+v||0))); S[key]=v; num.value=v; rng.value=v; render(); };
+  rng.addEventListener("input", e=>set(e.target.value));
+  num.addEventListener("change", e=>set(e.target.value));
+  num.addEventListener("input", e=>{ const v=+e.target.value; if(v>=+num.min && v<=+num.max){ S[key]=v; rng.value=v; render(); } });
+}
+bindPair($("w"),$("wr"),"w");
+bindPair($("h"),$("hr"),"h");
+function setWH(w,h){ S.w=w; S.h=h; $("w").value=$("wr").value=w; $("h").value=$("hr").value=h; }
+
+$("cfg").addEventListener("change", e=>{
+  const t = e.target;
+  if(t.name==="type"){ S.type=t.value; const ty = byId(C.types,S.type); if(ty.preset) setWH(ty.preset[0], ty.preset[1]); }
+  if(t.name==="line") S.line=t.value;
+  if(t.name==="glass") S.glass=t.value;
+  if(t.name==="color") S.color=t.value;
+  if(t.id==="mosq") S.mosq=t.checked;
+  if(t.id==="inst") S.inst=t.checked;
+  render();
+});
+$("qm").onclick=()=>{ S.q=Math.max(1,S.q-1); render(); };
+$("qp").onclick=()=>{ S.q=Math.min(50,S.q+1); render(); };
+
+function describe(st){
+  const ty=byId(C.types,st.type), li=byId(C.lines,st.line).name, gl=byId(C.glass,st.glass).name, co=byId(C.colors,st.color).name;
+  const ex = [];
+  if(st.mosq && ty.mosq) ex.push("con mosquitero");
+  ex.push(st.inst ? "con instalación" : "sin instalación");
+  return {ty:ty.name, line:`${st.w} × ${st.h} cm · ${li} · ${gl} · ${co.toLowerCase()} · ${ex.join(", ")}`};
+}
+
+/* ---- Fechas de medición ---- */
+const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+(function(){
+  const sel = $("when"); if(!sel) return;
+  const d = new Date(); let n = 0; let opts = `<option value="">Cuando puedan</option>`;
+  while(n<6){ d.setDate(d.getDate()+1); if(d.getDay()===0 || d.getDay()===6) continue; n++;
+    opts += `<option>${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}</option>`; }
+  sel.innerHTML = opts;
+  ["name","loc","when"].forEach(id=>{ const el=$(id); if(el) el.addEventListener("input", renderMsg); });
+})();
+
+function listForMsg(){ return items.length ? items : [{...S}]; }
+function message(){
+  const list = listForMsg();
+  const name = ($("name")&&$("name").value.trim()) || "";
+  const loc = ($("loc")&&$("loc").value.trim()) || "";
+  const when = ($("when")&&$("when").value) || "";
+  let m = `Hola ${C.greet}! ${name?`Soy ${name}${loc?`, de ${loc}`:""}. `:(loc?`Escribo desde ${loc}. `:"")}Armé este presupuesto en la web:\n\n`;
+  let lo=0, hi=0;
+  list.forEach((it,i)=>{ const d=describe(it), c=calc(it); lo+=c.lo; hi+=c.hi;
+    m += `${i+1}. ${d.ty}${it.q>1?` (x${it.q})`:""}\n   ${d.line}\n   Estimado: ${ars(c.lo)} a ${ars(c.hi)}\n\n`; });
+  if(list.length>1) m += `Total estimado: ${ars(lo)} a ${ars(hi)}\n`;
+  m += `Seña para entrar en fabricación (${P.senaPct}%): ${ars(round((lo+hi)/2*P.senaPct/100))}\n`;
+  if(C.extraMsg){ const x = C.extraMsg(); if(x) m += x + "\n"; }
+  m += `\n${when?`¿Pueden venir a medir el ${when}?`:"¿Cuándo pueden venir a medir?"}`;
+  return m;
+}
+function esc(s){ return s.replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+function renderMsg(){
+  const b = $("waBubble"); if(!b) return;
+  b.innerHTML = esc(message()).replace(/\*(.+?)\*/g,"<b>$1</b>");
+  const t = new Date(); if($("waTime")) $("waTime").textContent = t.getHours()+":"+String(t.getMinutes()).padStart(2,"0");
+}
+function sendWa(){
+  const m = message();
+  window.open(`https://wa.me/${C.wa}?text=${encodeURIComponent(m)}`,"_blank","noopener");
+}
+document.querySelectorAll("[data-send]").forEach(b=>b.addEventListener("click", sendWa));
+
+function render(){
+  const ty = byId(C.types,S.type);
+  $("mosq").disabled = !ty.mosq;
+  $("mosq").closest("label").style.opacity = ty.mosq ? 1 : .45;
+  $("q").textContent = S.q;
+  $("draw").innerHTML = drawWindow(S,{uid:"main"});
+  if($("planTag")) $("planTag").textContent = `${ty.name}${S.q>1?` × ${S.q}`:""} · ${byId(C.lines,S.line).name}`;
+  const c = calc(S);
+  $("amt").textContent = `${ars(c.lo)} a ${ars(c.hi)}`;
+  if($("mamt")) $("mamt").textContent = `${ars(c.lo)} a ${ars(c.hi)}`;
+  $("sub").textContent = `${c.area.toFixed(2).replace(".",",")} m² por unidad${S.q>1?` · ${S.q} unidades`:""} · ${S.inst?"incluye instalación":"sin instalación"}`;
+  renderMsg();
+  (window.QHooks||[]).forEach(f=>f());
+}
+
+function renderList(){
+  $("empty").hidden = items.length>0;
+  $("totalRow").hidden = items.length===0;
+  $("items").innerHTML = items.map((it,i)=>{
+    const d = describe(it), c = calc(it);
+    return `<li><svg class="mini" viewBox="0 0 60 60" aria-hidden="true">${drawWindow(it,{vw:60,vh:60,mini:true,uid:"l"+i})}</svg>
+      <div><div class="it-n">${d.ty}${it.q>1?` × ${it.q}`:""}</div><div class="d">${d.line}</div></div>
+      <div class="p">${ars(c.mid)}<span class="ej">precio de ejemplo</span></div>
+      <button type="button" data-rm="${i}" aria-label="Quitar ${d.ty}">Quitar</button></li>`;
+  }).join("");
+  const lo = items.reduce((s,it)=>s+calc(it).lo,0), hi = items.reduce((s,it)=>s+calc(it).hi,0);
+  $("total").textContent = `${ars(lo)} a ${ars(hi)}`;
+  renderMsg();
+}
+$("items").addEventListener("click",e=>{ const i=e.target.dataset.rm; if(i!==undefined){ items.splice(+i,1); renderList(); } });
+$("add").onclick=()=>{ items.push({...S}); renderList(); toast("Agregada al presupuesto"); };
+
+/* ---- Tabla de precios (vista dueño) ---- */
+function admRow(label,path,val,unit){ return `<tr><td>${label}</td><td class="r"><input data-p="${path}" type="number" value="${val}" aria-label="${label}"> <span>${unit}</span></td></tr>`; }
+function buildTable(){
+  const el = $("priceTable"); if(!el) return;
+  let h = `<table class="prices"><tr><th colspan="2">Precio base por m² (${C.lines[0].name}${C.lines[0].note?' '+C.lines[0].note:''}, ${C.glass[0].name})</th></tr>`;
+  C.types.forEach(t=> h+=admRow(t.name,`m2.${t.id}`,P.m2[t.id],"$/m²"));
+  h += `<tr><th colspan="2">Multiplicador por línea</th></tr>`;
+  C.lines.forEach(l=> h+=admRow(l.name+(l.note?' '+l.note:''),`line.${l.id}`,P.line[l.id],"×"));
+  h += `<tr><th colspan="2">Adicional de vidrio por m²</th></tr>`;
+  C.glass.forEach(g=> h+=admRow(g.name,`glass.${g.id}`,P.glass[g.id],"$/m²"));
+  h += `<tr><th colspan="2">Recargo por color</th></tr>`;
+  C.colors.forEach(c=> h+=admRow(c.name,`colorPct.${c.id}`,P.colorPct[c.id],"%"));
+  h += `<tr><th colspan="2">Otros</th></tr>`;
+  h += admRow("Mosquitero por m²","mosqM2",P.mosqM2,"$/m²");
+  h += admRow("Instalación","instPct",P.instPct,"%");
+  h += admRow("Seña para fabricar","senaPct",P.senaPct,"%");
+  h += admRow("Margen del rango estimado","rangePct",P.rangePct,"%");
+  el.innerHTML = h + `</table>`;
+}
+if($("savePrices")) $("savePrices").onclick=()=>{
+  $("priceTable").querySelectorAll("input[data-p]").forEach(inp=>{
+    const [a,b] = inp.dataset.p.split("."); const v = parseFloat(inp.value)||0;
+    if(b) P[a][b]=v; else P[a]=v;
+  });
+  save(); render(); renderList(); toast("Precios guardados. El cotizador ya usa los nuevos.");
+};
+if($("resetPrices")) $("resetPrices").onclick=()=>{ P = clone(C.prices); save(); buildTable(); render(); renderList(); toast("Volvieron los precios de ejemplo"); };
+
+/* ---- Vista cliente / dueño ---- */
+function setView(owner){
+  $("clientView").hidden = owner; $("ownerView").hidden = !owner;
+  document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed", String((b.dataset.view==="owner")===owner)));
+  document.body.classList.toggle("is-owner", owner);
+  if(owner) buildTable();
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view==="owner")));
+
+let tt; function toast(t){ const el=$("toast"); if(!el) return; el.textContent=t; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("on"),2000); }
+if($("mgo")) $("mgo").onclick=()=>$("msgCard").scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+
+window.Q = {S, calc, drawWindow, render, renderList, ars, round, describe, items, toast, byId, get P(){return P}, setWH};
+render(); renderList();
+})();
+
+</script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{
+    const svc = b.dataset.tab==="svc";
+    document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected", String(x===b)));
+    $("tabNew").hidden = svc; $("tabSvc").hidden = !svc;
+  }));
+  let sq = 1;
+  $("sm").onclick=()=>{ sq=Math.max(1,sq-1); $("sq").textContent=sq; Q.render(); };
+  $("sp").onclick=()=>{ sq=Math.min(30,sq+1); $("sq").textContent=sq; Q.render(); };
+  $("probs").addEventListener("change", ()=>Q.render());
+  $("mueble").addEventListener("change", ()=>Q.render());
+})();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="RD Aberturas y Amoblamientos"></script>
+</body>
+</html>
