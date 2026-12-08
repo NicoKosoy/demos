@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>GyG Aberturas · Cotizador (prototipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&family=Sintony:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#16191C; --bg-2:#1E2226; --bg-3:#272C31; --line:#353C42; --line-2:#4A535A;
+  --txt:#ECE8E1; --txt-2:#A9A49B;
+  --sand:#D9A55B; --sand-2:#F0C985; --sand-ink:#1A1508;
+  --glass:#8FB4C2; --glass-2:#6E98A8; --plan-ink:#ECE8E1; --cota:#F0C985;
+  --wa:#DCF8C6;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Sintony",system-ui,sans-serif;font-size:15.5px;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sand-2);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.dsp{font-family:"Anek Latin",sans-serif;font-variation-settings:"wdth" 75;font-weight:700;letter-spacing:.005em;text-transform:uppercase}
+
+.firma{font-size:12.5px;color:var(--txt-2);border-bottom:1px solid var(--line)}
+.firma .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.views{display:inline-flex;border:1px solid var(--line-2);border-radius:4px;overflow:hidden}
+.views button{border:0;background:none;padding:5px 12px;font-size:12.5px;cursor:pointer;color:var(--txt-2)}
+.views button[aria-pressed=true]{background:var(--sand);color:var(--sand-ink);font-weight:700}
+
+.top{padding:26px 0 18px}
+.top .wrap{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:end}
+@media (max-width:820px){.top .wrap{grid-template-columns:1fr;gap:12px}}
+.mark{font-family:"Anek Latin",sans-serif;font-weight:800;font-variation-settings:"wdth" 75;font-size:clamp(76px,13vw,150px);line-height:.8;color:var(--sand);letter-spacing:-.02em}
+.mark small{display:block;font-size:15px;letter-spacing:.32em;color:var(--txt);font-weight:600;margin-top:10px}
+.top h1{margin:0;font-size:clamp(30px,4.6vw,56px);line-height:.98}
+.top h1 span{color:var(--sand-2)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--txt-2)}
+.facts li::before{content:"▪ ";color:var(--sand)}
+
+/* Tira de obras */
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 14px;margin:0 auto;max-width:1240px;scrollbar-width:thin}
+.strip figure{margin:0;flex:0 0 clamp(220px,28vw,330px);aspect-ratio:4/3;background:var(--bg-3);border-radius:4px;overflow:hidden;scroll-snap-align:start;position:relative}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.strip figcaption{position:absolute;left:8px;bottom:8px;font-size:11.5px;background:rgba(22,25,28,.8);padding:2px 7px;border-radius:3px}
+.illu{width:100%;height:100%;display:block}
+
+/* Modo */
+.modes{display:flex;gap:0;margin:18px 0 0;border-bottom:1px solid var(--line)}
+.modes button{border:0;background:none;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer;color:var(--txt-2);border-bottom:3px solid transparent;margin-bottom:-1px}
+.modes button[aria-selected=true]{color:var(--txt);border-color:var(--sand)}
+.modes button small{display:block;font-weight:400;font-size:12px}
+
+.board{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;padding:20px 0 44px;align-items:start}
+@media (max-width:940px){.board{grid-template-columns:1fr}}
+
+/* Plano tipo cianotipo */
+.bp{background:#13303A;border-radius:6px;position:relative;overflow:hidden;
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px}
+.bp svg{width:100%;height:auto;display:block}
+.bp .tag{position:absolute;left:14px;top:12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#BFD6DE}
+.bp .stamp{position:absolute;right:12px;bottom:10px;font-size:11px;color:#BFD6DE;border:1px solid #5B7F8B;padding:3px 7px;border-radius:3px;text-align:right;line-height:1.3}
+.left{display:flex;flex-direction:column;gap:14px;position:sticky;top:12px}
+@media (max-width:940px){.left{position:static}}
+.price{background:var(--sand);color:var(--sand-ink);border-radius:6px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:end}
+.price .lbl{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.price .amt{font-family:"Anek Latin",sans-serif;font-weight:800;font-variation-settings:"wdth" 80;font-size:clamp(30px,4.2vw,42px);line-height:1;font-variant-numeric:tabular-nums}
+.price .sub{font-size:12.5px;grid-column:1/-1}
+.ej{display:block;font-size:11px;color:var(--txt-2);font-weight:400}
+.price .ej{color:#5A4520;display:inline;font-size:11.5px}
+.btn{border:0;border-radius:4px;padding:12px 16px;font-weight:700;cursor:pointer;font-size:14.5px}
+.btn-dark{background:var(--sand-ink);color:var(--sand-2)}
+.btn-sand{background:var(--sand);color:var(--sand-ink)}
+.btn-out{background:none;border:1px solid var(--line-2);color:var(--txt)}
+
+/* Formulario */
+.form{background:var(--bg-2);border:1px solid var(--line);border-radius:6px;padding:20px}
+fieldset{border:0;margin:0 0 20px;padding:0}
+legend{font-family:"Anek Latin",sans-serif;font-variation-settings:"wdth" 80;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;padding:0}
+.hint{font-size:13px;color:var(--txt-2);margin:-4px 0 10px}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+@media (max-width:480px){.types{grid-template-columns:repeat(2,1fr)}}
+.types input,.seg input,.mods input{position:absolute;opacity:0;pointer-events:none}
+.types label{display:flex;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line-2);border-radius:4px;cursor:pointer;font-size:13.5px;line-height:1.2;background:var(--bg-3)}
+.types label svg{width:34px;height:34px;flex:none}
+.types input:checked+label{border-color:var(--sand);background:#3A3123}
+.types input:focus-visible+label,.seg input:focus-visible+label,.mods input:focus-visible+label{outline:2px solid var(--sand-2);outline-offset:2px}
+.measures{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.num label{display:block;font-size:13px;margin-bottom:5px;color:var(--txt-2)}
+.num .field{display:flex;align-items:center;border:1px solid var(--line-2);border-radius:4px;background:var(--bg)}
+.num input{width:100%;border:0;background:transparent;padding:9px 11px;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.num input:focus{outline:none}
+.num .field:focus-within{border-color:var(--sand)}
+.num span{padding-right:10px;color:var(--txt-2);font-size:13px}
+input[type=range]{width:100%;accent-color:var(--sand);margin-top:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{padding:8px 12px;border:1px solid var(--line-2);border-radius:4px;cursor:pointer;font-size:13.5px;background:var(--bg-3);display:flex;align-items:center;gap:8px}
+.seg label small{color:var(--txt-2);font-size:11.5px}
+.seg input:checked+label{border-color:var(--sand);background:var(--sand);color:var(--sand-ink)}
+.seg input:checked+label small{color:#5A4520}
+.sw{width:13px;height:13px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:inline-block}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.check{display:flex;gap:9px;align-items:center;cursor:pointer;font-size:14.5px}
+.check input{width:19px;height:19px;accent-color:var(--sand)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line-2);border-radius:4px}
+.qty button{border:0;background:none;width:36px;height:36px;font-size:19px;cursor:pointer}
+.qty output{min-width:26px;text-align:center;font-weight:700}
+.mods{display:flex;gap:6px;flex-wrap:wrap}
+.mods label{min-width:44px;text-align:center;padding:8px 10px;border:1px solid var(--line-2);border-radius:4px;cursor:pointer;background:var(--bg-3);font-weight:700}
+.mods input:checked+label{background:var(--sand);color:var(--sand-ink);border-color:var(--sand)}
+
+.list{background:var(--bg-2);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.list h3{margin:0;font-size:16px}
+.list .empty{color:var(--txt-2);font-size:13.5px;margin:4px 0 0}
+.list ul{list-style:none;margin:8px 0 0;padding:0}
+.list li{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+.list li .mini{width:32px;height:32px;background:#13303A;border-radius:3px}
+.list li .d{color:var(--txt-2);font-size:12px}
+.list li .p{font-weight:700;text-align:right;white-space:nowrap}
+.list li button{border:0;background:none;color:var(--txt-2);cursor:pointer;font-size:12px;text-decoration:underline}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--sand);margin-top:4px;padding-top:10px;font-weight:700}
+
+.chat{border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.chat .hd{background:#1F2C33;padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:14px}
+.chat .hd b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sand);color:var(--sand-ink);font-family:"Anek Latin";font-variation-settings:"wdth" 75;font-size:15px}
+.chat .hd small{display:block;color:var(--txt-2);font-size:12px}
+.chat .bd{background:#0E1418;padding:14px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.who input,.who select{width:100%;padding:9px 10px;border:1px solid var(--line-2);border-radius:4px;background:var(--bg-2);font-size:14px}
+.who .full{grid-column:span 2}
+.bubble{background:#005C4B;color:#E9EDEF;border-radius:8px 0 8px 8px;padding:10px 12px 18px;white-space:pre-wrap;font-size:13.5px;line-height:1.42;position:relative;margin-left:20px;max-height:330px;overflow:auto}
+.bubble time{position:absolute;right:10px;bottom:4px;font-size:11px;color:#9FC3BA}
+.chat .send{width:100%;margin-top:10px;background:#25D366;color:#0B2E13}
+
+/* Dueño */
+.owner{padding:26px 0 48px}
+.sample{display:inline-block;border:1px solid var(--sand);color:var(--sand-2);font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:3px;letter-spacing:.08em}
+.owner h2{font-size:clamp(30px,4.4vw,52px);margin:8px 0 2px;line-height:1}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:20px 0}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg-2);padding:14px}
+.kpi b{display:block;font-family:"Anek Latin";font-variation-settings:"wdth" 75;font-size:32px;line-height:1.05;color:var(--sand-2)}
+.kpi span{font-size:12.5px;color:var(--txt-2)}
+.ogrid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+@media (max-width:900px){.ogrid{grid-template-columns:1fr}}
+.panel{background:var(--bg-2);border:1px solid var(--line);border-radius:6px;padding:16px}
+.panel h3{margin:0 0 10px;font-size:20px}
+.inbox{display:grid;gap:10px}
+.inbox .bubble{margin-left:0;border-radius:0 8px 8px 8px;background:#202C33;max-height:none;font-size:12.8px}
+.inbox .meta{font-size:12px;color:var(--txt-2);margin-bottom:3px}
+.week{width:100%;border-collapse:collapse;font-size:13.5px}
+.week th,.week td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.week th{font-weight:700;color:var(--txt-2);width:86px}
+.slot{display:inline-block;background:var(--bg-3);border-left:3px solid var(--glass);padding:2px 7px;margin:0 4px 4px 0;font-size:12.5px}
+.slot.c{border-color:var(--sand)}
+.slot.free{border:1px dashed var(--line-2);color:var(--txt-2)}
+.foryou{border:1px solid var(--sand);border-radius:6px;padding:18px 20px;margin-top:16px;background:#221D14}
+.foryou h3{margin:0 0 8px;font-size:24px;color:var(--sand-2)}
+.foryou ul{margin:0;padding-left:18px}
+.foryou li{margin:4px 0}
+table.prices{width:100%;border-collapse:collapse;font-size:13.5px}
+table.prices th{text-align:left;font-weight:700;padding:10px 4px 4px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--txt-2);text-transform:uppercase;letter-spacing:.05em}
+table.prices td{padding:5px 4px;border-bottom:1px solid var(--line)}
+table.prices .r{text-align:right;white-space:nowrap}
+table.prices input{width:108px;padding:5px 8px;border:1px solid var(--line-2);border-radius:4px;background:var(--bg);text-align:right}
+table.prices span{display:inline-block;width:40px;text-align:left;font-size:11.5px;color:var(--txt-2)}
+.save{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+
+footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12.5px;color:var(--txt-2)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--sand);color:var(--sand-ink);font-weight:700;padding:10px 16px;border-radius:4px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.mbar{display:none}
+@media (max-width:940px){
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--sand);color:var(--sand-ink);padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:12px}
+  .mbar .l{font-size:11px}
+  .mbar .v{font-weight:800;font-size:16px}
+  .mbar button{background:var(--sand-ink);color:var(--sand-2);border:0;border-radius:4px;padding:10px 14px;font-weight:700;white-space:nowrap}
+  body{padding-bottom:70px}
+  body.is-owner{padding-bottom:0}
+  body.is-owner .mbar{display:none}
+}
+@media (max-width:520px){.bp .stamp{display:none}.toast{bottom:84px}.form{padding:15px}.who{grid-template-columns:1fr}.who .full{grid-column:auto}.modes button{flex:1;padding:10px 8px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="firma"><div class="wrap">
+  <span>Prototipo preparado para GyG Aberturas · 8 de diciembre de 2026</span>
+  <span class="views" role="group" aria-label="Cambiar vista"><button type="button" data-view="client" aria-pressed="true">Vista cliente</button><button type="button" data-view="owner" aria-pressed="false">Ver como dueño</button></span>
+</div></div>
+
+<!-- ================= CLIENTE ================= -->
+<div id="clientView">
+<header class="top"><div class="wrap">
+  <div class="mark">GyG<small>ABERTURAS</small></div>
+  <div>
+    <h1 class="dsp">Desde El Challao, <span>a medida desde 2014.</span> Cotizá tu abertura o el frente de tu local.</h1>
+    <ul class="facts">
+      <li>Fábrica y showroom en Circuito El Challao, Las Heras</li>
+      <li>Fabricación, provisión e instalación</li>
+      <li>Post venta en domicilio</li>
+      <li>Lunes a viernes de 8 a 16:30</li>
+    </ul>
+  </div>
+</div></header>
+
+<div class="strip" aria-label="Trabajos de GyG">
+  <figure><img src="https://gygaberturas.com.ar/wp-content/uploads/2026/02/GyG-Aberturas-Aberturas-de-Aluminio-84-1400x788.jpg" alt="Abertura de aluminio terminada por GyG" loading="lazy" onerror="swapIllu(this)"><figcaption>Aberturas de aluminio · GyG</figcaption></figure>
+  <figure><img src="https://gygaberturas.com.ar/wp-content/uploads/2026/02/GyG-Aberturas-Aberturas-de-Aluminio-68-1067x800.jpg" alt="Abertura de aluminio terminada por GyG" loading="lazy" onerror="swapIllu(this)"><figcaption>Producto terminado</figcaption></figure>
+  <figure><img src="https://gygaberturas.com.ar/wp-content/uploads/2026/02/GyG-Aberturas-Aberturas-de-Aluminio-56-1400x788.jpg" alt="Abertura de aluminio terminada por GyG" loading="lazy" onerror="swapIllu(this)"><figcaption>Producto terminado</figcaption></figure>
+  <figure><img src="https://gygaberturas.com.ar/wp-content/uploads/2026/02/GyG-Aberturas-Aberturas-de-Aluminio-64-1067x800.jpg" alt="Abertura de aluminio terminada por GyG" loading="lazy" onerror="swapIllu(this)"><figcaption>Producto terminado</figcaption></figure>
+  <figure><img src="https://gygaberturas.com.ar/wp-content/uploads/2026/02/GyG-Aberturas-Aberturas-de-Aluminio-47-1400x788.jpg" alt="Abertura de aluminio terminada por GyG" loading="lazy" onerror="swapIllu(this)"><figcaption>Producto terminado</figcaption></figure>
+  <figure><img src="https://gygaberturas.com.ar/wp-content/uploads/2026/02/GyG-Aberturas-Aberturas-de-Aluminio-31-1400x788.jpg" alt="Abertura de aluminio terminada por GyG" loading="lazy" onerror="swapIllu(this)"><figcaption>Producto terminado</figcaption></figure>
+</div>
+
+<div class="wrap">
+  <div class="modes" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-mode="win">Ventanas y puertas<small>para tu casa</small></button>
+    <button type="button" role="tab" aria-selected="false" data-mode="shop">Frente de local<small>vidriado, por módulos</small></button>
+  </div>
+
+  <div class="board">
+    <div class="left">
+      <div class="bp">
+        <span class="tag" id="planTag"></span>
+        <svg id="draw" viewBox="0 0 560 400" role="img" aria-label="Plano de la abertura elegida"></svg>
+        <svg id="drawShop" viewBox="0 0 560 400" role="img" aria-label="Plano del frente de local" hidden></svg>
+        <span class="stamp">GyG · Plano de referencia<br>Medidas finales al medir</span>
+      </div>
+      <div class="price">
+        <div><div class="lbl">Precio estimado <span class="ej">· precio de ejemplo</span></div><div class="amt" id="amt">—</div></div>
+        <button class="btn btn-dark" id="add" type="button">Sumar</button>
+        <div class="sub" id="sub"></div>
+      </div>
+      <div class="list">
+        <h3>Presupuesto</h3>
+        <p class="empty" id="empty">Sumá aberturas o un frente. Si no sumás nada, se manda lo que estás viendo.</p>
+        <ul id="items"></ul>
+        <div class="total" id="totalRow" hidden><span>Total <span class="ej">precio de ejemplo</span></span><span id="total"></span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <form class="form" id="cfg" onsubmit="return false">
+        <div id="paneWin">
+          <fieldset><legend>Tipo</legend><div class="types" id="types"></div></fieldset>
+          <fieldset>
+            <legend>Medidas del vano</legend>
+            <p class="hint">Aproximadas. Las tomamos exactas en obra.</p>
+            <div class="measures">
+              <div class="num"><label for="w">Ancho</label><div class="field"><input id="w" type="number" inputmode="numeric" min="40" max="400" step="5" value="150"><span>cm</span></div><input type="range" id="wr" min="40" max="400" step="5" value="150" aria-label="Ancho"></div>
+              <div class="num"><label for="h">Alto</label><div class="field"><input id="h" type="number" inputmode="numeric" min="40" max="280" step="5" value="110"><span>cm</span></div><input type="range" id="hr" min="40" max="280" step="5" value="110" aria-label="Alto"></div>
+            </div>
+          </fieldset>
+          <fieldset><legend>Línea</legend><div class="seg" id="lines"></div></fieldset>
+          <fieldset><legend>Vidrio</legend><div class="seg" id="glass"></div></fieldset>
+          <fieldset><legend>Color</legend><div class="seg" id="colors"></div></fieldset>
+          <fieldset style="margin:0">
+            <legend>Extras</legend>
+            <div class="row">
+              <label class="check"><input type="checkbox" id="mosq"> Mosquitero</label>
+              <label class="check"><input type="checkbox" id="inst" checked> Con instalación</label>
+              <div class="qty" aria-label="Cantidad"><button type="button" id="qm" aria-label="Restar">−</button><output id="q">1</output><button type="button" id="qp" aria-label="Sumar">+</button></div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div id="paneShop" hidden>
+          <fieldset>
+            <legend>Medidas del frente</legend>
+            <div class="measures">
+              <div class="num"><label for="fw">Ancho total</label><div class="field"><input id="fw" type="number" inputmode="numeric" min="150" max="1200" step="10" value="420"><span>cm</span></div><input type="range" id="fwr" min="150" max="1200" step="10" value="420" aria-label="Ancho total"></div>
+              <div class="num"><label for="fh">Alto</label><div class="field"><input id="fh" type="number" inputmode="numeric" min="200" max="400" step="10" value="260"><span>cm</span></div><input type="range" id="fhr" min="200" max="400" step="10" value="260" aria-label="Alto"></div>
+            </div>
+          </fieldset>
+          <fieldset><legend>Módulos</legend><div class="mods" id="fmods"></div></fieldset>
+          <fieldset><legend>Acceso</legend><div class="seg" id="fdoor"></div></fieldset>
+          <fieldset><legend>Vidrio de seguridad</legend><div class="seg" id="fglass"></div></fieldset>
+          <fieldset style="margin:0"><legend>Extras</legend>
+            <div class="row"><label class="check"><input type="checkbox" id="fbar"> Paño superior (banderola)</label><label class="check"><input type="checkbox" id="finst" checked> Con instalación</label></div>
+          </fieldset>
+        </div>
+      </form>
+
+      <div class="chat" id="msgCard">
+        <div class="hd"><b>GyG</b><div>GyG Aberturas<small>Esto es lo que nos llega</small></div></div>
+        <div class="bd">
+          <div class="who">
+            <input id="name" placeholder="Tu nombre" autocomplete="given-name" aria-label="Tu nombre">
+            <input id="loc" placeholder="Zona (ej. Las Heras)" aria-label="Zona">
+            <select id="when" class="full" aria-label="Día para medir"></select>
+          </div>
+          <div class="bubble"><span id="waBubble"></span><time id="waTime"></time></div>
+          <button class="btn send" type="button" data-send>Enviar por WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ================= DUEÑO ================= -->
+<div id="ownerView" hidden>
+<section class="owner"><div class="wrap">
+  <span class="sample">PANEL DE EJEMPLO</span>
+  <h2 class="dsp">El tablero de GyG</h2>
+  <p style="color:var(--txt-2);margin:0">Números inventados para mostrar cómo se ve. Con el sistema andando, se completa con los pedidos reales.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>17</b><span>pedidos esta semana con medidas</span></div>
+    <div class="kpi"><b>3</b><span>frentes de local para cotizar</span></div>
+    <div class="kpi"><b>$4.150.000</b><span>en señas cobradas (precio de ejemplo)</span></div>
+    <div class="kpi"><b>≈ 6 h</b><span>menos respondiendo “¿cuánto sale?”</span></div>
+  </div>
+
+  <div class="ogrid">
+    <div class="panel">
+      <h3>Pedidos que entraron</h3>
+      <div class="inbox">
+        <div><div class="meta">Hoy 8:47 · Ciudad de Mendoza</div><div class="bubble">Hola GyG! Soy Pablo, de Ciudad. Armé este presupuesto en la web:
+
+Frente de local: 420 × 260 cm, 4 módulos, puerta de abrir de 1 hoja, laminado 5+5, con banderola, con instalación
+   Estimado: $5.900.000 a $6.900.000
+
+Seña para entrar en fabricación (50%): $3.200.000
+
+¿Pueden venir a medir el martes 15 de diciembre?</div></div>
+        <div><div class="meta">Ayer 17:02 · Las Heras</div><div class="bubble">Hola GyG! Soy Lucía, de Las Heras. Armé este presupuesto en la web:
+
+1. Ventana corrediza (x2)
+   150 × 110 cm · Aluminio con RPT · DVH · negro · con mosquitero, con instalación
+   Estimado: $1.580.000 a $1.850.000
+
+¿Cuándo pueden venir a medir?</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="panel">
+        <h3>Mediciones de la semana</h3>
+        <table class="week">
+          <tr><th>Lunes</th><td><span class="slot">9:00 Las Heras · 2 corredizas</span><span class="slot c">14:00 Ciudad · frente</span></td></tr>
+          <tr><th>Martes</th><td><span class="slot">10:00 Godoy Cruz · balcón</span><span class="slot free">Tarde libre</span></td></tr>
+          <tr><th>Miércoles</th><td><span class="slot c">9:00 Guaymallén · local</span><span class="slot">12:00 El Challao · baranda</span></td></tr>
+          <tr><th>Jueves</th><td><span class="slot">9:30 Luján · DVH x5</span></td></tr>
+          <tr><th>Viernes</th><td><span class="slot free">Mañana libre</span><span class="slot">13:00 Post venta Las Heras</span></td></tr>
+        </table>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <h3>Lo que se ahorra</h3>
+        <ul style="margin:0;padding-left:18px;font-size:14px">
+          <li>Sin comisión por pedido: todo entra directo a su WhatsApp</li>
+          <li>Los frentes de local llegan con ancho, alto, módulos y vidrio</li>
+          <li>La seña sale calculada antes de pasar a fábrica</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="foryou">
+    <h3>Para vos, GyG</h3>
+    <ul>
+      <li>Menos mensajes repetidos preguntando precio</li>
+      <li>Agenda de mediciones armada con pedidos que ya traen medidas</li>
+      <li>Seña que entra antes de confirmar la fabricación</li>
+      <li>Sin comisión por pedido, también en obras comerciales</li>
+    </ul>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+    <h3>Tabla de precios</h3>
+    <p style="margin:0 0 6px;font-size:13.5px;color:var(--txt-2)">Cambian un valor, guardan, y el cotizador se actualiza solo. Todos son precios de ejemplo.</p>
+    <div id="priceTable"></div>
+    <table class="prices" id="shopTable"></table>
+    <div class="save"><button class="btn btn-out" type="button" id="resetPrices">Volver a los de ejemplo</button><button class="btn btn-sand" type="button" id="savePrices">Guardar precios</button></div>
+  </div>
+</div></section>
+</div>
+
+<footer><div class="wrap">
+  <span>Prototipo de demostración preparado para GyG Aberturas por Resolviendo Kos · No es la web oficial</span>
+  <span>Precios de ejemplo. El valor final se confirma al medir.</span>
+</div></footer>
+
+<div class="mbar"><div><div class="l">Estimado · precio de ejemplo</div><div class="v" id="mamt"></div></div><button type="button" id="mgo">Ver mensaje</button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+function swapIllu(img){
+  const f = img.parentElement;
+  f.insertAdjacentHTML("afterbegin",`<svg class="illu" viewBox="0 0 400 300" role="img" aria-label="Ilustración de frente vidriado"><rect width="400" height="300" fill="#13303A"/><g stroke="#ECE8E1" stroke-width="3" fill="#8FB4C2" fill-opacity=".35"><rect x="60" y="60" width="90" height="190"/><rect x="155" y="60" width="90" height="190"/><rect x="250" y="60" width="90" height="190"/></g><path d="M0 250h400" stroke="#D9A55B" stroke-width="4"/></svg>`);
+  img.remove();
+}
+const SHOP = {m2:320000, door:{none:0, abrir:380000, doble:650000, corr:520000}, glass:{l33:0, l55:42000, dvh:95000}, bar:12, inst:15};
+window.CFG = {
+  greet:"GyG", wa:"5492613641790", storeKey:"gyg_precios_v1",
+  planFont:"Sintony, sans-serif", dvhId:"dvh", lamId:"lam", iconColor:"natural",
+  start:{type:"corr", w:150, h:110, line:"liv", glass:"simple", color:"natural"},
+  types:[
+    {id:"corr", kind:"corr", name:"Corrediza", mosq:true, preset:[150,110]},
+    {id:"bat",  kind:"bat",  name:"De abrir", mosq:true, preset:[100,110]},
+    {id:"fijo", kind:"fijo", name:"Paño fijo", mosq:false, preset:[120,100]},
+    {id:"balc", kind:"balc", name:"Puerta balcón", mosq:true, door:true, preset:[180,210]},
+    {id:"puer", kind:"puer", name:"Puerta", mosq:false, door:true, preset:[90,210]},
+    {id:"mamp", kind:"mamp", name:"Mampara", mosq:false, door:true, preset:[120,190]}
+  ],
+  lines:[
+    {id:"liv", name:"Aluminio", note:"línea liviana"},
+    {id:"pes", name:"Aluminio", note:"línea pesada"},
+    {id:"rpt", name:"Aluminio con RPT"}
+  ],
+  glass:[{id:"simple",name:"Float 4 mm"},{id:"lam",name:"Laminado 3+3"},{id:"dvh",name:"DVH"}],
+  colors:[
+    {id:"natural",name:"Natural",hex:"#C3C9CC",stroke:"#E5E9EB"},
+    {id:"blanco",name:"Blanco",hex:"#F4F4F0",stroke:"#FFFFFF"},
+    {id:"negro",name:"Negro",hex:"#1E2022",stroke:"#9AA0A4"},
+    {id:"bronce",name:"Bronce",hex:"#6E5640",stroke:"#B59A7E"}
+  ],
+  prices:{
+    m2:{corr:255000, bat:295000, fijo:175000, balc:280000, puer:340000, mamp:230000},
+    line:{liv:1, pes:1.3, rpt:1.75},
+    glass:{simple:0, lam:36000, dvh:90000},
+    colorPct:{natural:0, blanco:6, negro:12, bronce:12},
+    mosqM2:42000, instPct:16, minM2:1, rangePct:8, senaPct:50
+  },
+  extraMsg:()=> window.shopMsg ? window.shopMsg() : "",
+  extraTotal:()=> window.shopTotal ? window.shopTotal() : {lo:0,hi:0,n:0},
+  noDefault:()=> window.gygMode==="shop"
+};
+</script>
+<script>
+/* ===== Motor del cotizador (Resolviendo Kos) ===== */
+(function(){
+const C = window.CFG;
+const $ = id => document.getElementById(id);
+const byId = (arr,id) => arr.find(x=>x.id===id);
+const ars = n => "$" + Math.round(n).toLocaleString("es-AR");
+const round = n => Math.round(n/1000)*1000;
+const clone = o => JSON.parse(JSON.stringify(o));
+
+function load(){
+  try{ const s = localStorage.getItem(C.storeKey); if(s){ const o = JSON.parse(s); const b = clone(C.prices); for(const k in o){ if(typeof o[k]==="object") Object.assign(b[k],o[k]); else b[k]=o[k]; } return b; } }catch(e){}
+  return clone(C.prices);
+}
+function save(){ try{ localStorage.setItem(C.storeKey, JSON.stringify(P)); }catch(e){} }
+let P = load();
+
+const S = Object.assign({mosq:false, inst:true, q:1}, C.start);
+const items = [];
+
+function calc(st){
+  const area = Math.max((st.w/100)*(st.h/100), P.minM2);
+  let unit = area * P.m2[st.type] * P.line[st.line];
+  unit += area * P.glass[st.glass];
+  unit *= 1 + (P.colorPct[st.color]||0)/100;
+  if(st.mosq && byId(C.types,st.type).mosq) unit += area * P.mosqM2;
+  if(st.inst) unit *= 1 + P.instPct/100;
+  const total = unit * st.q, r = P.rangePct/100;
+  return {area, unit, lo:round(total*(1-r)), hi:round(total*(1+r)), mid:round(total)};
+}
+
+function drawWindow(st, opts={}){
+  const VW = opts.vw||560, VH = opts.vh||420, mini = !!opts.mini, uid = opts.uid||"";
+  const col = byId(C.colors, st.color);
+  const pad = mini ? 4 : 70;
+  const maxW = VW - pad*2, maxH = VH - pad*2 - (mini?0:10);
+  const scale = Math.min(maxW/st.w, maxH/st.h);
+  const W = st.w*scale, H = st.h*scale;
+  const x = (VW-W)/2 + (mini?0:10), y = (VH-H)/2 - (mini?0:8);
+  const fr = mini ? 2.5 : Math.max(8, Math.min(16, W*0.035));
+  const sw = mini ? 1 : 1.5;
+  const ink = "var(--plan-ink)";
+  const glassFill = st.glass===C.dvhId ? "var(--glass-2)" : "var(--glass)";
+  let g = `<defs>
+    <pattern id="mq${uid}" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0H5M0 0V5" stroke="#33414A" stroke-width=".5" opacity=".45"/></pattern>
+    <linearGradient id="gl${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>`;
+  g += `<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${col.hex}" stroke="${col.stroke}" stroke-width="${sw}" rx="${mini?1:2}"/>`;
+  const ix = x+fr, iy = y+fr, iW = W-fr*2, iH = H-fr*2;
+  const pane = (px,py,pw,ph,opt={}) => {
+    let s = `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="${glassFill}" stroke="${col.stroke}" stroke-width="${sw*.8}"/>`;
+    s += `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="url(#gl${uid})"/>`;
+    if(st.glass===C.dvhId && !mini) s += `<rect x="${px+4}" y="${py+4}" width="${Math.max(0,pw-8)}" height="${Math.max(0,ph-8)}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>`;
+    if(st.glass===C.lamId && !mini) s += `<line x1="${px+pw*.15}" y1="${py+ph*.85}" x2="${px+pw*.35}" y2="${py+ph*.65}" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>`;
+    if(opt.mq) s += `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="url(#mq${uid})"/>`;
+    return s;
+  };
+  const sash = (px,py,pw,ph) => `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="${col.hex}" stroke="${col.stroke}" stroke-width="${sw*.8}"/>`;
+  const openLine = pts => `<polyline points="${pts}" fill="none" stroke="${ink}" stroke-width="${mini?.8:1.2}" stroke-dasharray="${mini?'2.5 2':'6 5'}" opacity=".7"/>`;
+  const handle = (hx,hy) => mini ? "" : `<rect x="${hx-2}" y="${hy-12}" width="4" height="24" rx="2" fill="${ink}" opacity=".8"/>`;
+  const ty = byId(C.types, st.type), kind = ty.kind;
+  const mq = st.mosq && ty.mosq;
+  if(kind==="corr" || kind==="balc"){
+    const ov = mini?1:6, hw = iW/2, s1 = fr*.6;
+    g += sash(ix, iy, hw+ov, iH) + pane(ix+s1, iy+s1, hw+ov-s1*2, iH-s1*2);
+    g += sash(ix+hw-ov, iy, hw+ov, iH) + pane(ix+hw-ov+s1, iy+s1, hw+ov-s1*2, iH-s1*2, {mq});
+    if(!mini){
+      const ay = iy+iH/2, ax = ix+hw*.5, bx = ix+hw*1.5;
+      g += `<path d="M${ax-22} ${ay}H${ax+22}M${ax+14} ${ay-7}L${ax+22} ${ay}L${ax+14} ${ay+7}" stroke="${ink}" stroke-width="1.5" fill="none" opacity=".75"/>`;
+      g += `<path d="M${bx+22} ${ay}H${bx-22}M${bx-14} ${ay-7}L${bx-22} ${ay}L${bx-14} ${ay+7}" stroke="${ink}" stroke-width="1.5" fill="none" opacity=".75"/>`;
+      g += handle(ix+hw-ov-s1/2-3, ay);
+    }
+  } else if(kind==="bat" || kind==="osc"){
+    const n = st.w >= 110 ? 2 : 1, pw = iW/n, s1 = fr*.6;
+    for(let i=0;i<n;i++){
+      const px = ix+pw*i, hingeLeft = (n===1) || i===0;
+      g += sash(px, iy, pw, iH) + pane(px+s1, iy+s1, pw-s1*2, iH-s1*2, {mq: mq && i===n-1});
+      if(hingeLeft) g += openLine(`${px+pw-s1},${iy+s1} ${px+s1},${iy+iH/2} ${px+pw-s1},${iy+iH-s1}`);
+      else g += openLine(`${px+s1},${iy+s1} ${px+pw-s1},${iy+iH/2} ${px+s1},${iy+iH-s1}`);
+      if(kind==="osc") g += openLine(`${px+s1},${iy+s1} ${px+pw/2},${iy+iH-s1} ${px+pw-s1},${iy+s1}`);
+      g += handle(hingeLeft ? px+pw-s1-6 : px+s1+6, iy+iH/2);
+    }
+  } else if(kind==="fijo"){
+    g += pane(ix, iy, iW, iH);
+    if(!mini) g += `<text x="${ix+iW/2}" y="${iy+iH/2+5}" text-anchor="middle" font-size="15" fill="${ink}" opacity=".55" font-family="${C.planFont}">F</text>`;
+  } else if(kind==="pleg"){
+    const n = Math.max(3, Math.min(6, Math.round(st.w/70))), pw = iW/n, s1 = fr*.5;
+    for(let i=0;i<n;i++){ const px = ix+pw*i; g += sash(px, iy, pw, iH) + pane(px+s1, iy+s1, pw-s1*2, iH-s1*2);
+      if(!mini && i<n-1) g += `<path d="M${px+pw} ${iy+iH+6} l${-pw/2} 14 l${pw/2} 0" fill="none" stroke="${ink}" stroke-width="1" opacity=".5"/>`; }
+  } else if(kind==="puer"){
+    const s1 = fr*.6, gh = iH*.55;
+    g += sash(ix, iy, iW, iH);
+    g += pane(ix+s1*2, iy+s1*2, iW-s1*4, gh-s1*2);
+    g += `<rect x="${ix+s1*2}" y="${iy+gh+s1}" width="${iW-s1*4}" height="${iH-gh-s1*3}" fill="none" stroke="${col.stroke}" stroke-width="${sw*.8}"/>`;
+    g += openLine(`${ix+iW-s1},${iy+s1} ${ix+s1},${iy+iH/2} ${ix+iW-s1},${iy+iH-s1}`);
+    g += handle(ix+iW-s1*3, iy+iH*.55);
+  } else if(kind==="mamp"){
+    const s1 = fr*.4, hw = iW/2;
+    g += pane(ix, iy, hw+3, iH) + pane(ix+hw-3, iy, hw+3, iH);
+    if(!mini) g += `<line x1="${ix}" y1="${iy-4}" x2="${ix+iW}" y2="${iy-4}" stroke="${col.stroke}" stroke-width="3"/>`;
+  }
+  if(!mini){
+    const c = "var(--cota)", yb = y+H+26, xl = x-26;
+    g += `<g stroke="${c}" stroke-width="1" fill="${c}" font-family="${C.planFont}" font-size="14" font-weight="600">
+      <line x1="${x}" y1="${y+H+6}" x2="${x}" y2="${yb+6}"/><line x1="${x+W}" y1="${y+H+6}" x2="${x+W}" y2="${yb+6}"/>
+      <line x1="${x}" y1="${yb}" x2="${x+W}" y2="${yb}"/>
+      <line x1="${x-4}" y1="${yb+4}" x2="${x+4}" y2="${yb-4}" stroke-width="1.6"/><line x1="${x+W-4}" y1="${yb+4}" x2="${x+W+4}" y2="${yb-4}" stroke-width="1.6"/>
+      <text x="${x+W/2}" y="${yb+20}" text-anchor="middle" stroke="none">${st.w} cm</text>
+      <line x1="${x-6}" y1="${y}" x2="${xl-6}" y2="${y}"/><line x1="${x-6}" y1="${y+H}" x2="${xl-6}" y2="${y+H}"/>
+      <line x1="${xl}" y1="${y}" x2="${xl}" y2="${y+H}"/>
+      <line x1="${xl-4}" y1="${y+4}" x2="${xl+4}" y2="${y-4}" stroke-width="1.6"/><line x1="${xl-4}" y1="${y+H+4}" x2="${xl+4}" y2="${y+H-4}" stroke-width="1.6"/>
+      <text x="${xl-10}" y="${y+H/2}" text-anchor="middle" stroke="none" transform="rotate(-90 ${xl-10} ${y+H/2})">${st.h} cm</text>
+    </g>`;
+  }
+  return g;
+}
+
+function icon(t){
+  const door = t.door;
+  return `<svg viewBox="0 0 60 60" aria-hidden="true">${drawWindow({type:t.id, w:door?40:(t.kind==="pleg"?80:70), h:door?60:(t.kind==="pleg"?50:50), line:C.lines[0].id, glass:C.glass[0].id, color:C.iconColor, mosq:false},{vw:60,vh:60,mini:true,uid:"i"+t.id})}</svg>`;
+}
+
+/* ---- UI ---- */
+$("types").innerHTML = C.types.map(t=>`<input type="radio" name="type" id="t-${t.id}" value="${t.id}" ${t.id===S.type?"checked":""}><label for="t-${t.id}">${icon(t)}<span>${t.name}</span></label>`).join("");
+const seg = (el,name,arr,key,extra=()=>"") => $(el).innerHTML = arr.map(o=>`<input type="radio" name="${name}" id="${name}-${o.id}" value="${o.id}" ${o.id===S[key]?"checked":""}><label for="${name}-${o.id}">${extra(o)}${o.name}${o.note?`<small>${o.note}</small>`:""}</label>`).join("");
+seg("lines","line",C.lines,"line");
+seg("glass","glass",C.glass,"glass");
+seg("colors","color",C.colors,"color",o=>`<span class="sw" style="background:${o.hex}"></span>`);
+
+function bindPair(num, rng, key){
+  const set = v => { v = Math.max(+num.min, Math.min(+num.max, Math.round(+v||0))); S[key]=v; num.value=v; rng.value=v; render(); };
+  rng.addEventListener("input", e=>set(e.target.value));
+  num.addEventListener("change", e=>set(e.target.value));
+  num.addEventListener("input", e=>{ const v=+e.target.value; if(v>=+num.min && v<=+num.max){ S[key]=v; rng.value=v; render(); } });
+}
+bindPair($("w"),$("wr"),"w");
+bindPair($("h"),$("hr"),"h");
+function setWH(w,h){ S.w=w; S.h=h; $("w").value=$("wr").value=w; $("h").value=$("hr").value=h; }
+
+$("cfg").addEventListener("change", e=>{
+  const t = e.target;
+  if(t.name==="type"){ S.type=t.value; const ty = byId(C.types,S.type); if(ty.preset) setWH(ty.preset[0], ty.preset[1]); }
+  if(t.name==="line") S.line=t.value;
+  if(t.name==="glass") S.glass=t.value;
+  if(t.name==="color") S.color=t.value;
+  if(t.id==="mosq") S.mosq=t.checked;
+  if(t.id==="inst") S.inst=t.checked;
+  render();
+});
+$("qm").onclick=()=>{ S.q=Math.max(1,S.q-1); render(); };
+$("qp").onclick=()=>{ S.q=Math.min(50,S.q+1); render(); };
+
+function describe(st){
+  const ty=byId(C.types,st.type), li=(l=>l.name+(l.note?' '+l.note:''))(byId(C.lines,st.line)), gl=byId(C.glass,st.glass).name, co=byId(C.colors,st.color).name;
+  const ex = [];
+  if(st.mosq && ty.mosq) ex.push("con mosquitero");
+  ex.push(st.inst ? "con instalación" : "sin instalación");
+  return {ty:ty.name, line:`${st.w} × ${st.h} cm · ${li} · ${gl} · ${co.toLowerCase()} · ${ex.join(", ")}`};
+}
+
+/* ---- Fechas de medición ---- */
+const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+(function(){
+  const sel = $("when"); if(!sel) return;
+  const d = new Date(); let n = 0; let opts = `<option value="">Cuando puedan</option>`;
+  while(n<6){ d.setDate(d.getDate()+1); if(d.getDay()===0 || d.getDay()===6) continue; n++;
+    opts += `<option>${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}</option>`; }
+  sel.innerHTML = opts;
+  ["name","loc","when"].forEach(id=>{ const el=$(id); if(el) el.addEventListener("input", renderMsg); });
+})();
+
+function listForMsg(){ return items.length ? items : ((C.noDefault && C.noDefault()) ? [] : [{...S}]); }
+function message(){
+  const list = listForMsg();
+  const name = ($("name")&&$("name").value.trim()) || "";
+  const loc = ($("loc")&&$("loc").value.trim()) || "";
+  const when = ($("when")&&$("when").value) || "";
+  let m = `Hola ${C.greet}! ${name?`Soy ${name}${loc?`, de ${loc}`:""}. `:(loc?`Escribo desde ${loc}. `:"")}Armé este presupuesto en la web:\n\n`;
+  let lo=0, hi=0;
+  list.forEach((it,i)=>{ const d=describe(it), c=calc(it); lo+=c.lo; hi+=c.hi;
+    m += `${i+1}. ${d.ty}${it.q>1?` (x${it.q})`:""}\n   ${d.line}\n   Estimado: ${ars(c.lo)} a ${ars(c.hi)}\n\n`; });
+  const ex = C.extraTotal ? C.extraTotal() : {lo:0,hi:0,n:0};
+  if(C.extraMsg){ const x = C.extraMsg(); if(x) m += x.trimEnd() + "\n\n"; }
+  lo += ex.lo; hi += ex.hi;
+  if(list.length + ex.n > 1) m += `Total estimado: ${ars(lo)} a ${ars(hi)}\n`;
+  if(hi>0) m += `Seña para entrar en fabricación (${P.senaPct}%): ${ars(round((lo+hi)/2*P.senaPct/100))}\n`;
+  m += `\n${when?`¿Pueden venir a medir el ${when}?`:"¿Cuándo pueden venir a medir?"}`;
+  return m;
+}
+function esc(s){ return s.replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+function renderMsg(){
+  const b = $("waBubble"); if(!b) return;
+  b.innerHTML = esc(message()).replace(/\*(.+?)\*/g,"<b>$1</b>");
+  const t = new Date(); if($("waTime")) $("waTime").textContent = t.getHours()+":"+String(t.getMinutes()).padStart(2,"0");
+}
+function sendWa(){
+  const m = message();
+  window.open(`https://wa.me/${C.wa}?text=${encodeURIComponent(m)}`,"_blank","noopener");
+}
+document.querySelectorAll("[data-send]").forEach(b=>b.addEventListener("click", sendWa));
+
+function render(){
+  const ty = byId(C.types,S.type);
+  $("mosq").disabled = !ty.mosq;
+  $("mosq").closest("label").style.opacity = ty.mosq ? 1 : .45;
+  $("q").textContent = S.q;
+  $("draw").innerHTML = drawWindow(S,{uid:"main"});
+  if($("planTag")) $("planTag").textContent = `${ty.name}${S.q>1?` × ${S.q}`:""} · ${(l=>l.name+(l.note?' '+l.note:''))(byId(C.lines,S.line))}`;
+  const c = calc(S);
+  $("amt").textContent = `${ars(c.lo)} a ${ars(c.hi)}`;
+  if($("mamt")) $("mamt").textContent = `${ars(c.lo)} a ${ars(c.hi)}`;
+  $("sub").textContent = `${c.area.toFixed(2).replace(".",",")} m² por unidad${S.q>1?` · ${S.q} unidades`:""} · ${S.inst?"incluye instalación":"sin instalación"}`;
+  renderMsg();
+  (window.QHooks||[]).forEach(f=>f());
+}
+
+function renderList(){
+  $("empty").hidden = items.length>0;
+  $("totalRow").hidden = items.length===0;
+  $("items").innerHTML = items.map((it,i)=>{
+    const d = describe(it), c = calc(it);
+    return `<li><svg class="mini" viewBox="0 0 60 60" aria-hidden="true">${drawWindow(it,{vw:60,vh:60,mini:true,uid:"l"+i})}</svg>
+      <div><div class="it-n">${d.ty}${it.q>1?` × ${it.q}`:""}</div><div class="d">${d.line}</div></div>
+      <div class="p">${ars(c.mid)}<span class="ej">precio de ejemplo</span></div>
+      <button type="button" data-rm="${i}" aria-label="Quitar ${d.ty}">Quitar</button></li>`;
+  }).join("");
+  const lo = items.reduce((s,it)=>s+calc(it).lo,0), hi = items.reduce((s,it)=>s+calc(it).hi,0);
+  $("total").textContent = `${ars(lo)} a ${ars(hi)}`;
+  renderMsg();
+}
+$("items").addEventListener("click",e=>{ const i=e.target.dataset.rm; if(i!==undefined){ items.splice(+i,1); renderList(); } });
+$("add").onclick=()=>{ items.push({...S}); renderList(); toast("Agregada al presupuesto"); };
+
+/* ---- Tabla de precios (vista dueño) ---- */
+function admRow(label,path,val,unit){ return `<tr><td>${label}</td><td class="r"><input data-p="${path}" type="number" value="${val}" aria-label="${label}"> <span>${unit}</span></td></tr>`; }
+function buildTable(){
+  const el = $("priceTable"); if(!el) return;
+  let h = `<table class="prices"><tr><th colspan="2">Precio base por m² (${C.lines[0].name}${C.lines[0].note?' '+C.lines[0].note:''}, ${C.glass[0].name})</th></tr>`;
+  C.types.forEach(t=> h+=admRow(t.name,`m2.${t.id}`,P.m2[t.id],"$/m²"));
+  h += `<tr><th colspan="2">Multiplicador por línea</th></tr>`;
+  C.lines.forEach(l=> h+=admRow(l.name+(l.note?' '+l.note:''),`line.${l.id}`,P.line[l.id],"×"));
+  h += `<tr><th colspan="2">Adicional de vidrio por m²</th></tr>`;
+  C.glass.forEach(g=> h+=admRow(g.name,`glass.${g.id}`,P.glass[g.id],"$/m²"));
+  h += `<tr><th colspan="2">Recargo por color</th></tr>`;
+  C.colors.forEach(c=> h+=admRow(c.name,`colorPct.${c.id}`,P.colorPct[c.id],"%"));
+  h += `<tr><th colspan="2">Otros</th></tr>`;
+  h += admRow("Mosquitero por m²","mosqM2",P.mosqM2,"$/m²");
+  h += admRow("Instalación","instPct",P.instPct,"%");
+  h += admRow("Seña para fabricar","senaPct",P.senaPct,"%");
+  h += admRow("Margen del rango estimado","rangePct",P.rangePct,"%");
+  el.innerHTML = h + `</table>`;
+}
+if($("savePrices")) $("savePrices").onclick=()=>{
+  $("priceTable").querySelectorAll("input[data-p]").forEach(inp=>{
+    const [a,b] = inp.dataset.p.split("."); const v = parseFloat(inp.value)||0;
+    if(b) P[a][b]=v; else P[a]=v;
+  });
+  save(); render(); renderList(); toast("Precios guardados. El cotizador ya usa los nuevos.");
+};
+if($("resetPrices")) $("resetPrices").onclick=()=>{ P = clone(C.prices); save(); buildTable(); render(); renderList(); toast("Volvieron los precios de ejemplo"); };
+
+/* ---- Vista cliente / dueño ---- */
+function setView(owner){
+  $("clientView").hidden = owner; $("ownerView").hidden = !owner;
+  document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed", String((b.dataset.view==="owner")===owner)));
+  document.body.classList.toggle("is-owner", owner);
+  if(owner) buildTable();
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view==="owner")));
+
+let tt; function toast(t){ const el=$("toast"); if(!el) return; el.textContent=t; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("on"),2000); }
+if($("mgo")) $("mgo").onclick=()=>$("msgCard").scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+
+window.Q = {S, calc, drawWindow, render, renderList, ars, round, describe, items, toast, byId, get P(){return P}, setWH};
+render(); renderList();
+})();
+
+</script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const F = {w:420, h:260, n:4, door:"abrir", glass:"l55", bar:true, inst:true};
+  const frentes = [];
+  let mode = "win";
+  try{ const s = localStorage.getItem("gyg_frente_v1"); if(s) Object.assign(SHOP, JSON.parse(s)); }catch(e){}
+  const DOORS = [{id:"none",name:"Sin puerta"},{id:"abrir",name:"Puerta de abrir"},{id:"doble",name:"Puerta doble"},{id:"corr",name:"Puerta corrediza"}];
+  const FGL = [{id:"l33",name:"Laminado 3+3"},{id:"l55",name:"Laminado 5+5"},{id:"dvh",name:"DVH laminado"}];
+  $("fmods").innerHTML = [2,3,4,5,6].map(n=>`<input type="radio" name="fn" id="fn${n}" value="${n}" ${n===F.n?"checked":""}><label for="fn${n}">${n}</label>`).join("");
+  $("fdoor").innerHTML = DOORS.map(o=>`<input type="radio" name="fd" id="fd-${o.id}" value="${o.id}" ${o.id===F.door?"checked":""}><label for="fd-${o.id}">${o.name}</label>`).join("");
+  $("fglass").innerHTML = FGL.map(o=>`<input type="radio" name="fg" id="fg-${o.id}" value="${o.id}" ${o.id===F.glass?"checked":""}><label for="fg-${o.id}">${o.name}</label>`).join("");
+  $("fbar").checked = F.bar;
+  function pair(a,b,k){ const set=v=>{v=Math.max(+a.min,Math.min(+a.max,Math.round(+v||0)));F[k]=v;a.value=v;b.value=v;draw();};
+    b.addEventListener("input",e=>set(e.target.value)); a.addEventListener("change",e=>set(e.target.value)); }
+  pair($("fw"),$("fwr"),"w"); pair($("fh"),$("fhr"),"h");
+  $("paneShop").addEventListener("change",e=>{ const t=e.target;
+    if(t.name==="fn") F.n=+t.value; if(t.name==="fd") F.door=t.value; if(t.name==="fg") F.glass=t.value;
+    if(t.id==="fbar") F.bar=t.checked; if(t.id==="finst") F.inst=t.checked; draw(); });
+
+  function calcF(f){
+    const area=(f.w/100)*(f.h/100);
+    let v = area*(SHOP.m2 + SHOP.glass[f.glass]) + SHOP.door[f.door];
+    if(f.bar) v *= 1+SHOP.bar/100;
+    if(f.inst) v *= 1+SHOP.inst/100;
+    const r = Q.P.rangePct/100;
+    return {lo:Q.round(v*(1-r)), hi:Q.round(v*(1+r)), mid:Q.round(v)};
+  }
+  function descF(f){ return `${f.w} × ${f.h} cm, ${f.n} módulos, ${DOORS.find(d=>d.id===f.door).name.toLowerCase()}, ${FGL.find(g=>g.id===f.glass).name.toLowerCase()}${f.bar?", con banderola":""}, ${f.inst?"con instalación":"sin instalación"}`; }
+
+  function drawShop(f){
+    const VW=560,VH=400,pad=60, sc=Math.min((VW-pad*2)/f.w,(VH-pad*2-10)/f.h);
+    const W=f.w*sc,H=f.h*sc,x=(VW-W)/2+8,y=(VH-H)/2-8, mw=W/f.n, barH=f.bar?H*.18:0;
+    let g=`<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="none" stroke="#ECE8E1" stroke-width="3"/>`;
+    if(f.bar){ g+=`<rect x="${x+3}" y="${y+3}" width="${W-6}" height="${barH-6}" fill="#8FB4C2" fill-opacity=".35" stroke="#ECE8E1" stroke-width="1.5"/>`; }
+    const di = f.door==="none" ? -1 : Math.floor((f.n-1)/2);
+    for(let i=0;i<f.n;i++){
+      const px=x+mw*i, py=y+barH, ph=H-barH;
+      const isDoor = i===di;
+      g+=`<rect x="${px+3}" y="${py+3}" width="${mw-6}" height="${ph-6}" fill="#8FB4C2" fill-opacity="${isDoor?.5:.3}" stroke="#ECE8E1" stroke-width="1.5"/>`;
+      if(isDoor){
+        if(f.door==="corr") g+=`<path d="M${px+mw*.25} ${py+ph/2}h${mw*.5}m-8 -6l8 6l-8 6" stroke="#F0C985" stroke-width="1.6" fill="none"/>`;
+        else if(f.door==="doble") g+=`<line x1="${px+mw/2}" y1="${py+3}" x2="${px+mw/2}" y2="${py+ph-3}" stroke="#ECE8E1" stroke-width="1.5"/><polyline points="${px+6},${py+6} ${px+mw/2-4},${py+ph/2} ${px+6},${py+ph-6}" stroke="#F0C985" stroke-dasharray="5 4" fill="none"/><polyline points="${px+mw-6},${py+6} ${px+mw/2+4},${py+ph/2} ${px+mw-6},${py+ph-6}" stroke="#F0C985" stroke-dasharray="5 4" fill="none"/>`;
+        else g+=`<polyline points="${px+mw-6},${py+6} ${px+6},${py+ph/2} ${px+mw-6},${py+ph-6}" stroke="#F0C985" stroke-dasharray="5 4" fill="none"/><rect x="${px+mw-14}" y="${py+ph*.5-14}" width="4" height="28" rx="2" fill="#ECE8E1"/>`;
+      }
+    }
+    const yb=y+H+24, xl=x-24;
+    g+=`<g stroke="#F0C985" fill="#F0C985" font-family="Sintony, sans-serif" font-size="14" font-weight="700"><line x1="${x}" y1="${yb}" x2="${x+W}" y2="${yb}"/><line x1="${x}" y1="${yb-6}" x2="${x}" y2="${yb+6}"/><line x1="${x+W}" y1="${yb-6}" x2="${x+W}" y2="${yb+6}"/><text x="${x+W/2}" y="${yb+20}" text-anchor="middle" stroke="none">${f.w} cm</text><line x1="${xl}" y1="${y}" x2="${xl}" y2="${y+H}"/><line x1="${xl-6}" y1="${y}" x2="${xl+6}" y2="${y}"/><line x1="${xl-6}" y1="${y+H}" x2="${xl+6}" y2="${y+H}"/><text x="${xl-10}" y="${y+H/2}" text-anchor="middle" stroke="none" transform="rotate(-90 ${xl-10} ${y+H/2})">${f.h} cm</text></g>`;
+    g+=`<line x1="20" y1="${y+H}" x2="540" y2="${y+H}" stroke="#5B7F8B" stroke-width="1" stroke-dasharray="2 4"/>`;
+    return g;
+  }
+  function draw(){
+    if(mode!=="shop") return;
+    $("drawShop").innerHTML = drawShop(F);
+    const c = calcF(F);
+    $("amt").textContent = `${Q.ars(c.lo)} a ${Q.ars(c.hi)}`;
+    $("mamt").textContent = $("amt").textContent;
+    $("sub").textContent = `${((F.w/100)*(F.h/100)).toFixed(2).replace(".",",")} m² de frente · ${F.n} módulos de ${Math.round(F.w/F.n)} cm`;
+    $("planTag").textContent = `Frente de local · ${F.n} módulos`;
+    refreshMsg();
+  }
+  function refreshMsg(){ /* vuelve a escribir la burbuja */ const ev = new Event("input"); $("name").dispatchEvent(ev); }
+
+  const shopList = () => frentes.length ? frentes : (mode==="shop" ? [F] : []);
+  window.shopTotal = () => { const l=shopList(); return l.reduce((a,f)=>{const c=calcF(f);a.lo+=c.lo;a.hi+=c.hi;a.n++;return a;},{lo:0,hi:0,n:0}); };
+  window.shopMsg = () => {
+    const list = shopList();
+    if(!list.length) return "";
+    return list.map(f=>{ const c=calcF(f); return `Frente de local: ${descF(f)}\n   Estimado: ${Q.ars(c.lo)} a ${Q.ars(c.hi)}`; }).join("\n") + "\n";
+  };
+  // Hook: cuando el motor re-renderiza en modo frente, pisar el precio con el del frente
+  window.QHooks = [()=>{ if(mode==="shop"){ const c=calcF(F); $("amt").textContent=`${Q.ars(c.lo)} a ${Q.ars(c.hi)}`; $("mamt").textContent=$("amt").textContent; } }];
+
+  document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{
+    mode = b.dataset.mode; window.gygMode = mode;
+    document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-selected", String(x===b)));
+    const shop = mode==="shop";
+    $("paneWin").hidden = shop; $("paneShop").hidden = !shop;
+    $("draw").toggleAttribute("hidden", shop); $("drawShop").toggleAttribute("hidden", !shop);
+    if(shop) draw(); else Q.render();
+    refreshMsg();
+  }));
+
+  // El botón "Sumar" en modo frente agrega el frente
+  const addBtn = $("add"), origAdd = addBtn.onclick;
+  addBtn.onclick = () => {
+    if(mode!=="shop") return origAdd();
+    frentes.push({...F}); renderFrentes(); Q.toast("Frente sumado al presupuesto");
+  };
+  function renderFrentes(){
+    const ul = $("items");
+    ul.querySelectorAll(".fr").forEach(li=>li.remove());
+    frentes.forEach((f,i)=>{ const c=calcF(f);
+      ul.insertAdjacentHTML("beforeend",`<li class="fr"><svg class="mini" viewBox="0 0 560 400" aria-hidden="true">${drawShop(f)}</svg><div><div>Frente de local</div><div class="d">${descF(f)}</div></div><div class="p">${Q.ars(c.mid)}<span class="ej">precio de ejemplo</span></div><button type="button" data-fr="${i}">Quitar</button></li>`); });
+    $("empty").hidden = Q.items.length + frentes.length > 0;
+    const t = window.shopTotal ? (frentes.length ? frentes.reduce((a,f)=>{const c=calcF(f);a.lo+=c.lo;a.hi+=c.hi;return a;},{lo:0,hi:0}) : {lo:0,hi:0}) : {lo:0,hi:0};
+    Q.items.forEach(it=>{ const c=Q.calc(it); t.lo+=c.lo; t.hi+=c.hi; });
+    $("totalRow").hidden = Q.items.length + frentes.length === 0;
+    $("total").textContent = `${Q.ars(t.lo)} a ${Q.ars(t.hi)}`;
+    refreshMsg();
+  }
+  $("items").addEventListener("click",e=>{ const i=e.target.dataset.fr; if(i!==undefined){ frentes.splice(+i,1); renderFrentes(); } });
+  // tras cada cambio de la lista de ventanas, volver a pintar los frentes
+  const mo = new MutationObserver(()=>{ if(!$("items").querySelector(".fr") && frentes.length) renderFrentes(); else if(frentes.length===0) return; });
+  mo.observe($("items"),{childList:true});
+
+  // Precios del frente en la vista dueño
+  function shopRows(){
+    const r=(l,p,v,u)=>`<tr><td>${l}</td><td class="r"><input data-s="${p}" type="number" value="${v}" aria-label="${l}"> <span>${u}</span></td></tr>`;
+    $("shopTable").innerHTML = `<tr><th colspan="2">Frentes de local</th></tr>` + r("Frente por m² (laminado 3+3)","m2",SHOP.m2,"$/m²")
+      + r("Laminado 5+5 adicional por m²","glass.l55",SHOP.glass.l55,"$/m²") + r("DVH laminado adicional por m²","glass.dvh",SHOP.glass.dvh,"$/m²")
+      + r("Puerta de abrir","door.abrir",SHOP.door.abrir,"$") + r("Puerta doble","door.doble",SHOP.door.doble,"$") + r("Puerta corrediza","door.corr",SHOP.door.corr,"$")
+      + r("Banderola","bar",SHOP.bar,"%") + r("Instalación del frente","inst",SHOP.inst,"%");
+  }
+  document.querySelector('[data-view="owner"]').addEventListener("click", shopRows);
+  $("savePrices").addEventListener("click",()=>{
+    $("shopTable").querySelectorAll("input[data-s]").forEach(i=>{ const [a,b]=i.dataset.s.split("."); const v=parseFloat(i.value)||0; if(b) SHOP[a][b]=v; else SHOP[a]=v; });
+    try{ localStorage.setItem("gyg_frente_v1", JSON.stringify(SHOP)); }catch(e){}
+  });
+})();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="GyG Aberturas"></script>
+</body>
+</html>

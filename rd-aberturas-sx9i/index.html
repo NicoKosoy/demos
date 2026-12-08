@@ -208,7 +208,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   body.is-owner{padding-bottom:0}
   body.is-owner .mbar{display:none}
 }
-@media (max-width:520px){.tabs{flex-wrap:nowrap}.tabs button{flex:1;font-size:13.5px;padding:9px 8px}.sheet{padding:16px}.who{grid-template-columns:1fr}.who .full{grid-column:auto}}
+@media (max-width:520px){.toast{bottom:84px}.tabs{flex-wrap:nowrap}.tabs button{flex:1;font-size:13.5px;padding:9px 8px}.sheet{padding:16px}.who{grid-template-columns:1fr}.who .full{grid-column:auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -625,7 +625,7 @@ $("qm").onclick=()=>{ S.q=Math.max(1,S.q-1); render(); };
 $("qp").onclick=()=>{ S.q=Math.min(50,S.q+1); render(); };
 
 function describe(st){
-  const ty=byId(C.types,st.type), li=byId(C.lines,st.line).name, gl=byId(C.glass,st.glass).name, co=byId(C.colors,st.color).name;
+  const ty=byId(C.types,st.type), li=(l=>l.name+(l.note?' '+l.note:''))(byId(C.lines,st.line)), gl=byId(C.glass,st.glass).name, co=byId(C.colors,st.color).name;
   const ex = [];
   if(st.mosq && ty.mosq) ex.push("con mosquitero");
   ex.push(st.inst ? "con instalación" : "sin instalación");
@@ -644,7 +644,7 @@ const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto"
   ["name","loc","when"].forEach(id=>{ const el=$(id); if(el) el.addEventListener("input", renderMsg); });
 })();
 
-function listForMsg(){ return items.length ? items : [{...S}]; }
+function listForMsg(){ return items.length ? items : ((C.noDefault && C.noDefault()) ? [] : [{...S}]); }
 function message(){
   const list = listForMsg();
   const name = ($("name")&&$("name").value.trim()) || "";
@@ -654,9 +654,11 @@ function message(){
   let lo=0, hi=0;
   list.forEach((it,i)=>{ const d=describe(it), c=calc(it); lo+=c.lo; hi+=c.hi;
     m += `${i+1}. ${d.ty}${it.q>1?` (x${it.q})`:""}\n   ${d.line}\n   Estimado: ${ars(c.lo)} a ${ars(c.hi)}\n\n`; });
-  if(list.length>1) m += `Total estimado: ${ars(lo)} a ${ars(hi)}\n`;
-  m += `Seña para entrar en fabricación (${P.senaPct}%): ${ars(round((lo+hi)/2*P.senaPct/100))}\n`;
-  if(C.extraMsg){ const x = C.extraMsg(); if(x) m += x + "\n"; }
+  const ex = C.extraTotal ? C.extraTotal() : {lo:0,hi:0,n:0};
+  if(C.extraMsg){ const x = C.extraMsg(); if(x) m += x.trimEnd() + "\n\n"; }
+  lo += ex.lo; hi += ex.hi;
+  if(list.length + ex.n > 1) m += `Total estimado: ${ars(lo)} a ${ars(hi)}\n`;
+  if(hi>0) m += `Seña para entrar en fabricación (${P.senaPct}%): ${ars(round((lo+hi)/2*P.senaPct/100))}\n`;
   m += `\n${when?`¿Pueden venir a medir el ${when}?`:"¿Cuándo pueden venir a medir?"}`;
   return m;
 }
@@ -678,7 +680,7 @@ function render(){
   $("mosq").closest("label").style.opacity = ty.mosq ? 1 : .45;
   $("q").textContent = S.q;
   $("draw").innerHTML = drawWindow(S,{uid:"main"});
-  if($("planTag")) $("planTag").textContent = `${ty.name}${S.q>1?` × ${S.q}`:""} · ${byId(C.lines,S.line).name}`;
+  if($("planTag")) $("planTag").textContent = `${ty.name}${S.q>1?` × ${S.q}`:""} · ${(l=>l.name+(l.note?' '+l.note:''))(byId(C.lines,S.line))}`;
   const c = calc(S);
   $("amt").textContent = `${ars(c.lo)} a ${ars(c.hi)}`;
   if($("mamt")) $("mamt").textContent = `${ars(c.lo)} a ${ars(c.hi)}`;
