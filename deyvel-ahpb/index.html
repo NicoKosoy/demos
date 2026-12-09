@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Deyvel · Cotizador de aberturas (prototipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=PT+Sans:ital,wght@0,400;0,700;1,400&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ECEEEA; --sheet:#FAFBF8; --ink:#121A1E; --ink2:#55605F; --line:#CDD2CC; --line2:#B3BAB3;
+  --rio:#1E5A52; --rio2:#14423C; --rio-soft:#DCE8E4;
+  --senal:#D9572B; --senal-soft:#F8E2D8;
+  --anod:#9BA3A6; --glass:#CFE0E2; --glass2:#A8C6CA;
+  --wa:#DCF8C6; --wa-bg:#ECE5DD;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"PT Sans",system-ui,sans-serif;font-size:16px;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--senal);outline-offset:2px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 16px}
+.d{font-family:"Rajdhani",sans-serif;letter-spacing:.01em}
+.m{font-family:"PT Mono",ui-monospace,monospace}
+.ej{font-size:11px;color:var(--ink2);font-family:"PT Mono",monospace;white-space:nowrap}
+
+/* firma */
+.firma{font-size:12.5px;color:var(--ink2);background:var(--sheet);border-bottom:1px solid var(--line)}
+.firma .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:7px;padding-bottom:7px}
+.views{display:inline-flex;border:1px solid var(--line2);border-radius:3px;overflow:hidden}
+.views button{border:0;background:var(--sheet);padding:5px 12px;font-size:12.5px;cursor:pointer;color:var(--ink2)}
+.views button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+/* rótulo */
+.rotulo{border-bottom:2px solid var(--ink)}
+.rotulo .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:0;align-items:stretch}
+.rotulo .cell{padding:12px 16px;border-left:1px solid var(--line2)}
+.rotulo .cell:first-child{border-left:0;padding-left:0}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .mark{width:38px;height:38px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Rajdhani;font-weight:700;font-size:22px}
+.brand b{font-family:Rajdhani;font-size:28px;font-weight:700;letter-spacing:.12em;line-height:1}
+.brand small{display:block;font-size:12px;color:var(--ink2);letter-spacing:.02em}
+.rotulo .meta{font-family:"PT Mono";font-size:11.5px;color:var(--ink2);display:flex;flex-direction:column;justify-content:center}
+.rotulo .cta{display:flex;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;padding:10px 16px;border-radius:2px;cursor:pointer;text-decoration:none;font-weight:700;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.wa{background:#1F8F4E;border-color:#1F8F4E}
+.btn:hover{filter:brightness(1.1)}
+@media (max-width:760px){.rotulo .wrap{grid-template-columns:1fr auto}.rotulo .meta{display:none}}
+
+/* portada */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;padding:34px 0 30px;align-items:start}
+.hero h1{font-family:Rajdhani;font-weight:700;font-size:clamp(38px,5.6vw,70px);line-height:.95;margin:10px 0 16px;letter-spacing:-.005em}
+.hero h1 em{font-style:normal;color:var(--rio)}
+.kicker{font-family:"PT Mono";font-size:12px;color:var(--senal);letter-spacing:.06em;text-transform:uppercase}
+.hero ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:6px}
+.hero li{display:flex;gap:10px;align-items:baseline;font-size:15.5px}
+.hero li::before{content:"";flex:0 0 8px;height:8px;background:var(--rio);transform:translateY(-1px)}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.fotos{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:170px 170px;gap:8px}
+.fotos figure{margin:0;position:relative;overflow:hidden;background:var(--rio-soft);border:1px solid var(--line2)}
+.fotos figure:first-child{grid-row:span 2}
+.fotos img,.fotos svg{width:100%;height:100%;object-fit:cover;display:block}
+.fotos figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:#fff;font-family:"PT Mono";font-size:10.5px;padding:3px 7px}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.fotos{grid-template-rows:140px 140px}}
+
+/* cinta de tiempos */
+.tiempos{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--ink);background:var(--sheet)}
+.tiempos div{padding:12px 14px;border-left:1px solid var(--line2)}
+.tiempos div:first-child{border-left:0}
+.tiempos b{font-family:Rajdhani;font-size:20px;display:block;line-height:1.05}
+.tiempos span{font-family:"PT Mono";font-size:11px;color:var(--senal)}
+.tiempos p{margin:3px 0 0;font-size:13.5px;color:var(--ink2)}
+@media (max-width:760px){.tiempos{grid-template-columns:1fr 1fr}.tiempos div:nth-child(3){border-left:0}.tiempos div:nth-child(n+3){border-top:1px solid var(--line2)}}
+
+/* cotizador */
+.sec{padding:42px 0}
+.sec h2{font-family:Rajdhani;font-size:clamp(28px,3.4vw,40px);line-height:1;margin:0 0 6px}
+.sec .sub{color:var(--ink2);margin:0 0 22px;font-size:15px}
+.cot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+@media (max-width:960px){.cot{grid-template-columns:1fr}}
+.paso{background:var(--sheet);border:1px solid var(--line2);margin-bottom:12px}
+.paso>header{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:9px 14px}
+.paso>header .n{font-family:"PT Mono";font-size:12px;background:var(--ink);color:#fff;padding:2px 7px}
+.paso>header b{font-family:Rajdhani;font-size:19px;letter-spacing:.02em}
+.paso>header small{margin-left:auto;font-family:"PT Mono";font-size:11px;color:var(--ink2)}
+.paso .bd{padding:14px}
+.lbl{font-size:12.5px;color:var(--ink2);margin:0 0 6px;display:block;font-weight:700;letter-spacing:.02em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line2);background:#fff;padding:7px 11px;border-radius:2px;cursor:pointer;font-size:14px;line-height:1.2;text-align:left}
+.chip small{display:block;font-size:11px;color:var(--ink2)}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.chip[aria-pressed=true] small{color:#C9D2D0}
+.chip:disabled{opacity:.38;cursor:not-allowed}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld input,.fld select{border:1px solid var(--line2);background:#fff;padding:9px 10px;border-radius:2px;width:100%;min-width:0}
+.rng{display:flex;gap:10px;align-items:center}
+.rng input[type=range]{flex:1;accent-color:var(--rio)}
+.rng output{font-family:"PT Mono";font-size:13px;min-width:62px;text-align:right}
+.chk{display:flex;gap:8px;align-items:center;font-size:14.5px;margin:4px 0;cursor:pointer}
+.chk input{accent-color:var(--rio);width:17px;height:17px}
+.despiece{display:grid;grid-template-columns:repeat(3,1fr);border:1px dashed var(--line2);margin-top:10px}
+.despiece div{padding:8px 10px;border-left:1px dashed var(--line2)}
+.despiece div:first-child{border-left:0}
+.despiece small{display:block;font-size:11px;color:var(--ink2)}
+.despiece b{font-family:"PT Mono";font-size:15px;font-weight:400}
+
+.lamina{position:sticky;top:12px;background:var(--sheet);border:1.5px solid var(--ink)}
+@media (max-width:960px){.lamina{position:static}}
+.lamina .top{display:flex;justify-content:space-between;border-bottom:1px solid var(--line2);padding:8px 12px;font-family:"PT Mono";font-size:11.5px;color:var(--ink2)}
+.plano{background:
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/20px 20px,
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/20px 20px, #F4F6F2}
+.plano svg{display:block;width:100%;height:auto}
+.precio{display:grid;grid-template-columns:1fr auto;gap:8px 14px;padding:14px;border-top:1.5px solid var(--ink);align-items:end}
+.precio .big{font-family:Rajdhani;font-weight:700;font-size:clamp(30px,4vw,42px);line-height:1}
+.precio .rango{font-size:13px;color:var(--ink2)}
+.precio .sena{text-align:right;font-size:13px}
+.precio .sena b{font-family:Rajdhani;font-size:22px;display:block;color:var(--rio)}
+.lista{border-top:1px solid var(--line);padding:10px 14px;font-size:13.5px}
+.lista .it{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dotted var(--line2)}
+.lista .it:last-child{border-bottom:0}
+.lista .x{border:0;background:none;cursor:pointer;color:var(--ink2);font-size:16px;padding:0 4px}
+.addrow{display:flex;gap:8px;padding:0 14px 14px;flex-wrap:wrap}
+
+/* burbuja */
+.chat{background:var(--wa-bg);padding:14px;border-top:1px solid var(--line2)}
+.chat .who{font-size:11.5px;color:#5c6b64;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.chat .who i{width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:inline-grid;place-items:center;font-style:normal;font-family:Rajdhani;font-weight:700;font-size:13px}
+.bubble{background:var(--wa);border-radius:8px 0 8px 8px;padding:9px 11px 18px;font-size:14px;line-height:1.42;white-space:pre-wrap;position:relative;margin-left:auto;max-width:96%;box-shadow:0 1px 1px rgba(0,0,0,.12);word-break:break-word}
+.bubble::after{content:"";position:absolute;right:-7px;top:0;border:7px solid transparent;border-top-color:var(--wa);border-left-color:var(--wa)}
+.bubble .t{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#6b7a72}
+.bubble .caret{display:inline-block;width:6px;height:14px;background:#1F8F4E;vertical-align:-2px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.chat .send{margin-top:10px;width:100%;justify-content:center}
+
+/* comparador */
+.comp{width:100%;border-collapse:collapse;background:var(--sheet);border:1.5px solid var(--ink);font-size:14px}
+.comp th,.comp td{border:1px solid var(--line2);padding:9px 10px;text-align:left;vertical-align:top}
+.comp thead th{font-family:Rajdhani;font-size:18px;background:var(--ink);color:#fff;border-color:#34413F}
+.comp tbody th{font-weight:700;font-size:12.5px;color:var(--ink2);width:150px;background:#F2F4F0}
+.comp .yes{color:var(--rio);font-weight:700}
+.comp .use{margin-top:6px}
+.compwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.comp{min-width:760px}
+
+.fachada{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.fachada article{border:1px solid var(--line2);background:var(--sheet);padding:16px;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start}
+.fachada h3{font-family:Rajdhani;font-size:22px;margin:0 0 4px}
+.fachada p{margin:0 0 10px;font-size:14px;color:var(--ink2)}
+@media (max-width:760px){.fachada{grid-template-columns:1fr}}
+
+.obras{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.obras figure{margin:0;height:200px;background:var(--rio-soft);border:1px solid var(--line2);scroll-snap-align:start;position:relative;overflow:hidden}
+.obras img,.obras svg{width:100%;height:100%;object-fit:cover;display:block}
+
+.datos{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1.5px solid var(--ink);background:var(--sheet)}
+.datos div{padding:14px;border-left:1px solid var(--line2)}
+.datos div:first-child{border-left:0}
+.datos small{font-family:"PT Mono";font-size:11px;color:var(--ink2);display:block;margin-bottom:4px}
+@media (max-width:760px){.datos{grid-template-columns:1fr 1fr}.datos div:nth-child(3){border-left:0}.datos div:nth-child(n+3){border-top:1px solid var(--line2)}}
+
+/* dueño */
+.panel-tag{display:inline-block;font-family:"PT Mono";font-size:11px;background:var(--senal);color:#fff;padding:2px 8px;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.kpi{background:var(--sheet);border:1px solid var(--line2);padding:14px}
+.kpi small{display:block;font-size:12px;color:var(--ink2)}
+.kpi b{font-family:Rajdhani;font-size:32px;line-height:1.05;display:block}
+@media (max-width:860px){.kpis{grid-template-columns:1fr 1fr}}
+.own{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:960px){.own{grid-template-columns:1fr}}
+.card{background:var(--sheet);border:1px solid var(--line2)}
+.card>h3{margin:0;padding:10px 14px;border-bottom:1px solid var(--line);font-family:Rajdhani;font-size:20px;display:flex;justify-content:space-between;align-items:center}
+.card>h3 small{font-family:"PT Mono";font-size:10.5px;color:var(--senal);font-weight:400}
+.card .bd{padding:14px}
+.inbox{display:grid;gap:10px;background:var(--wa-bg);padding:12px;align-content:start;height:calc(100% - 46px)}
+.inbox .bubble{max-width:100%;margin:0;border-radius:0 8px 8px 8px;background:#fff;font-size:13px}
+.inbox .bubble::after{left:-7px;right:auto;border-top-color:#fff;border-right-color:#fff;border-left-color:transparent}
+.inbox .from{font-size:11.5px;color:#1F8F4E;font-weight:700;display:block;margin-bottom:2px}
+.agenda{width:100%;border-collapse:collapse;font-size:13px}
+.agenda th,.agenda td{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+.agenda th{font-family:"PT Mono";font-size:11px;color:var(--ink2);font-weight:400;background:#F2F4F0}
+.ev{display:block;padding:3px 6px;margin-bottom:3px;font-size:12px;border-left:3px solid var(--rio);background:var(--rio-soft)}
+.ev.inst{border-color:var(--senal);background:var(--senal-soft)}
+.ev.libre{border-color:var(--line2);background:#fff;color:var(--ink2)}
+.precios{width:100%;border-collapse:collapse;font-size:13.5px}
+.precios td,.precios th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+.precios input{width:120px;border:1px solid var(--line2);padding:5px 7px;font-family:"PT Mono";font-size:13px;background:#fff}
+.para{background:var(--ink);color:#fff;padding:22px;margin-top:18px}
+.para h3{font-family:Rajdhani;font-size:28px;margin:0 0 10px}
+.para ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.para li{border-top:1px solid #34413F;padding-top:8px;font-size:15px}
+.para li b{color:#F0B79F}
+@media (max-width:760px){.para ul{grid-template-columns:1fr}}
+
+footer{border-top:2px solid var(--ink);margin-top:30px;padding:20px 0 34px;font-size:13px;color:var(--ink2)}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;font-size:14px;border-radius:2px;z-index:9;max-width:calc(100% - 32px)}
+</style>
+</head>
+<body>
+
+<div class="firma">
+  <div class="wrap">
+    <span>Prototipo preparado para Deyvel · 9 de diciembre de 2026</span>
+    <div class="views" role="group" aria-label="Vista">
+      <button type="button" id="vCli" aria-pressed="true">Vista cliente</button>
+      <button type="button" id="vOwn" aria-pressed="false">Ver como dueño</button>
+    </div>
+  </div>
+</div>
+
+<header class="rotulo">
+  <div class="wrap">
+    <div class="cell brand">
+      <span class="mark" aria-hidden="true">D</span>
+      <div><b>DEYVEL</b><small>Aberturas de aluminio · Paraná</small></div>
+    </div>
+    <div class="cell meta">
+      <span>FÁBRICA Y SHOW ROOM · GRAL. ARTIGAS 745 · E3100 PARANÁ</span>
+      <span>HORARIO CORRIDO · LUN A VIE 09:00 A 15:00</span>
+    </div>
+    <div class="cell cta"><a class="btn" href="#cotizar">Cotizar</a></div>
+  </div>
+</header>
+
+<main id="cliente">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <span class="kicker">Red de Carpinteros Certificados · Aluar División Elaborados</span>
+        <h1>Nos reunimos, proyectamos, fabricamos e instalamos. <em>Ahora el primer número sale en un minuto.</em></h1>
+        <ul>
+          <li>Elegí entre Vesta, Módena2, A40, Altezza y Altezza RPT</li>
+          <li>Cargá ancho y alto: el plano y el precio estimado se dibujan solos</li>
+          <li>El pedido llega a Deyvel por WhatsApp con las medidas cargadas</li>
+        </ul>
+        <div class="acts">
+          <a class="btn" href="#cotizar">Empezar a cotizar</a>
+          <a class="btn ghost" href="#sistemas">Comparar sistemas</a>
+        </div>
+      </div>
+      <div class="fotos">
+        <figure><img src="https://deyvel.com.ar/img/carousel-1.jpg" alt="Obra de Deyvel" loading="eager" data-fb="obra"><figcaption>DEYVEL · OBRA</figcaption></figure>
+        <figure><img src="https://deyvel.com.ar/img/laempresa.jpg" alt="Planta de Deyvel en Paraná" data-fb="planta"><figcaption>LA EMPRESA</figcaption></figure>
+        <figure><img src="https://deyvel.com.ar/img/fact-3.jpg" alt="Fabricación en Deyvel" data-fb="perfil"><figcaption>FABRICAMOS</figcaption></figure>
+      </div>
+    </section>
+
+    <div class="tiempos" aria-label="Cómo trabaja Deyvel">
+      <div><span>01</span><b>Nos reunimos</b><p>Sistema y tipología</p></div>
+      <div><span>02</span><b>Proyectamos</b><p>Medidas y plano en vivo</p></div>
+      <div><span>03</span><b>Fabricamos</b><p>Vidrio, color, despiece</p></div>
+      <div><span>04</span><b>Instalamos</b><p>Pedido y seña</p></div>
+    </div>
+
+    <section class="sec" id="cotizar">
+      <h2>Cotizador Deyvel</h2>
+      <p class="sub">Precio estimado al instante. La medición y el presupuesto final los hace Deyvel, sin cargo.</p>
+      <div class="cot">
+        <div>
+          <div class="paso">
+            <header><span class="n">01</span><b>Nos reunimos</b><small>sistema + tipología</small></header>
+            <div class="bd">
+              <span class="lbl">Sistema</span>
+              <div class="chips" id="sysChips"></div>
+              <span class="lbl">Tipología</span>
+              <div class="chips" id="typChips"></div>
+            </div>
+          </div>
+          <div class="paso">
+            <header><span class="n">02</span><b>Proyectamos</b><small>medidas en cm</small></header>
+            <div class="bd">
+              <div class="fld"><span class="lbl">Ancho</span><div class="rng"><input type="range" id="w" min="40" max="400" step="5" value="180"><output id="wo"></output></div></div>
+              <div class="fld" style="margin-top:8px"><span class="lbl">Alto</span><div class="rng"><input type="range" id="h" min="40" max="300" step="5" value="120"><output id="ho"></output></div></div>
+              <div class="fld" style="margin-top:8px;max-width:160px"><span class="lbl">Cantidad</span><input type="number" id="q" min="1" max="40" value="1" inputmode="numeric"></div>
+            </div>
+          </div>
+          <div class="paso">
+            <header><span class="n">03</span><b>Fabricamos</b><small>vidrio + terminación</small></header>
+            <div class="bd">
+              <span class="lbl">Vidrio</span>
+              <div class="chips" id="glassChips"></div>
+              <span class="lbl">Color <span class="ej">(colores de ejemplo)</span></span>
+              <div class="chips" id="colChips"></div>
+              <label class="chk"><input type="checkbox" id="mosq"> Mosquitero</label>
+              <div class="despiece" aria-live="polite">
+                <div><small>Perfil de marco</small><b id="dpMarco">–</b></div>
+                <div><small>Hojas</small><b id="dpHojas">–</b></div>
+                <div><small>Vidrio</small><b id="dpVidrio">–</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="paso">
+            <header><span class="n">04</span><b>Instalamos</b><small>datos del pedido</small></header>
+            <div class="bd">
+              <label class="chk"><input type="checkbox" id="inst" checked> Con instalación (flota propia)</label>
+              <div class="row2" style="margin-top:10px">
+                <div class="fld"><span class="lbl">Tu nombre</span><input id="nom" placeholder="Ej.: Carolina" autocomplete="given-name"></div>
+                <div class="fld"><span class="lbl">Localidad</span><select id="loc"><option>Paraná</option><option>San Benito</option><option>Oro Verde</option><option>Colonia Avellaneda</option><option>Crespo</option><option>Santa Fe</option><option>Otra</option></select></div>
+              </div>
+              <div class="fld" style="margin-top:10px"><span class="lbl">¿Cuándo te viene bien la medición?</span><select id="fecha"></select></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="lamina" aria-label="Plano y presupuesto">
+          <div class="top"><span id="lamTit">LÁMINA 01 · MÓDENA2</span><span id="lamEsc">ESC. 1:20</span></div>
+          <div class="plano"><svg id="svg" viewBox="0 0 560 380" role="img" aria-label="Plano de la abertura"></svg></div>
+          <div class="precio">
+            <div>
+              <div class="big"><span id="pMid">$0</span> <span class="ej">precio de ejemplo</span></div>
+              <div class="rango" id="pRango"></div>
+            </div>
+            <div class="sena">Seña 30%<b id="pSena">$0</b><span class="ej">precio de ejemplo</span></div>
+          </div>
+          <div class="addrow">
+            <button class="btn ghost" type="button" id="add">+ Sumar otra abertura</button>
+          </div>
+          <div class="lista" id="lista" hidden></div>
+          <div class="chat">
+            <div class="who"><i>D</i> Mensaje que le llega a Deyvel · +54 343 621 1616</div>
+            <div class="bubble" id="bub"></div>
+            <a class="btn wa send" id="send" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="sec" id="sistemas" style="padding-top:10px">
+      <h2>Comparador de sistemas</h2>
+      <p class="sub">Las descripciones son las de Deyvel. Tocá "Usar este" y el cotizador cambia de sistema.</p>
+      <div class="compwrap"><table class="comp" id="comp"></table></div>
+
+      <div class="fachada">
+        <article>
+          <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="2" y="2" width="92" height="92" fill="#DCE8E4" stroke="#121A1E" stroke-width="2"/><g stroke="#121A1E" stroke-width="2"><line x1="33" y1="2" x2="33" y2="94"/><line x1="64" y1="2" x2="64" y2="94"/><line x1="2" y1="33" x2="94" y2="33"/><line x1="2" y1="64" x2="94" y2="64"/></g><path d="M8 88 L30 66" stroke="#fff" stroke-width="3"/></svg>
+          <div>
+            <h3>Piel de Vidrio</h3>
+            <p>Fachada continua para edificios de altura: columnas y travesaños.</p>
+            <button class="btn ghost" type="button" data-proj="Piel de Vidrio">Consultar con plano</button>
+          </div>
+        </article>
+        <article>
+          <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="2" y="2" width="92" height="92" fill="#F8E2D8" stroke="#121A1E" stroke-width="2"/><g stroke="#121A1E" stroke-width="2"><line x1="48" y1="2" x2="48" y2="94"/><line x1="2" y1="48" x2="94" y2="48"/></g><rect x="56" y="56" width="30" height="38" fill="#fff" stroke="#121A1E" stroke-width="2"/></svg>
+          <div>
+            <h3>Frente Integral</h3>
+            <p>Fachada continua para frentes comerciales.</p>
+            <button class="btn ghost" type="button" data-proj="Frente Integral">Consultar con plano</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" style="padding-top:0">
+      <h2>Obras</h2>
+      <p class="sub">Fotos de la galería de deyvel.com.ar.</p>
+      <div class="obras" id="obras"></div>
+    </section>
+
+    <div class="datos">
+      <div><small>FÁBRICA Y SHOW ROOM</small>Gral. Artigas 745, Paraná</div>
+      <div><small>TELÉFONOS</small>(0343) 424 1246 · 434 9378</div>
+      <div><small>MAIL</small>ventas@deyvel.com.ar</div>
+      <div><small>HORARIO CORRIDO</small>Lun a vie 09:00 a 15:00</div>
+    </div>
+  </div>
+</main>
+
+<main id="duenio" hidden>
+  <div class="wrap sec">
+    <span class="panel-tag">PANEL DE EJEMPLO · DATOS FICTICIOS</span>
+    <h2>Lo que ve Deyvel</h2>
+    <p class="sub">Así se ordenan los pedidos que entran desde el cotizador. Todo es de ejemplo.</p>
+    <div class="kpis">
+      <div class="kpi"><small>Pedidos esta semana</small><b>14</b><span class="ej">ejemplo</span></div>
+      <div class="kpi"><small>Mediciones agendadas</small><b>6</b><span class="ej">ejemplo</span></div>
+      <div class="kpi"><small>Señas cobradas</small><b>$2,9 M</b><span class="ej">precio de ejemplo</span></div>
+      <div class="kpi"><small>Comisión pagada a terceros</small><b>$0</b><span class="ej">sin comisión por pedido</span></div>
+    </div>
+    <div class="own">
+      <div class="card">
+        <h3>Pedidos que entraron <small>PANEL DE EJEMPLO</small></h3>
+        <div class="inbox" id="inbox"></div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:18px">
+          <h3>Semana de mediciones e instalaciones <small>PANEL DE EJEMPLO</small></h3>
+          <div class="bd" style="overflow-x:auto"><table class="agenda" id="agenda"></table></div>
+        </div>
+        <div class="card">
+          <h3>Tabla de precios (editable) <small>PRECIOS DE EJEMPLO</small></h3>
+          <div class="bd">
+            <table class="precios" id="ptab"></table>
+            <p style="font-size:12.5px;color:var(--ink2);margin:10px 0 0">Cambiás un número y el cotizador del cliente se actualiza al instante.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="para">
+      <h3>Para vos, Luis</h3>
+      <ul>
+        <li><b>Menos mensajes repetidos.</b> El cliente llega con sistema, medidas y vidrio elegidos.</li>
+        <li><b>Agenda con cupos.</b> El cliente elige día de medición dentro del horario corrido.</li>
+        <li><b>Seña antes de producir.</b> El pedido entra con la seña calculada para confirmar.</li>
+        <li><b>Sin comisión por pedido.</b> Los pedidos llegan directo a ventas, sin portales en el medio.</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Prototipo de demostración preparado para Deyvel por Resolviendo Kos · No es la web oficial</span>
+    <span>Precios de ejemplo · deyvel.com.ar</span>
+  </div>
+</footer>
+
+<script>
+const WA = "543436211616";
+const SYS = [
+  {id:"vesta", name:"Vesta", desc:"Solución práctica, estética y de calidad para viviendas tipo y edificios.", rpt:false, alz:false},
+  {id:"modena2", name:"Módena2", desc:"Evolución del sistema Módena de Aluar, el más tradicional del mercado argentino.", rpt:false, alz:false},
+  {id:"a40", name:"A40", desc:"Alta prestación, diseño de vanguardia y estética minimalista de líneas rectas.", rpt:false, alz:false},
+  {id:"altezza", name:"Altezza", desc:"Alta prestación con tipología corrediza alzante.", rpt:false, alz:true},
+  {id:"altezzarpt", name:"Altezza RPT", desc:"Alta prestación con ruptura de puente térmico y corrediza alzante.", rpt:true, alz:true}
+];
+const TYP = [
+  {id:"corr", name:"Corrediza", hojas:2},
+  {id:"alz", name:"Corrediza alzante", hojas:2, needAlz:true},
+  {id:"bat", name:"De abrir", hojas:1},
+  {id:"fijo", name:"Paño fijo", hojas:0},
+  {id:"balc", name:"Puerta balcón", hojas:2, door:true},
+  {id:"puer", name:"Puerta de abrir", hojas:1, door:true}
+];
+const GLASS = [{id:"simple",name:"Float 4 mm"},{id:"lam",name:"Laminado 3+3"},{id:"dvh",name:"DVH"}];
+const COLS = [
+  {id:"blanco",name:"Blanco",hex:"#F3F4F1",st:"#8C9693"},
+  {id:"natural",name:"Anodizado natural",hex:"#B7BEC0",st:"#7B8588"},
+  {id:"negro",name:"Negro",hex:"#2B3033",st:"#2B3033"},
+  {id:"madera",name:"Símil madera",hex:"#8B5B37",st:"#6A4326"}
+];
+const DEF = {
+  sys:{vesta:250000, modena2:310000, a40:395000, altezza:450000, altezzarpt:540000},
+  typ:{corr:1, alz:1.25, bat:1.12, fijo:.7, balc:1.15, puer:1.3},
+  glass:{simple:0, lam:42000, dvh:98000},
+  col:{blanco:0, natural:0, negro:12, madera:18},
+  mosq:48000, inst:15, sena:30, min:1, rango:8
+};
+let P = (()=>{try{const s=localStorage.getItem("deyvel_p");if(s)return Object.assign(structuredClone(DEF),JSON.parse(s))}catch(e){}return structuredClone(DEF)})();
+const saveP=()=>{try{localStorage.setItem("deyvel_p",JSON.stringify(P))}catch(e){}};
+
+const S = {sys:"modena2", typ:"corr", w:180, h:120, q:1, glass:"dvh", col:"blanco", mosq:false, inst:true, proj:""};
+const items = [];
+const $ = id=>document.getElementById(id);
+const by = (a,id)=>a.find(x=>x.id===id);
+const ars = n=>"$"+Math.round(n).toLocaleString("es-AR");
+const r1k = n=>Math.round(n/1000)*1000;
+
+function calc(s){
+  const area=Math.max(s.w/100*s.h/100,P.min);
+  let u=area*P.sys[s.sys]*P.typ[s.typ]+area*P.glass[s.glass];
+  u*=1+(P.col[s.col]||0)/100;
+  if(s.mosq && s.typ!=="fijo" && !by(TYP,s.typ).door) u+=area*P.mosq;
+  if(s.inst) u*=1+P.inst/100;
+  return {area, mid:r1k(u*s.q)};
+}
+
+/* plano */
+function draw(){
+  const s=S, c=by(COLS,s.col), t=by(TYP,s.typ);
+  const VW=560,VH=380,pad=66;
+  const sc=Math.min((VW-pad*2)/s.w,(VH-pad*2)/s.h);
+  const W=s.w*sc,H=s.h*sc,x=(VW-W)/2+8,y=(VH-H)/2-6;
+  const fr=Math.max(7,Math.min(14,W*.03));
+  let g=`<defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9E9EB"/><stop offset=".55" stop-color="#BFD7DA"/><stop offset="1" stop-color="#E6F0F1"/></linearGradient></defs>`;
+  g+=`<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${c.hex}" stroke="${c.st}" stroke-width="1.5"/>`;
+  const ix=x+fr,iy=y+fr,iw=W-fr*2,ih=H-fr*2;
+  const pane=(px,py,pw,ph)=>`<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="url(#gl)" stroke="${c.st}" stroke-width="1"/><path d="M${px+pw*.12} ${py+ph*.78} L${px+pw*.34} ${py+ph*.56}" stroke="#fff" stroke-width="2" opacity=".8"/>`;
+  const sash=(sx,sy,sw,sh)=>{const f=fr*.75;return `<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" fill="${c.hex}" stroke="${c.st}" stroke-width="1.2"/>`+pane(sx+f,sy+f,sw-f*2,sh-f*2)};
+  if(s.typ==="fijo"){ g+=pane(ix,iy,iw,ih); }
+  else if(s.typ==="corr"||s.typ==="alz"||s.typ==="balc"){
+    const hw=iw/2+fr*.4;
+    g+=sash(ix,iy,hw,ih)+sash(ix+iw-hw,iy,hw,ih);
+    const ay=iy+ih/2, ar=Math.min(28,iw*.12);
+    g+=`<g stroke="${s.col==="negro"?"#D9572B":"#121A1E"}" stroke-width="1.4" fill="none"><path d="M${ix+iw*.18} ${ay} h${ar} m-6 -5 l6 5 l-6 5"/><path d="M${ix+iw*.82} ${ay} h${-ar} m6 -5 l-6 5 l6 5"/></g>`;
+    if(s.typ==="alz") g+=`<text x="${ix+iw/2}" y="${iy+ih-8}" text-anchor="middle" font-family="PT Mono" font-size="11" fill="#121A1E">↑ ALZANTE</text>`;
+  } else {
+    g+=sash(ix,iy,iw,ih);
+    const hx=s.typ==="puer"?ix+iw-fr*1.2:ix+iw-fr*1.1;
+    g+=`<path d="M${ix} ${iy} L${ix+iw} ${iy+ih/2} L${ix} ${iy+ih}" fill="none" stroke="#121A1E" stroke-width="1" stroke-dasharray="5 4"/>`;
+    g+=`<rect x="${hx-2}" y="${iy+ih/2-10}" width="4" height="20" fill="#121A1E"/>`;
+  }
+  if(t.door) g+=`<line x1="${x-20}" y1="${y+H}" x2="${x+W+20}" y2="${y+H}" stroke="#121A1E" stroke-width="2"/>`;
+  // cotas
+  const cy=y+H+26, cx=x-26;
+  g+=`<g stroke="#D9572B" stroke-width="1" fill="#D9572B" font-family="PT Mono" font-size="12">
+    <line x1="${x}" y1="${cy}" x2="${x+W}" y2="${cy}"/><line x1="${x}" y1="${cy-6}" x2="${x}" y2="${cy+6}"/><line x1="${x+W}" y1="${cy-6}" x2="${x+W}" y2="${cy+6}"/>
+    <text x="${x+W/2}" y="${cy-6}" text-anchor="middle" stroke="none">${s.w} cm</text>
+    <line x1="${cx}" y1="${y}" x2="${cx}" y2="${y+H}"/><line x1="${cx-6}" y1="${y}" x2="${cx+6}" y2="${y}"/><line x1="${cx-6}" y1="${y+H}" x2="${cx+6}" y2="${y+H}"/>
+    <text x="${cx-8}" y="${y+H/2}" text-anchor="middle" stroke="none" transform="rotate(-90 ${cx-8} ${y+H/2})">${s.h} cm</text></g>`;
+  if(by(SYS,s.sys).rpt){
+    g+=`<g transform="translate(${VW-96},14)"><rect width="82" height="54" fill="#fff" stroke="#121A1E"/><rect x="10" y="12" width="24" height="30" fill="#B7BEC0" stroke="#121A1E"/><rect x="48" y="12" width="24" height="30" fill="#B7BEC0" stroke="#121A1E"/><rect x="34" y="20" width="14" height="14" fill="#D9572B"/><text x="41" y="51" text-anchor="middle" font-family="PT Mono" font-size="8">CORTE RPT</text></g>`;
+  }
+  $("svg").innerHTML=g;
+  $("lamTit").textContent=`LÁMINA 01 · ${by(SYS,s.sys).name.toUpperCase()} · ${t.name.toUpperCase()}`;
+  $("lamEsc").textContent=`${s.q} U.`;
+  // despiece
+  const marco=2*(s.w+s.h)/100;
+  $("dpMarco").textContent=marco.toFixed(2).replace(".",",")+" m";
+  $("dpHojas").textContent=t.hojas;
+  $("dpVidrio").textContent=((s.w-8)*(s.h-8)/10000).toFixed(2).replace(".",",")+" m²";
+}
+
+/* chips */
+function chips(el,arr,key,label,dis){
+  el.innerHTML="";
+  arr.forEach(o=>{
+    const b=document.createElement("button");b.type="button";b.className="chip";
+    b.innerHTML=label?label(o):o.name;
+    b.setAttribute("aria-pressed",S[key]===o.id);
+    if(dis&&dis(o)) b.disabled=true;
+    b.onclick=()=>{S[key]=o.id;if(key==="sys"&&!by(SYS,o.id).alz&&S.typ==="alz")S.typ="corr";render()};
+    el.appendChild(b);
+  });
+}
+
+const fechas=(()=>{
+  const out=[],d=new Date(2026,11,10),n=["dom","lun","mar","mié","jue","vie","sáb"],m=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  while(out.length<8){if(d.getDay()>0&&d.getDay()<6)out.push(`${n[d.getDay()]} ${d.getDate()} ${m[d.getMonth()]}`);d.setDate(d.getDate()+1)}
+  return out;
+})();
+$("fecha").innerHTML=fechas.map(f=>`<option>${f} · 9 a 15 h</option>`).join("");
+
+function line(s){
+  const t=by(TYP,s.typ);
+  return `${s.q} × ${t.name} ${by(SYS,s.sys).name} ${s.w}×${s.h} cm · ${by(GLASS,s.glass).name} · ${by(COLS,s.col).name}${s.mosq&&s.typ!=="fijo"&&!t.door?" · con mosquitero":""}`;
+}
+function msg(){
+  const all=[...items,{...S}];
+  const tot=all.reduce((a,s)=>a+calc(s).mid,0);
+  const nom=$("nom").value.trim()||"(tu nombre)";
+  let m=`Hola Deyvel, soy ${nom}. Coticé en la web:\n`;
+  all.forEach(s=>m+=`• ${line(s)}\n`);
+  if(S.proj) m+=`• Además quiero consultar por ${S.proj} (les mando plano)\n`;
+  m+=`${S.inst?"Con instalación":"Sin instalación"} en ${$("loc").value}.\n`;
+  m+=`Total estimado: ${ars(tot)} · Seña ${P.sena}%: ${ars(r1k(tot*P.sena/100))}\n`;
+  m+=`Medición: ${$("fecha").value}.\n¿Me confirman?`;
+  return {m,tot};
+}
+let typed="",target="",timer=null;
+function type(){
+  clearTimeout(timer);
+  const step=()=>{
+    if(typed===target){$("bub").innerHTML=esc(typed)+'<span class="t">'+hora()+' ✓✓</span>';return}
+    let i=0;while(i<typed.length&&typed[i]===target[i])i++;
+    typed=typed.length>i?typed.slice(0,i):target.slice(0,i+Math.max(1,Math.ceil((target.length-i)/18)));
+    $("bub").innerHTML=esc(typed)+'<span class="caret"></span><span class="t">escribiendo…</span>';
+    timer=setTimeout(step,16);
+  };step();
+}
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const hora=()=>{const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+
+function render(){
+  chips($("sysChips"),SYS,"sys",o=>`${o.name}<small>${ars(P.sys[o.id])}/m² · precio de ejemplo</small>`);
+  chips($("typChips"),TYP,"typ",null,o=>o.needAlz&&!by(SYS,S.sys).alz);
+  chips($("glassChips"),GLASS,"glass",o=>`${o.name}<small>${P.glass[o.id]?"+"+ars(P.glass[o.id])+"/m² · ejemplo":"incluido"}</small>`);
+  chips($("colChips"),COLS,"col",o=>`<span style="display:inline-block;width:11px;height:11px;background:${o.hex};border:1px solid ${o.st};margin-right:5px;vertical-align:-1px"></span>${o.name}`);
+  $("wo").textContent=S.w+" cm";$("ho").textContent=S.h+" cm";
+  draw();
+  const {m,tot}=msg();
+  $("pMid").textContent=ars(tot);
+  $("pRango").textContent=`Rango estimado ${ars(r1k(tot*(1-P.rango/100)))} a ${ars(r1k(tot*(1+P.rango/100)))} · se confirma en la medición`;
+  $("pSena").textContent=ars(r1k(tot*P.sena/100));
+  $("send").href="https://wa.me/"+WA+"?text="+encodeURIComponent(m);
+  target=m;type();
+  const L=$("lista");
+  if(items.length){L.hidden=false;L.innerHTML=items.map((s,i)=>`<div class="it"><span>${line(s)}</span><span class="m">${ars(calc(s).mid)} <span class="ej">ejemplo</span></span><button class="x" aria-label="Quitar" data-i="${i}">×</button></div>`).join("");
+    L.querySelectorAll(".x").forEach(b=>b.onclick=()=>{items.splice(+b.dataset.i,1);render()});}
+  else L.hidden=true;
+  comp();
+}
+["w","h"].forEach(k=>$(k).addEventListener("input",e=>{S[k]=+e.target.value;render()}));
+$("q").addEventListener("input",e=>{S.q=Math.max(1,Math.min(40,+e.target.value||1));render()});
+$("mosq").onchange=e=>{S.mosq=e.target.checked;render()};
+$("inst").onchange=e=>{S.inst=e.target.checked;render()};
+["nom","loc","fecha"].forEach(k=>$(k).addEventListener("input",render));
+$("add").onclick=()=>{items.push({...S});toast("Abertura sumada al pedido. Cargá la siguiente.");render()};
+document.querySelectorAll("[data-proj]").forEach(b=>b.onclick=()=>{S.proj=b.dataset.proj;render();toast(b.dataset.proj+" agregado al mensaje");document.getElementById("cotizar").scrollIntoView({behavior:"smooth"})});
+
+function comp(){
+  const rows=[
+    ["Qué es",o=>o.desc],
+    ["Ruptura de puente térmico",o=>o.rpt?'<span class="yes">Sí</span>':"No"],
+    ["Corrediza alzante",o=>o.alz?'<span class="yes">Sí</span>':"No"],
+    ["Precio por m²",o=>`${ars(P.sys[o.id])} <span class="ej">precio de ejemplo</span>`],
+    ["Tu medida",o=>`${ars(calc({...S,sys:o.id,typ:(S.typ==="alz"&&!o.alz)?"corr":S.typ}).mid)} <span class="ej">precio de ejemplo</span><br><button class="chip use" type="button" data-use="${o.id}" aria-pressed="${S.sys===o.id}">${S.sys===o.id?"En uso":"Usar este"}</button>`]
+  ];
+  $("comp").innerHTML=`<thead><tr><th></th>${SYS.map(o=>`<th>${o.name}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr><th>${r[0]}</th>${SYS.map(o=>`<td>${r[1](o)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  $("comp").querySelectorAll("[data-use]").forEach(b=>b.onclick=()=>{S.sys=b.dataset.use;if(!by(SYS,S.sys).alz&&S.typ==="alz")S.typ="corr";render();$("cotizar").scrollIntoView({behavior:"smooth"})});
+}
+
+/* obras + fallback */
+const fbSVG=k=>{
+  const t={obra:"OBRA",planta:"PLANTA",perfil:"PERFIL"}[k]||"DEYVEL";
+  return `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#DCE8E4"/><g stroke="#1E5A52" stroke-width="2" fill="none"><rect x="60" y="30" width="180" height="140"/><line x1="150" y1="30" x2="150" y2="170"/><rect x="68" y="38" width="76" height="124"/><rect x="156" y="38" width="76" height="124"/></g><text x="150" y="190" text-anchor="middle" font-family="PT Mono" font-size="11" fill="#1E5A52">${t}</text></svg>`;
+};
+function fb(img){img.onerror=null;const f=img.parentElement;img.remove();f.insertAdjacentHTML("afterbegin",fbSVG(img.dataset.fb))}
+document.querySelectorAll("img[data-fb]").forEach(i=>{i.addEventListener("error",()=>fb(i));if(i.complete&&i.naturalWidth===0&&i.src)fb(i)});
+$("obras").innerHTML=[1,2,3,4,5,6].map(n=>`<figure><img loading="lazy" src="https://deyvel.com.ar/img/galeria/galeria-${n}.jpg" alt="Obra de Deyvel ${n}" data-fb="obra"></figure>`).join("");
+$("obras").querySelectorAll("img").forEach(i=>i.addEventListener("error",()=>fb(i)));
+
+/* vistas */
+function view(o){$("cliente").hidden=o;$("duenio").hidden=!o;$("vCli").setAttribute("aria-pressed",!o);$("vOwn").setAttribute("aria-pressed",o);window.scrollTo(0,0)}
+$("vCli").onclick=()=>view(false);$("vOwn").onclick=()=>{view(true);owner()};
+
+function owner(){
+  const ej=[
+    {n:"Mariela",s:{sys:"modena2",typ:"corr",w:150,h:110,q:3,glass:"dvh",col:"blanco",mosq:true,inst:true},loc:"Paraná",f:"jue 10 dic",h:"09:12"},
+    {n:"Estudio Ríos",s:{sys:"altezzarpt",typ:"alz",w:300,h:220,q:2,glass:"dvh",col:"negro",mosq:false,inst:true},loc:"Oro Verde",f:"vie 11 dic",h:"10:47"},
+    {n:"Hernán",s:{sys:"vesta",typ:"puer",w:90,h:205,q:1,glass:"lam",col:"natural",mosq:false,inst:false},loc:"San Benito",f:"lun 14 dic",h:"12:05"}
+  ];
+  $("inbox").innerHTML=ej.map(e=>{const t=calc(e.s).mid;return `<div class="bubble"><span class="from">${e.n} · ${e.h}</span>Hola Deyvel, soy ${e.n}. Coticé en la web:\n• ${line(e.s)}\n${e.s.inst?"Con":"Sin"} instalación en ${e.loc}.\nTotal estimado: ${ars(t)} · Seña ${P.sena}%: ${ars(r1k(t*P.sena/100))}\nMedición: ${e.f} · 9 a 15 h.<span class="t">✓✓</span></div>`}).join("");
+  const dias=["Lun 14","Mar 15","Mié 16","Jue 17","Vie 18"];
+  const ev=[[["med","09:30 Medición · Hernán, San Benito"],["inst","12:00 Instala 3 Módena2 · Paraná"]],[["med","10:00 Medición · Estudio Ríos"]],[["inst","09:00 Instala Altezza RPT · Oro Verde"],["libre","13:00 Cupo libre"]],[["med","09:00 Medición · Mariela"],["libre","11:30 Cupo libre"]],[["inst","09:00 Instala A40 · Paraná"],["libre","13:00 Cupo libre"]]];
+  $("agenda").innerHTML=`<tr>${dias.map(d=>`<th>${d}</th>`).join("")}</tr><tr>${ev.map(d=>`<td>${d.map(e=>`<span class="ev ${e[0]==="inst"?"inst":e[0]==="libre"?"libre":""}">${e[1]}</span>`).join("")}</td>`).join("")}</tr>`;
+  const rows=SYS.map(o=>`<tr><td>${o.name} · m²</td><td><input type="number" step="1000" data-k="sys.${o.id}" value="${P.sys[o.id]}"></td></tr>`).join("")
+    +`<tr><td>DVH · m² extra</td><td><input type="number" step="1000" data-k="glass.dvh" value="${P.glass.dvh}"></td></tr>`
+    +`<tr><td>Laminado 3+3 · m² extra</td><td><input type="number" step="1000" data-k="glass.lam" value="${P.glass.lam}"></td></tr>`
+    +`<tr><td>Mosquitero · m²</td><td><input type="number" step="1000" data-k="mosq" value="${P.mosq}"></td></tr>`
+    +`<tr><td>Instalación · %</td><td><input type="number" step="1" data-k="inst" value="${P.inst}"></td></tr>`
+    +`<tr><td>Seña · %</td><td><input type="number" step="1" data-k="sena" value="${P.sena}"></td></tr>`;
+  $("ptab").innerHTML=`<tr><th>Concepto</th><th>Valor <span class="ej">ejemplo</span></th></tr>`+rows;
+  $("ptab").querySelectorAll("input").forEach(i=>i.oninput=()=>{const [a,b]=i.dataset.k.split(".");const v=+i.value||0;if(b)P[a][b]=v;else P[a]=v;saveP();render()});
+}
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+render();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Deyvel"></script>
+</body>
+</html>
