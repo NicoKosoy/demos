@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aluexa · Cotizador de cortinas de cristal y aberturas (prototipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Questrial&family=Lekton:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cal:#F7F5F0; --white:#FFFFFF; --ink:#0F1B22; --ink2:#5A666C; --line:#E2DED5; --line2:#CFC9BC;
+  --petroleo:#163A4A; --petroleo2:#0E2A36; --cristal:#D6E8EC; --cristal2:#B3D2D9;
+  --ladrillo:#B4532A; --ladrillo-soft:#F3E1D7; --pasto:#9DB17C;
+  --wa:#DCF8C6; --wa-bg:#ECE5DD;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cal);color:var(--ink);font-family:"Questrial",system-ui,sans-serif;font-size:16px;line-height:1.55}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ladrillo);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.it{font-family:"Italiana",serif;font-weight:400}
+.mo{font-family:"Lekton",ui-monospace,monospace}
+.ej{font-family:"Lekton",monospace;font-size:11.5px;color:var(--ink2);white-space:nowrap;letter-spacing:.02em}
+
+.firma{font-size:12.5px;color:var(--ink2);border-bottom:1px solid var(--line)}
+.firma .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:7px;padding-bottom:7px}
+.tabs-v{display:inline-flex;gap:4px}
+.tabs-v button{border:1px solid var(--line2);background:transparent;padding:4px 12px;border-radius:99px;font-size:12.5px;cursor:pointer;color:var(--ink2)}
+.tabs-v button[aria-pressed=true]{background:var(--petroleo);border-color:var(--petroleo);color:#fff}
+
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo img{height:38px;width:auto;display:block}
+.logo .wm{font-family:"Italiana",serif;font-size:30px;letter-spacing:.28em;line-height:1}
+.nav small{display:block;font-size:12px;color:var(--ink2);letter-spacing:.04em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--petroleo);background:var(--petroleo);color:#fff;padding:11px 18px;border-radius:99px;cursor:pointer;text-decoration:none;font-size:15px}
+.btn.line{background:transparent;color:var(--petroleo)}
+.btn.wa{background:#1F8F4E;border-color:#1F8F4E}
+.btn:hover{filter:brightness(1.12)}
+
+/* escena-herramienta */
+.stage{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.4fr);gap:0;background:var(--white);border:1px solid var(--line2);border-radius:18px;overflow:hidden}
+@media (max-width:960px){.stage{grid-template-columns:1fr}}
+.ctrl{padding:26px 24px;border-right:1px solid var(--line)}
+@media (max-width:960px){.ctrl{border-right:0;border-bottom:1px solid var(--line)}.scene{min-height:0}}
+.ctrl h1{font-family:"Italiana",serif;font-weight:400;font-size:clamp(34px,4.4vw,54px);line-height:1.02;margin:0 0 10px}
+.ctrl h1 b{font-weight:400;color:var(--ladrillo)}
+.lead{color:var(--ink2);font-size:15px;margin:0 0 18px}
+.mode{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;background:var(--cal);padding:4px;border-radius:99px;margin-bottom:18px}
+.mode button{border:0;background:transparent;padding:8px 6px;border-radius:99px;cursor:pointer;font-size:14px}
+.mode button[aria-pressed=true]{background:var(--petroleo);color:#fff}
+.f{margin-bottom:14px}
+.f>label,.f>.l{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);margin-bottom:5px}
+.f>label output{font-family:"Lekton";color:var(--ink);font-weight:700}
+.f input[type=range]{width:100%;accent-color:var(--petroleo)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:1px solid var(--line2);background:#fff;padding:7px 12px;border-radius:99px;font-size:13.5px;cursor:pointer;line-height:1.2}
+.pill small{display:block;font-size:10.5px;color:var(--ink2);font-family:"Lekton"}
+.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pill[aria-pressed=true] small{color:#C7D0D3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.inp{border:1px solid var(--line2);background:#fff;padding:9px 11px;border-radius:10px;width:100%;min-width:0}
+.chk{display:flex;gap:8px;align-items:center;font-size:14.5px;cursor:pointer;margin:6px 0}
+.chk input{accent-color:var(--petroleo);width:17px;height:17px}
+
+.scene{flex:1;position:relative;background:linear-gradient(#EAF2F3 0,#F6F1E7 62%,#E8E1D2 62%,#DCD3C1 100%);min-height:420px;display:flex;flex-direction:column}
+.scene svg{display:block;width:100%;height:auto;flex:1}
+.scene .tag{position:absolute;left:16px;top:14px;font-family:"Lekton";font-size:12px;background:rgba(255,255,255,.85);padding:4px 10px;border-radius:99px}
+.apertura{display:flex;gap:10px;align-items:center;padding:10px 16px;background:rgba(255,255,255,.75);border-top:1px solid var(--line)}
+.apertura input{flex:1;accent-color:var(--ladrillo)}
+.apertura span{font-size:13px;color:var(--ink2);white-space:nowrap}
+.res{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:16px;background:var(--white);border-top:1px solid var(--line);align-items:end}
+.res .tot{font-family:"Italiana",serif;font-size:clamp(34px,4vw,46px);line-height:1}
+.res .rg{font-size:13px;color:var(--ink2)}
+.res .sn{text-align:right;font-size:13px;color:var(--ink2)}
+.res .sn b{display:block;font-family:"Lekton";font-size:20px;color:var(--ladrillo)}
+.spec{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 16px;font-family:"Lekton";font-size:12.5px;background:var(--cal);border-top:1px solid var(--line)}
+
+/* chat */
+.msg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
+@media (max-width:960px){.msg{grid-template-columns:1fr}}
+.phone{background:var(--wa-bg);border-radius:18px;padding:14px;border:1px solid var(--line2)}
+.phone .hd{display:flex;gap:10px;align-items:center;font-size:13px;margin-bottom:10px;color:#41524A}
+.phone .hd i{width:30px;height:30px;border-radius:50%;background:var(--petroleo);color:#fff;display:grid;place-items:center;font-style:normal;font-family:Italiana;font-size:16px}
+.bubble{background:var(--wa);border-radius:10px 0 10px 10px;padding:10px 12px 20px;white-space:pre-wrap;font-size:14px;line-height:1.45;position:relative;margin-left:auto;max-width:94%;box-shadow:0 1px 1px rgba(0,0,0,.12);word-break:break-word}
+.bubble::after{content:"";position:absolute;right:-7px;top:0;border:7px solid transparent;border-top-color:var(--wa);border-left-color:var(--wa)}
+.bubble .t{position:absolute;right:9px;bottom:3px;font-size:10.5px;color:#6b7a72}
+.caret{display:inline-block;width:6px;height:14px;background:#1F8F4E;vertical-align:-2px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.phone .btn{width:100%;margin-top:12px}
+.pedido h2{font-family:Italiana;font-size:clamp(30px,3.6vw,42px);font-weight:400;margin:0 0 8px;line-height:1.05}
+.pedido ul{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:6px}
+.pedido li{padding-left:22px;position:relative;font-size:15px}
+.pedido li::before{content:"";position:absolute;left:0;top:9px;width:12px;height:2px;background:var(--ladrillo)}
+.cart{border:1px solid var(--line2);border-radius:14px;background:#fff;overflow:hidden}
+.cart .row{display:grid;grid-template-columns:1fr auto auto;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.cart .row:last-child{border-bottom:0}
+.cart .x{border:0;background:none;cursor:pointer;color:var(--ink2);font-size:18px}
+
+/* bloques */
+.sec{padding:56px 0 10px}
+.sec h2.big{font-family:Italiana;font-weight:400;font-size:clamp(32px,4vw,50px);line-height:1.02;margin:0 0 6px}
+.sec .sub{color:var(--ink2);margin:0 0 22px}
+.benef{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink)}
+.benef div{padding:16px 16px 18px 0;border-bottom:1px solid var(--line2)}
+.benef b{display:block;font-family:"Lekton";font-size:12px;color:var(--ladrillo);letter-spacing:.06em;margin-bottom:4px}
+@media (max-width:760px){.benef{grid-template-columns:1fr}}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.cifras div{border-left:2px solid var(--ladrillo);padding-left:14px}
+.cifras b{font-family:Italiana;font-size:clamp(40px,5vw,62px);font-weight:400;line-height:1;display:block}
+.cifras span{color:var(--ink2);font-size:14px}
+@media (max-width:600px){.cifras{grid-template-columns:1fr}}
+.fotos{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:10px}
+.fotos figure{margin:0;border-radius:14px;overflow:hidden;background:var(--cristal);position:relative}
+.fotos figure:first-child{grid-row:span 2}
+.fotos img,.fotos svg{width:100%;height:100%;object-fit:cover;display:block}
+.fotos figcaption{position:absolute;left:10px;bottom:10px;font-size:12px;background:rgba(255,255,255,.9);padding:3px 10px;border-radius:99px}
+@media (max-width:760px){.fotos{grid-template-columns:1fr 1fr;grid-template-rows:200px 140px 140px}.fotos figure:first-child{grid-column:span 2;grid-row:auto}}
+
+/* dueño */
+.ptag{display:inline-block;font-family:"Lekton";font-size:12px;background:var(--ladrillo);color:#fff;padding:3px 10px;border-radius:99px;margin-bottom:10px}
+.own-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+@media (max-width:960px){.own-grid{grid-template-columns:1fr}}
+.box{background:#fff;border:1px solid var(--line2);border-radius:16px;overflow:hidden;margin-bottom:20px}
+.box h3{margin:0;padding:12px 16px;border-bottom:1px solid var(--line);font-family:Italiana;font-weight:400;font-size:24px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.box h3 small{font-family:"Lekton";font-size:11px;color:var(--ladrillo)}
+.box .bd{padding:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stats div{background:#fff;border:1px solid var(--line2);border-radius:14px;padding:14px}
+.stats small{display:block;color:var(--ink2);font-size:12.5px}
+.stats b{display:block;font-family:Italiana;font-size:34px;font-weight:400;line-height:1.1}
+@media (max-width:860px){.stats{grid-template-columns:1fr 1fr}}
+.inbox{background:var(--wa-bg);padding:14px;display:grid;gap:12px}
+.inbox .bubble{margin:0;max-width:100%;background:#fff;border-radius:0 10px 10px 10px;font-size:13px}
+.inbox .bubble::after{left:-7px;right:auto;border-top-color:#fff;border-right-color:#fff;border-left-color:transparent}
+.inbox .from{display:block;color:#1F8F4E;font-weight:700;font-size:12px;margin-bottom:2px}
+.semana{list-style:none;margin:0;padding:0}
+.semana li{display:grid;grid-template-columns:74px 1fr auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.semana li:last-child{border-bottom:0}
+.semana .d{font-family:"Lekton";font-size:12px;color:var(--ink2)}
+.semana .st{font-family:"Lekton";font-size:11px;padding:2px 8px;border-radius:99px;background:var(--cristal)}
+.semana .st.i{background:var(--ladrillo-soft)}
+.semana .st.f{background:var(--cal);color:var(--ink2)}
+.pt{width:100%;border-collapse:collapse;font-size:14px}
+.pt td,.pt th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+.pt input{width:120px;border:1px solid var(--line2);border-radius:8px;padding:5px 8px;font-family:"Lekton";font-size:13px}
+.paravos{background:var(--petroleo);color:#fff;border-radius:18px;padding:24px}
+.paravos h3{font-family:Italiana;font-weight:400;font-size:32px;margin:0 0 12px}
+.paravos ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.paravos li{padding-left:18px;position:relative}
+.paravos li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:#E9A27F}
+@media (max-width:700px){.paravos ul{grid-template-columns:1fr}}
+
+footer{margin-top:50px;border-top:1px solid var(--line2);padding:22px 0 36px;font-size:13px;color:var(--ink2)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;z-index:9;max-width:calc(100% - 32px)}
+</style>
+</head>
+<body>
+
+<div class="firma">
+  <div class="wrap">
+    <span>Prototipo preparado para Aluexa · 9 de diciembre de 2026</span>
+    <div class="tabs-v" role="group" aria-label="Vista">
+      <button type="button" id="vCli" aria-pressed="true">Vista cliente</button>
+      <button type="button" id="vOwn" aria-pressed="false">Ver como dueño</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="nav">
+    <a class="logo" href="#" aria-label="Aluexa">
+      <img src="https://aluexa.com.ar/images/logo.png" alt="Aluexa" id="logoImg">
+      <span class="wm" id="logoTxt" hidden>ALUEXA</span>
+    </a>
+    <div style="text-align:right"><small>Crespo · Entre Ríos</small><small>Pte. Raúl Alfonsín 1004</small></div>
+  </nav>
+</div>
+
+<main id="cliente">
+  <div class="wrap">
+    <section class="stage" aria-label="Cotizador">
+      <div class="ctrl">
+        <h1>Cerrá la galería con <b>cristal</b> y mirá el precio antes de llamar.</h1>
+        <p class="lead">Desde 2014 en Crespo · +2500 proyectos concretados.</p>
+        <div class="mode" role="group" aria-label="Qué cotizás">
+          <button type="button" data-mode="cortina" aria-pressed="true">Cortina de cristal</button>
+          <button type="button" data-mode="abertura" aria-pressed="false">Aberturas y portones</button>
+        </div>
+
+        <div id="mCortina">
+          <div class="f"><label for="cw">Ancho del vano <output id="cwo"></output></label><input type="range" id="cw" min="150" max="1200" step="10" value="480"></div>
+          <div class="f"><label for="ch">Alto <output id="cho"></output></label><input type="range" id="ch" min="180" max="360" step="5" value="240"></div>
+          <div class="f"><div class="l">Sistema</div><div class="pills" id="cSys"></div></div>
+          <div class="f"><div class="l">Vidrio</div><div class="pills" id="cGl"></div></div>
+        </div>
+
+        <div id="mAbertura" hidden>
+          <div class="f"><div class="l">Producto</div><div class="pills" id="aTyp"></div></div>
+          <div class="f"><label for="aw">Ancho <output id="awo"></output></label><input type="range" id="aw" min="50" max="500" step="5" value="160"></div>
+          <div class="f"><label for="ah">Alto <output id="aho"></output></label><input type="range" id="ah" min="50" max="360" step="5" value="200"></div>
+          <div class="f"><div class="l">Vidriado</div><div class="pills" id="aGl"></div></div>
+          <label class="chk"><input type="checkbox" id="rpt"> Con ruptura de puente térmico (RPT)</label>
+        </div>
+
+        <div class="f"><div class="l">Color de perfil <span class="ej">colores de ejemplo</span></div><div class="pills" id="col"></div></div>
+        <label class="chk"><input type="checkbox" id="inst" checked> Con colocación</label>
+      </div>
+
+      <div style="display:flex;flex-direction:column">
+        <div class="scene">
+          <span class="tag" id="sceneTag">Cortina de cristal</span>
+          <svg id="svg" viewBox="0 0 720 440" role="img" aria-label="Vista de la cortina o abertura"></svg>
+          <div class="apertura" id="openRow"><span>Cerrada</span><input type="range" id="open" min="0" max="100" value="35" aria-label="Abrir la cortina"><span>Abierta</span></div>
+        </div>
+        <div class="res">
+          <div>
+            <div class="tot"><span id="tot">$0</span> <span class="ej">precio de ejemplo</span></div>
+            <div class="rg" id="rg"></div>
+          </div>
+          <div class="sn">Seña 30%<b id="sena">$0</b><span class="ej">precio de ejemplo</span></div>
+        </div>
+        <div class="spec" id="spec"></div>
+      </div>
+    </section>
+
+    <section class="msg" id="pedido">
+      <div class="pedido">
+        <h2>Tu pedido, como le llega a Aluexa</h2>
+        <ul>
+          <li>Se escribe solo mientras elegís</li>
+          <li>Sale con medidas, vidrio, color y total</li>
+          <li>Aluexa confirma la medición y la seña</li>
+        </ul>
+        <div class="two" style="margin-bottom:10px">
+          <input class="inp" id="nom" placeholder="Tu nombre" autocomplete="given-name" aria-label="Tu nombre">
+          <select class="inp" id="loc" aria-label="Localidad"><option>Crespo</option><option>Paraná</option><option>General Ramírez</option><option>Libertador San Martín</option><option>Diamante</option><option>Viale</option><option>Otra localidad</option></select>
+        </div>
+        <select class="inp" id="fecha" aria-label="Día de medición" style="margin-bottom:12px"></select>
+        <button class="btn line" type="button" id="add">+ Sumar otro producto al pedido</button>
+        <div class="cart" id="cart" hidden style="margin-top:12px"></div>
+      </div>
+      <div class="phone">
+        <div class="hd"><i>A</i><div><b>Aluexa</b><br><span style="font-size:12px">+54 343 454-3942</span></div></div>
+        <div class="bubble" id="bub"></div>
+        <a class="btn wa" id="send" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="big">Elegirnos tiene beneficios</h2>
+      <p class="sub">Lo que Aluexa dice de sus sistemas, en limpio.</p>
+      <div class="benef">
+        <div><b>01 · RPT</b>Ruptura de puente térmico</div>
+        <div><b>02 · VIDRIADO</b>Doble o triple vidriado hermético</div>
+        <div><b>03 · FIJO-MÓVIL</b>Herrajes de múltiples puntos de cierre</div>
+        <div><b>04 · HOJAS GRANDES</b>Hasta 3,60 m de alto y 400 kg</div>
+        <div><b>05 · CIERRE SUAVE</b>Soft-open y soft-close</div>
+        <div><b>06 · SELLADO</b>Burletes de silicona</div>
+      </div>
+      <div class="cifras">
+        <div><b>2014</b><span>Nacimos en Crespo</span></div>
+        <div><b>+2500</b><span>Proyectos concretados</span></div>
+        <div><b>14</b><span>Colaboradores</span></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="big">Obras y productos</h2>
+      <p class="sub">Imágenes de aluexa.com.ar.</p>
+      <div class="fotos">
+        <figure><img src="https://aluexa.com.ar/images/obra4.png" alt="Obra de Aluexa" data-fb="1"><figcaption>Obra</figcaption></figure>
+        <figure><img src="https://aluexa.com.ar/images/cristal2.png" alt="Cerramiento de cristal Aluexa" data-fb="2"><figcaption>Cristal</figcaption></figure>
+        <figure><img src="https://aluexa.com.ar/images/obra2.png" alt="Obra de Aluexa" data-fb="3"><figcaption>Obra</figcaption></figure>
+        <figure><img src="https://aluexa.com.ar/images/cw1.png" alt="Sistema de cerramiento Aluexa" data-fb="4"><figcaption>Cerramiento</figcaption></figure>
+        <figure><img src="https://aluexa.com.ar/images/porton1.png" alt="Portón Aluexa" data-fb="5"><figcaption>Portón</figcaption></figure>
+      </div>
+    </section>
+  </div>
+</main>
+
+<main id="duenio" hidden>
+  <div class="wrap sec" style="padding-top:30px">
+    <span class="ptag">Panel de ejemplo · datos ficticios</span>
+    <h2 class="big">Lo que ve Aluexa</h2>
+    <p class="sub">Cada pedido entra ordenado y con la seña calculada. Todo es de ejemplo.</p>
+    <div class="stats">
+      <div><small>Pedidos esta semana</small><b>11</b><span class="ej">ejemplo</span></div>
+      <div><small>Cortinas de cristal</small><b>6</b><span class="ej">ejemplo</span></div>
+      <div><small>Señas cobradas</small><b>$3,4 M</b><span class="ej">precio de ejemplo</span></div>
+      <div><small>Comisión a intermediarios</small><b>$0</b><span class="ej">sin comisión por pedido</span></div>
+    </div>
+    <div class="own-grid">
+      <div class="box">
+        <h3>Pedidos que entraron <small>PANEL DE EJEMPLO</small></h3>
+        <div class="inbox" id="inbox"></div>
+      </div>
+      <div>
+        <div class="box">
+          <h3>Semana <small>PANEL DE EJEMPLO</small></h3>
+          <div class="bd"><ul class="semana" id="semana"></ul></div>
+        </div>
+        <div class="box">
+          <h3>Precios (editables) <small>PRECIOS DE EJEMPLO</small></h3>
+          <div class="bd"><table class="pt" id="pt"></table></div>
+        </div>
+      </div>
+    </div>
+    <div class="paravos">
+      <h3>Para vos, equipo de Aluexa</h3>
+      <ul>
+        <li>Menos mensajes repetidos: el cliente ya llega con ancho, alto y vidrio.</li>
+        <li>Agenda con cupos: elige el día de medición de una lista.</li>
+        <li>Seña calculada antes de confirmar la fabricación.</li>
+        <li>Sin comisión por pedido: todo llega directo a ventas.</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Prototipo de demostración preparado para Aluexa por Resolviendo Kos · No es la web oficial</span>
+    <span>Precios de ejemplo · ventas@aluexa.com.ar</span>
+  </div>
+</footer>
+
+<script>
+const WA="5493434543942";
+const $=id=>document.getElementById(id);
+const by=(a,id)=>a.find(x=>x.id===id);
+const ars=n=>"$"+Math.round(n).toLocaleString("es-AR");
+const r1k=n=>Math.round(n/1000)*1000;
+
+const CSYS=[{id:"corr",name:"Corrediza",d:"hojas que se apilan"},{id:"gir",name:"Giratoria",d:"las hojas giran y se pliegan"}];
+const CGL=[{id:"temp",name:"Templado"},{id:"seg",name:"De seguridad"}];
+const ATYP=[{id:"vent",name:"Ventana corrediza"},{id:"bat",name:"Ventana de abrir"},{id:"puerta",name:"Puerta"},{id:"porton",name:"Portón"}];
+const AGL=[{id:"simple",name:"Simple"},{id:"doble",name:"Doble hermético"},{id:"triple",name:"Triple hermético"}];
+const COL=[{id:"natural",name:"Natural",hex:"#C3C9CB"},{id:"blanco",name:"Blanco",hex:"#F4F4F1"},{id:"negro",name:"Negro",hex:"#26292B"},{id:"bronce",name:"Bronce",hex:"#6C4E37"}];
+
+const DEF={cort:{corr:285000,gir:320000},cgl:{temp:0,seg:38000},
+  ab:{vent:300000,bat:330000,puerta:380000,porton:260000},agl:{simple:0,doble:95000,triple:150000},
+  rpt:22,col:{natural:0,blanco:0,negro:10,bronce:14},inst:12,sena:30,rango:8,min:1};
+let P=(()=>{try{const s=localStorage.getItem("aluexa_p");if(s)return Object.assign(structuredClone(DEF),JSON.parse(s))}catch(e){}return structuredClone(DEF)})();
+const saveP=()=>{try{localStorage.setItem("aluexa_p",JSON.stringify(P))}catch(e){}};
+
+const S={mode:"cortina",cw:480,ch:240,csys:"corr",cgl:"temp",atyp:"vent",aw:160,ah:200,agl:"doble",rpt:false,col:"natural",inst:true,open:35};
+const items=[];
+const hojas=s=>Math.max(2,Math.ceil(s.cw/70));
+
+function calc(s){
+  let u;
+  if(s.mode==="cortina"){const a=Math.max(s.cw*s.ch/1e4,P.min);u=a*(P.cort[s.csys]+P.cgl[s.cgl]);}
+  else{const a=Math.max(s.aw*s.ah/1e4,P.min);u=a*(P.ab[s.atyp]+(s.atyp==="porton"?0:P.agl[s.agl]));if(s.rpt&&s.atyp!=="porton")u*=1+P.rpt/100;}
+  u*=1+(P.col[s.col]||0)/100;
+  if(s.inst)u*=1+P.inst/100;
+  return r1k(u);
+}
+function desc(s){
+  const c=by(COL,s.col).name;
+  if(s.mode==="cortina")return `Cortina de cristal ${by(CSYS,s.csys).name.toLowerCase()} ${s.cw}×${s.ch} cm · ${hojas(s)} hojas · vidrio ${by(CGL,s.cgl).name.toLowerCase()} · perfil ${c.toLowerCase()}`;
+  const t=by(ATYP,s.atyp).name;
+  return `${t} ${s.aw}×${s.ah} cm${s.atyp==="porton"?"":" · vidriado "+by(AGL,s.agl).name.toLowerCase()}${s.rpt&&s.atyp!=="porton"?" · con RPT":""} · ${c.toLowerCase()}`;
+}
+
+/* escena */
+function scene(){
+  const s=S,col=by(COL,s.col).hex,dark=s.col==="negro"||s.col==="bronce";
+  let g=`<defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4F0F2" stop-opacity=".75"/><stop offset=".5" stop-color="#BBD7DD" stop-opacity=".55"/><stop offset="1" stop-color="#EEF5F6" stop-opacity=".8"/></linearGradient>
+  <pattern id="lad" width="28" height="12" patternUnits="userSpaceOnUse"><rect width="28" height="12" fill="#C1673E"/><path d="M0 11.5h28M14 0v6M0 6h28M0 6v6M28 6v6" stroke="#A65430" stroke-width="1"/></pattern></defs>`;
+  // fondo jardín
+  g+=`<rect x="0" y="300" width="720" height="140" fill="#D9D0BC"/><path d="M0 300 Q120 270 240 292 T480 286 T720 296 V300 H0Z" fill="${'#B8C79A'}"/>`;
+  g+=`<circle cx="672" cy="210" r="40" fill="#A9BD86" opacity=".8"/><rect x="668" y="236" width="8" height="64" fill="#7C6A52"/>`;
+  if(s.mode==="cortina"){
+    // galería: techo + columnas de ladrillo
+    const maxW=560,maxH=230,sc=Math.min(maxW/s.cw,maxH/s.ch);
+    const W=s.cw*sc,H=s.ch*sc,x=(720-W)/2,y=300-H;
+    g+=`<path d="M${x-40} ${y-14} L${x+W+40} ${y-14} L${x+W+20} ${y-38} L${x-20} ${y-38}Z" fill="#7E5A43"/><rect x="${x-40}" y="${y-14}" width="${W+80}" height="14" fill="#5E4231"/>`;
+    g+=`<rect x="${x-34}" y="${y}" width="28" height="${H}" fill="url(#lad)"/><rect x="${x+W+6}" y="${y}" width="28" height="${H}" fill="url(#lad)"/>`;
+    g+=`<rect x="${x-6}" y="${y-4}" width="${W+12}" height="6" fill="${col}" stroke="#7a8486" stroke-width=".6"/><rect x="${x-6}" y="${y+H-2}" width="${W+12}" height="6" fill="${col}" stroke="#7a8486" stroke-width=".6"/>`;
+    const n=hojas(s),hw=W/n,op=s.open/100;
+    const pile=Math.max(14,hw*.16);
+    for(let i=0;i<n;i++){
+      const closedX=x+i*hw, openX=x+W-(n-i)*pile;
+      const px=closedX+(openX-closedX)*op;
+      let pw=hw-2;
+      if(s.csys==="gir"){pw=(hw-2)*(1-op)+pile*op*.85;}
+      else pw=hw-2;
+      const vis=s.csys==="corr"?Math.max(pw - (op>0? 0:0),2):pw;
+      g+=`<g><rect x="${px}" y="${y+2}" width="${vis}" height="${H-4}" fill="url(#gl)" stroke="${dark?col:"#8FA6AB"}" stroke-width="1.4"/>`;
+      g+=`<path d="M${px+vis*.2} ${y+H*.8} L${px+vis*.55} ${y+H*.35}" stroke="#fff" stroke-width="2.4" opacity=".7"/></g>`;
+    }
+    // cotas
+    g+=`<g font-family="Lekton" font-size="13" fill="${'#B4532A'}" stroke="#B4532A"><line x1="${x}" y1="${y+H+24}" x2="${x+W}" y2="${y+H+24}"/><line x1="${x}" y1="${y+H+18}" x2="${x}" y2="${y+H+30}"/><line x1="${x+W}" y1="${y+H+18}" x2="${x+W}" y2="${y+H+30}"/><text stroke="none" x="${x+W/2}" y="${y+H+42}" text-anchor="middle">${s.cw} cm · ${n} hojas</text></g>`;
+    g+=`<g font-family="Lekton" font-size="13" fill="#B4532A" stroke="#B4532A"><line x1="${x+W+48}" y1="${y}" x2="${x+W+48}" y2="${y+H}"/><text stroke="none" x="${x+W+56}" y="${y+H/2}" >${s.ch}</text></g>`;
+    $("sceneTag").textContent=`Cortina de cristal · ${by(CSYS,s.csys).name}`;
+  } else {
+    const maxW=420,maxH=250,sc=Math.min(maxW/s.aw,maxH/s.ah);
+    const W=s.aw*sc,H=s.ah*sc,x=(720-W)/2,y=300-H;
+    g+=`<rect x="${x-60}" y="${y-30}" width="${W+120}" height="${H+30}" fill="#EFE9DD"/>`;
+    const fr=s.atyp==="porton"?6:9;
+    g+=`<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${col}" stroke="#7a8486"/>`;
+    const ix=x+fr,iy=y+fr,iw=W-fr*2,ih=H-fr;
+    if(s.atyp==="porton"){
+      const n=Math.max(6,Math.round(ih/16));for(let i=0;i<n;i++)g+=`<rect x="${ix}" y="${iy+i*ih/n}" width="${iw}" height="${ih/n-2}" fill="${col}" stroke="${dark?"#111":"#9AA3A5"}" stroke-width=".8"/>`;
+    } else if(s.atyp==="vent"){
+      const hw=iw/2+3;g+=`<rect x="${ix}" y="${iy}" width="${hw}" height="${ih-fr}" fill="url(#gl)" stroke="#7a8486"/><rect x="${ix+iw-hw}" y="${iy}" width="${hw}" height="${ih-fr}" fill="url(#gl)" stroke="#7a8486"/>`;
+      g+=`<path d="M${ix+iw*.2} ${iy+ih/2} h24 m-6 -5 l6 5 l-6 5 M${ix+iw*.8} ${iy+ih/2} h-24 m6 -5 l-6 5 l6 5" stroke="#0F1B22" fill="none" stroke-width="1.4"/>`;
+    } else {
+      g+=`<rect x="${ix}" y="${iy}" width="${iw}" height="${ih-(s.atyp==="puerta"?0:fr)}" fill="url(#gl)" stroke="#7a8486"/>`;
+      g+=`<path d="M${ix} ${iy} L${ix+iw} ${iy+ih/2} L${ix} ${iy+ih}" fill="none" stroke="#0F1B22" stroke-dasharray="5 4"/><rect x="${ix+iw-10}" y="${iy+ih/2-12}" width="4" height="24" fill="#0F1B22"/>`;
+    }
+    g+=`<g font-family="Lekton" font-size="13" fill="#B4532A" stroke="#B4532A"><line x1="${x}" y1="${y+H+24}" x2="${x+W}" y2="${y+H+24}"/><text stroke="none" x="${x+W/2}" y="${y+H+42}" text-anchor="middle">${s.aw} × ${s.ah} cm</text></g>`;
+    if(s.rpt&&s.atyp!=="porton")g+=`<g transform="translate(600,24)"><rect width="96" height="58" rx="8" fill="#fff" stroke="#0F1B22"/><rect x="14" y="12" width="26" height="30" fill="#C3C9CB" stroke="#0F1B22"/><rect x="56" y="12" width="26" height="30" fill="#C3C9CB" stroke="#0F1B22"/><rect x="40" y="20" width="16" height="14" fill="#B4532A"/><text x="48" y="53" text-anchor="middle" font-family="Lekton" font-size="9">CORTE RPT</text></g>`;
+    $("sceneTag").textContent=by(ATYP,s.atyp).name;
+  }
+  $("svg").innerHTML=g;
+}
+
+function pills(el,arr,key,lab){
+  el.innerHTML="";
+  arr.forEach(o=>{const b=document.createElement("button");b.type="button";b.className="pill";b.innerHTML=lab?lab(o):o.name;b.setAttribute("aria-pressed",S[key]===o.id);b.onclick=()=>{S[key]=o.id;render()};el.appendChild(b)});
+}
+const fechas=(()=>{const o=[],d=new Date(2026,11,10),n=["dom","lun","mar","mié","jue","vie","sáb"],m=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];while(o.length<8){if(d.getDay()>0&&d.getDay()<6)o.push(`${n[d.getDay()]} ${d.getDate()} ${m[d.getMonth()]}`);d.setDate(d.getDate()+1)}return o})();
+$("fecha").innerHTML=fechas.map((f,i)=>`<option>Medición: ${f} · ${i%2?"por la tarde":"por la mañana"}</option>`).join("");
+
+function message(){
+  const all=[...items,{...S}];const tot=all.reduce((a,s)=>a+calc(s),0);
+  const nom=$("nom").value.trim()||"(tu nombre)";
+  let m=`Hola Aluexa, soy ${nom}. Armé este pedido en la web:\n`;
+  all.forEach(s=>m+=`• ${desc(s)}\n`);
+  m+=`${S.inst?"Con colocación":"Sin colocación"} en ${$("loc").value}.\nTotal estimado: ${ars(tot)} · Seña ${P.sena}%: ${ars(r1k(tot*P.sena/100))}\n${$("fecha").value}.\n¿Me confirman?`;
+  return {m,tot};
+}
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const hora=()=>{const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+let typed="",target="",tm=null;
+function type(){clearTimeout(tm);const st=()=>{if(typed===target){$("bub").innerHTML=esc(typed)+`<span class="t">${hora()} ✓✓</span>`;return}let i=0;while(i<typed.length&&typed[i]===target[i])i++;typed=typed.length>i?typed.slice(0,i):target.slice(0,i+Math.max(1,Math.ceil((target.length-i)/18)));$("bub").innerHTML=esc(typed)+'<span class="caret"></span><span class="t">escribiendo…</span>';tm=setTimeout(st,16)};st()}
+
+function render(){
+  const c=S.mode==="cortina";
+  $("mCortina").hidden=!c;$("mAbertura").hidden=c;$("openRow").hidden=!c;
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===S.mode));
+  pills($("cSys"),CSYS,"csys",o=>`${o.name}<small>${ars(P.cort[o.id])}/m² · precio de ejemplo</small>`);
+  pills($("cGl"),CGL,"cgl",o=>`${o.name}<small>${P.cgl[o.id]?"+"+ars(P.cgl[o.id])+"/m² · ejemplo":"incluido"}</small>`);
+  pills($("aTyp"),ATYP,"atyp",o=>`${o.name}<small>${ars(P.ab[o.id])}/m² · precio de ejemplo</small>`);
+  pills($("aGl"),AGL,"agl",o=>`${o.name}<small>${P.agl[o.id]?"+"+ars(P.agl[o.id])+"/m² · ejemplo":"incluido"}</small>`);
+  pills($("col"),COL,"col",o=>`<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${o.hex};border:1px solid #888;margin-right:5px"></span>${o.name}`);
+  $("cwo").textContent=S.cw+" cm";$("cho").textContent=S.ch+" cm";$("awo").textContent=S.aw+" cm";$("aho").textContent=S.ah+" cm";
+  scene();
+  const {m,tot}=message();
+  $("tot").textContent=ars(tot);
+  $("rg").textContent=`Rango ${ars(r1k(tot*(1-P.rango/100)))} a ${ars(r1k(tot*(1+P.rango/100)))} · se confirma en la medición`;
+  $("sena").textContent=ars(r1k(tot*P.sena/100));
+  const area=c?S.cw*S.ch/1e4:S.aw*S.ah/1e4;
+  $("spec").innerHTML=c?`<span>${hojas(S)} hojas de ~${Math.round(S.cw/hojas(S))} cm</span><span>${area.toFixed(2).replace(".",",")} m² de cristal</span><span>alto máx. de hoja 3,60 m (dato Aluexa)</span>`
+    :`<span>${area.toFixed(2).replace(".",",")} m²</span><span>${S.rpt&&S.atyp!=="porton"?"con RPT":"sin RPT"}</span><span>${S.atyp==="porton"?"portón":by(AGL,S.agl).name.toLowerCase()}</span>`;
+  $("send").href="https://wa.me/"+WA+"?text="+encodeURIComponent(m);
+  target=m;type();
+  const C=$("cart");
+  if(items.length){C.hidden=false;C.innerHTML=items.map((s,i)=>`<div class="row"><span>${desc(s)}</span><span class="mo">${ars(calc(s))} <span class="ej">ejemplo</span></span><button class="x" data-i="${i}" aria-label="Quitar">×</button></div>`).join("");C.querySelectorAll(".x").forEach(b=>b.onclick=()=>{items.splice(+b.dataset.i,1);render()})}else C.hidden=true;
+}
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;render()});
+[["cw"],["ch"],["aw"],["ah"],["open"]].forEach(([k])=>$(k).addEventListener("input",e=>{S[k]=+e.target.value;k==="open"?scene():render()}));
+$("rpt").onchange=e=>{S.rpt=e.target.checked;render()};
+$("inst").onchange=e=>{S.inst=e.target.checked;render()};
+["nom","loc","fecha"].forEach(k=>$(k).addEventListener("input",render));
+$("add").onclick=()=>{items.push({...S});toast("Sumado al pedido. Armá el siguiente arriba.");render()};
+
+/* fotos fallback */
+const fb=(img)=>{const f=img.parentElement;img.remove();const k=+img.dataset.fb||1;f.insertAdjacentHTML("afterbegin",`<svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice"><rect width="300" height="220" fill="${k%2?"#D6E8EC":"#F3E1D7"}"/><g stroke="#163A4A" stroke-width="2" fill="rgba(255,255,255,.35)">${[0,1,2,3].map(i=>`<rect x="${40+i*56}" y="40" width="50" height="140"/>`).join("")}</g><line x1="30" y1="182" x2="270" y2="182" stroke="#163A4A" stroke-width="3"/></svg>`)};
+document.querySelectorAll("img[data-fb]").forEach(i=>{i.addEventListener("error",()=>fb(i));if(i.complete&&i.naturalWidth===0)fb(i)});
+const li=$("logoImg");const lf=()=>{li.hidden=true;$("logoTxt").hidden=false};li.addEventListener("error",lf);if(li.complete&&li.naturalWidth===0)lf();
+
+/* vistas */
+function view(o){$("cliente").hidden=o;$("duenio").hidden=!o;$("vCli").setAttribute("aria-pressed",!o);$("vOwn").setAttribute("aria-pressed",o);window.scrollTo(0,0);if(o)owner()}
+$("vCli").onclick=()=>view(false);$("vOwn").onclick=()=>view(true);
+function owner(){
+  const ej=[
+    {n:"Silvina",h:"08:41",loc:"Crespo",f:"jue 10 dic · por la mañana",s:{...S,mode:"cortina",cw:520,ch:240,csys:"corr",cgl:"temp",col:"negro",inst:true}},
+    {n:"Gustavo",h:"11:20",loc:"Paraná",f:"vie 11 dic · por la tarde",s:{...S,mode:"abertura",atyp:"vent",aw:180,ah:120,agl:"doble",rpt:true,col:"blanco",inst:true}},
+    {n:"Quincho Los Aromos",h:"16:05",loc:"General Ramírez",f:"lun 14 dic · por la mañana",s:{...S,mode:"cortina",cw:760,ch:230,csys:"gir",cgl:"seg",col:"natural",inst:true}}
+  ];
+  $("inbox").innerHTML=ej.map(e=>{const t=calc(e.s);return `<div class="bubble"><span class="from">${e.n} · ${e.h}</span>Hola Aluexa, soy ${e.n}. Armé este pedido en la web:\n• ${desc(e.s)}\nCon colocación en ${e.loc}.\nTotal estimado: ${ars(t)} · Seña ${P.sena}%: ${ars(r1k(t*P.sena/100))}\nMedición: ${e.f}.<span class="t">✓✓</span></div>`}).join("");
+  const sem=[["lun 14","Medición · Quincho Los Aromos","Medición",""],["lun 14","Colocación cortina 5,2 m · Crespo","Colocación","i"],["mar 15","Medición · Gustavo, Paraná","Medición",""],["mié 16","Cupo libre por la tarde","Libre","f"],["jue 17","Colocación ventanas RPT · Paraná","Colocación","i"],["vie 18","Cupo libre por la mañana","Libre","f"]];
+  $("semana").innerHTML=sem.map(r=>`<li><span class="d">${r[0]}</span><span>${r[1]}</span><span class="st ${r[3]}">${r[2]}</span></li>`).join("");
+  const rows=[["Cortina corrediza · m²","cort.corr"],["Cortina giratoria · m²","cort.gir"],["Vidrio de seguridad · m² extra","cgl.seg"],["Ventana corrediza · m²","ab.vent"],["Ventana de abrir · m²","ab.bat"],["Puerta · m²","ab.puerta"],["Portón · m²","ab.porton"],["Doble hermético · m² extra","agl.doble"],["RPT · %","rpt"],["Colocación · %","inst"],["Seña · %","sena"]];
+  const get=k=>{const [a,b]=k.split(".");return b?P[a][b]:P[a]};
+  $("pt").innerHTML=`<tr><th>Concepto</th><th>Valor <span class="ej">ejemplo</span></th></tr>`+rows.map(r=>`<tr><td>${r[0]}</td><td><input type="number" data-k="${r[1]}" value="${get(r[1])}"></td></tr>`).join("");
+  $("pt").querySelectorAll("input").forEach(i=>i.oninput=()=>{const [a,b]=i.dataset.k.split(".");const v=+i.value||0;if(b)P[a][b]=v;else P[a]=v;saveP();render()});
+}
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+render();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Aluexa"></script>
+</body>
+</html>
