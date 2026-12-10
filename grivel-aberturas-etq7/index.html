@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Grivel Aberturas · Cotizador de planta (prototipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Pathway+Extreme:opsz,wdth,wght@8..12,75..100,300..900&family=Ubuntu+Sans+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --concrete:#ECEAE4;   /* piso de planta */
+  --paper:#FAF9F6;
+  --ink:#15191D;
+  --ink2:#525a61;
+  --line:#D2CEC4;
+  --steel:#1B2127;      /* banda oscura */
+  --steel2:#252D35;
+  --steel-line:#3A444E;
+  --on-dark:#E9ECEE;
+  --on-dark2:#A9B3BC;
+  --signal:#F0B323;     /* luz de estación */
+  --signal-soft:#FBEFCC;
+  --alert:#C42B22;      /* hoja que queda corta */
+  --alert-soft:#F8DEDA;
+  --ok:#2E7D4F;
+  --ok-soft:#DDEFE3;
+  --glass:#BFD6DE;
+  --glass2:#A3C3CE;
+  --wa:#1F7A4A;
+  --mono:"Ubuntu Sans Mono",ui-monospace,Menlo,monospace;
+  --display:"Pathway Extreme","Lato",system-ui,sans-serif;
+  --railH:60px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--railH) + 12px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--concrete);color:var(--ink);font-family:"Lato",system-ui,sans-serif;font-size:16px;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+.plant{overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+.mono{font-family:var(--mono)}
+.ej{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.02em;color:var(--ink2);white-space:nowrap}
+.dark .ej,.price .ej,.rail .ej,.mbar .ej{color:var(--on-dark2)}
+
+/* Firma */
+.firma{font-size:12.5px;color:var(--ink2);padding:8px 0}
+.firma .wrap{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}
+.firma i{font-style:normal;color:#8a9096}
+
+/* Header */
+.top{padding:10px 0 14px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;min-height:44px}
+.logo img{height:46px;width:auto;display:block}
+.wordmark{font-family:var(--display);font-weight:850;font-variation-settings:"wdth" 75;font-size:30px;letter-spacing:.02em;line-height:1;text-transform:uppercase}
+.wordmark small{display:block;font-weight:500;font-size:12px;letter-spacing:.22em;font-variation-settings:"wdth" 100;color:var(--ink2)}
+.top nav{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:4px;padding:11px 16px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:background .15s,transform .15s,border-color .15s}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-sig{background:var(--signal);color:var(--ink)}
+.btn-sig:hover{background:#FFC53D}
+.btn-out{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.btn-out:hover{background:var(--ink);color:#fff}
+.dark .btn-out{border-color:var(--on-dark2);color:var(--on-dark)}
+.dark .btn-out:hover{background:var(--on-dark);color:var(--ink)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:#176139}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--signal);border-color:var(--ink)}
+
+/* Riel */
+.rail{position:sticky;top:0;z-index:40;background:var(--steel);color:var(--on-dark);height:var(--railH);box-shadow:0 1px 0 #000,0 8px 24px rgba(0,0,0,.18)}
+.rail .wrap{height:100%;display:flex;align-items:center;gap:18px}
+.rail ol{list-style:none;margin:0;padding:0;display:flex;flex:1;min-width:0;align-items:center}
+.rail li{flex:1;display:flex;align-items:center;min-width:0}
+.rail li:not(:last-child)::after{content:"";flex:1;height:2px;margin:0 8px;background:var(--steel-line);transition:background .3s}
+.rail li.done:not(:last-child)::after{background:var(--signal)}
+.st{display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 2px;cursor:pointer;color:var(--on-dark2);white-space:nowrap;min-height:44px}
+.st .n{font-family:var(--mono);font-weight:700;font-size:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--steel-line);transition:all .25s}
+.st .l{font-size:13px;font-weight:700;letter-spacing:.02em}
+.rail li.done .st .n{border-color:var(--signal);color:var(--signal)}
+.rail li.here .st{color:#fff}
+.rail li.here .st .n{background:var(--signal);border-color:var(--signal);color:var(--ink);box-shadow:0 0 0 4px rgba(240,179,35,.22)}
+.readout{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:13px;white-space:nowrap}
+.readout b{font-size:15px;color:#fff}
+.readout .kg.bad b{color:#FF7A70}
+.readout .pr{display:flex;flex-direction:column;line-height:1.15;text-align:right}
+@media (max-width:1100px){.readout{display:none}}
+@media (max-width:760px){
+  .st .l{display:none}
+  .rail li:not(:last-child)::after{margin:0 4px}
+}
+
+/* Bandas */
+.band{position:relative;isolation:isolate;padding:56px 0}
+.band::before{content:"";position:absolute;inset:0 -100vmax;background:var(--concrete);z-index:-1}
+.band.dark{color:var(--on-dark)}
+.band.dark::before{background:var(--steel)}
+.band.paper::before{background:var(--paper)}
+@media (max-width:600px){.band{padding:40px 0}}
+.kick{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.dark .kick{color:var(--on-dark2)}
+.kick .num{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 6px;border-radius:3px;background:var(--ink);color:var(--signal);font-weight:700}
+.dark .kick .num{background:var(--signal);color:var(--ink)}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;font-variation-settings:"wdth" 82;line-height:1.02;margin-bottom:8px}
+h3{font-size:18px;font-weight:750;font-variation-settings:"wdth" 92}
+.lead{color:var(--ink2);margin:0 0 22px;max-width:60ch}
+.dark .lead{color:var(--on-dark2)}
+
+/* Hero */
+.hero{padding:48px 0 0}
+.hero h1{font-size:clamp(44px,8.4vw,112px);font-weight:880;font-variation-settings:"wdth" 75,"opsz" 12;line-height:.9;letter-spacing:-.02em;max-width:12ch;color:#fff}
+.hero h1 em{font-style:normal;color:var(--signal)}
+.hero .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;margin:34px 0 0;padding:0;list-style:none;border-top:1px solid var(--steel-line)}
+.hero .meta li{padding:16px 20px 18px 0;border-bottom:1px solid var(--steel-line)}
+.hero .meta b{display:block;font-family:var(--display);font-variation-settings:"wdth" 78;font-size:30px;font-weight:800;color:#fff;line-height:1.05}
+.hero .meta span{font-size:14px;color:var(--on-dark2)}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 30px}
+.strip{position:relative;margin:0;aspect-ratio:16/5;min-height:180px;border-radius:2px;overflow:hidden;background:var(--steel2)}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.strip figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--on-dark2);font-family:var(--mono);font-size:12px;padding:6px 10px}
+.fallback{width:100%;height:100%;display:block}
+
+/* Línea de producción: grid con consola sticky */
+.line{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:40px;align-items:start}
+.console{position:sticky;top:calc(var(--railH) + 14px);margin:40px 0;z-index:2;display:flex;flex-direction:column;max-height:calc(100vh - var(--railH) - 28px);background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 18px 40px rgba(16,20,24,.16);overflow:hidden}
+@media (max-width:980px){
+  .line{grid-template-columns:1fr;gap:0}
+  .console{position:static;margin:0 0 40px;max-height:none}
+}
+.plan{flex:none}
+.cbody{display:flex;flex-direction:column;min-height:0;flex:1}
+.chat{display:flex;flex-direction:column;min-height:120px;flex:1}
+@media (min-width:981px){.plan svg{max-height:min(230px,28vh)}.bubble{max-height:none;flex:1;min-height:0}}
+.plan{position:relative;background-color:#F4F3EE;background-image:linear-gradient(#E3E0D7 1px,transparent 1px),linear-gradient(90deg,#E3E0D7 1px,transparent 1px);background-size:20px 20px;border-bottom:1px solid var(--line)}
+.plan svg{display:block;width:100%;height:auto}
+.plan .tag{position:absolute;left:12px;top:10px;font-family:var(--mono);font-size:12px;color:var(--ink2)}
+.cbody{padding:14px 16px 16px}
+.weighrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font-size:14px}
+.pill{font-family:var(--mono);font-size:12px;font-weight:700;padding:4px 8px;border-radius:3px;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:#1d5a37}
+.pill.tight{background:var(--signal-soft);color:#6b4d00}
+.pill.bad{background:var(--alert-soft);color:#8f1c15}
+.price{background:var(--ink);color:#fff;border-radius:4px;padding:12px 14px}
+.price .amt{font-family:var(--display);font-variation-settings:"wdth" 75;font-weight:800;font-size:25px;line-height:1.1;font-variant-numeric:tabular-nums}
+.price .sub{font-size:13px;color:var(--on-dark2);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chat{margin-top:12px;background:#EAE2D6;border-radius:4px;padding:10px;position:relative}
+.chat-h{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#4a4f45;margin-bottom:8px}
+.chat-h .av{width:26px;height:26px;border-radius:50%;background:var(--steel);color:var(--signal);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:13px}
+.chat-h .typing{margin-left:auto;font-style:italic;color:var(--wa);opacity:0;transition:opacity .2s}
+.chat-h .typing.on{opacity:1}
+.bubble{background:#D9FDD3;border-radius:8px 0 8px 8px;padding:9px 11px 18px;font-size:13.5px;line-height:1.45;max-height:230px;overflow:auto;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.12);margin-left:14px;white-space:pre-wrap;word-wrap:break-word}
+.bubble::after{content:"";position:absolute}
+.bubble .ln{display:block;transition:background .6s}
+.bubble .ln.fresh{background:#FFF1A8}
+.bubble .ph{color:#7b8a7b;font-style:italic}
+.bubble .time{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#667066}
+.send{width:100%;justify-content:center;margin-top:12px;padding:14px 16px}
+
+/* Estaciones */
+.station{padding:56px 0}
+.field{margin:0 0 22px}
+.field>.lab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:15px;margin-bottom:8px}
+.field>.lab small{font-weight:400;color:var(--ink2);font-size:13px}
+.dark .field>.lab small{color:var(--on-dark2)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label{display:flex;align-items:center;gap:8px;padding:10px 14px;min-height:44px;border:1.5px solid var(--line);border-radius:4px;background:#fff;cursor:pointer;font-size:14.5px;transition:border-color .15s,background .15s}
+.opts label:hover{border-color:var(--ink2)}
+.opts input:checked+label{border-color:var(--ink);background:var(--ink);color:#fff}
+.opts input:focus-visible+label{outline:3px solid var(--signal);outline-offset:2px}
+.opts input:disabled+label{opacity:.42;cursor:not-allowed;text-decoration:line-through}
+.dark .opts label{background:var(--steel2);border-color:var(--steel-line);color:var(--on-dark)}
+.dark .opts input:checked+label{background:var(--signal);border-color:var(--signal);color:var(--ink)}
+.dark .opts input:checked+label .ej{color:#3d3000}
+.opts input:checked+label .ej{color:#C9D0D6}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.types label{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 12px 12px;font-weight:700;line-height:1.2}
+.types label svg{width:100%;height:58px}
+.types label small{font-weight:400;font-size:12px;opacity:.75}
+.dims{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:520px){.dims{grid-template-columns:1fr}}
+.dim .box{display:flex;align-items:baseline;border-bottom:2px solid var(--ink);padding:2px 0}
+.dim input[type=number]{width:100%;border:0;background:transparent;font-family:var(--display);font-variation-settings:"wdth" 78;font-weight:800;font-size:44px;line-height:1.1;padding:0;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.dim input[type=number]::-webkit-inner-spin-button{display:none}
+.dim input[type=number]:focus{outline:none}
+.dim .box:focus-within{border-color:var(--signal)}
+.dim .u{font-family:var(--mono);color:var(--ink2);font-size:14px}
+.dim .lim{font-family:var(--mono);font-size:12px;color:var(--ink2);margin-top:4px}
+input[type=range]{width:100%;accent-color:var(--ink);height:32px;margin:6px 0 0}
+.dark input[type=range]{accent-color:var(--signal)}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:4px;background:#fff}
+.qty button{width:44px;height:44px;border:0;background:none;font-size:20px;cursor:pointer}
+.qty output{min-width:34px;text-align:center;font-family:var(--mono);font-weight:700;font-size:17px}
+.checks{display:flex;flex-wrap:wrap;gap:10px 22px}
+.check{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;font-size:15px}
+.check input{width:20px;height:20px;accent-color:var(--ink)}
+.check small{color:var(--ink2)}
+.check.off{opacity:.45;cursor:not-allowed}
+.note{font-size:13.5px;color:var(--ink2);margin:6px 0 0}
+.dark .note{color:var(--on-dark2)}
+.txt{width:100%;padding:12px 12px;border:1.5px solid var(--line);border-radius:4px;background:#fff;font-size:16px;min-height:46px}
+.txt:focus{outline:none;border-color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+
+/* Calculadora de peso */
+.calc{display:grid;gap:18px}
+.formula{font-family:var(--mono);font-size:14px;background:var(--steel2);border:1px solid var(--steel-line);border-radius:4px;padding:14px 16px;line-height:1.7;color:var(--on-dark)}
+.formula .r{color:var(--signal);font-weight:700}
+.formula .k{color:var(--on-dark2)}
+.bigkg{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.bigkg b{font-family:var(--display);font-variation-settings:"wdth" 75;font-weight:880;font-size:clamp(64px,9vw,104px);line-height:.9;color:#fff;font-variant-numeric:tabular-nums}
+.bigkg span{font-family:var(--mono);color:var(--on-dark2);font-size:14px}
+.caps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cap{display:grid;grid-template-columns:190px minmax(0,1fr) 104px;gap:12px;align-items:center;font-size:14px}
+@media (max-width:560px){.cap{grid-template-columns:1fr 84px}.cap .bar{grid-column:1/-1;grid-row:2}}
+.cap .nm{font-weight:700}
+.cap .nm small{display:block;font-weight:400;font-family:var(--mono);font-size:11px;color:var(--on-dark2)}
+.bar{position:relative;height:14px;background:var(--steel2);border:1px solid var(--steel-line);border-radius:2px}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:#5D6B77;transition:width .3s}
+.cap.sel .bar .fill{background:var(--on-dark)}
+.cap.bad .bar .fill{background:var(--alert)}
+.bar .mk{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--signal);transition:left .3s}
+.cap .v{font-family:var(--mono);text-align:right;font-size:13px;white-space:nowrap}
+.cap.bad .v{color:#FF8A80;font-weight:700}
+.cap.sel .nm::after{content:" · elegida";font-family:var(--mono);font-size:11px;color:var(--signal);font-weight:400}
+.verdict{border-left:4px solid var(--ok);background:rgba(46,125,79,.14);padding:12px 14px;font-size:15px;border-radius:0 4px 4px 0}
+.verdict.bad{border-color:var(--alert);background:rgba(196,43,34,.2)}
+.verdict.tight{border-color:var(--signal);background:rgba(240,179,35,.14)}
+.verdict b{color:#fff}
+.verdict button{margin-top:8px}
+
+/* Orden de corte */
+.cut{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13.5px}
+.cut th{text-align:left;font-weight:500;color:var(--on-dark2);padding:8px 6px;border-bottom:1px solid var(--steel-line);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.cut td{padding:9px 6px;border-bottom:1px solid var(--steel-line);vertical-align:middle}
+.cut td.r,.cut th.r{text-align:right}
+.cut .prof{width:120px}
+.cut svg{display:block;width:120px;height:14px}
+@media (max-width:560px){.cut .prof{display:none}}
+.cut tfoot td{color:var(--signal);font-weight:700;border-bottom:0}
+.saw{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--on-dark2);margin:14px 0 0}
+.saw svg{width:36px;height:36px;flex:none;animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Turnos */
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.slots label{flex-direction:column;align-items:flex-start;gap:0;font-size:13.5px;line-height:1.25}
+.slots label b{font-size:14.5px}
+.slots label small{font-family:var(--mono);font-size:11px;opacity:.8}
+
+/* Líneas */
+.ltable{width:100%;border-collapse:collapse;font-size:14.5px}
+.ltable th{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--on-dark2);text-align:left;padding:10px 8px;border-bottom:1px solid var(--steel-line)}
+.ltable td{padding:12px 8px;border-bottom:1px solid var(--steel-line);vertical-align:top}
+.ltable td:first-child{font-family:var(--display);font-variation-settings:"wdth" 82;font-weight:800;font-size:19px;white-space:nowrap;color:#fff}
+.ltable .src{font-family:var(--mono);font-size:11px;color:var(--signal)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+.lgrid figure{margin:0;background:var(--steel2);border:1px solid var(--steel-line);border-radius:4px;overflow:hidden}
+.lgrid figure img,.lgrid figure .fallback{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#fff}
+.lgrid figcaption{font-family:var(--mono);font-size:12px;color:var(--on-dark2);padding:8px 10px}
+.lgrid .figs{display:grid;gap:14px}
+.lgrid .figs .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:900px){.lgrid{grid-template-columns:1fr}.lgrid .figs{grid-template-columns:1fr 1fr}.lgrid .figs .duo{display:contents}}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:640px){
+  .ltable thead{display:none}
+  .ltable,.ltable tbody,.ltable tr,.ltable td{display:block}
+  .ltable tr{border-bottom:1px solid var(--steel-line);padding:10px 0}
+  .ltable td{border:0;padding:2px 0}
+  .ltable td[data-h]::before{content:attr(data-h) ": ";font-family:var(--mono);font-size:11px;color:var(--on-dark2);text-transform:uppercase}
+}
+
+/* Cómo sigue */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);counter-reset:f;position:relative}
+.flow::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--ink)}
+.flow li{counter-increment:f;padding:0 18px 0 0;position:relative}
+.flow li::before{content:counter(f,decimal-leading-zero);display:inline-grid;place-items:center;width:32px;height:32px;background:var(--signal);color:var(--ink);font-family:var(--mono);font-weight:700;font-size:13px;border-radius:50%;position:relative;margin-bottom:12px;box-shadow:0 0 0 6px var(--concrete)}
+.flow b{display:block;font-size:16px;margin-bottom:4px}
+.flow ul{margin:0;padding-left:16px;color:var(--ink2);font-size:14.5px}
+@media (max-width:820px){
+  .flow{grid-template-columns:1fr;gap:20px}
+  .flow::before{left:15px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .flow li{padding-left:48px}
+  .flow li::before{position:absolute;left:0;top:0}
+}
+
+/* Panel dueño */
+.owner-ttl{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.badge{font-family:var(--mono);font-size:12px;background:var(--signal);color:var(--ink);padding:4px 8px;border-radius:3px;font-weight:700;letter-spacing:.04em}
+.og{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px}
+@media (max-width:900px){.og{grid-template-columns:1fr}}
+.pane{background:var(--steel2);border:1px solid var(--steel-line);border-radius:4px;padding:16px}
+.pane h3{color:#fff;display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:12px}
+.pane h3 small{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--on-dark2)}
+.inbox{display:grid;gap:12px}
+.inq{background:#0F1418;border-radius:4px;padding:10px}
+.inq .who{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:12px;color:var(--on-dark2);margin-bottom:6px;gap:8px}
+.inq .who span:last-child{white-space:nowrap}
+.inq .bubble{max-height:none;margin-left:0;color:var(--ink);font-size:12.5px}
+.week{width:100%;border-collapse:collapse;font-size:13.5px}
+.week th{font-family:var(--mono);font-weight:500;font-size:11.5px;color:var(--on-dark2);text-align:left;padding:6px;border-bottom:1px solid var(--steel-line)}
+.week td{padding:8px 6px;border-bottom:1px solid var(--steel-line);vertical-align:top}
+.week .free{font-family:var(--mono);font-size:12px;color:var(--signal)}
+.week .full{font-family:var(--mono);font-size:12px;color:#FF8A80}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.kpi{background:#0F1418;border-radius:4px;padding:12px}
+.kpi b{display:block;font-family:var(--display);font-variation-settings:"wdth" 78;font-weight:850;font-size:28px;color:#fff;line-height:1.05}
+.kpi span{font-size:13px;color:var(--on-dark2)}
+.senas{list-style:none;margin:0;padding:0}
+.senas li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--steel-line);font-size:14px;flex-wrap:wrap}
+.senas li b{font-family:var(--mono)}
+.stack{display:grid;gap:22px}
+
+/* Para vos */
+.foryou{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+@media (max-width:860px){.foryou{grid-template-columns:1fr;gap:18px}}
+.forlist{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.forlist li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.forlist svg{width:32px;height:32px}
+.forlist b{display:block;font-size:17px}
+.forlist span{color:var(--ink2);font-size:15px}
+
+footer{background:var(--ink);color:var(--on-dark2);font-size:14px;padding:34px 0 28px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:22px}
+footer b{color:#fff;display:block;font-family:var(--display);font-variation-settings:"wdth" 85;font-size:16px;margin-bottom:4px}
+footer a{color:#fff}
+footer .legal{border-top:1px solid var(--steel-line);padding-top:14px;font-size:13px}
+
+/* Barra móvil */
+.mbar{display:none}
+@media (max-width:980px){
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--steel);color:#fff;padding:8px 12px calc(8px + env(safe-area-inset-bottom));align-items:center;gap:10px;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+  .mbar svg{width:54px;height:40px;flex:none;background:#F4F3EE;border-radius:3px}
+  .mbar .d{flex:1;min-width:0;line-height:1.2}
+  .mbar .kg{font-family:var(--mono);font-size:12px;color:var(--on-dark2)}
+  .mbar .kg.bad{color:#FF8A80}
+  .mbar .v{font-family:var(--display);font-variation-settings:"wdth" 80;font-weight:800;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mbar .btn{padding:10px 12px;font-size:14px}
+  body{padding-bottom:70px}
+}
+
+/* Dialog */
+dialog{border:0;border-radius:6px;padding:0;width:min(720px,calc(100% - 24px));max-height:calc(100vh - 40px);color:var(--ink);box-shadow:0 30px 70px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(15,20,24,.6)}
+.dlg{padding:20px 20px 16px;display:flex;flex-direction:column;max-height:calc(100vh - 40px)}
+.dlg h2{font-size:26px}
+.dlg .lead{margin-bottom:10px;font-size:14px}
+.dscroll{overflow:auto;flex:1;min-height:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ptab{width:100%;border-collapse:collapse;font-size:14px}
+.ptab th{text-align:left;font-family:var(--mono);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);padding:12px 6px 6px;border-bottom:1px solid var(--line)}
+.ptab td{padding:6px;border-bottom:1px solid #ECE9E2}
+.ptab td:last-child{text-align:right;white-space:nowrap}
+.ptab input{width:110px;padding:7px 8px;border:1.5px solid var(--line);border-radius:3px;text-align:right;font-family:var(--mono);font-size:14px}
+.ptab input:focus{outline:none;border-color:var(--ink)}
+.drow{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:4px;font-size:14px;opacity:0;pointer-events:none;transition:all .2s;z-index:60;border-left:4px solid var(--signal)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<script>window._fbq=[];function fb(i,k){window._fbq.push([i,k]);}</script>
+</head>
+<body>
+<div class="plant">
+
+<div class="firma"><div class="wrap">
+  <span>Prototipo preparado para Grivel Aberturas · 10 de diciembre de 2026</span>
+  <i>Río Tercero, Córdoba</i>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <div class="logo">
+    <img id="logoImg" src="https://grivelaberturas.com.ar/wp-content/uploads/2023/10/cropped-logo_Mesa-de-trabajo-1-430x143.png" alt="Grivel Aberturas" width="138" height="46" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'wordmark',innerHTML:'Grivel<small>ABERTURAS</small>'}))">
+  </div>
+  <nav>
+    <button class="btn btn-out" type="button" id="openAdmin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18M9 3v18"/></svg>Tabla de precios</button>
+    <button class="btn btn-out" type="button" id="ownerBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11"/><path d="M8 20v-6h8v6"/></svg>Ver como dueño</button>
+  </nav>
+</div></header>
+
+<!-- Riel de producción -->
+<div class="rail" id="rail"><div class="wrap">
+  <ol id="stations">
+    <li data-s="1"><button class="st" type="button" data-go="s1"><span class="n">01</span><span class="l">Medida</span></button></li>
+    <li data-s="2"><button class="st" type="button" data-go="s2"><span class="n">02</span><span class="l">Línea</span></button></li>
+    <li data-s="3"><button class="st" type="button" data-go="s3"><span class="n">03</span><span class="l">Vidrio</span></button></li>
+    <li data-s="4"><button class="st" type="button" data-go="s4"><span class="n">04</span><span class="l">Corte</span></button></li>
+    <li data-s="5"><button class="st" type="button" data-go="s5"><span class="n">05</span><span class="l">Colocación</span></button></li>
+  </ol>
+  <div class="readout" aria-live="polite">
+    <span class="kg" id="rKg">Hoja <b>—</b></span>
+    <span class="pr"><b id="rPr">—</b><span class="ej">Precio de ejemplo</span></span>
+  </div>
+</div></div>
+
+<!-- Portada -->
+<section class="band dark hero"><div class="wrap">
+  <p class="kick"><span class="num">00</span>Planta Grivel · Libertad y Esperanza, Río Tercero</p>
+  <h1>¿Cuánto pesa la hoja de tu <em>ventanal?</em></h1>
+  <ul class="meta">
+    <li><b>Más de 40 años</b><span>haciendo aberturas en Río Tercero</span></li>
+    <li><b>Hasta 300 kg</b><span>por hoja en la línea Evolution (Jumbo: 280 kg)</span></li>
+    <li><b>14 metros</b><span>de centro de corte robotizado para PVC</span></li>
+  </ul>
+  <div class="ctas">
+    <a class="btn btn-sig" href="#s1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 7v3M20 7v3M8 7v2M12 7v3M16 7v2"/><path d="M12 14v6M9 17l3 3 3-3"/></svg>Empezar por la medida</a>
+    <a class="btn btn-out" href="#lineas">Ver las líneas</a>
+  </div>
+  <figure class="strip" id="heroFig">
+    <img src="https://grivelaberturas.com.ar/wp-content/uploads/2023/12/IMAGENES-08-1.png" alt="Aberturas de PVC Grivel" loading="eager" onerror="fb(this,'banner')">
+    <figcaption>Imagen de grivelaberturas.com.ar</figcaption>
+  </figure>
+</div></section>
+
+<div class="wrap">
+<div class="line">
+  <div class="stations">
+
+    <!-- 01 Medida -->
+    <section class="band paper station" id="s1" data-s="1">
+      <p class="kick"><span class="num">01</span>Medida · el vano</p>
+      <h2>Qué abertura y de qué tamaño.</h2>
+      <p class="lead">Si no tenés la medida exacta, poné un aproximado: se confirma en obra.</p>
+      <div class="field">
+        <div class="lab">Tipo de abertura</div>
+        <div class="opts types" id="types"></div>
+      </div>
+      <div class="field" id="hojasField">
+        <div class="lab">Cantidad de hojas <small id="hojasNote">corredizas de 2, 3, 4 y 6 hojas</small></div>
+        <div class="opts" id="hojas"></div>
+      </div>
+      <div class="field">
+        <div class="dims">
+          <div class="dim">
+            <div class="lab"><label for="w"><b>Ancho</b></label></div>
+            <div class="box"><input id="w" type="number" inputmode="numeric" step="1"><span class="u">cm</span></div>
+            <input type="range" id="wr" aria-label="Ancho en centímetros">
+            <div class="lim" id="wl"></div>
+          </div>
+          <div class="dim">
+            <div class="lab"><label for="h"><b>Alto</b></label></div>
+            <div class="box"><input id="h" type="number" inputmode="numeric" step="1"><span class="u">cm</span></div>
+            <input type="range" id="hr" aria-label="Alto en centímetros">
+            <div class="lim" id="hl"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Línea + calculadora -->
+    <section class="band dark station" id="s2" data-s="2">
+      <p class="kick"><span class="num">02</span>Línea · calculadora de peso de hoja</p>
+      <h2>La hoja que mueve, en kilos.</h2>
+      <p class="lead">Un ventanal grande pide una línea que lo aguante. Elegí línea y mirá si llega.</p>
+      <div class="field">
+        <div class="lab">Línea <small id="lineNote"></small></div>
+        <div class="opts" id="lines"></div>
+      </div>
+      <div class="calc">
+        <div class="bigkg"><b id="kgBig">0</b><span id="kgSub">kg por hoja móvil</span></div>
+        <div class="formula" id="formula"></div>
+        <ul class="caps" id="caps"></ul>
+        <div class="verdict" id="verdict"></div>
+      </div>
+      <p class="note">Peso estimado = m² de vidrio × kg/m² del vidrio + metros de perfil de la hoja × kg/m (perfil + refuerzo). Capacidad de Jumbo y Evolution: dato de grivelaberturas.com.ar; el resto, referencia editable en la tabla.</p>
+    </section>
+
+    <!-- 03 Vidrio -->
+    <section class="band paper station" id="s3" data-s="3">
+      <p class="kick"><span class="num">03</span>Vidrio y terminación</p>
+      <h2>Vidrio, color y extras.</h2>
+      <p class="lead" id="glassLead">Cada línea admite un espesor máximo de vidrio.</p>
+      <div class="field">
+        <div class="lab">Vidrio <small>espesor · peso</small></div>
+        <div class="opts" id="glass"></div>
+      </div>
+      <div class="field">
+        <div class="lab">Color <small>muestra; la gama completa se ve en el local</small></div>
+        <div class="opts" id="colors"></div>
+      </div>
+      <div class="field">
+        <div class="lab">Extras</div>
+        <div class="checks">
+          <label class="check" id="mosqL"><input type="checkbox" id="mosq"> Mosquitero</label>
+          <label class="check" id="persL"><input type="checkbox" id="pers"> Persiana</label>
+        </div>
+      </div>
+      <div class="field" style="margin:0">
+        <div class="lab">Cantidad iguales</div>
+        <div class="qty"><button type="button" id="qm" aria-label="Restar una">−</button><output id="q">1</output><button type="button" id="qp" aria-label="Sumar una">+</button></div>
+      </div>
+    </section>
+
+    <!-- 04 Corte -->
+    <section class="band dark station" id="s4" data-s="4">
+      <p class="kick"><span class="num">04</span>Corte · centro robotizado</p>
+      <h2>Así entra tu pedido a la planta.</h2>
+      <ul class="lead" style="padding-left:18px;margin-top:0">
+        <li>El centro de corte corta perfiles a 45° y 90° para termofusión.</li>
+        <li>También mecaniza desagües y herrajes.</li>
+      </ul>
+      <div class="tscroll">
+      <table class="cut" id="cut"></table>
+      </div>
+      <div class="saw"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#F0B323" stroke-width="2" stroke-dasharray="4 3"/><circle cx="18" cy="18" r="4" fill="#F0B323"/></svg><span>Orden de corte de ejemplo, por unidad. Medidas aproximadas: se confirman en la medición.</span></div>
+    </section>
+
+    <!-- 05 Colocación -->
+    <section class="band paper station" id="s5" data-s="5">
+      <p class="kick"><span class="num">05</span>Colocación · Río Tercero y zona</p>
+      <h2>Quién sos y cuándo medimos.</h2>
+      <p class="lead">Asesoramiento en obra sin costo. Elegí un turno y te confirman por WhatsApp.</p>
+      <div class="field">
+        <label class="check"><input type="checkbox" id="col" checked> Con traslado y colocación <small>(Río Tercero y zona)</small></label>
+      </div>
+      <div class="field two">
+        <div><div class="lab"><label for="nm">Tu nombre</label></div><input class="txt" id="nm" autocomplete="given-name" placeholder="Ej.: Carolina"></div>
+        <div><div class="lab"><label for="loc">Localidad</label></div>
+          <select class="txt" id="loc">
+            <option>Río Tercero</option><option>Almafuerte</option><option>Embalse</option><option>Villa del Dique</option><option>Villa Rumipal</option><option>Santa Rosa de Calamuchita</option><option>Hernando</option><option>Tancacha</option><option>Corralito</option><option>Otra</option>
+          </select></div>
+      </div>
+      <div class="field" style="margin:0">
+        <div class="lab">Turno de medición <small>8 a 12 y 15 a 19 h</small></div>
+        <div class="opts slots" id="slots"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Consola sticky -->
+  <aside class="console" id="console" aria-label="Resumen del pedido">
+    <div class="plan">
+      <span class="tag" id="planTag"></span>
+      <svg id="plan" viewBox="0 0 400 270" role="img" aria-label="Plano de la abertura"></svg>
+    </div>
+    <div class="cbody">
+      <div class="weighrow"><span id="cwKg">Hoja móvil: —</span><span class="pill ok" id="cwPill">OK</span></div>
+      <div class="price">
+        <div class="sub"><span>Total estimado</span><span class="ej">Precio de ejemplo</span></div>
+        <div class="amt" id="amt">—</div>
+        <div class="sub"><span id="sena"></span></div>
+      </div>
+      <div class="chat">
+        <div class="chat-h"><span class="av">G</span><span>Así le llega a Grivel</span><span class="typing" id="typing">escribiendo…</span></div>
+        <div class="bubble" id="bubble" aria-live="polite"></div>
+      </div>
+      <a class="btn btn-wa send" id="send" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Enviar este pedido por WhatsApp</a>
+    </div>
+  </aside>
+</div>
+</div>
+
+<!-- Líneas -->
+<section class="band dark" id="lineas"><div class="wrap">
+  <p class="kick"><span class="num">PVC</span>Perfiles Muchtek · aluminio</p>
+  <h2>Las líneas que salen de la planta.</h2>
+  <p class="lead">Datos tomados de grivelaberturas.com.ar.</p>
+  <div class="lgrid">
+    <div class="tscroll">
+    <table class="ltable">
+      <thead><tr><th>Línea</th><th>Sistema</th><th>Hojas</th><th>Vidrio</th><th>Dato clave</th></tr></thead>
+      <tbody>
+        <tr><td>Efficient</td><td data-h="Sistema">Oscilobatiente, proyectante, banderola, plegable, corredera paralela</td><td data-h="Hojas">—</td><td data-h="Vidrio">Simple o doble, hasta 34 mm</td><td data-h="Dato">Refuerzo interior de acero galvanizado</td></tr>
+        <tr><td>Advance</td><td data-h="Sistema">Corrediza</td><td data-h="Hojas">2, 3, 4 y 6</td><td data-h="Vidrio">Hasta 17 mm</td><td data-h="Dato">Herraje multipunto</td></tr>
+        <tr><td>Prime</td><td data-h="Sistema">Corrediza</td><td data-h="Hojas">2, 3, 4 y 6</td><td data-h="Vidrio">Hasta 24 mm</td><td data-h="Dato">Herraje multipunto</td></tr>
+        <tr><td>Jumbo</td><td data-h="Sistema">Corrediza grandes dimensiones</td><td data-h="Hojas">2, 3, 4 y 6</td><td data-h="Vidrio">—</td><td data-h="Dato">Hasta 280 kg por hoja o 3 m de alto <span class="src">web</span></td></tr>
+        <tr><td>Evolution</td><td data-h="Sistema">Corrediza fijo-móvil</td><td data-h="Hojas">Fija + móvil</td><td data-h="Vidrio">—</td><td data-h="Dato">Hasta 300 kg por hoja <span class="src">web</span></td></tr>
+        <tr><td>Pivotante</td><td data-h="Sistema">Puerta pivotante</td><td data-h="Hojas">1</td><td data-h="Vidrio">—</td><td data-h="Dato">2,60 m de alto · herrajes de acero inoxidable</td></tr>
+        <tr><td>Rotonda 640</td><td data-h="Sistema">Aluminio corrediza y batiente</td><td data-h="Hojas">—</td><td data-h="Vidrio">—</td><td data-h="Dato">Línea de aluminio</td></tr>
+        <tr><td>HA-62</td><td data-h="Sistema">Aluminio</td><td data-h="Hojas">—</td><td data-h="Vidrio">—</td><td data-h="Dato">Consultar tipologías</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="figs">
+      <figure><img src="https://grivelaberturas.com.ar/wp-content/uploads/2023/10/grivel-imagenes-con-fondo-07-1024x1024.png" alt="Abertura de PVC Grivel" loading="lazy" onerror="fb(this,'corr')"><figcaption>Grivel · PVC</figcaption></figure>
+      <div class="duo">
+        <figure><img src="https://grivelaberturas.com.ar/wp-content/uploads/2023/10/efficient.jpg" alt="Línea Efficient" loading="lazy" onerror="fb(this,'osc')"><figcaption>Efficient</figcaption></figure>
+        <figure><img src="https://grivelaberturas.com.ar/wp-content/uploads/2023/10/jumbo.jpg" alt="Línea Jumbo" loading="lazy" onerror="fb(this,'jumbo')"><figcaption>Jumbo</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- Cómo sigue -->
+<section class="band"><div class="wrap">
+  <p class="kick"><span class="num">→</span>Después de enviarlo</p>
+  <h2 style="margin-bottom:26px">Del WhatsApp a la obra.</h2>
+  <ol class="flow">
+    <li><b>Llega el pedido armado</b><ul><li>Tipo, línea, medidas, vidrio y peso de hoja</li><li>Turno de medición elegido</li></ul></li>
+    <li><b>Medición en obra</b><ul><li>Asesoramiento sin costo</li><li>Se ajustan medidas y línea</li></ul></li>
+    <li><b>Seña y a corte</b><ul><li>La seña confirma el pedido</li><li>Entra al centro de corte</li></ul></li>
+    <li><b>Traslado y colocación</b><ul><li>Río Tercero y zona</li><li>Equipo propio de Grivel</li></ul></li>
+  </ol>
+</div></section>
+
+<!-- Lado del dueño -->
+<section class="band dark" id="owner" hidden><div class="wrap">
+  <div class="owner-ttl">
+    <div><p class="kick"><span class="num">★</span>Ver como dueño</p><h2>Lo que ven Edgar y Pablo.</h2></div>
+    <span class="badge">PANEL DE EJEMPLO</span>
+  </div>
+  <div class="og">
+    <div class="pane">
+      <h3>Consultas que entraron <small>Panel de ejemplo · nombres ficticios</small></h3>
+      <div class="inbox" id="inbox"></div>
+    </div>
+    <div class="stack">
+      <div class="pane">
+        <h3>Semana de mediciones <small>Panel de ejemplo · 2 cupos por turno</small></h3>
+        <div class="tscroll"><table class="week" id="week"></table></div>
+      </div>
+      <div class="pane">
+        <h3>Señas cobradas <small>Panel de ejemplo</small></h3>
+        <ul class="senas" id="senas"></ul>
+      </div>
+      <div class="pane">
+        <h3>Lo que se ahorra <small>Panel de ejemplo · supuestos</small></h3>
+        <div class="kpis">
+          <div class="kpi"><b>6 h</b><span>por semana sin armar presupuestos a mano (25 consultas × 15 min)</span></div>
+          <div class="kpi"><b>0</b><span>idas y vueltas pidiendo medidas o tipo de vidrio</span></div>
+          <div class="kpi"><b>0 %</b><span>de comisión por consulta: el pedido llega directo</span></div>
+          <div class="kpi"><b>100 %</b><span>de pedidos con peso de hoja y línea chequeados</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- Para vos -->
+<section class="band paper"><div class="wrap foryou">
+  <div>
+    <p class="kick"><span class="num">→</span>Para la planta</p>
+    <h2>Para vos, Edgar y Pablo.</h2>
+    <p class="lead">Lo que cambia en el día a día del local.</p>
+    <button class="btn btn-sig" type="button" id="ownerBtn2">Ver como dueño</button>
+  </div>
+  <ul class="forlist">
+    <li><svg viewBox="0 0 32 32" fill="none" stroke="#15191D" stroke-width="2" aria-hidden="true"><path d="M5 7h22v14H13l-6 5v-5H5z"/><path d="M11 13h10M11 17h6" stroke="#C42B22"/></svg><div><b>Menos mensajes pidiendo precio</b><span>El cliente ve un estimado y el peso de hoja antes de escribir.</span></div></li>
+    <li><svg viewBox="0 0 32 32" fill="none" stroke="#15191D" stroke-width="2" aria-hidden="true"><rect x="5" y="7" width="22" height="20"/><path d="M5 13h22M11 4v6M21 4v6"/><path d="M10 19h4v4h-4z" fill="#F0B323" stroke="none"/></svg><div><b>Mediciones con cupos</b><span>Turnos de mañana y tarde, en el horario del local.</span></div></li>
+    <li><svg viewBox="0 0 32 32" fill="none" stroke="#15191D" stroke-width="2" aria-hidden="true"><rect x="4" y="9" width="24" height="15" rx="1"/><circle cx="16" cy="16.5" r="3.5" stroke="#2E7D4F"/></svg><div><b>Seña antes de entrar a corte</b><span>Nada se corta en el robot sin la seña confirmada.</span></div></li>
+    <li><svg viewBox="0 0 32 32" fill="none" stroke="#15191D" stroke-width="2" aria-hidden="true"><path d="M6 26V6h20v20z"/><path d="M6 12h20M16 12v14"/><path d="M3 29h26" stroke="#F0B323"/></svg><div><b>Pedidos que llegan completos</b><span>Medidas, línea, vidrio, color y localidad ya cargados.</span></div></li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><b>Grivel Aberturas</b>Libertad y Esperanza, Río Tercero, Córdoba</div>
+    <div><b>Horario</b>8 a 12 h y 15 a 19 h</div>
+    <div><b>Contacto</b>Tel. 03571 412909 · WhatsApp 3571 61-2665<br><a href="mailto:grivelaberturas@riotel.com.ar">grivelaberturas@riotel.com.ar</a> · <a href="https://www.instagram.com/grivelaberturas/" rel="noopener" target="_blank">@grivelaberturas</a></div>
+  </div>
+  <div class="legal">Prototipo de demostración preparado para Grivel Aberturas por Resolviendo Kos · No es la web oficial. Los precios y el panel son de ejemplo.</div>
+</div></footer>
+
+</div>
+
+<div class="mbar" id="mbar">
+  <svg id="mplan" viewBox="0 0 400 270" aria-hidden="true"></svg>
+  <div class="d"><div class="kg" id="mKg">Hoja —</div><div class="v" id="mPr">—</div><div class="ej">Precio de ejemplo</div></div>
+  <button class="btn btn-sig" type="button" id="mgo">Ver pedido</button>
+</div>
+
+<dialog id="adm"><div class="dlg">
+  <h2>Tabla de precios</h2>
+  <p class="lead">Precios de ejemplo. El local cambia un valor y todo se recalcula: cotizador, burbuja y panel.</p>
+  <div class="dscroll" id="admBody"></div>
+  <div class="drow">
+    <button class="btn btn-out" type="button" id="resetP">Volver a los de ejemplo</button>
+    <button class="btn btn-out" type="button" id="closeP">Cancelar</button>
+    <button class="btn btn-sig" type="button" id="saveP">Guardar</button>
+  </div>
+</div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ================= Datos ================= */
+const WA = "5493571612665";
+const TYPES = [
+  {id:"corr", name:"Corrediza", sub:"2 a 6 hojas", lines:["advance","prime","jumbo","rot_c"], w:[80,600], h:[60,300], def:{w:240,h:210}, hojas:[2,3,4,6], mosq:true, pers:true},
+  {id:"fm",   name:"Fijo-móvil", sub:"grandes paños", lines:["evolution"], w:[150,600], h:[150,300], def:{w:360,h:240}, mosq:true, pers:false},
+  {id:"osc",  name:"Oscilobatiente", sub:"abre y bascula", lines:["efficient","rot_b"], w:[40,200], h:[40,240], def:{w:120,h:120}, mosq:true, pers:true},
+  {id:"proy", name:"Proyectante", sub:"abre hacia afuera", lines:["efficient"], w:[40,150], h:[30,150], def:{w:80,h:60}, mosq:true, pers:false},
+  {id:"piv",  name:"Puerta pivotante", sub:"hasta 2,60 m", lines:["pivotante"], w:[80,160], h:[200,260], def:{w:110,h:240}, mosq:false, pers:false}
+];
+const LINES = {
+  advance:  {name:"Advance",  mat:"PVC", maxGlass:17, src:"ref"},
+  prime:    {name:"Prime",    mat:"PVC", maxGlass:24, src:"ref"},
+  jumbo:    {name:"Jumbo",    mat:"PVC", maxGlass:99, src:"web"},
+  evolution:{name:"Evolution",mat:"PVC", maxGlass:99, src:"web"},
+  efficient:{name:"Efficient",mat:"PVC", maxGlass:34, src:"ref"},
+  pivotante:{name:"Pivotante",mat:"PVC", maxGlass:99, src:"ref"},
+  rot_c:    {name:"Rotonda 640", mat:"Aluminio", maxGlass:99, src:"ref"},
+  rot_b:    {name:"Rotonda 640", mat:"Aluminio", maxGlass:99, src:"ref"}
+};
+const GLASS = [
+  {id:"simple", name:"Simple 4 mm", mm:4},
+  {id:"lam",    name:"Laminado 3+3", mm:6.4},
+  {id:"dvh",    name:"DVH 4/9/4", mm:17},
+  {id:"dvhlam", name:"DVH 3+3/12/4", mm:22.4}
+];
+const COLORS = [
+  {id:"blanco", name:"Blanco", hex:"#F5F5F2", st:"#8E959A"},
+  {id:"antra",  name:"Gris antracita", hex:"#3B4045", st:"#25292D"},
+  {id:"negro",  name:"Negro", hex:"#1E2022", st:"#0C0D0E"},
+  {id:"madera", name:"Símil madera", hex:"#8B5B37", st:"#5F3C22"}
+];
+const DEF = {
+  m2:{advance:260000, prime:300000, jumbo:365000, evolution:395000, efficient:340000, pivotante:520000, rot_c:190000, rot_b:215000},
+  cap:{advance:90, prime:140, jumbo:280, evolution:300, efficient:110, pivotante:160, rot_c:80, rot_b:60},
+  prof:{advance:2.0, prime:2.3, jumbo:2.9, evolution:3.1, efficient:2.1, pivotante:2.6, rot_c:1.1, rot_b:1.0},
+  gkg:{simple:10, lam:15, dvh:20, dvhlam:25},
+  gadd:{simple:0, lam:42000, dvh:68000, dvhlam:110000},
+  color:{blanco:0, antra:14, negro:14, madera:20},
+  mosq:48000, pers:95000, col:15, sena:30, range:7
+};
+const KEY = "grivel_precios_v1";
+const clone = o => JSON.parse(JSON.stringify(o));
+function loadP(){ try{ const s = localStorage.getItem(KEY); if(s){ const p = JSON.parse(s), d = clone(DEF); for(const k in d){ if(typeof d[k]==="object") Object.assign(d[k], p[k]||{}); else if(p[k]!=null) d[k]=p[k]; } return d; } }catch(e){} return clone(DEF); }
+function saveP(){ try{ localStorage.setItem(KEY, JSON.stringify(P)); }catch(e){} }
+let P = loadP();
+
+const S = {type:"corr", hojas:2, w:240, h:210, line:"advance", glass:"dvh", color:"blanco", q:1, mosq:false, pers:false, col:true, name:"", loc:"Río Tercero", slot:""};
+const done = new Set();
+
+/* ================= Utilidades ================= */
+const $ = id => document.getElementById(id);
+const ty = st => TYPES.find(t=>t.id===st.type);
+const gl = id => GLASS.find(g=>g.id===id);
+const co = id => COLORS.find(c=>c.id===id);
+const ars = n => "$" + Math.round(n).toLocaleString("es-AR");
+const r1k = n => Math.round(n/1000)*1000;
+const fx = (n,d=2) => n.toFixed(d).replace(".",",");
+const lineLabel = id => { const l = LINES[id]; return l.mat==="Aluminio" ? `${l.name} ${id==="rot_c"?"corrediza":"batiente"}` : l.name; };
+
+/* Geometría de hoja */
+function geo(st){
+  const t = st.type; let n=1, hw, hh, moving=1;
+  if(t==="corr"){ n = st.hojas; hw = st.w/n + 4; hh = st.h - 5; moving = n; }
+  else if(t==="fm"){ n = 2; hw = st.w/2 + 4; hh = st.h - 5; moving = 1; }
+  else if(t==="osc"){ n = st.w > 110 ? 2 : 1; hw = st.w/n - 3; hh = st.h - 6; moving = n; }
+  else if(t==="proy"){ hw = st.w - 6; hh = st.h - 6; }
+  else { hw = st.w - 6; hh = st.h - 4; }
+  return {n, hw, hh, moving};
+}
+function weight(st){
+  const g = geo(st);
+  const m2 = (g.hw/100)*(g.hh/100);
+  const per = 2*(g.hw+g.hh)/100;
+  const kgm2 = P.gkg[st.glass], kgm = P.prof[st.line];
+  const kg = m2*kgm2 + per*kgm;
+  return {...g, m2, per, kgm2, kgm, kg};
+}
+function status(kg, line){ const c = P.cap[line]; if(kg > c) return "bad"; if(kg > c/1.15) return "tight"; return "ok"; }
+function calc(st){
+  const t = ty(st);
+  const area = Math.max((st.w/100)*(st.h/100), 0.8);
+  let u = area*P.m2[st.line] + area*P.gadd[st.glass];
+  u *= 1 + (P.color[st.color]||0)/100;
+  if(st.mosq && t.mosq) u += area*P.mosq;
+  if(st.pers && t.pers) u += area*P.pers;
+  if(st.col) u *= 1 + P.col/100;
+  const tot = u*st.q, r = P.range/100;
+  return {area, unit:u, mid:r1k(tot), lo:r1k(tot*(1-r)), hi:r1k(tot*(1+r)), sena:r1k(tot*P.sena/100)};
+}
+
+/* ================= Dibujo ================= */
+function draw(st, o={}){
+  const VW=400, VH=270, mini=!!o.mini, uid=o.uid||"m";
+  const c = co(st.color), wgt = weight(st), stt = status(wgt.kg, st.line);
+  const padL = mini?14:56, padR = mini?14:22, padT = mini?14:34, padB = mini?14:46;
+  const sc = Math.min((VW-padL-padR)/st.w, (VH-padT-padB)/st.h);
+  const W = st.w*sc, H = st.h*sc, x = padL + (VW-padL-padR-W)/2, y = padT + (VH-padT-padB-H)/2;
+  const fr = Math.max(mini?5:6, Math.min(12, W*.03));
+  const gfill = st.glass.startsWith("dvh") ? "var(--glass2)" : "var(--glass)";
+  const hl = stt==="bad" ? "#C42B22" : "#F0B323";
+  let s = `<defs><linearGradient id="sh${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <pattern id="mq${uid}" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H4M0 0V4" stroke="#334" stroke-width=".5" opacity=".4"/></pattern></defs>`;
+  s += `<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${c.hex}" stroke="${c.st}" stroke-width="1.5"/>`;
+  const ix=x+fr, iy=y+fr, iW=W-2*fr, iH=H-2*fr, sf=fr*.7;
+  const pane=(px,py,pw,ph,mq)=>{ let r=`<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="${gfill}" stroke="${c.st}" stroke-width="1"/><rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="url(#sh${uid})"/>`;
+    if(st.glass.startsWith("dvh") && !mini && pw>12 && ph>12) r+=`<rect x="${px+4}" y="${py+4}" width="${pw-8}" height="${ph-8}" fill="none" stroke="#fff" stroke-opacity=".75"/>`;
+    if(mq) r+=`<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="url(#mq${uid})"/>`; return r; };
+  const sash=(px,py,pw,ph,mq)=>`<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="${c.hex}" stroke="${c.st}" stroke-width="1"/>`+pane(px+sf,py+sf,pw-2*sf,ph-2*sf,mq);
+  const dash = (pts)=>`<polyline points="${pts}" fill="none" stroke="#15191D" stroke-width="${mini?1.4:1.1}" stroke-dasharray="${mini?'4 3':'6 4'}" opacity=".65"/>`;
+  const mq = st.mosq && ty(st).mosq;
+  let hi = null; // hoja destacada
+  const t = st.type;
+  if(t==="corr"){
+    const n=st.hojas, ov=mini?2:5, pw=(iW+ov*(n-1))/n;
+    for(let i=0;i<n;i++){ const px=ix+i*(pw-ov); s+=sash(px,iy,pw,iH,mq&&i===n-1); if(!mini){ const ay=iy+iH/2, dir=i<n/2?1:-1, ax=px+pw/2; s+=`<path d="M${ax-14*dir} ${ay}H${ax+14*dir}M${ax+8*dir} ${ay-5}L${ax+14*dir} ${ay}L${ax+8*dir} ${ay+5}" stroke="#15191D" stroke-width="1.4" fill="none" opacity=".7"/>`; } if(i===n-1) hi={x:px,y:iy,w:pw,h:iH}; }
+  } else if(t==="fm"){
+    const pw=iW/2;
+    s+=pane(ix,iy,pw,iH); if(!mini) s+=`<text x="${ix+pw/2}" y="${iy+iH/2+5}" text-anchor="middle" font-family="Ubuntu Sans Mono,monospace" font-size="14" fill="#15191D" opacity=".55">FIJO</text>`;
+    s+=sash(ix+pw-4,iy,pw+4,iH,mq); hi={x:ix+pw-4,y:iy,w:pw+4,h:iH};
+    if(!mini){ const ay=iy+iH/2, ax=ix+pw*1.5; s+=`<path d="M${ax+16} ${ay}H${ax-16}M${ax-10} ${ay-5}L${ax-16} ${ay}L${ax-10} ${ay+5}" stroke="#15191D" stroke-width="1.4" fill="none" opacity=".7"/>`; }
+  } else if(t==="osc"){
+    const n=st.w>110?2:1, pw=iW/n;
+    for(let i=0;i<n;i++){ const px=ix+i*pw; s+=sash(px,iy,pw,iH,mq&&i===n-1); const L=i===0; s+=dash(L?`${px+pw-sf},${iy+sf} ${px+sf},${iy+iH/2} ${px+pw-sf},${iy+iH-sf}`:`${px+sf},${iy+sf} ${px+pw-sf},${iy+iH/2} ${px+sf},${iy+iH-sf}`); s+=dash(`${px+sf},${iy+sf} ${px+pw/2},${iy+iH-sf} ${px+pw-sf},${iy+sf}`); hi={x:px,y:iy,w:pw,h:iH}; }
+  } else if(t==="proy"){
+    s+=sash(ix,iy,iW,iH,mq); s+=dash(`${ix+sf},${iy+iH-sf} ${ix+iW/2},${iy+sf} ${ix+iW-sf},${iy+iH-sf}`); hi={x:ix,y:iy,w:iW,h:iH};
+  } else {
+    s+=`<rect x="${ix}" y="${iy}" width="${iW}" height="${iH}" fill="${c.hex}" stroke="${c.st}"/>`;
+    s+=pane(ix+sf*1.5,iy+sf*1.5,iW-sf*3,iH-sf*3);
+    const px=ix+iW*.25; s+=`<line x1="${px}" y1="${y-4}" x2="${px}" y2="${y+H+4}" stroke="#C42B22" stroke-width="1" stroke-dasharray="5 3 1 3"/>`;
+    if(!mini) s+=`<rect x="${ix+iW-sf*3.2}" y="${iy+iH*.3}" width="4" height="${iH*.4}" rx="2" fill="#15191D" opacity=".8"/>`;
+    hi={x:ix,y:iy,w:iW,h:iH};
+  }
+  if(hi){
+    s+=`<rect x="${hi.x+1.5}" y="${hi.y+1.5}" width="${hi.w-3}" height="${hi.h-3}" fill="none" stroke="${hl}" stroke-width="${mini?3:2.5}"/>`;
+    if(!mini){
+      const lbl = `${Math.round(wgt.kg)} kg`, tw = lbl.length*7.6+16;
+      const lx = Math.min(Math.max(hi.x+hi.w/2-tw/2, 2), VW-tw-2), ly = Math.max(hi.y+8, 2);
+      s+=`<g><rect x="${lx}" y="${ly}" width="${tw}" height="20" rx="2" fill="${hl}"/><text x="${lx+tw/2}" y="${ly+14}" text-anchor="middle" font-family="Ubuntu Sans Mono,monospace" font-weight="700" font-size="12.5" fill="${stt==="bad"?"#fff":"#15191D"}">${lbl}</text></g>`;
+    }
+  }
+  if(!mini){
+    const cc="#B0261E", yb=y+H+20, xl=x-20;
+    s+=`<g stroke="${cc}" fill="${cc}" font-family="Ubuntu Sans Mono,monospace" font-size="13" font-weight="600">
+      <line x1="${x}" y1="${y+H+5}" x2="${x}" y2="${yb+5}"/><line x1="${x+W}" y1="${y+H+5}" x2="${x+W}" y2="${yb+5}"/><line x1="${x}" y1="${yb}" x2="${x+W}" y2="${yb}"/>
+      <line x1="${x-4}" y1="${yb+4}" x2="${x+4}" y2="${yb-4}" stroke-width="1.6"/><line x1="${x+W-4}" y1="${yb+4}" x2="${x+W+4}" y2="${yb-4}" stroke-width="1.6"/>
+      <text x="${x+W/2}" y="${yb+17}" text-anchor="middle" stroke="none">${st.w*10} mm</text>
+      <line x1="${x-5}" y1="${y}" x2="${xl-5}" y2="${y}"/><line x1="${x-5}" y1="${y+H}" x2="${xl-5}" y2="${y+H}"/><line x1="${xl}" y1="${y}" x2="${xl}" y2="${y+H}"/>
+      <line x1="${xl-4}" y1="${y+4}" x2="${xl+4}" y2="${y-4}" stroke-width="1.6"/><line x1="${xl-4}" y1="${y+H+4}" x2="${xl+4}" y2="${y+H-4}" stroke-width="1.6"/>
+      <text x="${xl-8}" y="${y+H/2}" text-anchor="middle" stroke="none" transform="rotate(-90 ${xl-8} ${y+H/2})">${st.h*10} mm</text></g>`;
+  }
+  return s;
+}
+window.fb = function(img, kind){
+  const st = kind==="osc" ? {type:"osc",w:130,h:120,hojas:2,line:"efficient",glass:"dvh",color:"blanco"}
+          : kind==="jumbo" ? {type:"corr",w:420,h:250,hojas:4,line:"jumbo",glass:"dvh",color:"antra"}
+          : kind==="banner" ? {type:"corr",w:900,h:250,hojas:6,line:"jumbo",glass:"dvh",color:"antra"}
+          : {type:"fm",w:300,h:240,line:"evolution",glass:"dvh",color:"blanco"};
+  const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("viewBox","0 0 400 270"); svg.setAttribute("class","fallback"); svg.setAttribute("role","img"); svg.setAttribute("aria-label", img.alt||"Ilustración");
+  svg.setAttribute("preserveAspectRatio", kind==="banner" ? "xMidYMid slice" : "xMidYMid meet");
+  svg.style.background = "#F4F3EE";
+  svg.innerHTML = draw(Object.assign({q:1,mosq:false,pers:false,col:false}, st), {mini:true, uid:"fb"+kind});
+  img.replaceWith(svg);
+};
+(window._fbq||[]).forEach(a=>fb(a[0],a[1])); window._fbq=[];
+
+/* ================= UI ================= */
+function radios(el, name, arr, cur, lab){ $(el).innerHTML = arr.map(o=>`<input type="radio" name="${name}" id="${name}-${o.id}" value="${o.id}" ${o.id===cur?"checked":""} ${o.dis?"disabled":""}><label for="${name}-${o.id}">${lab(o)}</label>`).join(""); }
+function buildTypes(){
+  radios("types","type",TYPES,S.type,t=>`<svg viewBox="0 0 400 270" aria-hidden="true">${draw({type:t.id,w:t.id==="piv"?110:t.def.w,h:t.def.h,hojas:2,line:t.lines[0],glass:"simple",color:"blanco",q:1},{mini:true,uid:"t"+t.id})}</svg>${t.name}<small>${t.sub}</small>`);
+}
+function buildDynamic(){
+  const t = ty(S);
+  $("hojasField").hidden = !t.hojas;
+  if(t.hojas) radios("hojas","hojas",t.hojas.map(n=>({id:String(n)})),String(S.hojas),o=>`${o.id} hojas`);
+  radios("lines","line",t.lines.map(id=>({id})),S.line,o=>`${lineLabel(o.id)} <span class="ej">${LINES[o.id].mat}</span>`);
+  $("lineNote").textContent = t.lines.length>1 ? `${t.lines.length} opciones para ${t.name.toLowerCase()}` : "única línea para este sistema";
+  const mg = LINES[S.line].maxGlass;
+  radios("glass","glass",GLASS.map(g=>({...g,dis:g.mm>mg})),S.glass,g=>`${g.name} <span class="ej">${fx(g.mm,g.mm%1?1:0)} mm · ${P.gkg[g.id]} kg/m²</span>`);
+  $("glassLead").textContent = mg<99 ? `${lineLabel(S.line)} admite vidrio de hasta ${mg} mm.` : `Elegí el vidrio: cambia el peso de la hoja.`;
+  for(const [k,el] of [["w","w"],["h","h"]]){ const [mn,mx]=t[k]; for(const id of [el, el+"r"]){ $(id).min=mn; $(id).max=mx; } $(el+"l").textContent = `${mn} a ${mx} cm`; $(el).value=S[k]; $(el+"r").value=S[k]; }
+  $("mosqL").classList.toggle("off",!t.mosq); $("mosq").disabled=!t.mosq;
+  $("persL").classList.toggle("off",!t.pers); $("pers").disabled=!t.pers;
+}
+radios("colors","color",COLORS,S.color,c=>`<span style="width:14px;height:14px;border-radius:2px;background:${c.hex};border:1px solid ${c.st};display:inline-block"></span>${c.name}`);
+
+/* Turnos de medición: próximos días hábiles */
+const DOW = ["dom","lun","mar","mié","jue","vie","sáb"];
+const SLOTS = (()=>{ const out=[]; const d=new Date(); d.setHours(12); const cup=[1,0,2,1,2,2,0,1,2,1]; let k=0;
+  while(out.length<8){ d.setDate(d.getDate()+1); if(d.getDay()===0||d.getDay()===6) continue;
+    for(const tt of ["mañana","tarde"]){ if(out.length>=8) break; const c=cup[k++%cup.length]; out.push({id:`${d.getDate()}-${d.getMonth()+1}-${tt}`, day:`${DOW[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}`, tt, c, dis:c===0}); } }
+  return out; })();
+radios("slots","slot",SLOTS,S.slot,s=>`<b>${s.day}</b>${s.tt}<small>${s.c?`${s.c} cupo${s.c>1?"s":""} libre${s.c>1?"s":""}`:"completo"}</small>`);
+
+/* Mensaje */
+function msgLines(st){
+  const t=ty(st), w=weight(st), c=calc(st), stt=status(w.kg,st.line);
+  const ex=[]; if(st.mosq&&t.mosq) ex.push("mosquitero"); if(st.pers&&t.pers) ex.push("persiana"); ex.push(st.col?"con colocación":"sin colocación");
+  const slot = SLOTS.find(s=>s.id===st.slot);
+  return [
+    `Hola Grivel, quiero cotizar:`,
+    `• Abertura: ${t.name}${t.hojas?` ${st.hojas} hojas`:""}`,
+    `• Línea: ${lineLabel(st.line)} (${LINES[st.line].mat})`,
+    `• Medidas: ${st.w} × ${st.h} cm`,
+    `• Vidrio: ${gl(st.glass).name}`,
+    `• Color: ${co(st.color).name}`,
+    `• Cantidad: ${st.q}`,
+    `• Extras: ${ex.join(", ")}`,
+    `• Peso por hoja: ${Math.round(w.kg)} kg (${lineLabel(st.line)} hasta ${P.cap[st.line]} kg${stt==="bad"?", queda corta":""})`,
+    `• Total estimado: ${ars(c.lo)} a ${ars(c.hi)} (precio de ejemplo)`,
+    `• Seña para entrar a corte: ${ars(c.sena)} (precio de ejemplo)`,
+    `• Medición: ${slot?`${slot.day} a la ${slot.tt}`:"a coordinar"}`,
+    `Soy ${st.name||"{nombre}"}, de ${st.loc}.`
+  ];
+}
+let prevLines=[], typT;
+function renderBubble(){
+  const L = msgLines(S);
+  const html = L.map((l,i)=>{ let h = l.replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m])).replace("{nombre}",`<span class="ph">tu nombre</span>`); return `<span class="ln${prevLines.length&&prevLines[i]!==l?" fresh":""}">${h}</span>`; }).join("");
+  const now = new Date(); const hh = String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+  $("bubble").innerHTML = html + `<span class="time">${hh}</span>`;
+  if(prevLines.length && prevLines.join()!==L.join()){ $("typing").classList.add("on"); clearTimeout(typT); typT=setTimeout(()=>{ $("typing").classList.remove("on"); document.querySelectorAll("#bubble .fresh").forEach(e=>e.classList.remove("fresh")); },900); }
+  prevLines = L;
+  $("send").href = `https://wa.me/${WA}?text=${encodeURIComponent(L.join("\n"))}`;
+}
+
+/* Calculadora */
+function renderCalc(){
+  const t=ty(S), w=weight(S), stt=status(w.kg,S.line);
+  $("kgBig").textContent = Math.round(w.kg);
+  $("kgSub").textContent = `kg por hoja móvil · ${w.moving} hoja${w.moving>1?"s":""} que mueve${w.moving>1?"n":""}`;
+  $("formula").innerHTML =
+    `<span class="k">hoja</span> ${fx(w.hw/100)} × ${fx(w.hh/100)} m = ${fx(w.m2)} m²<br>`+
+    `<span class="k">vidrio</span> ${fx(w.m2)} m² × ${P.gkg[S.glass]} kg/m² <span class="k">(${gl(S.glass).name})</span> = ${fx(w.m2*w.kgm2,1)} kg<br>`+
+    `<span class="k">perfil</span> ${fx(w.per)} m × ${fx(w.kgm,1)} kg/m <span class="k">(${lineLabel(S.line)} + refuerzo)</span> = ${fx(w.per*w.kgm,1)} kg<br>`+
+    `<span class="r">= ${fx(w.kg,1)} kg por hoja</span>`;
+  const max = 320;
+  $("caps").innerHTML = t.lines.map(id=>{
+    const ww = weight({...S,line:id}), s2 = status(ww.kg,id), cap=P.cap[id];
+    return `<li class="cap ${id===S.line?"sel":""} ${s2==="bad"?"bad":""}"><span class="nm">${lineLabel(id)}<small>${LINES[id].src==="web"?"capacidad: dato de la web":"capacidad de referencia"}</small></span>
+      <span class="bar" aria-hidden="true"><span class="fill" style="width:${Math.min(100,cap/max*100)}%"></span><span class="mk" style="left:calc(${Math.min(100,ww.kg/max*100)}% - 1px)"></span></span>
+      <span class="v">${Math.round(ww.kg)} / ${cap} kg</span></li>`;
+  }).join("");
+  // recomendación
+  const ordered = [...t.lines].filter(id=>LINES[id].mat==="PVC").sort((a,b)=>P.cap[a]-P.cap[b]);
+  const rec = ordered.find(id=>status(weight({...S,line:id}).kg,id)==="ok" && gl(S.glass).mm<=LINES[id].maxGlass);
+  const v = $("verdict"); v.className = "verdict " + (stt==="ok"?"":stt);
+  let h;
+  if(stt==="bad") h = `<b>${lineLabel(S.line)} queda corta:</b> la hoja pesa ${Math.round(w.kg)} kg y la línea soporta hasta ${P.cap[S.line]} kg.`;
+  else if(stt==="tight") h = `<b>Justo:</b> ${Math.round(w.kg)} kg de ${P.cap[S.line]} kg. Conviene dejar margen.`;
+  else h = `<b>${lineLabel(S.line)} la soporta:</b> ${Math.round(w.kg)} kg de ${P.cap[S.line]} kg.`;
+  if(rec && rec!==S.line && stt!=="ok") h += `<br>Recomendada: <b>${lineLabel(rec)}</b> (hasta ${P.cap[rec]} kg). <br><button class="btn btn-sig" type="button" data-rec="${rec}">Pasar a ${lineLabel(rec)}</button>`;
+  else if(!rec && stt!=="ok") h += t.id==="corr" ? `<br>Sumá hojas o pasá a fijo-móvil (Evolution, hasta 300 kg).` : `<br>Bajá el tamaño o consultá en planta.`;
+  else if(rec && rec!==S.line && P.cap[rec]<P.cap[S.line] && LINES[S.line].mat==="PVC") h += `<br><span class="ej">Con ${lineLabel(rec)} también alcanza.</span>`;
+  v.innerHTML = h;
+  return {w,stt};
+}
+
+/* Orden de corte */
+function renderCut(){
+  const w = weight(S), g=geo(S), mm=v=>Math.round(v*10).toLocaleString("es-AR");
+  const bar=(a,b)=>`<svg viewBox="0 0 120 14" aria-hidden="true"><polygon points="${a==45?8:0},1 ${b==45?112:120},1 120,13 0,13" fill="#5D6B77"/><polygon points="${a==45?8:0},1 ${b==45?112:120},1 ${b==45?114:120},4 ${a==45?6:0},4" fill="#A9B3BC"/></svg>`;
+  const rows = [];
+  if(S.type==="fm"||S.type==="piv"||S.type==="corr"||S.type==="osc"||S.type==="proy"){
+    rows.push(["Marco · horizontal", 2, S.w, 45]);
+    rows.push(["Marco · vertical", 2, S.h, 45]);
+  }
+  const nh = S.type==="fm"?1:g.n;
+  rows.push([`Hoja · horizontal`, 2*nh, g.hw, 45]);
+  rows.push([`Hoja · vertical`, 2*nh, g.hh, 45]);
+  if(LINES[S.line].mat==="PVC") rows.push([`Refuerzo acero (hoja)`, 4*nh, (g.hw+g.hh)/2-8, 90]);
+  rows.push([`Contravidrio`, 4*(S.type==="fm"?2:nh), (g.hw+g.hh)/2-12, 45]);
+  if(S.type==="corr"||S.type==="fm") rows.push([`Riel / encuentro`, 1, S.w-2, 90]);
+  let tot=0;
+  $("cut").innerHTML = `<thead><tr><th>Pieza</th><th class="r">Cant.</th><th class="r">Largo mm</th><th class="r">Ángulo</th><th class="prof">Perfil</th></tr></thead><tbody>`+
+    rows.map(([n,c,l,a])=>{ tot+=c*l; return `<tr><td>${n}</td><td class="r">${c}</td><td class="r">${mm(l)}</td><td class="r">${a}°</td><td class="prof">${bar(a,a)}</td></tr>`; }).join("")+
+    `</tbody><tfoot><tr><td>Total perfil por unidad</td><td></td><td class="r">${fx(tot/100,1)} m</td><td></td><td class="prof"></td></tr></tfoot>`;
+}
+
+/* Render general */
+function render(){
+  const t=ty(S);
+  const {w,stt} = renderCalc();
+  const c = calc(S);
+  $("plan").innerHTML = draw(S,{uid:"p"});
+  $("mplan").innerHTML = draw(S,{mini:true,uid:"mb"});
+  $("planTag").textContent = `${t.name}${t.hojas?` · ${S.hojas} hojas`:""} · ${lineLabel(S.line)}${S.q>1?` · ×${S.q}`:""}`;
+  const pillTxt = {ok:"La línea la soporta",tight:"Justo",bad:"Línea corta"}[stt];
+  $("cwKg").innerHTML = `Hoja que mueve: <b class="mono">${Math.round(w.kg)} kg</b> / ${P.cap[S.line]} kg`;
+  $("cwPill").className = "pill "+stt; $("cwPill").textContent = pillTxt;
+  const range = `${ars(c.lo)} a ${ars(c.hi)}`;
+  $("amt").textContent = range;
+  $("sena").innerHTML = `Seña ${P.sena}% para entrar a corte: ${ars(c.sena)} <span class="ej">Precio de ejemplo</span>`;
+  $("rKg").innerHTML = `Hoja <b>${Math.round(w.kg)} kg</b>`; $("rKg").classList.toggle("bad",stt==="bad");
+  $("rPr").textContent = ars(c.mid);
+  $("mKg").textContent = `Hoja ${Math.round(w.kg)} kg · ${pillTxt}`; $("mKg").classList.toggle("bad",stt==="bad");
+  $("mPr").textContent = "≈ " + ars(c.mid);
+  $("q").textContent = S.q;
+  renderCut(); renderBubble(); renderOwner(); markRail();
+}
+
+/* Eventos */
+function setType(id){
+  S.type=id; const t=ty(S);
+  if(!t.lines.includes(S.line)) S.line=t.lines[0];
+  if(t.hojas && !t.hojas.includes(S.hojas)) S.hojas=2;
+  if(S.w<t.w[0]||S.w>t.w[1]||S.h<t.h[0]||S.h>t.h[1]){ S.w=t.def.w; S.h=t.def.h; }
+  if(!t.mosq) S.mosq=false; if(!t.pers) S.pers=false;
+  fixGlass(); buildDynamic(); $("mosq").checked=S.mosq; $("pers").checked=S.pers;
+}
+function fixGlass(){ if(gl(S.glass).mm>LINES[S.line].maxGlass){ S.glass="dvh"; toast(`${lineLabel(S.line)} admite hasta ${LINES[S.line].maxGlass} mm: pasamos a DVH 4/9/4`); } }
+document.addEventListener("change", e=>{
+  const el=e.target;
+  if(el.name==="type"){ setType(el.value); done.add(1); }
+  else if(el.name==="hojas"){ S.hojas=+el.value; done.add(1); }
+  else if(el.name==="line"){ S.line=el.value; fixGlass(); buildDynamic(); done.add(2); }
+  else if(el.name==="glass"){ S.glass=el.value; done.add(3); }
+  else if(el.name==="color"){ S.color=el.value; done.add(3); }
+  else if(el.name==="slot"){ S.slot=el.value; done.add(5); }
+  else if(el.id==="mosq"){ S.mosq=el.checked; done.add(3); }
+  else if(el.id==="pers"){ S.pers=el.checked; done.add(3); }
+  else if(el.id==="col"){ S.col=el.checked; done.add(5); }
+  else if(el.id==="loc"){ S.loc=el.value; done.add(5); }
+  else return;
+  render();
+});
+$("nm").addEventListener("input", e=>{ S.name=e.target.value.trim().slice(0,40); if(S.name) done.add(5); render(); });
+function bindDim(k){
+  const n=$(k), r=$(k+"r");
+  const set=(v,commit)=>{ const mn=+n.min, mx=+n.max; v=Math.round(+v); if(!commit && (isNaN(v)||v<mn||v>mx)) return; v=Math.max(mn,Math.min(mx,v||mn)); S[k]=v; r.value=v; if(commit) n.value=v; done.add(1); render(); };
+  r.addEventListener("input", e=>{ n.value=e.target.value; set(e.target.value,false); });
+  n.addEventListener("input", e=>set(e.target.value,false));
+  n.addEventListener("change", e=>set(e.target.value,true));
+}
+bindDim("w"); bindDim("h");
+$("qm").onclick=()=>{ S.q=Math.max(1,S.q-1); done.add(3); render(); };
+$("qp").onclick=()=>{ S.q=Math.min(40,S.q+1); done.add(3); render(); };
+$("verdict").addEventListener("click", e=>{ const r=e.target.dataset.rec; if(r){ S.line=r; fixGlass(); buildDynamic(); done.add(2); render(); toast(`Pasamos a ${lineLabel(r)}`); } });
+$("mgo").onclick=()=>$("console").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"start"});
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.go).scrollIntoView({behavior:"smooth"})));
+
+/* Riel: estaciones */
+let here = 0;
+function markRail(){
+  document.querySelectorAll("#stations li").forEach(li=>{ const n=+li.dataset.s; li.classList.toggle("done", done.has(n) || n<here); li.classList.toggle("here", n===here); });
+}
+const io = new IntersectionObserver(es=>{ es.forEach(en=>{ const n=+en.target.dataset.s; if(en.isIntersecting){ here=n; if(here===4) done.add(4); markRail(); } else if(n===here){ here=0; markRail(); } }); },{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll(".station").forEach(s=>io.observe(s));
+
+/* Dueño */
+function toggleOwner(force){
+  const on = force!==undefined ? force : $("owner").hidden;
+  $("owner").hidden = !on; $("ownerBtn").setAttribute("aria-pressed", on);
+  $("ownerBtn").lastChild.textContent = on ? "Ocultar panel" : "Ver como dueño";
+  if(on){ renderOwner(); $("owner").scrollIntoView({behavior:"smooth"}); }
+}
+$("ownerBtn").onclick=()=>toggleOwner(); $("ownerBtn2").onclick=()=>toggleOwner(true);
+const SAMPLE = [
+  {who:"Marcela", loc:"Almafuerte", st:{type:"corr",hojas:4,w:400,h:220,line:"prime",glass:"dvh",color:"antra",q:1,mosq:true,pers:false,col:true}, at:"hoy 09:12", slot:1},
+  {who:"Diego", loc:"Río Tercero", st:{type:"fm",hojas:2,w:450,h:250,line:"evolution",glass:"dvhlam",color:"negro",q:1,mosq:false,pers:false,col:true}, at:"hoy 08:40", slot:3},
+  {who:"Lucía", loc:"Embalse", st:{type:"osc",hojas:2,w:120,h:110,line:"efficient",glass:"dvh",color:"blanco",q:3,mosq:true,pers:true,col:true}, at:"ayer 18:05", slot:4}
+];
+function renderOwner(){
+  if($("owner").hidden) return;
+  $("inbox").innerHTML = SAMPLE.map((s,i)=>{ const st={...s.st,name:s.who,loc:s.loc,slot:(SLOTS[s.slot]||{}).id||""};
+    const L = msgLines(st).map(l=>l.replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]))).join("\n");
+    return `<div class="inq"><div class="who"><span>Consulta ${i+1} · ${s.who} · ${s.loc}</span><span>${s.at}</span></div><div class="bubble">${L}<span class="time">${s.at.split(" ")[1]}</span></div></div>`; }).join("");
+  const days = []; SLOTS.forEach(s=>{ let d=days.find(x=>x.day===s.day); if(!d){ d={day:s.day}; days.push(d); } d[s.tt]=s.c; });
+  const cell = c => c===undefined ? `<span class="ej">—</span>` : c===0 ? `<span class="full">completo</span>` : `${2-c} medición${2-c===1?"":"es"}<br><span class="free">${c} libre${c>1?"s":""}</span>`;
+  const colo = ["Colocación Almafuerte","—","Colocación Río Tercero","—","Colocación Embalse"];
+  $("week").innerHTML = `<thead><tr><th>Día</th><th>Mañana</th><th>Tarde</th><th>Colocaciones</th></tr></thead><tbody>`+days.map((d,i)=>`<tr><td><b>${d.day}</b></td><td>${cell(d["mañana"])}</td><td>${cell(d.tarde)}</td><td>${colo[i%colo.length]}</td></tr>`).join("")+`</tbody>`;
+  const sen = SAMPLE.map(s=>({who:`${s.who} · ${s.loc}`, v:calc(s.st).sena, d:`${ty(s.st).name}, ${lineLabel(s.st.line)}`}));
+  const tot = sen.reduce((a,b)=>a+b.v,0);
+  $("senas").innerHTML = sen.map(s=>`<li><span>${s.who}<br><span class="ej">${s.d}</span></span><span><b>${ars(s.v)}</b> <span class="ej">Precio de ejemplo</span></span></li>`).join("")+
+    `<li><span><b>Total señas de la semana</b></span><span><b>${ars(tot)}</b> <span class="ej">Precio de ejemplo</span></span></li>`;
+}
+
+/* Tabla de precios */
+function admRow(l,p,v,u){ return `<tr><td>${l}</td><td><input type="number" step="any" data-p="${p}" value="${v}"> ${u}</td></tr>`; }
+function openAdmin(){
+  const ids = Object.keys(LINES);
+  let h = `<table class="ptab"><tr><th colspan="2">Precio por m² por línea · Precio de ejemplo</th></tr>`;
+  ids.forEach(id=>h+=admRow(lineLabel(id),`m2.${id}`,P.m2[id],"$/m²"));
+  h += `<tr><th colspan="2">Capacidad por hoja (kg) · Jumbo y Evolution según la web</th></tr>`;
+  ids.forEach(id=>h+=admRow(lineLabel(id),`cap.${id}`,P.cap[id],"kg"));
+  h += `<tr><th colspan="2">Peso de perfil + refuerzo de hoja</th></tr>`;
+  ids.forEach(id=>h+=admRow(lineLabel(id),`prof.${id}`,P.prof[id],"kg/m"));
+  h += `<tr><th colspan="2">Vidrio · recargo por m² (Precio de ejemplo) y peso</th></tr>`;
+  GLASS.forEach(g=>h+=admRow(g.name,`gadd.${g.id}`,P.gadd[g.id],"$/m²"));
+  GLASS.forEach(g=>h+=admRow(g.name+" · peso",`gkg.${g.id}`,P.gkg[g.id],"kg/m²"));
+  h += `<tr><th colspan="2">Recargo por color</th></tr>`;
+  COLORS.forEach(c=>h+=admRow(c.name,`color.${c.id}`,P.color[c.id],"%"));
+  h += `<tr><th colspan="2">Extras · Precio de ejemplo</th></tr>`;
+  h += admRow("Mosquitero","mosq",P.mosq,"$/m²")+admRow("Persiana","pers",P.pers,"$/m²")+admRow("Traslado y colocación","col",P.col,"%")+admRow("Seña para entrar a corte","sena",P.sena,"%")+admRow("Margen del rango","range",P.range,"%");
+  $("admBody").innerHTML = h+`</table>`; $("adm").showModal();
+}
+$("openAdmin").onclick=openAdmin;
+$("closeP").onclick=()=>$("adm").close();
+$("saveP").onclick=()=>{ $("admBody").querySelectorAll("input[data-p]").forEach(i=>{ const [a,b]=i.dataset.p.split("."); const v=parseFloat(i.value); if(isNaN(v)||v<0) return; if(b) P[a][b]=v; else P[a]=v; }); saveP(); $("adm").close(); buildDynamic(); render(); toast("Precios guardados: todo recalculado"); };
+$("resetP").onclick=()=>{ P=clone(DEF); saveP(); openAdmin(); buildDynamic(); render(); toast("Volvimos a los precios de ejemplo"); };
+
+let tt; function toast(m){ const el=$("toast"); el.textContent=m; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("on"),2200); }
+
+buildTypes(); buildDynamic(); render();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Grivel Aberturas"></script>
+</body>
+</html>
