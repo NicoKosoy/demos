@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Alumfran · Nota de pedido online (prototipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700&family=Syne+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#FBF7EC; --papel2:#F3ECDA; --cuad:#E4DCC6; --tinta:#1B1A17; --mut:#6A6458;
+  --birome:#1F3D8F; --sello:#C2362B; --campo:#5C7438; --pvc:#EDEFF1;
+  --wa:#DCF8C6; --wabg:#ECE5DD;
+  --d:"Anton",Impact,sans-serif; --t:"Figtree",system-ui,sans-serif; --m:"Syne Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--t);font-size:15.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.sig{font-size:12px;color:var(--mut);padding:7px 0;border-bottom:1px solid var(--cuad)}
+.sig b{color:var(--tinta);font-weight:600}
+.ex{font-family:var(--m);font-size:10.5px;color:var(--sello);border:1px solid rgba(194,54,43,.45);border-radius:2px;padding:0 4px;white-space:nowrap;vertical-align:middle;letter-spacing:.02em}
+header{display:flex;align-items:center;gap:14px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:46px;width:auto}
+.brand .bt{font-family:var(--d);font-size:30px;letter-spacing:.02em;line-height:1}
+.brand small{display:block;font-size:12px;color:var(--mut);font-weight:500}
+header nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+header nav a{text-decoration:none;font-weight:500;font-size:14px;padding:7px 10px;color:var(--mut)}
+header nav a:hover{color:var(--tinta)}
+.own{border:2px solid var(--tinta);background:var(--tinta);color:var(--papel);padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;border-radius:3px}
+.own[aria-pressed="true"]{background:var(--sello);border-color:var(--sello)}
+@media(max-width:820px){header nav a{display:none}}
+@media(max-width:480px){.brand small{display:none}.own{padding:7px 10px;font-size:13px}}
+
+/* POSTER */
+.poster{border-top:3px solid var(--tinta);border-bottom:3px solid var(--tinta);position:relative;overflow:hidden}
+.poster .wrap{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;padding-top:34px;padding-bottom:34px;align-items:center}
+.poster h1{font-family:var(--d);font-weight:400;font-size:clamp(46px,7.4vw,104px);line-height:.92;margin:0;text-transform:uppercase;letter-spacing:.005em}
+.poster h1 .o{color:var(--birome)}
+.poster h1 .s{display:block;font-size:.42em;line-height:1.05;margin-top:12px;color:var(--mut);letter-spacing:.02em}
+.poster .lead{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:15.5px}
+.poster .lead li:before{content:"✓";color:var(--campo);font-weight:700;margin-right:8px}
+.poster .cta{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:3px;font-weight:700;text-decoration:none;border:2px solid var(--tinta);cursor:pointer;font-size:15px}
+.btn.k{background:var(--tinta);color:var(--papel)}
+.btn.k:hover{background:var(--birome);border-color:var(--birome)}
+.btn.l{background:transparent}
+.ph{position:relative;aspect-ratio:4/5;border:3px solid var(--tinta);background:var(--papel2);overflow:hidden}
+.ph img,.ph svg{width:100%;height:100%;object-fit:cover}
+.stamp{position:absolute;right:-6px;top:16px;transform:rotate(-9deg);border:3px solid var(--sello);color:var(--sello);font-family:var(--d);font-size:21px;line-height:1;padding:8px 12px;text-transform:uppercase;text-align:center;background:rgba(251,247,236,.88);letter-spacing:.03em}
+.stamp small{display:block;font-family:var(--m);font-size:10.5px;letter-spacing:.06em;margin-top:4px}
+@media(max-width:860px){.poster .wrap{grid-template-columns:1fr}.ph{aspect-ratio:16/10}}
+
+/* PEDIDO */
+section{padding:54px 0}
+.st{font-family:var(--m);font-size:12.5px;color:var(--birome);letter-spacing:.06em;text-transform:uppercase}
+h2{font-family:var(--d);font-weight:400;font-size:clamp(30px,4vw,48px);line-height:1;margin:6px 0 8px;text-transform:uppercase}
+.sub{color:var(--mut);margin:0 0 22px;max-width:620px}
+.pedido{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:start}
+.remito{background:#fff;border:2px solid var(--tinta);box-shadow:6px 6px 0 var(--cuad);position:relative}
+.rh{display:grid;grid-template-columns:1fr auto;border-bottom:2px solid var(--tinta)}
+.rh>div{padding:12px 14px}
+.rh .x{border-left:2px solid var(--tinta);text-align:center;font-family:var(--d);font-size:30px;line-height:1;display:flex;flex-direction:column;justify-content:center}
+.rh .x small{font-family:var(--m);font-size:10px}
+.rh b{font-family:var(--d);font-weight:400;font-size:22px;letter-spacing:.02em;text-transform:uppercase}
+.rh .n{font-family:var(--m);font-size:13px;color:var(--sello)}
+.rf{display:grid;grid-template-columns:34px 1fr;border-bottom:1px dashed var(--cuad)}
+.rf:last-child{border-bottom:0}
+.rf .k{font-family:var(--m);color:var(--sello);font-size:14px;padding:14px 0 0 12px}
+.rf .b{padding:12px 14px 14px 4px;min-width:0}
+.rf .lb{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1.5px solid var(--tinta);background:#fff;padding:6px 11px;border-radius:999px;font-size:13.5px;cursor:pointer;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--birome);color:#fff;border-color:var(--birome)}
+.mat{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--tinta)}
+.mat button{border:0;background:#fff;padding:10px;cursor:pointer;text-align:left}
+.mat button+button{border-left:2px solid var(--tinta)}
+.mat button b{font-family:var(--d);font-weight:400;font-size:22px;letter-spacing:.02em;display:block;line-height:1.1}
+.mat button small{color:var(--mut);font-size:12.5px}
+.mat button[aria-pressed="true"]{background:var(--tinta);color:var(--papel)}
+.mat button[aria-pressed="true"] small{color:#CFC7B4}
+.medidas{display:grid;grid-template-columns:1fr 1fr 80px;gap:10px}
+.in{display:flex;align-items:baseline;border-bottom:2px solid var(--tinta);background:transparent}
+.in input{border:0;background:transparent;width:100%;padding:6px 2px;font-family:var(--m);font-size:22px;color:var(--birome);outline:none}
+.in span{font-family:var(--m);font-size:12px;color:var(--mut)}
+.mini{font-size:11.5px;color:var(--mut);display:block;margin-bottom:2px}
+input[type=range]{width:100%;accent-color:var(--birome);margin-top:6px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;margin-top:4px}
+.chk input{width:17px;height:17px;accent-color:var(--birome)}
+.cli{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cli input,.cli select{border:0;border-bottom:1.5px solid var(--tinta);background:transparent;padding:7px 2px;font-size:15px;width:100%;color:var(--birome);border-radius:0}
+.cli .f{grid-column:1/-1}
+@media(max-width:520px){.medidas{grid-template-columns:1fr 1fr}.medidas .qq{grid-column:1/-1}.cli{grid-template-columns:1fr}}
+
+.side{display:grid;gap:18px;position:sticky;top:14px}
+.cuaderno{border:2px solid var(--tinta);background-color:#fff;background-image:linear-gradient(var(--cuad) 1px,transparent 1px),linear-gradient(90deg,var(--cuad) 1px,transparent 1px);background-size:20px 20px;position:relative}
+.cuaderno svg{width:100%;height:auto;display:block}
+.cuaderno .tg{position:absolute;left:10px;top:8px;font-family:var(--m);font-size:12px;color:var(--birome)}
+.precio{border:2px solid var(--tinta);background:#fff;padding:14px 16px}
+.precio .big{font-family:var(--d);font-size:46px;line-height:1;letter-spacing:.01em}
+.precio .r{font-size:13px;color:var(--mut)}
+.lines{font-size:13.5px;display:grid;gap:5px;margin-top:12px;border-top:1px dashed var(--cuad);padding-top:10px}
+.lines div{display:flex;justify-content:space-between;gap:10px}
+.lines span:last-child{font-family:var(--m);text-align:right}
+.chat{background:var(--wabg);border:2px solid var(--tinta);padding:12px}
+.chat .w{font-size:11px;color:#667781;text-align:center;margin-bottom:8px}
+.bub{background:var(--wa);border-radius:8px 0 8px 8px;padding:9px 10px 6px;font-size:13px;line-height:1.42;white-space:pre-wrap;position:relative;margin-left:18px;box-shadow:0 1px 1px rgba(0,0,0,.1);word-wrap:break-word}
+.bub:after{content:"";position:absolute;right:-7px;top:0;border-left:8px solid var(--wa);border-bottom:8px solid transparent}
+.bub .hr{display:block;text-align:right;font-size:10.5px;color:#667781;margin-top:3px}
+.bub .cur{display:inline-block;width:6px;height:13px;background:#667781;vertical-align:middle;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.btn.wa{background:#1FA855;border-color:#1FA855;color:#fff;width:100%;margin-top:10px}
+.btn.wa:hover{background:#178A45}
+@media(max-width:900px){.pedido{grid-template-columns:1fr}.side{position:static}}
+
+/* COMPARE */
+.cmp{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--tinta);background:#fff}
+.cmp>div{padding:18px 20px}
+.cmp>div+div{border-left:2px solid var(--tinta)}
+.cmp h3{font-family:var(--d);font-weight:400;font-size:34px;margin:0 0 4px;text-transform:uppercase;line-height:1}
+.cmp .q{font-family:var(--m);font-size:12px;color:var(--mut);margin-bottom:10px}
+.cmp ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.cmp li{display:grid;grid-template-columns:22px 1fr;font-size:14.5px}
+.cmp li:before{content:"→";color:var(--birome);font-weight:700}
+.cmp .pvc h3{color:var(--birome)}
+@media(max-width:700px){.cmp{grid-template-columns:1fr}.cmp>div+div{border-left:0;border-top:2px solid var(--tinta)}}
+
+/* FLETE */
+.flete{display:grid;grid-template-columns:1fr 1.1fr;gap:26px;align-items:start}
+.ruta{border:2px solid var(--tinta);background:#fff;padding:6px 0}
+.ruta button{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;width:100%;border:0;background:none;padding:9px 16px;cursor:pointer;text-align:left;font-size:14.5px}
+.ruta button:hover{background:var(--papel)}
+.ruta button[aria-pressed="true"]{background:var(--papel2)}
+.ruta .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--tinta);background:#fff}
+.ruta button[aria-pressed="true"] .dot{background:var(--sello);border-color:var(--sello)}
+.ruta .km{font-family:var(--m);font-size:12.5px;color:var(--mut)}
+.camion{border:2px solid var(--tinta);background:#fff;padding:16px}
+.camion svg{width:100%;height:auto}
+.camion .big{font-family:var(--d);font-size:34px;line-height:1}
+.camion ul{margin:10px 0 0;padding:0 0 0 18px;font-size:14px}
+@media(max-width:860px){.flete{grid-template-columns:1fr}}
+
+/* GALERIA */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:8px}
+.gal figure{margin:0;border:2px solid var(--tinta);overflow:hidden;background:var(--papel2);position:relative}
+.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal figure:nth-child(4){grid-column:span 2}
+.gal img,.gal svg{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:0;bottom:0;background:var(--tinta);color:var(--papel);font-family:var(--m);font-size:11px;padding:3px 7px}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:130px}.gal figure:nth-child(1){grid-column:span 2}.gal figure:nth-child(4){grid-column:span 2}}
+
+/* PRECIOS */
+details.tab{border:2px solid var(--tinta);background:#fff}
+details.tab summary{padding:14px 18px;cursor:pointer;font-weight:700;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border-top:2px solid var(--tinta)}
+.pg fieldset{border:0;margin:0;padding:14px 18px;border-right:1px dashed var(--cuad);min-width:0}
+.pg legend{float:left;width:100%;padding:0;font-family:var(--m);font-size:12px;color:var(--birome);margin-bottom:8px;text-transform:uppercase}
+.pr{clear:both;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;font-size:13.5px}
+.pr input{width:105px;border:0;border-bottom:1.5px solid var(--tinta);font-family:var(--m);font-size:13px;text-align:right;padding:3px;background:transparent;color:var(--birome)}
+.rst{padding:12px 18px;border-top:1px dashed var(--cuad);display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+
+/* OWNER */
+#dueno{display:none;background:var(--tinta);color:var(--papel)}
+body.d #dueno{display:block}
+#dueno h2{color:var(--papel)}
+.tagx{font-family:var(--m);font-size:12px;border:1.5px solid var(--sello);color:#F08A80;padding:2px 7px;display:inline-block}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid #4A463E;margin:18px 0}
+.kp div{padding:14px;border-right:1.5px solid #4A463E}
+.kp div:last-child{border-right:0}
+.kp .k{font-family:var(--m);font-size:11px;color:#B5AD9C;text-transform:uppercase}
+.kp .v{font-family:var(--d);font-size:32px;line-height:1.1}
+.kp small{font-size:12px;color:#B5AD9C}
+@media(max-width:760px){.kp{grid-template-columns:1fr 1fr}.kp div:nth-child(2){border-right:0}.kp div:nth-child(-n+2){border-bottom:1.5px solid #4A463E}}
+.dg{display:grid;grid-template-columns:1fr 1.1fr;gap:20px}
+@media(max-width:900px){.dg{grid-template-columns:1fr}}
+.box{border:1.5px solid #4A463E;padding:16px}
+.box h3{margin:0 0 12px;font-family:var(--d);font-weight:400;font-size:22px;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.box .chat{border:0;margin-bottom:10px;color:var(--tinta)}
+.box .meta{display:flex;justify-content:space-between;font-size:11px;color:#667781;margin-bottom:6px}
+.sem{width:100%;border-collapse:collapse;font-size:12.5px}
+.sem th,.sem td{border:1px solid #4A463E;padding:7px 6px;vertical-align:top;text-align:left}
+.sem th{font-family:var(--m);font-weight:400;font-size:11px;color:#B5AD9C}
+.sl{display:block;padding:3px 5px;border-radius:2px;font-size:11.5px;line-height:1.25;margin-bottom:3px}
+.sl.m{background:#2F4C8F}.sl.e{background:#7A3A2E}.sl.f{border:1px dashed #6A6458;color:#B5AD9C}
+.cob{width:100%;border-collapse:collapse;font-size:13.5px}
+.cob td{border-bottom:1px solid #4A463E;padding:7px 0}
+.cob td:last-child{text-align:right;font-family:var(--m)}
+.ahorro{font-size:13.5px;color:#DCD4C1;margin:12px 0 0}
+.ahorro b{color:#F08A80}
+.pv{margin-top:20px;border:2px solid var(--papel);padding:18px}
+.pv h3{font-family:var(--d);font-weight:400;font-size:28px;margin:0 0 10px;text-transform:uppercase}
+.pv ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+.pv li{font-size:14.5px;padding-left:26px;position:relative}
+.pv li:before{content:"✓";position:absolute;left:0;color:#9FC26A;font-weight:700}
+@media(max-width:700px){.pv ul{grid-template-columns:1fr}}
+
+footer{border-top:3px solid var(--tinta);padding:26px 0 34px;font-size:13.5px;color:var(--mut)}
+footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+footer b{color:var(--tinta)}
+footer .disc{grid-column:1/-1;border-top:1px dashed var(--cuad);padding-top:12px;font-size:12px}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,30px);opacity:0;background:var(--tinta);color:var(--papel);padding:10px 16px;font-size:14px;transition:.25s;z-index:60;pointer-events:none;border-radius:3px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+:focus-visible{outline:2px solid var(--birome);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<div class="sig"><div class="wrap">Prototipo preparado para <b>Alumfran</b> · 11 de diciembre de 2026 · Bragado</div></div>
+
+<div class="wrap"><header>
+  <a class="brand" href="#" aria-label="Alumfran">
+    <img src="https://aberturasalumfran.com.ar/wp-content/uploads/2021/11/Logo-Alumfran-por-defecto.png" alt="Alumfran" onerror="this.outerHTML='<span class=&quot;bt&quot;>ALUMFRAN</span>'">
+    <span><small>Aberturas a medida · aluminio y PVC</small></span>
+  </a>
+  <nav aria-label="Secciones">
+    <a href="#pedido">Nota de pedido</a><a href="#material">Aluminio o PVC</a><a href="#entrega">Entrega</a><a href="#trabajos">Trabajos</a>
+    <button class="own" id="ownBtn" type="button" aria-pressed="false">Ver como dueño</button>
+  </nav>
+</header></div>
+
+<section id="dueno" aria-label="Vista del dueño"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end">
+    <div><span class="tagx">PANEL DE EJEMPLO</span><h2 style="margin-top:10px">Lo que ve Alumfran desde el taller</h2></div>
+    <button class="btn l" type="button" id="ownClose" style="border-color:var(--papel);color:var(--papel)">Volver a la vista del cliente</button>
+  </div>
+  <div class="kp">
+    <div><div class="k">Notas de pedido</div><div class="v">11</div><small>esta semana · ejemplo</small></div>
+    <div><div class="k">Aluminio / PVC</div><div class="v">7 / 4</div><small>ejemplo</small></div>
+    <div><div class="k">Señas cobradas</div><div class="v">$ 3,4 M</div><small>precio de ejemplo</small></div>
+    <div><div class="k">Entregas con camión propio</div><div class="v">5</div><small>Bragado y zona · ejemplo</small></div>
+  </div>
+  <div class="dg">
+    <div class="box"><h3>Pedidos que entraron <span class="tagx">EJEMPLO</span></h3><div id="inbox"></div></div>
+    <div>
+      <div class="box"><h3>Semana de mediciones y entregas <span class="tagx">EJEMPLO</span></h3>
+        <div style="overflow-x:auto"><table class="sem" id="sem"></table></div>
+        <p style="font-size:12px;color:#B5AD9C;margin:8px 0 0">Azul: medición · Rojo: entrega y colocación · Punteado: cupo libre</p>
+      </div>
+      <div class="box" style="margin-top:16px"><h3>Señas cobradas <span class="tagx">EJEMPLO</span></h3>
+        <table class="cob">
+          <tr><td>Casa en Mechita · 4 ventanas PVC + puerta</td><td>$ 1.480.000</td></tr>
+          <tr><td>Quincho en Bragado · 2 corredizas aluminio + paño fijo</td><td>$ 1.120.000</td></tr>
+          <tr><td>Departamento en Chivilcoy · celosías y mampara</td><td>$ 790.000</td></tr>
+        </table>
+        <p class="ahorro">Vendiendo a través de un corralón o un marketplace que se queda con un 12 %, esos pedidos dejaban <b>$ 820.000</b> afuera. Acá llegan directo al taller. <span class="ex">Cifras de ejemplo</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="pv"><h3>Para vos, Alumfran</h3><ul>
+    <li>Menos mensajes repetidos: la nota llega con material, medidas, vidrio y localidad.</li>
+    <li>Agenda de mediciones y entregas con cupos por día.</li>
+    <li>La seña entra antes de pasar a fabricación.</li>
+    <li>Sin comisión por pedido: el cliente es de Alumfran.</li>
+  </ul></div>
+</div></section>
+
+<div class="poster"><div class="wrap">
+  <div>
+    <h1>Aluminio <span class="o">o PVC</span>,<br>a medida.<span class="s">Precio estimado en un minuto, desde Acceso Elizondo 3351, Bragado</span></h1>
+    <ul class="lead">
+      <li>Fabricantes: puertas, portones, celosías, ventanas y paños fijos</li>
+      <li>Transporte propio y servicio de posventa</li>
+      <li>Mediana y alta prestación, en los dos materiales</li>
+    </ul>
+    <div class="cta"><a class="btn k" href="#pedido">Llenar la nota de pedido</a><a class="btn l" href="#material">¿Aluminio o PVC?</a></div>
+  </div>
+  <div class="ph" id="heroPh">
+    <div class="stamp">Calidad<br>certificada<small>ALUMFRAN · BRAGADO</small></div>
+  </div>
+</div></div>
+
+<section id="pedido"><div class="wrap">
+  <div class="st">01 · Nota de pedido</div>
+  <h2>Completá la nota como en el mostrador</h2>
+  <p class="sub">Seis renglones y le llega a Alumfran por WhatsApp, con el precio estimado. <span class="ex">Precios de ejemplo</span></p>
+  <div class="pedido">
+    <div class="remito" aria-label="Nota de pedido">
+      <div class="rh"><div><b>Alumfran · Nota de pedido</b><div class="n">N.º 0001-<span id="nro">000245</span> · <span id="fechaN">11/12/2026</span></div></div><div class="x">X<small>NO VÁLIDO COMO FACTURA</small></div></div>
+      <div class="rf"><span class="k">1</span><div class="b"><span class="lb">Material</span>
+        <div class="mat" id="mat">
+          <button type="button" data-m="alu"><b>Aluminio</b><small>No se corroe · hermético · seguro</small></button>
+          <button type="button" data-m="pvc"><b>PVC</b><small>Máxima aislación · sin mantenimiento</small></button>
+        </div></div></div>
+      <div class="rf"><span class="k">2</span><div class="b"><span class="lb">Qué abertura</span><div class="seg" id="tipo"></div></div></div>
+      <div class="rf"><span class="k">3</span><div class="b"><span class="lb">Medidas del vano</span>
+        <div class="medidas">
+          <div><span class="mini">Ancho</span><div class="in"><input id="w" type="number" inputmode="numeric" min="40" max="400"><span>cm</span></div><input type="range" id="wr" min="40" max="400" step="5" aria-label="Ancho"></div>
+          <div><span class="mini">Alto</span><div class="in"><input id="h" type="number" inputmode="numeric" min="40" max="260"><span>cm</span></div><input type="range" id="hr" min="40" max="260" step="5" aria-label="Alto"></div>
+          <div class="qq"><span class="mini">Cantidad</span><div class="in"><input id="q" type="number" inputmode="numeric" min="1" max="50"><span>u.</span></div></div>
+        </div></div></div>
+      <div class="rf"><span class="k">4</span><div class="b"><span class="lb">Prestación y vidrio</span>
+        <div class="seg" id="prest" style="margin-bottom:8px"></div>
+        <div class="seg" id="vidrio"></div></div></div>
+      <div class="rf"><span class="k">5</span><div class="b"><span class="lb">Color y extras</span>
+        <div class="seg" id="color" style="margin-bottom:8px"></div>
+        <label class="chk"><input type="checkbox" id="mosq"> Mosquitero</label>
+        <label class="chk"><input type="checkbox" id="col" checked> Colocación</label></div></div>
+      <div class="rf"><span class="k">6</span><div class="b"><span class="lb">Tus datos</span>
+        <div class="cli">
+          <input id="nom" placeholder="Nombre" autocomplete="name">
+          <select id="loc" aria-label="Localidad de entrega"></select>
+          <input id="fecha" class="f" type="date" aria-label="Día preferido para medir">
+        </div></div></div>
+    </div>
+
+    <div class="side">
+      <div class="cuaderno"><span class="tg" id="tg">BOCETO · VISTA INTERIOR</span><svg id="svg" viewBox="0 0 460 300" role="img" aria-label="Boceto de la abertura"></svg></div>
+      <div class="precio">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="mini" style="margin:0">Total estimado</span><span class="ex">Precio de ejemplo</span></div>
+        <div class="big" id="tot">$ 0</div>
+        <div class="r" id="rng"></div>
+        <div class="lines" id="lines"></div>
+      </div>
+      <div class="chat"><div class="w">Así le llega a Alumfran · WhatsApp 2342-54-4467</div><div class="bub" id="bub"></div>
+        <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Enviar la nota por WhatsApp</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="material" style="padding-top:10px"><div class="wrap">
+  <div class="st">02 · Aluminio o PVC</div>
+  <h2>“Usted elija el material que prefiera”</h2>
+  <p class="sub">Lo que dice Alumfran de cada uno, en corto.</p>
+  <div class="cmp">
+    <div><h3>Aluminio</h3><div class="q">Mediana y alta prestación · hecho a medida</div><ul>
+      <li>No se corroe ni se deteriora</li><li>Hermético y aislante</li><li>Seguro y resistente</li><li>Puertas, portones, celosías, ventanas y paños fijos</li></ul></div>
+    <div class="pvc"><h3>PVC</h3><div class="q">Fabricante listado por VEKA para Bragado</div><ul>
+      <li>Máxima aislación térmica y acústica</li><li>No necesita mantenimiento</li><li>Se recicla para hacer productos nuevos</li><li>Ahorra energía</li></ul></div>
+  </div>
+</div></section>
+
+<section id="entrega" style="padding-top:10px"><div class="wrap">
+  <div class="st">03 · Entrega con camión propio</div>
+  <h2>¿Hasta dónde llega el camión?</h2>
+  <p class="sub">Elegí tu localidad y el flete se suma solo a la nota. Kilómetros aproximados y tarifas de ejemplo.</p>
+  <div class="flete">
+    <div class="ruta" id="ruta"></div>
+    <div class="camion">
+      <svg viewBox="0 0 460 120" aria-hidden="true" id="rsvg"></svg>
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin-top:8px">
+        <div><span class="mini">Flete a <b id="fLoc">Bragado</b></span><div class="big" id="fVal">Sin cargo</div></div>
+        <span class="ex">Precio de ejemplo</span>
+      </div>
+      <ul>
+        <li>Transporte propio de Alumfran, desde la planta</li>
+        <li>Posventa en la misma zona de entrega</li>
+        <li>Dentro de Bragado, sin cargo <span class="ex">Ejemplo</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="trabajos" style="padding-top:10px"><div class="wrap">
+  <div class="st">04 · Trabajos</div>
+  <h2>Patios, entradas y livings</h2>
+  <p class="sub">Fotos de la galería de Alumfran.</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="precios" style="padding-top:10px"><div class="wrap">
+  <div class="st">05 · Tabla de precios</div>
+  <h2>Los precios los pone Alumfran</h2>
+  <p class="sub">Cambiá un valor y la nota se recalcula. Todo lo que ves son precios de ejemplo.</p>
+  <details class="tab"><summary><span>Abrir tabla de precios editable</span><span class="ex">Precios de ejemplo</span></summary>
+    <div class="pg" id="pg"></div>
+    <div class="rst"><button type="button" class="btn l" id="reset" style="padding:6px 12px;font-size:13px">Volver a los valores de ejemplo</button><span>En la versión final quedan guardados para todos los clientes.</span></div>
+  </details>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b>Alumfran · Aberturas de aluminio y PVC</b><br>Acceso Elizondo 3351, Bragado, Buenos Aires<br>Tel. 02342-421048 · WhatsApp 2342-54-4467<br>alumfran-l@hotmail.com.ar</div>
+  <div>Puertas · Portones · Celosías · Ventanas · Paños fijos · Mamparas<br>Transporte propio y posventa</div>
+  <div class="disc">Prototipo de demostración preparado para Alumfran por Resolviendo Kos · No es la web oficial. Precios, pedidos y panel son de ejemplo.</div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>"$ "+Math.round(n).toLocaleString("es-AR");
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const WA="5492342544467";
+const TYPES={corr:{n:"Ventana corrediza",w:150,h:110},aba:{n:"Ventana de abrir",w:60,h:110},celo:{n:"Ventana con celosía",w:120,h:110},fijo:{n:"Paño fijo",w:100,h:100},puer:{n:"Puerta",w:90,h:205},port:{n:"Portón",w:250,h:210},mamp:{n:"Mampara de baño",w:120,h:180}};
+const PREST={med:"Mediana prestación",alta:"Alta prestación"};
+const GLASS={simple:"Vidrio simple",lam:"Laminado 3+3",dvh:"DVH"};
+const COLORS={blanco:"Blanco",negro:"Negro",madera:"Símil madera",natural:"Natural"};
+const LOCS=[["Bragado",0],["Mechita",17],["Olascoaga",22],["Warnes",25],["Comodoro Py",27],["O'Brien",32],["Alberti",35],["Chivilcoy",55],["9 de Julio",65],["25 de Mayo",72]];
+const DEF={m2:{corr:220000,aba:255000,celo:290000,fijo:150000,puer:310000,port:280000,mamp:200000},mat:{alu:1,pvc:1.6},prest:{med:1,alta:1.38},glass:{simple:0,lam:34000,dvh:85000},color:{blanco:0,negro:12,madera:18,natural:0},mosq:42000,colPct:15,senaPct:40,rangePct:8,km:2600,minM2:.8};
+let P=load();
+function load(){try{const s=localStorage.getItem("alumfran_p");if(s)return Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(s));}catch(e){}return JSON.parse(JSON.stringify(DEF));}
+function saveP(){try{localStorage.setItem("alumfran_p",JSON.stringify(P));}catch(e){}}
+const S={m:"alu",t:"corr",w:150,h:110,q:2,p:"med",g:"dvh",c:"blanco",mosq:false,col:true,loc:0};
+
+function calc(){
+  const m2=Math.max(P.minM2,S.w*S.h/1e4);
+  let u=P.m2[S.t]*m2*P.mat[S.m]*P.prest[S.p];
+  if(S.t!=="port")u+=P.glass[S.g]*m2;
+  u*=1+P.color[S.c]/100;
+  if(S.mosq&&["corr","aba","celo"].includes(S.t))u+=P.mosq*m2;
+  const sub=u*S.q;
+  const col=S.col?sub*P.colPct/100:0;
+  const fl=LOCS[S.loc][1]*P.km;
+  const tot=sub+col+fl;
+  return {m2,u,sub,col,fl,tot,sena:tot*P.senaPct/100};
+}
+function seg(el,obj,key,after){el.innerHTML="";Object.entries(obj).forEach(([k,v])=>{const b=document.createElement("button");b.type="button";b.textContent=typeof v==="string"?v:v.n;b.setAttribute("aria-pressed",S[key]===k);b.onclick=()=>{S[key]=k;if(after)after(k);render();};el.appendChild(b);});}
+function render(){
+  document.querySelectorAll("#mat button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===S.m));
+  seg($("tipo"),TYPES,"t",k=>{S.w=TYPES[k].w;S.h=TYPES[k].h;});
+  seg($("prest"),PREST,"p");seg($("vidrio"),GLASS,"g");seg($("color"),COLORS,"c");
+  $("vidrio").style.opacity=S.t==="port"?.45:1;
+  ["w","h","q"].forEach(k=>{if(document.activeElement!==$(k))$(k).value=S[k];});
+  $("wr").value=S.w;$("hr").value=S.h;
+  $("mosq").checked=S.mosq;$("mosq").disabled=!["corr","aba","celo"].includes(S.t);$("mosq").parentElement.style.opacity=$("mosq").disabled?.45:1;
+  $("col").checked=S.col;$("loc").value=S.loc;
+  const C=calc();
+  $("tot").textContent=fmt(C.tot);
+  $("rng").textContent=`Entre ${fmt(C.tot*(1-P.rangePct/100))} y ${fmt(C.tot*(1+P.rangePct/100))}`;
+  const ex='<span class="ex">Precio de ejemplo</span>';
+  $("lines").innerHTML=`<div><span>${TYPES[S.t].n} ×${S.q} (${(C.m2).toLocaleString("es-AR",{maximumFractionDigits:2})} m² c/u)</span><span>${fmt(C.sub)} ${ex}</span></div>`+
+    (S.col?`<div><span>Colocación</span><span>${fmt(C.col)} ${ex}</span></div>`:"")+
+    `<div><span>Flete a ${LOCS[S.loc][0]}</span><span>${C.fl?fmt(C.fl):"Sin cargo"} ${ex}</span></div>`+
+    `<div><b>Seña para fabricar (${P.senaPct} %)</b><span><b>${fmt(C.sena)}</b> ${ex}</span></div>`;
+  const msg=buildMsg(C);
+  $("bub").innerHTML=esc(msg)+'<span class="cur"></span><span class="hr">'+new Date().toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})+' ✓✓</span>';
+  $("wa").href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  $("tg").textContent=`BOCETO · ${(S.m==="alu"?"ALUMINIO":"PVC")} · ${TYPES[S.t].n.toUpperCase()}`;
+  draw();renderRuta(C);
+}
+function buildMsg(C){
+  const nom=$("nom").value.trim(),f=$("fecha").value;
+  let m=`Hola Alumfran, les mando una nota de pedido:\n`;
+  m+=`${TYPES[S.t].n} de ${S.m==="alu"?"aluminio":"PVC"}, ${PREST[S.p].toLowerCase()}\n`;
+  m+=`Medida: ${S.w} × ${S.h} cm · Cantidad: ${S.q}\n`;
+  if(S.t!=="port")m+=`${GLASS[S.g]} · ${COLORS[S.c]}${S.mosq&&!$("mosq").disabled?" · con mosquitero":""}\n`;else m+=`Color: ${COLORS[S.c]}\n`;
+  m+=`Colocación: ${S.col?"sí":"no"} · Entrega en ${LOCS[S.loc][0]}\n`;
+  m+=`Total estimado: ${fmt(C.tot)}\nSeña (${P.senaPct} %): ${fmt(C.sena)}\n`;
+  if(f){const d=new Date(f+"T12:00");m+=`Para medir: ${d.toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"})}\n`;}
+  m+=nom?`Soy ${nom}.`:`(falta tu nombre)`;
+  return m;
+}
+function draw(){
+  const VW=460,VH=300,sc=Math.min((VW-130)/S.w,(VH-100)/S.h),W=S.w*sc,H=S.h*sc,x=(VW-W)/2+10,y=(VH-H)/2-2;
+  const frame=S.m==="alu"?{blanco:"#F7F7F5",negro:"#2A2826",madera:"#8A5A36",natural:"#BFC3C6"}[S.c]:{blanco:"#FFFFFF",negro:"#33312E",madera:"#93643F",natural:"#E3E5E6"}[S.c];
+  const ink="#1F3D8F",t=S.m==="pvc"?Math.max(9,Math.min(16,W*.06)):Math.max(6,Math.min(11,W*.04));
+  const gl=S.g==="dvh"?"#CFE0F2":"#E2EEF7";
+  let s=`<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${ink}"/></marker></defs>`;
+  s+=`<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${frame}" stroke="#1B1A17" stroke-width="2.2" rx="${S.m==="pvc"?3:0}"/>`;
+  const ix=x+t,iy=y+t,iw=W-2*t,ih=H-2*t;
+  const pane=(a,b,c,d)=>`<rect x="${a}" y="${b}" width="${c}" height="${d}" fill="${gl}" stroke="#1B1A17" stroke-width="1.2"/><path d="M${a+c*.15} ${b+d*.25}l${c*.18} -${d*.12}M${a+c*.15} ${b+d*.4}l${c*.3} -${d*.2}" stroke="#fff" stroke-width="2" opacity=".8"/>`;
+  if(S.t==="corr"){const hw=iw/2+t*.3;s+=`<rect x="${ix}" y="${iy}" width="${hw}" height="${ih}" fill="${frame}" stroke="#1B1A17"/>`+pane(ix+t*.6,iy+t*.6,hw-t*1.2,ih-t*1.2)+`<rect x="${ix+iw-hw}" y="${iy}" width="${hw}" height="${ih}" fill="${frame}" stroke="#1B1A17"/>`+pane(ix+iw-hw+t*.6,iy+t*.6,hw-t*1.2,ih-t*1.2);s+=`<path d="M${ix+iw*.2} ${iy+ih/2}h${iw*.18}" stroke="${ink}" stroke-width="2" marker-end="url(#a)"/>`;}
+  else if(S.t==="aba"){s+=pane(ix,iy,iw,ih)+`<path d="M${ix} ${iy}L${ix+iw} ${iy+ih/2}L${ix} ${iy+ih}" fill="none" stroke="${ink}" stroke-dasharray="6 4" stroke-width="1.5"/>`;}
+  else if(S.t==="celo"){const hw=iw/2;s+=pane(ix,iy,iw,ih);for(const ox of [x-W*.32,x+W+2]){const cw=W*.3;s+=`<rect x="${ox}" y="${y}" width="${cw}" height="${H}" fill="${frame}" stroke="#1B1A17" stroke-width="1.6"/>`;for(let k=y+8;k<y+H-6;k+=8)s+=`<line x1="${ox+4}" y1="${k}" x2="${ox+cw-4}" y2="${k+3}" stroke="#1B1A17" stroke-width="1"/>`;}}
+  else if(S.t==="fijo"){s+=pane(ix,iy,iw,ih);}
+  else if(S.t==="puer"){s+=pane(ix+iw*.2,iy+ih*.08,iw*.6,ih*.38)+`<rect x="${ix+iw*.2}" y="${iy+ih*.54}" width="${iw*.6}" height="${ih*.38}" fill="none" stroke="#1B1A17" stroke-opacity=".5"/><circle cx="${ix+iw-t}" cy="${iy+ih*.52}" r="${Math.max(2.5,t*.35)}" fill="#1B1A17"/>`;}
+  else if(S.t==="port"){const lw=iw/2;for(const ox of [ix,ix+lw]){s+=`<rect x="${ox}" y="${iy}" width="${lw}" height="${ih}" fill="${frame}" stroke="#1B1A17"/>`;for(let k=iy+10;k<iy+ih-4;k+=10)s+=`<line x1="${ox+4}" y1="${k}" x2="${ox+lw-4}" y2="${k}" stroke="#1B1A17" stroke-opacity=".5"/>`;}}
+  else if(S.t==="mamp"){const hw=iw/2+t*.3;s+=pane(ix,iy,hw,ih)+pane(ix+iw-hw,iy,hw,ih);}
+  const cy=y+H+22;
+  s+=`<line x1="${x}" y1="${cy}" x2="${x+W}" y2="${cy}" stroke="${ink}" stroke-width="1.3" marker-start="url(#a)" marker-end="url(#a)"/><text x="${x+W/2}" y="${cy+18}" text-anchor="middle" font-family="Syne Mono,monospace" font-size="15" fill="${ink}">${S.w} cm</text>`;
+  const cx=x+W+(S.t==="celo"?W*.3+22:20);
+  s+=`<line x1="${cx}" y1="${y}" x2="${cx}" y2="${y+H}" stroke="${ink}" stroke-width="1.3" marker-start="url(#a)" marker-end="url(#a)"/><text transform="translate(${cx+16},${y+H/2}) rotate(90)" text-anchor="middle" font-family="Syne Mono,monospace" font-size="15" fill="${ink}">${S.h} cm</text>`;
+  s+=`<text x="16" y="${VH-12}" font-family="Syne Mono,monospace" font-size="12" fill="#6A6458">×${S.q} · ${S.m==="alu"?"aluminio":"PVC"} · ${COLORS[S.c].toLowerCase()}</text>`;
+  $("svg").innerHTML=s;
+}
+function renderRuta(C){
+  const r=$("ruta");
+  if(!r.childElementCount){LOCS.forEach(([n,k],i)=>{const b=document.createElement("button");b.type="button";b.innerHTML=`<span class="dot"></span><span>${n}</span><span class="km">${k?"~"+k+" km":"en planta"}</span>`;b.onclick=()=>{S.loc=i;render();toast("Flete a "+n+" sumado a la nota");};r.appendChild(b);});}
+  [...r.children].forEach((b,i)=>b.setAttribute("aria-pressed",i===S.loc));
+  $("fLoc").textContent=LOCS[S.loc][0];
+  $("fVal").innerHTML=C.fl?fmt(C.fl):"Sin cargo";
+  // route line
+  const max=LOCS[LOCS.length-1][1];const X=k=>30+k/max*400;
+  let s=`<line x1="30" y1="60" x2="430" y2="60" stroke="#1B1A17" stroke-width="3" stroke-dasharray="14 8"/>`;
+  LOCS.forEach(([n,k],i)=>{s+=`<circle cx="${X(k)}" cy="60" r="${i===S.loc?8:5}" fill="${i===S.loc?"#C2362B":"#FBF7EC"}" stroke="#1B1A17" stroke-width="2"/>`;});
+  const tx=X(LOCS[S.loc][1]);
+  s+=`<g transform="translate(${Math.min(tx,400)-24},24)"><rect width="34" height="20" fill="#1B1A17"/><rect x="34" y="6" width="14" height="14" fill="#1B1A17"/><circle cx="9" cy="22" r="4" fill="#C2362B"/><circle cx="40" cy="22" r="4" fill="#C2362B"/></g>`;
+  s+=`<text x="30" y="96" font-family="Syne Mono,monospace" font-size="12" fill="#6A6458">BRAGADO</text><text x="430" y="96" text-anchor="end" font-family="Syne Mono,monospace" font-size="12" fill="#6A6458">~${max} KM</text>`;
+  $("rsvg").innerHTML=s;
+}
+function renderPrices(){
+  const g=$("pg");g.innerHTML="";
+  const fs=(t,rows)=>{const f=document.createElement("fieldset");f.innerHTML=`<legend>${t}</legend>`;rows.forEach(([lab,get,set,step])=>{const id="p"+Math.random().toString(36).slice(2,8);const d=document.createElement("div");d.className="pr";d.innerHTML=`<label for="${id}">${lab}</label><input id="${id}" type="number" step="${step||1}" value="${get()}">`;d.querySelector("input").addEventListener("input",e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){set(v);saveP();render();}});f.appendChild(d);});g.appendChild(f);};
+  fs("Precio por m² (aluminio, mediana)",Object.keys(TYPES).map(k=>[TYPES[k].n,()=>P.m2[k],v=>P.m2[k]=v,1000]));
+  fs("Multiplicadores",[["PVC",()=>P.mat.pvc,v=>P.mat.pvc=v,.01],["Alta prestación",()=>P.prest.alta,v=>P.prest.alta=v,.01]]);
+  fs("Vidrio y mosquitero (por m²)",[...Object.keys(GLASS).map(k=>[GLASS[k],()=>P.glass[k],v=>P.glass[k]=v,1000]),["Mosquitero",()=>P.mosq,v=>P.mosq=v,1000]]);
+  fs("Color, colocación, seña (%) y flete",[...Object.keys(COLORS).map(k=>[COLORS[k],()=>P.color[k],v=>P.color[k]=v]),["Colocación",()=>P.colPct,v=>P.colPct=v],["Seña",()=>P.senaPct,v=>P.senaPct=v],["Flete por km ($)",()=>P.km,v=>P.km=v,100]]);
+}
+// photos
+const UP="https://aberturasalumfran.com.ar/wp-content/uploads/2021/11/";
+function fb(lab){return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#F3ECDA"/><g stroke="#1B1A17" stroke-width="3" fill="#FBF7EC"><rect x="110" y="60" width="180" height="170"/><rect x="122" y="72" width="76" height="146" fill="#E2EEF7"/><rect x="202" y="72" width="76" height="146" fill="#E2EEF7"/></g><text x="200" y="270" text-anchor="middle" font-family="Syne Mono,monospace" font-size="14" fill="#6A6458">${lab}</text></svg>`;}
+function img(src,lab){return `<img src="${src}" alt="${lab}" loading="lazy" onerror="this.outerHTML=fb('${lab}')">`;}
+$("heroPh").insertAdjacentHTML("afterbegin",img(UP+"patio-1.jpg","Alumfran · patio"));
+const GAL=[["patio-1.jpg","Patio"],["living.jpg","Living"],["Patio-2.jpg","Patio 2"],["Living-2.png","Living 2"],["patio-4.jpg","Patio 4"],["Living-3.png","Living 3"],["154568029_241367734198686_8299170016374499553_n.jpg","Taller"],["124870162_3838181259550138_5570260016351556589_n-e1636835889286.jpg","Obra"]];
+$("gal").innerHTML=GAL.map(([f,l])=>`<figure>${img(UP+f,l)}<figcaption>${l}</figcaption></figure>`).join("");
+// owner
+(function(){
+  const inb=[
+    {w:"Mechita",h:"Hoy 8:47",m:"Hola Alumfran, les mando una nota de pedido:\nVentana corrediza de PVC, alta prestación\nMedida: 150 × 110 cm · Cantidad: 4\nDVH · Blanco · con mosquitero\nColocación: sí · Entrega en Mechita\nTotal estimado: $ 3.690.000\nSeña (40 %): $ 1.476.000\nPara medir: martes 15 de diciembre\nSoy Carina."},
+    {w:"Bragado",h:"Ayer 19:02",m:"Hola Alumfran, les mando una nota de pedido:\nPortón de aluminio, mediana prestación\nMedida: 250 × 210 cm · Cantidad: 1\nColor: Negro\nColocación: sí · Entrega en Bragado\nTotal estimado: $ 1.660.000\nSeña (40 %): $ 664.000\nSoy Martín."}
+  ];
+  $("inbox").innerHTML=inb.map(x=>`<div class="chat"><div class="meta"><span>${x.w}</span><span>${x.h}</span></div><div class="bub">${esc(x.m)}<span class="hr">✓✓</span></div></div>`).join("");
+  const d=["Lun 14","Mar 15","Mié 16","Jue 17","Vie 18"];
+  const am=[["m","Medición · Bragado centro"],["m","Medición · Mechita"],["e","Entrega · Alberti"],["f","Libre"],["e","Entrega · Chivilcoy"]];
+  const pm=[["e","Entrega · Bragado"],["f","Libre"],["m","Medición · Warnes"],["e","Entrega · Olascoaga"],["f","Libre"]];
+  let t="<tr><th></th>"+d.map(x=>`<th>${x}</th>`).join("")+"</tr>";
+  t+="<tr><th>Mañana</th>"+am.map(([k,l])=>`<td><span class="sl ${k}">${l}</span></td>`).join("")+"</tr>";
+  t+="<tr><th>Tarde</th>"+pm.map(([k,l])=>`<td><span class="sl ${k}">${l}</span></td>`).join("")+"</tr>";
+  $("sem").innerHTML=t;
+})();
+function setOwn(on){document.body.classList.toggle("d",on);$("ownBtn").setAttribute("aria-pressed",on);if(on)$("dueno").scrollIntoView({behavior:"smooth"});}
+$("ownBtn").onclick=()=>setOwn(!document.body.classList.contains("d"));
+$("ownClose").onclick=()=>{setOwn(false);window.scrollTo({top:0,behavior:"smooth"});};
+// events
+document.querySelectorAll("#mat button").forEach(b=>b.onclick=()=>{S.m=b.dataset.m;render();});
+LOCS.forEach(([n],i)=>{const o=document.createElement("option");o.value=i;o.textContent="Entrega en "+n;$("loc").appendChild(o);});
+$("loc").onchange=e=>{S.loc=+e.target.value;render();};
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+[["w",40,400],["h",40,260],["q",1,50]].forEach(([k,a,b])=>{$(k).addEventListener("input",e=>{const v=parseInt(e.target.value);if(v>=a){S[k]=cl(v,a,b);render();}});$(k).addEventListener("blur",render);});
+$("wr").oninput=e=>{S.w=+e.target.value;render();};$("hr").oninput=e=>{S.h=+e.target.value;render();};
+$("mosq").onchange=e=>{S.mosq=e.target.checked;render();};$("col").onchange=e=>{S.col=e.target.checked;render();};
+["nom","fecha"].forEach(k=>$(k).addEventListener("input",render));
+$("reset").onclick=()=>{P=JSON.parse(JSON.stringify(DEF));saveP();renderPrices();render();toast("Volvimos a los precios de ejemplo");};
+let tt;function toast(m){const el=$("toast");el.textContent=m;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),2000);}
+(function(){const d=new Date();$("fechaN").textContent=d.toLocaleDateString("es-AR");$("fecha").min=d.toISOString().slice(0,10);})();
+renderPrices();render();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Alumfran"></script>
+</body>
+</html>
