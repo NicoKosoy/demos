@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>VCH Aberturas de Aluminio · Mesa de dibujo (prototipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;700;800;900&family=Alumni+Sans+Pinstripe&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+/* Fallback de fotos: ilustración propia si la imagen real no carga */
+function fb(img,kind){
+  img.onerror=null;
+  var ink='#13272B',sand='#F3EEE4',glass='#CFE3DF',mud='#8A6A45',sun='#E2683C',al='#B9BDB8';
+  var s='';
+  if(kind==='logo'){
+    s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="'+ink+'"/><rect x="14" y="14" width="92" height="92" fill="none" stroke="'+al+'" stroke-width="3"/><line x1="60" y1="14" x2="60" y2="106" stroke="'+al+'" stroke-width="3"/><text x="60" y="72" font-family="Alumni Sans,sans-serif" font-weight="800" font-size="34" fill="'+sand+'" text-anchor="middle" letter-spacing="1">VCH</text></svg>';
+  }else if(kind==='puerta'){
+    s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="'+sand+'"/><rect x="0" y="250" width="400" height="50" fill="#E4DCCB"/><rect x="120" y="40" width="160" height="210" fill="'+ink+'"/><rect x="132" y="52" width="100" height="198" fill="'+mud+'"/><g stroke="#6E5234" stroke-width="3">'+[70,90,110,130,150,170,190,210,230].map(function(y){return '<line x1="132" y1="'+y+'" x2="232" y2="'+y+'"/>'}).join('')+'</g><rect x="240" y="52" width="28" height="198" fill="'+glass+'"/><rect x="214" y="110" width="6" height="90" fill="'+al+'"/><circle cx="330" cy="70" r="22" fill="'+sun+'" opacity=".85"/></svg>';
+  }else if(kind==='ventana'){
+    s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#E9E2D2"/><rect x="70" y="60" width="260" height="170" fill="'+al+'"/><rect x="80" y="70" width="118" height="150" fill="'+glass+'"/><rect x="202" y="70" width="118" height="150" fill="'+glass+'"/><path d="M95 200 L150 90 M160 200 L190 140" stroke="#fff" stroke-width="5" opacity=".6"/><rect x="60" y="230" width="280" height="10" fill="'+ink+'"/><path d="M140 150h40m-10-8 10 8-10 8" stroke="'+ink+'" stroke-width="3" fill="none"/></svg>';
+  }else{
+    s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#F0D9C6"/><circle cx="300" cy="96" r="34" fill="'+sun+'"/><rect y="190" width="400" height="110" fill="'+mud+'" opacity=".55"/><path d="M40 190 L40 120 M120 190 L120 120 M40 130 Q80 175 120 130 M120 130 Q200 210 280 130 M280 190 L280 120" stroke="'+ink+'" stroke-width="5" fill="none" opacity=".55"/><rect x="0" y="40" width="400" height="16" fill="'+ink+'"/><g fill="'+glass+'" opacity=".55" stroke="'+al+'" stroke-width="6">'+[0,80,160,240,320].map(function(x){return '<rect x="'+x+'" y="56" width="80" height="214"/>'}).join('')+'</g><rect x="0" y="268" width="400" height="32" fill="'+ink+'"/></svg>';
+  }
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+  img.classList.add('ilus');
+  var fig=img.closest&&img.closest('figure');if(fig){var cap=fig.querySelector('figcaption');if(cap)cap.textContent='Ilustración · la foto de VCH no cargó'}
+}
+</script>
+<style>
+:root{
+  --arena:#F3EEE4;      /* fondo: arena de costanera */
+  --papel:#FBF8F1;
+  --laguna:#13272B;     /* tinta y lámina */
+  --laguna-2:#1E3A3F;
+  --barro:#8A6A45;      /* río Paraná */
+  --camalote:#4E7A3A;   /* acción / WhatsApp de la casa */
+  --siesta:#E2683C;     /* cotas y acento */
+  --vidrio:#CFE3DF;
+  --alu:#B9BDB8;
+  --linea:#DCD3C2;
+  --gris:#5E6A66;
+  --wa:#DCF8C6;
+  --r:4px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--arena);color:var(--laguna);font-family:"Readex Pro",system-ui,sans-serif;font-size:15.5px;line-height:1.5;font-weight:400}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--siesta);outline-offset:2px}
+img{max-width:100%;display:block}
+.num{font-variant-numeric:tabular-nums}
+.ej{font-size:10.5px;font-weight:400;letter-spacing:.02em;color:var(--gris);margin-left:6px;white-space:nowrap;text-transform:none;font-family:"Readex Pro",sans-serif}
+.oscuro .ej,.lamina .ej{color:#9FB2AE}
+
+/* Firma */
+.firma{font-size:12px;color:var(--gris);padding:7px 24px;border-bottom:1px solid var(--linea);display:flex;gap:6px 14px;flex-wrap:wrap}
+.firma b{font-weight:500;color:var(--laguna)}
+
+/* Barra superior */
+.barra{position:sticky;top:0;z-index:30;background:var(--arena);border-bottom:2px solid var(--laguna);display:flex;align-items:center;gap:14px;padding:8px 24px;min-height:58px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0}
+.marca img{width:40px;height:40px;object-fit:cover;border-radius:2px;background:var(--laguna)}
+.marca strong{font-family:"Alumni Sans",sans-serif;font-weight:900;font-size:30px;letter-spacing:.02em;line-height:1}
+.marca span{font-size:12px;color:var(--gris);line-height:1.2;display:block}
+.barra .esp{flex:1}
+.estado{font-size:12.5px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.estado i{width:8px;height:8px;border-radius:50%;background:var(--alu);display:inline-block}
+.estado.abierto i{background:var(--camalote);box-shadow:0 0 0 3px rgba(78,122,58,.2)}
+.tel{font-size:13px;color:var(--laguna);text-decoration:none;white-space:nowrap}
+.btn-dueno{border:1.5px solid var(--laguna);background:transparent;padding:7px 12px;border-radius:var(--r);font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+.btn-dueno:hover,.modo-dueno .btn-dueno{background:var(--laguna);color:var(--arena)}
+
+/* Mesa de dibujo */
+.mesa{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);align-items:start}
+.lamina{position:sticky;top:60px;height:calc(100vh - 96px);min-height:560px;background:var(--laguna);color:#E9E4D6;display:flex;flex-direction:column;overflow:hidden;
+  background-image:linear-gradient(rgba(233,228,214,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(233,228,214,.045) 1px,transparent 1px);background-size:24px 24px}
+.lamina-top{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9FB2AE}
+.lamina-top b{color:var(--siesta);font-weight:500}
+.vistas{flex:1;min-height:0;display:flex;flex-direction:column;padding:6px 18px 0;gap:2px}
+.vista{flex:1;min-height:0;position:relative}
+.lamina.chica .vista:first-child{flex:.55}
+.vista svg{width:100%;height:100%;display:block}
+.vista .rot{position:absolute;left:4px;top:4px;font-size:10.5px;letter-spacing:.18em;color:#9FB2AE;text-transform:uppercase}
+.rotulo{display:grid;grid-template-columns:1.5fr 1fr 1.1fr;border-top:1px solid rgba(233,228,214,.35);margin:8px 18px 18px;border-left:1px solid rgba(233,228,214,.35)}
+.rotulo>div{border-right:1px solid rgba(233,228,214,.35);border-bottom:1px solid rgba(233,228,214,.35);padding:7px 10px;min-width:0}
+.rotulo small{display:block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#9FB2AE}
+.rotulo .v{font-size:13px;line-height:1.3}
+.rotulo .total{font-family:"Alumni Sans",sans-serif;font-weight:800;font-size:30px;line-height:1;color:#fff}
+.rotulo .sol{grid-column:1/-1;font-size:12.5px;display:flex;gap:8px;align-items:flex-start}
+.rotulo .sol b{color:var(--siesta);font-weight:500}
+
+.tablero{padding:34px 40px 60px;min-width:0}
+.kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--barro);margin:0 0 10px}
+h1{font-family:"Alumni Sans",sans-serif;font-weight:900;font-size:clamp(46px,5.4vw,76px);line-height:.86;margin:0;letter-spacing:.005em;text-transform:uppercase}
+h1 em{font-style:normal;font-family:"Alumni Sans Pinstripe",sans-serif;font-weight:400;color:var(--barro);text-transform:none;letter-spacing:.01em}
+.bajada{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:6px}
+.bajada li{padding-left:22px;position:relative;font-size:15px}
+.bajada li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:2px;background:var(--siesta)}
+.cita{margin:20px 0 0;padding:10px 0 10px 14px;border-left:3px solid var(--laguna);font-size:14px;color:var(--gris)}
+.cita q{font-family:"Alumni Sans",sans-serif;font-weight:700;font-size:22px;color:var(--laguna);quotes:"“" "”";display:block;line-height:1.1}
+
+.tabs{display:flex;margin:30px 0 0;border:2px solid var(--laguna);border-radius:var(--r);overflow:hidden}
+.tabs button{flex:1;border:0;background:transparent;padding:10px 8px;cursor:pointer;font-size:13.5px;font-weight:500;line-height:1.2;border-right:2px solid var(--laguna)}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-selected="true"]{background:var(--laguna);color:var(--arena)}
+.tabs button small{display:block;font-size:10.5px;font-weight:300;opacity:.75}
+
+.paso{border-bottom:1px solid var(--linea);padding:18px 0;display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 10px}
+.paso>.n{font-family:"Alumni Sans",sans-serif;font-weight:800;font-size:24px;line-height:1;color:var(--siesta)}
+.paso h3{margin:0 0 10px;font-size:14px;font-weight:600;letter-spacing:.02em}
+.paso h3 span{font-weight:300;color:var(--gris);font-size:12.5px;margin-left:6px}
+.fila{display:flex;flex-wrap:wrap;gap:10px 14px}
+.campo{display:flex;flex-direction:column;gap:3px;min-width:0}
+.campo label{font-size:12px;color:var(--gris)}
+.medida{display:flex;align-items:center;border:1.5px solid var(--laguna);border-radius:var(--r);background:var(--papel);width:132px}
+.medida input{border:0;background:transparent;width:100%;padding:8px 4px 8px 10px;font-size:17px;font-weight:500;font-variant-numeric:tabular-nums;min-width:0}
+.medida span{padding-right:10px;font-size:12px;color:var(--gris)}
+.medida input:focus{outline:none}
+.medida:focus-within{box-shadow:0 0 0 3px rgba(226,104,60,.25)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:block;border:1.5px solid var(--linea);background:var(--papel);padding:6px 11px;border-radius:var(--r);font-size:13.5px;line-height:1.25}
+.chips span small{display:block;font-size:10.5px;color:var(--gris);font-weight:300}
+.chips input:checked+span{border-color:var(--laguna);background:var(--laguna);color:var(--arena)}
+.chips input:checked+span small{color:#B9C9C5}
+.chips input:focus-visible+span{outline:2px solid var(--siesta);outline-offset:2px}
+.chips input:disabled+span{opacity:.4;cursor:not-allowed}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}
+.nota{font-size:12.5px;color:var(--gris);margin:8px 0 0}
+.nota b{color:var(--laguna);font-weight:500}
+.cant{display:flex;align-items:center;border:1.5px solid var(--laguna);border-radius:var(--r);overflow:hidden;width:max-content}
+.cant button{border:0;background:var(--papel);width:34px;height:36px;cursor:pointer;font-size:18px}
+.cant output{min-width:34px;text-align:center;font-weight:600}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--laguna)}
+
+.sumar{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--papel);border:1.5px solid var(--laguna);border-radius:var(--r);padding:12px 14px}
+.sumar .precio{font-family:"Alumni Sans",sans-serif;font-weight:800;font-size:34px;line-height:1}
+.sumar .precio small.lbl{display:block;font-family:"Readex Pro",sans-serif;font-weight:300;font-size:11.5px;color:var(--gris)}
+.btn{border:0;border-radius:var(--r);padding:11px 16px;font-weight:500;cursor:pointer;font-size:14.5px}
+.btn-osc{background:var(--laguna);color:var(--arena)}
+.btn-osc:hover{background:var(--laguna-2)}
+.btn-wa{background:var(--camalote);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;width:100%;padding:14px;font-size:15.5px}
+.btn-wa:hover{background:#426a30}
+
+/* Obra (carrito) */
+.obra{margin-top:34px}
+.obra h2,.sec h2{font-family:"Alumni Sans",sans-serif;font-weight:800;font-size:38px;line-height:.95;margin:0 0 4px;text-transform:uppercase}
+.obra>p.sub{margin:0 0 12px;font-size:13.5px;color:var(--gris)}
+.items{list-style:none;padding:0;margin:0;border-top:2px solid var(--laguna)}
+.items li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px dashed var(--linea);font-size:13.5px}
+.items .i{font-family:"Alumni Sans",sans-serif;font-weight:800;font-size:20px;line-height:1;color:var(--barro)}
+.items .d b{display:block;font-weight:500;font-size:14px}
+.items .p{text-align:right;font-weight:600;white-space:nowrap}
+.items .acc{grid-column:2/-1;display:flex;gap:12px}
+.items .acc button{border:0;background:none;padding:0;font-size:12px;color:var(--barro);text-decoration:underline;cursor:pointer}
+.items .vacio{grid-column:1/-1;display:block;color:var(--gris);font-size:13.5px;padding:14px 0}
+.totales{display:grid;gap:4px;padding:12px 0;border-bottom:2px solid var(--laguna)}
+.totales div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.totales .t{font-family:"Alumni Sans",sans-serif;font-weight:800;font-size:30px}
+.cliente{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}
+.cliente input[type=text]{width:100%;border:1.5px solid var(--laguna);background:var(--papel);border-radius:var(--r);padding:9px 10px;font-size:15px}
+.visita{margin:14px 0 0}
+.visita .chips{margin-top:8px}
+
+/* Burbuja de WhatsApp */
+.chat{margin-top:18px;background:#E5DDD5;border-radius:8px;padding:14px 12px 12px;position:relative;
+  background-image:radial-gradient(rgba(19,39,43,.06) 1px,transparent 1px);background-size:14px 14px}
+.chat-cab{display:flex;align-items:center;gap:8px;font-size:12px;color:#4a5b57;margin:-2px 0 10px}
+.chat-cab b{color:var(--laguna);font-weight:500}
+.burbuja{background:var(--wa);border-radius:8px 0 8px 8px;padding:9px 11px 18px;margin-left:12%;position:relative;font-size:13.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.burbuja::after{content:"";position:absolute;right:-8px;top:0;border:8px solid transparent;border-top-color:var(--wa);border-left-color:var(--wa);border-width:0 0 10px 8px}
+.burbuja .hora{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#6b7d76}
+.escribiendo{font-size:11.5px;color:#4a5b57;margin:0 0 6px;text-align:right;height:16px}
+.escribiendo span{opacity:0;transition:opacity .2s}
+.escribiendo.on span{opacity:1}
+
+/* Secciones del negocio */
+.sec{padding:60px 40px;border-top:2px solid var(--laguna)}
+.taller{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.fotos{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto;gap:10px}
+.fotos figure{margin:0;background:var(--papel);border:1px solid var(--linea);padding:8px 8px 6px}
+.fotos figure:first-child{grid-row:span 2}
+.fotos img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#E9E2D2}
+.fotos figure:first-child img{aspect-ratio:3/4}
+.fotos figcaption{font-size:11px;color:var(--gris);padding-top:5px;letter-spacing:.04em}
+.rubros{list-style:none;margin:16px 0 0;padding:0;border-top:2px solid var(--laguna)}
+.rubros li{display:grid;grid-template-columns:180px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--linea)}
+.rubros li b{font-family:"Alumni Sans",sans-serif;font-weight:800;font-size:21px;line-height:1.05;text-transform:uppercase}
+.rubros li span{font-size:14px}
+.datos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--laguna);margin-top:34px}
+.datos>div{padding:14px 16px;border-right:1px solid var(--laguna)}
+.datos>div:last-child{border-right:0}
+.datos small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--barro);margin-bottom:4px}
+.datos a{color:inherit}
+.como{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;list-style:none;padding:0;margin:26px 0 0;counter-reset:c}
+.como li{padding:0 16px 0 0;font-size:14px;counter-increment:c}
+.como li::before{content:counter(c,decimal-leading-zero);display:block;font-family:"Alumni Sans",sans-serif;font-weight:800;font-size:30px;color:var(--siesta);line-height:1}
+.como li b{display:block;font-weight:500}
+
+footer{padding:22px 40px 90px;font-size:12px;color:var(--gris);border-top:1px solid var(--linea)}
+
+/* Modo dueño */
+#dueno{display:none}
+.modo-dueno #dueno{display:block}
+.modo-dueno .solo-cliente{display:none}
+.oscuro{background:var(--laguna);color:#E9E4D6}
+.pd-cab{padding:34px 40px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end}
+.pd-cab h2{font-family:"Alumni Sans",sans-serif;font-weight:900;font-size:clamp(42px,5vw,64px);line-height:.9;margin:0;text-transform:uppercase}
+.sello{display:inline-block;border:1.5px solid var(--siesta);color:var(--siesta);padding:3px 9px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-radius:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(233,228,214,.3);border-bottom:1px solid rgba(233,228,214,.3)}
+.kpis>div{padding:16px 20px;border-right:1px solid rgba(233,228,214,.3)}
+.kpis>div:last-child{border-right:0}
+.kpis b{font-family:"Alumni Sans",sans-serif;font-weight:800;font-size:40px;line-height:1;display:block;color:#fff}
+.kpis span{font-size:12.5px;color:#B9C9C5}
+.pd-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0}
+.pd-col{padding:28px 40px;min-width:0}
+.pd-col+.pd-col{border-left:1px solid var(--linea)}
+.pd-col h3{font-family:"Alumni Sans",sans-serif;font-weight:800;font-size:28px;text-transform:uppercase;margin:0 0 4px;line-height:1}
+.pd-col h3+p{margin:0 0 14px;font-size:13px;color:var(--gris)}
+.entrante{background:#E5DDD5;border-radius:8px;padding:12px;display:grid;gap:10px;max-height:560px;overflow:auto}
+.entrante .msg{background:#fff;border-radius:0 8px 8px 8px;padding:8px 10px 16px;font-size:12.5px;white-space:pre-wrap;position:relative;margin-right:10%;line-height:1.4}
+.entrante .msg .q{font-size:11px;font-weight:600;color:var(--camalote);display:block;margin-bottom:2px;white-space:normal}
+.entrante .msg .hora{position:absolute;right:8px;bottom:2px;font-size:10px;color:#7a8a85}
+.entrante .msg.nueva{outline:2px solid var(--siesta)}
+.agenda{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1.5px solid var(--laguna);font-size:12px}
+.agenda>div{border-right:1px solid var(--linea);min-height:170px;padding:6px;display:flex;flex-direction:column;gap:5px}
+.agenda>div:last-child{border-right:0}
+.agenda .dia{font-weight:600;font-size:12px;border-bottom:1px solid var(--linea);padding-bottom:4px}
+.agenda .ev{border-radius:3px;padding:4px 6px;line-height:1.25}
+.agenda .ev.med{background:var(--vidrio)}
+.agenda .ev.col{background:#F0D9C6}
+.agenda .ev.lib{border:1px dashed var(--alu);color:var(--gris)}
+.leyenda{display:flex;gap:14px;font-size:11.5px;color:var(--gris);margin-top:6px;flex-wrap:wrap}
+.leyenda i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--linea);vertical-align:middle}
+th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);font-weight:500}
+td.r,th.r{text-align:right}
+.precios input{width:110px;border:1.5px solid var(--laguna);border-radius:3px;padding:5px 6px;text-align:right;background:var(--papel);font-variant-numeric:tabular-nums}
+.precios td:first-child{width:46%}
+.para{background:var(--papel);border:2px solid var(--laguna);padding:20px 22px;margin-top:22px}
+.para h3{font-family:"Alumni Sans",sans-serif;font-weight:900;font-size:34px;line-height:1;margin:0 0 10px;text-transform:uppercase}
+.para ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.para li{padding-left:22px;position:relative;font-size:14.5px}
+.para li::before{content:"";position:absolute;left:0;top:.6em;width:12px;height:2px;background:var(--camalote)}
+.ahorro{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--laguna);margin-top:14px}
+.ahorro>div{padding:12px 14px}
+.ahorro>div+div{border-left:1.5px solid var(--laguna);background:var(--vidrio)}
+.ahorro small{display:block;font-size:11px;color:var(--gris);text-transform:uppercase;letter-spacing:.12em}
+.ahorro b{font-family:"Alumni Sans",sans-serif;font-weight:800;font-size:26px}
+.mini-acc{margin-top:10px;display:flex;gap:10px;flex-wrap:wrap}
+.mini-acc button{border:1.5px solid var(--laguna);background:transparent;border-radius:3px;padding:5px 10px;font-size:12.5px;cursor:pointer}
+
+/* Barra inferior celular */
+.barra-movil{display:none}
+.ilus{object-fit:cover}
+
+@media (max-width:1080px){
+  .tablero{padding:30px 26px 50px}
+  .pd-grid{grid-template-columns:1fr}
+  .pd-col+.pd-col{border-left:0;border-top:1px solid var(--linea)}
+}
+@media (max-width:900px){
+  .mesa{grid-template-columns:1fr}
+  .lamina{position:relative;top:0;height:auto}
+  .vistas{display:block;padding:6px 10px 0}
+  .vista .rot{position:static;display:block;padding:6px 0 2px}
+  .vista{height:auto}
+  .vista svg{height:auto}
+  .rotulo{margin:8px 12px 14px}
+  .taller{grid-template-columns:1fr}
+  .datos{grid-template-columns:1fr 1fr}
+  .datos>div:nth-child(2){border-right:0}
+  .datos>div:nth-child(-n+2){border-bottom:1px solid var(--laguna)}
+  .como{grid-template-columns:1fr 1fr;gap:18px 0}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpis>div:nth-child(2){border-right:0}
+  .kpis>div:nth-child(-n+2){border-bottom:1px solid rgba(233,228,214,.3)}
+  .barra-movil{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--laguna);color:var(--arena);padding:9px 16px;gap:10px;align-items:center;justify-content:space-between}
+  .barra-movil b{font-family:"Alumni Sans",sans-serif;font-weight:800;font-size:24px;line-height:1;display:block}
+  .barra-movil small{font-size:10.5px;color:#9FB2AE}
+  .barra-movil a{background:var(--camalote);color:#fff;text-decoration:none;padding:9px 12px;border-radius:var(--r);font-size:13.5px;font-weight:500;white-space:nowrap}
+  .modo-dueno .barra-movil{display:none}
+}
+@media (max-width:560px){
+  .firma{padding:6px 16px;font-size:11.5px}
+  .barra{padding:8px 16px;gap:10px}
+  .barra .tel,.marca span{display:none}
+  .estado{display:none}
+  .btn-dueno{padding:6px 9px;font-size:12px}
+  .tablero{padding:26px 16px 40px}
+  .tabs button{font-size:12.5px;padding:9px 4px}
+  .tabs button small{display:none}
+  .medida{width:118px}
+  .cliente{grid-template-columns:1fr}
+  .sec{padding:44px 16px}
+  .rubros li{grid-template-columns:1fr;gap:2px}
+  .fotos{grid-template-columns:1fr 1fr}
+  .fotos figure:first-child{grid-row:auto;grid-column:1/-1}
+  .fotos figure:first-child img{aspect-ratio:4/3}
+  .datos{grid-template-columns:1fr}
+  .datos>div{border-right:0!important;border-bottom:1px solid var(--laguna)}
+  .datos>div:last-child{border-bottom:0}
+  .como{grid-template-columns:1fr}
+  footer{padding:20px 16px 90px}
+  .pd-cab{padding:28px 16px 20px}
+  .pd-col{padding:24px 16px}
+  .kpis>div{padding:12px 14px}
+  .kpis b{font-size:28px;white-space:nowrap}
+  .agenda{grid-template-columns:1fr}
+  .agenda>div{border-right:0;border-bottom:1px solid var(--linea);min-height:0}
+  .precios input{width:92px}
+  .ahorro{grid-template-columns:1fr}
+  .ahorro>div+div{border-left:0;border-top:1.5px solid var(--laguna)}
+  .rotulo{grid-template-columns:1fr 1fr}
+  .rotulo>div:first-child{grid-column:1/-1}
+  .burbuja{margin-left:6%}
+}
+</style>
+</head>
+<body>
+
+<div class="firma"><span>Prototipo preparado para <b>VCH Aberturas de Aluminio</b> · 16 de diciembre de 2026</span><span>4,2 ★ · 27 opiniones en Yably</span></div>
+
+<header class="barra">
+  <a class="marca" href="#">
+    <img src="https://media-r2.cylex.com.ar/companies/1132/3736/logo/logo12889969.jpg" alt="Logo de VCH" loading="lazy" referrerpolicy="no-referrer" onerror="fb(this,'logo')">
+    <div><strong>VCH</strong><span>Aberturas de aluminio · Santa Fe</span></div>
+  </a>
+  <div class="esp"></div>
+  <div class="estado" id="estado"><i></i><span>Lun a vie · 8 a 17 h</span></div>
+  <a class="tel" href="tel:+543424892169">0342 489-2169</a>
+  <button class="btn-dueno" id="btnDueno" type="button" aria-pressed="false">Ver como dueño</button>
+</header>
+
+<!-- ============ LADO CLIENTE ============ -->
+<main class="solo-cliente">
+<section class="mesa" id="mesa">
+  <div class="lamina" aria-label="Plano de la abertura">
+    <div class="lamina-top"><span id="lamTit">Lámina 01 · Cerramiento de balcón</span><b>Dibujo en vivo</b></div>
+    <div class="vistas">
+      <div class="vista"><span class="rot" id="rot1">Planta</span><svg id="svg1" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Planta"></svg></div>
+      <div class="vista"><span class="rot" id="rot2">Vista desde adentro</span><svg id="svg2" viewBox="0 0 640 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Vista"></svg></div>
+    </div>
+    <div class="rotulo">
+      <div><small>Pieza</small><div class="v" id="rPieza">—</div></div>
+      <div><small>Paños / hojas</small><div class="v" id="rPanos">—</div></div>
+      <div><small>Esta pieza</small><div class="total num" id="rTotal">—</div><span class="ej">Precio de ejemplo</span></div>
+      <div class="sol" id="rSol"></div>
+    </div>
+  </div>
+
+  <div class="tablero">
+    <p class="kicker">Mesa de dibujo · Fray Mamerto Esquiú 2767 · Santa Fe</p>
+    <h1>Cerrá el balcón <em>antes de que apriete el verano.</em></h1>
+    <ul class="bajada">
+      <li>Cargás el largo del balcón y si dobla en L: los paños se reparten solos.</li>
+      <li>Ves la planta y la vista con las medidas, como en el taller.</li>
+      <li>El pedido le llega a VCH por WhatsApp, listo para presupuestar.</li>
+    </ul>
+    <p class="cita"><q>Experiencia y calidad. Cuente con nosotros.</q>VCH, en su ficha comercial</p>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="balcon">Cerramiento de balcón<small>corredizo o plegadizo</small></button>
+      <button type="button" role="tab" aria-selected="false" data-tab="puerta">Puerta de frente<small>Spaider 80, algarrobo, chapa</small></button>
+      <button type="button" role="tab" aria-selected="false" data-tab="ventana">Ventanas y puertas<small>aluminio o PVC</small></button>
+    </div>
+
+    <!-- Balcón -->
+    <form class="panel" data-panel="balcon" onsubmit="return false">
+      <div class="paso"><span class="n">01</span><div>
+        <h3>Medidas del balcón <span>en cm, de pared a pared</span></h3>
+        <div class="fila">
+          <div class="campo"><label for="b-frente">Largo del frente</label><div class="medida"><input id="b-frente" name="frente" type="number" inputmode="numeric" min="150" max="1200" step="5" value="380"><span>cm</span></div></div>
+          <div class="campo"><label for="b-alto">Alto (piso a techo)</label><div class="medida"><input id="b-alto" name="alto" type="number" inputmode="numeric" min="180" max="270" step="5" value="240"><span>cm</span></div></div>
+          <div class="campo"><label for="b-prof">Profundidad</label><div class="medida"><input id="b-prof" name="prof" type="number" inputmode="numeric" min="80" max="300" step="5" value="140"><span>cm</span></div></div>
+        </div>
+      </div></div>
+      <div class="paso"><span class="n">02</span><div>
+        <h3>¿Dobla en L? <span>los costados abiertos también se cierran</span></h3>
+        <div class="chips">
+          <label><input type="radio" name="lados" value="0" checked><span>No, entre medianeras</span></label>
+          <label><input type="radio" name="lados" value="izq"><span>Esquina a la izquierda</span></label>
+          <label><input type="radio" name="lados" value="der"><span>Esquina a la derecha</span></label>
+          <label><input type="radio" name="lados" value="ambos"><span>Abierto a los dos lados</span></label>
+        </div>
+      </div></div>
+      <div class="paso"><span class="n">03</span><div>
+        <h3>Sistema</h3>
+        <div class="chips">
+          <label><input type="radio" name="sistema" value="corr" checked><span>Corredizo<small>hojas que se cruzan en riel</small></span></label>
+          <label><input type="radio" name="sistema" value="pleg"><span>Plegadizo<small>paños que se juntan a un costado</small></span></label>
+        </div>
+        <p class="nota" id="b-reparto"></p>
+      </div></div>
+      <div class="paso"><span class="n">04</span><div>
+        <h3>¿Hacia dónde mira el balcón? <span>para saber cuánto sol entra</span></h3>
+        <div class="chips">
+          <label><input type="radio" name="orient" value="N"><span>Norte</span></label>
+          <label><input type="radio" name="orient" value="E"><span>Este</span></label>
+          <label><input type="radio" name="orient" value="O" checked><span>Oeste</span></label>
+          <label><input type="radio" name="orient" value="S"><span>Sur</span></label>
+        </div>
+      </div></div>
+      <div class="paso"><span class="n">05</span><div>
+        <h3>Vidrio, línea y color</h3>
+        <div class="chips" style="margin-bottom:10px">
+          <label><input type="radio" name="vidrio" value="lam" checked><span>Laminado 3+3<small>de seguridad, para altura</small></span></label>
+          <label><input type="radio" name="vidrio" value="dvh"><span>DVH con laminado<small>menos calor y ruido</small></span></label>
+        </div>
+        <div class="chips" style="margin-bottom:10px" data-linea></div>
+        <div class="chips" data-color></div>
+      </div></div>
+      <div class="paso"><span class="n">06</span><div>
+        <h3>Extras</h3>
+        <div class="fila" style="align-items:center">
+          <label class="check"><input type="checkbox" name="cortina"> Cortina de PVC arriba</label>
+          <label class="check"><input type="checkbox" name="coloc" checked> Con colocación</label>
+          <div class="cant" data-cant><button type="button" data-d="-1" aria-label="Uno menos">−</button><output>1</output><button type="button" data-d="1" aria-label="Uno más">+</button></div>
+        </div>
+      </div></div>
+    </form>
+
+    <!-- Puerta de frente -->
+    <form class="panel" data-panel="puerta" hidden onsubmit="return false">
+      <div class="paso"><span class="n">01</span><div>
+        <h3>Modelo</h3>
+        <div class="chips">
+          <label><input type="radio" name="modelo" value="piv" checked><span>Pivotante Spaider 80<small>aluminio, gira sobre un eje</small></span></label>
+          <label><input type="radio" name="modelo" value="alg"><span>Algarrobo<small>madera maciza</small></span></label>
+          <label><input type="radio" name="modelo" value="chapa"><span>Chapa<small>la más económica</small></span></label>
+        </div>
+      </div></div>
+      <div class="paso"><span class="n">02</span><div>
+        <h3>Medidas de la hoja <span>en cm</span></h3>
+        <div class="fila">
+          <div class="campo"><label for="p-ancho">Ancho</label><div class="medida"><input id="p-ancho" name="ancho" type="number" inputmode="numeric" min="80" max="180" step="5" value="110"><span>cm</span></div></div>
+          <div class="campo"><label for="p-alto">Alto</label><div class="medida"><input id="p-alto" name="alto" type="number" inputmode="numeric" min="200" max="280" step="5" value="240"><span>cm</span></div></div>
+        </div>
+        <p class="nota" id="p-lim"></p>
+      </div></div>
+      <div class="paso"><span class="n">03</span><div>
+        <h3>Diseño</h3>
+        <div class="chips" style="margin-bottom:10px" data-relleno>
+          <label><input type="radio" name="relleno" value="ciega" checked><span>Ciega con listones</span></label>
+          <label><input type="radio" name="relleno" value="vidriada"><span>Vidriada</span></label>
+          <label><input type="radio" name="relleno" value="visor"><span>Con visor vertical</span></label>
+        </div>
+        <div class="chips">
+          <label><input type="radio" name="lateral" value="no" checked><span>Sin paño lateral</span></label>
+          <label><input type="radio" name="lateral" value="izq"><span>Paño fijo a la izquierda</span></label>
+          <label><input type="radio" name="lateral" value="der"><span>Paño fijo a la derecha</span></label>
+        </div>
+        <div class="fila" style="margin-top:10px" data-lat-ancho>
+          <div class="campo"><label for="p-lat">Ancho del paño lateral</label><div class="medida"><input id="p-lat" name="latAncho" type="number" inputmode="numeric" min="25" max="80" step="5" value="40"><span>cm</span></div></div>
+        </div>
+      </div></div>
+      <div class="paso"><span class="n">04</span><div>
+        <h3>Vidrio y terminación</h3>
+        <div class="chips" style="margin-bottom:10px" data-pvidrio>
+          <label><input type="radio" name="vidrio" value="lam" checked><span>Laminado 3+3</span></label>
+          <label><input type="radio" name="vidrio" value="dvh"><span>DVH</span></label>
+        </div>
+        <div class="chips" data-color></div>
+      </div></div>
+      <div class="paso"><span class="n">05</span><div>
+        <h3>Extras</h3>
+        <div class="fila" style="align-items:center">
+          <label class="check"><input type="checkbox" name="coloc" checked> Con colocación</label>
+          <div class="cant" data-cant><button type="button" data-d="-1" aria-label="Uno menos">−</button><output>1</output><button type="button" data-d="1" aria-label="Uno más">+</button></div>
+        </div>
+      </div></div>
+    </form>
+
+    <!-- Ventanas -->
+    <form class="panel" data-panel="ventana" hidden onsubmit="return false">
+      <div class="paso"><span class="n">01</span><div>
+        <h3>Tipo de abertura</h3>
+        <div class="chips">
+          <label><input type="radio" name="tipo" value="corr" checked><span>Ventana corrediza</span></label>
+          <label><input type="radio" name="tipo" value="abrir"><span>Ventana de abrir</span></label>
+          <label><input type="radio" name="tipo" value="pbal"><span>Puerta balcón corrediza</span></label>
+          <label><input type="radio" name="tipo" value="fijo"><span>Paño fijo</span></label>
+          <label><input type="radio" name="tipo" value="vluz"><span>Ventiluz</span></label>
+        </div>
+      </div></div>
+      <div class="paso"><span class="n">02</span><div>
+        <h3>Material y línea</h3>
+        <div class="chips" style="margin-bottom:10px">
+          <label><input type="radio" name="mat" value="alu" checked><span>Aluminio</span></label>
+          <label><input type="radio" name="mat" value="pvc"><span>PVC</span></label>
+        </div>
+        <div class="chips" data-linea></div>
+      </div></div>
+      <div class="paso"><span class="n">03</span><div>
+        <h3>Medidas del vano <span>en cm</span></h3>
+        <div class="fila">
+          <div class="campo"><label for="v-ancho">Ancho</label><div class="medida"><input id="v-ancho" name="ancho" type="number" inputmode="numeric" min="40" max="400" step="5" value="150"><span>cm</span></div></div>
+          <div class="campo"><label for="v-alto">Alto</label><div class="medida"><input id="v-alto" name="alto" type="number" inputmode="numeric" min="30" max="260" step="5" value="110"><span>cm</span></div></div>
+        </div>
+        <p class="nota" id="v-lim"></p>
+        <div class="chips" style="margin-top:10px" data-hojas></div>
+      </div></div>
+      <div class="paso"><span class="n">04</span><div>
+        <h3>Vidrio y color</h3>
+        <div class="chips" style="margin-bottom:10px">
+          <label><input type="radio" name="vidrio" value="simple" checked><span>Simple 4 mm</span></label>
+          <label><input type="radio" name="vidrio" value="lam"><span>Laminado 3+3</span></label>
+          <label><input type="radio" name="vidrio" value="dvh"><span>DVH</span></label>
+        </div>
+        <div class="chips" data-color></div>
+      </div></div>
+      <div class="paso"><span class="n">05</span><div>
+        <h3>Extras</h3>
+        <div class="fila" style="align-items:center">
+          <label class="check"><input type="checkbox" name="mosq"> Mosquitero</label>
+          <label class="check"><input type="checkbox" name="cortina"> Cortina de PVC</label>
+          <label class="check"><input type="checkbox" name="coloc" checked> Con colocación</label>
+          <div class="cant" data-cant><button type="button" data-d="-1" aria-label="Uno menos">−</button><output>1</output><button type="button" data-d="1" aria-label="Uno más">+</button></div>
+        </div>
+      </div></div>
+    </form>
+
+    <div class="sumar">
+      <div class="precio"><small class="lbl">Esta pieza, estimado</small><span class="num" id="precioPieza">—</span><span class="ej">Precio de ejemplo</span></div>
+      <button class="btn btn-osc" type="button" id="btnSumar">Sumar a la obra</button>
+    </div>
+
+    <section class="obra" id="pedido">
+      <h2>Tu obra</h2>
+      <p class="sub">Sumá todas las aberturas de la casa y mandá un solo pedido.</p>
+      <ul class="items" id="items"></ul>
+      <div class="totales">
+        <div><span>Total estimado</span><span><span class="t num" id="tot">$ 0</span><span class="ej">Precio de ejemplo</span></span></div>
+        <div><span>Seña para entrar a fábrica (<span id="senaPct">50</span>%, efectivo)</span><span><b class="num" id="sena">$ 0</b><span class="ej">Precio de ejemplo</span></span></div>
+      </div>
+      <div class="cliente">
+        <div class="campo"><label for="c-nombre">Tu nombre</label><input type="text" id="c-nombre" placeholder="Ej.: Laura" autocomplete="given-name"></div>
+        <div class="campo"><label for="c-barrio">Barrio o localidad</label><input type="text" id="c-barrio" placeholder="Ej.: Candioti, Guadalupe, Santo Tomé" autocomplete="address-level2"></div>
+      </div>
+      <div class="visita">
+        <label class="check"><input type="checkbox" id="c-visita" checked> Quiero visita de medición</label>
+        <div class="chips" id="dias"></div>
+        <div class="chips" id="franja" style="margin-top:6px">
+          <label><input type="radio" name="franja" value="mañana" checked><span>Por la mañana</span></label>
+          <label><input type="radio" name="franja" value="tarde"><span>Después del mediodía</span></label>
+        </div>
+      </div>
+      <div class="chat" aria-live="polite">
+        <div class="chat-cab"><b>Mensaje para VCH</b> · así le llega, palabra por palabra</div>
+        <div class="escribiendo" id="escribiendo"><span>escribiendo…</span></div>
+        <div class="burbuja" id="burbuja"></div>
+      </div>
+      <a class="btn btn-wa" id="btnWa" href="#" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Mandar este pedido por WhatsApp
+      </a>
+    </section>
+  </div>
+</section>
+
+<section class="sec" id="taller">
+  <div class="taller">
+    <div class="fotos">
+      <figure><img src="https://media-r2.cylex.com.ar/companies/1132/3736/images/-914305907-img1_318556_large.jpg" alt="Trabajo de VCH Aberturas" loading="lazy" referrerpolicy="no-referrer" onerror="fb(this,'balcon')"><figcaption>Foto publicada por VCH</figcaption></figure>
+      <figure><img src="https://media-r2.cylex.com.ar/companies/1132/3736/images/-1827966308-img2_6562_large.jpg" alt="Trabajo de VCH Aberturas" loading="lazy" referrerpolicy="no-referrer" onerror="fb(this,'puerta')"><figcaption>Foto publicada por VCH</figcaption></figure>
+      <figure><img src="https://media-r2.cylex.com.ar/companies/1132/3736/images/-588922047-img3_630550_large.jpg" alt="Trabajo de VCH Aberturas" loading="lazy" referrerpolicy="no-referrer" onerror="fb(this,'ventana')"><figcaption>Foto publicada por VCH</figcaption></figure>
+    </div>
+    <div>
+      <p class="kicker">Fábrica de aberturas · Santa Fe capital</p>
+      <h2>Lo que sale del taller</h2>
+      <ul class="rubros">
+        <li><b>Aberturas</b><span>De aluminio y de PVC, a medida y estándar: ventanas y puertas.</span></li>
+        <li><b>Puertas de frente</b><span>Pivotantes Spaider 80, de algarrobo, de chapa y puertas para frentes.</span></li>
+        <li><b>Cerramientos</b><span>De vidrio y para balcones.</span></li>
+        <li><b>Portones</b><span>Automáticos y a torsión.</span></li>
+        <li><b>Cortinas</b><span>De PVC.</span></li>
+        <li><b>Instalación</b><span>De aberturas y de cortinas metálicas.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="datos">
+    <div><small>Dirección</small>Fray Mamerto Esquiú 2767<br>Santa Fe (3000)<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Fray+Mamerto+Esqui%C3%BA+2767+Santa+Fe" target="_blank" rel="noopener">Abrir en el mapa</a></div>
+    <div><small>Horario</small>Lunes a viernes<br>de 8 a 17 h</div>
+    <div><small>Teléfono</small><a href="tel:+543424892169">0342 489-2169</a><br><a href="https://wa.me/543424892169" target="_blank" rel="noopener">WhatsApp</a></div>
+    <div><small>Pago</small>Efectivo</div>
+  </div>
+
+  <ol class="como">
+    <li><b>Dibujás y mandás</b>Medidas, sistema y vidrio por WhatsApp.</li>
+    <li><b>VCH te responde</b>Con el presupuesto y un día de medición.</li>
+    <li><b>Medición en obra</b>Se confirman medidas y precio final.</li>
+    <li><b>Fábrica y colocación</b>Con la seña, entra a fabricar.</li>
+  </ol>
+</section>
+</main>
+
+<!-- ============ LADO DUEÑO ============ -->
+<section id="dueno" aria-label="Panel del dueño">
+  <div class="oscuro">
+    <div class="pd-cab">
+      <div>
+        <span class="sello">Panel de ejemplo</span>
+        <h2>Así lo ve VCH</h2>
+      </div>
+      <button class="btn" style="background:var(--arena);color:var(--laguna)" type="button" id="btnVolver">Volver a la vista del cliente</button>
+    </div>
+    <div class="kpis">
+      <div><b class="num" id="kConsultas">14</b><span>consultas esta semana, todas con medidas</span></div>
+      <div><b class="num">6</b><span>mediciones agendadas</span></div>
+      <div><b class="num" id="kSenas">—</b><span>en señas cobradas <span class="ej">Precio de ejemplo</span></span></div>
+      <div><b class="num" id="kHoras">—</b><span>menos contestando "¿cuánto sale?"</span></div>
+    </div>
+  </div>
+  <div class="pd-grid">
+    <div class="pd-col">
+      <h3>Consultas que entraron</h3>
+      <p>Cada una llega igual que la burbuja del cliente: medidas, sistema, vidrio, barrio.</p>
+      <div class="entrante" id="entrante"></div>
+    </div>
+    <div class="pd-col">
+      <h3>Semana del taller</h3>
+      <p>Mediciones y colocaciones, de lunes a viernes de 8 a 17.</p>
+      <div class="agenda" id="agenda"></div>
+      <div class="leyenda"><span><i style="background:var(--vidrio)"></i>Medición</span><span><i style="background:#F0D9C6"></i>Colocación</span><span><i style="border:1px dashed var(--alu)"></i>Hueco libre</span></div>
+
+      <h3 style="margin-top:26px">Señas cobradas</h3>
+      <p>En efectivo, antes de entrar a fábrica.</p>
+      <table id="senas"><thead><tr><th>Pedido</th><th>Barrio</th><th class="r">Seña</th></tr></thead><tbody></tbody></table>
+      <div class="ahorro">
+        <div><small>Con un portal o intermediario</small><b class="num" id="aCom">—</b><span class="ej">Precio de ejemplo</span><br><span style="font-size:12.5px">de comisión (8 %) sobre lo vendido</span></div>
+        <div><small>Con esta web</small><b>$ 0</b><br><span style="font-size:12.5px">sin comisión por pedido</span></div>
+      </div>
+
+      <div class="para">
+        <h3>Para vos, VCH</h3>
+        <ul>
+          <li>Menos mensajes repetidos pidiendo precio: el cliente ya lo vio estimado.</li>
+          <li>El pedido llega con medidas, sistema, vidrio, color y barrio.</li>
+          <li>Agenda de mediciones con días y franja elegidos por el cliente.</li>
+          <li>La seña entra antes de fabricar, y sin comisión por pedido.</li>
+        </ul>
+      </div>
+
+      <h3 style="margin-top:26px">Tabla de precios</h3>
+      <p>Cambiás un número y se recalcula toda la página. Queda guardado en este navegador.</p>
+      <table class="precios"><thead><tr><th>Concepto</th><th class="r">Valor</th><th></th></tr></thead><tbody id="tablaPrecios"></tbody></table>
+      <div class="mini-acc"><button type="button" id="btnReset">Volver a los valores de ejemplo</button></div>
+    </div>
+  </div>
+</section>
+
+<footer>Prototipo de demostración preparado para VCH Aberturas de Aluminio por Resolviendo Kos · No es la web oficial</footer>
+
+<div class="barra-movil" id="barraMovil"><div><small>Tu obra · estimado</small><b class="num" id="bmTot">$ 0</b><small>Precio de ejemplo</small></div><a href="#pedido">Ver mensaje</a></div>
+
+<script>
+(function(){
+"use strict";
+var WA='543424892169';
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+/* ---------- Precios (editables) ---------- */
+var DEF={
+  balCorr:240000, balPleg:320000,
+  vCorr:255000, vAbrir:300000, vPbal:270000, vFijo:170000, vVluz:330000,
+  piv:820000, alg:520000, chapa:230000,
+  reforzada:40, alta:90, pvc:55,
+  lam:18, dvh:35,
+  negro:10, bronce:8, anod:8, madera:22,
+  mosq:32000, cortina:98000, coloc:12, sena:50
+};
+var ROWS=[
+  ['g','Por m² (aluminio línea estándar, blanco, vidrio base)'],
+  ['balCorr','Cerramiento de balcón corredizo','$/m²'],
+  ['balPleg','Cerramiento de balcón plegadizo','$/m²'],
+  ['vCorr','Ventana corrediza','$/m²'],
+  ['vAbrir','Ventana de abrir','$/m²'],
+  ['vPbal','Puerta balcón corrediza','$/m²'],
+  ['vFijo','Paño fijo','$/m²'],
+  ['vVluz','Ventiluz','$/m²'],
+  ['piv','Puerta pivotante Spaider 80','$/m²'],
+  ['alg','Puerta de algarrobo','$/m²'],
+  ['chapa','Puerta de chapa','$/m²'],
+  ['g','Recargos'],
+  ['reforzada','Línea reforzada','%'],
+  ['alta','Línea alta prestación','%'],
+  ['pvc','PVC sobre aluminio','%'],
+  ['lam','Vidrio laminado 3+3','%'],
+  ['dvh','Vidrio DVH','%'],
+  ['negro','Color negro','%'],
+  ['bronce','Color bronce','%'],
+  ['anod','Anodizado natural','%'],
+  ['madera','Símil madera','%'],
+  ['mosq','Mosquitero','$/m²'],
+  ['cortina','Cortina de PVC','$/m²'],
+  ['coloc','Colocación','%'],
+  ['sena','Seña para fabricar','%']
+];
+var P={};
+function loadP(){
+  var s=null;
+  try{s=JSON.parse(localStorage.getItem('vch-precios')||'null')}catch(e){s=null}
+  for(var k in DEF){P[k]=(s&&typeof s[k]==='number'&&isFinite(s[k]))?s[k]:DEF[k]}
+}
+function saveP(){try{localStorage.setItem('vch-precios',JSON.stringify(P))}catch(e){}}
+loadP();
+
+var LINEAS=[['std','Estándar'],['ref','Reforzada'],['alta','Alta prestación']];
+var COLORES=[['blanco','Blanco','#F4F4F0'],['negro','Negro','#1B1B1B'],['bronce','Bronce','#6B4A2E'],['anod','Anodizado natural','#B9BDB8'],['madera','Símil madera','#8A5A35']];
+var COLOR_ALG=[['natural','Lustre natural','#9A6638'],['oscuro','Lustre oscuro','#5A3620']];
+var COLOR_CHAPA=[['blanco','Blanco','#F4F4F0'],['negro','Negro','#1B1B1B'],['bronce','Bronce','#6B4A2E']];
+var VID={simple:'vidrio simple 4 mm',lam:'laminado 3+3',dvh:'DVH'};
+
+/* ---------- Estado ---------- */
+var S={
+  tab:'balcon',
+  balcon:{frente:380,alto:240,prof:140,lados:'0',sistema:'corr',orient:'O',vidrio:'lam',linea:'std',color:'blanco',cortina:false,coloc:true,cant:1},
+  puerta:{modelo:'piv',ancho:110,alto:240,relleno:'ciega',lateral:'no',latAncho:40,vidrio:'lam',color:'negro',coloc:true,cant:1},
+  ventana:{tipo:'corr',mat:'alu',linea:'std',ancho:150,alto:110,hojas:2,vidrio:'simple',color:'blanco',mosq:false,cortina:false,coloc:true,cant:1},
+  cart:[],
+  cli:{nombre:'',barrio:'',visita:true,dia:'',franja:'mañana'}
+};
+function clone(o){return JSON.parse(JSON.stringify(o))}
+
+/* ---------- Utilidades ---------- */
+var fmt=new Intl.NumberFormat('es-AR',{maximumFractionDigits:0});
+function money(n){return '$ '+fmt.format(Math.round(n/100)*100)}
+function clamp(v,a,b){v=+v;if(!isFinite(v))v=a;return Math.max(a,Math.min(b,v))}
+function colorDe(tab,c){var list=COLORES;if(tab==='puerta'){if(S.puerta.modelo==='alg')list=COLOR_ALG;else if(S.puerta.modelo==='chapa')list=COLOR_CHAPA}for(var i=0;i<list.length;i++)if(list[i][0]===c)return list[i];return list[0]}
+function colorPct(c){return c==='negro'?P.negro:c==='bronce'?P.bronce:c==='anod'?P.anod:c==='madera'?P.madera:0}
+function lineaPct(l){return l==='ref'?P.reforzada:l==='alta'?P.alta:0}
+function lineaNom(l){return l==='ref'?'reforzada':l==='alta'?'alta prestación':'estándar'}
+
+/* Reparto de paños de un tramo de balcón */
+function reparto(len,sistema){
+  if(sistema==='pleg'){var n=Math.max(2,Math.ceil(len/75));return {n:n,tramos:1,hojas:n,ancho:len/n}}
+  var tr=Math.max(1,Math.ceil(len/360)),w=len/tr,h=w<=180?2:(w<=270?3:4);
+  return {n:tr*h,tramos:tr,hojas:h,ancho:w/h};
+}
+function ladosN(l){return l==='0'?0:l==='ambos'?2:1}
+
+/* ---------- Cálculo ---------- */
+function calc(tab,c){
+  var r={precio:0,desc:'',corto:'',panos:''};
+  var col,ext=1;
+  if(tab==='balcon'){
+    var ln=ladosN(c.lados),front=c.frente*c.alto/1e4,side=ln*c.prof*c.alto/1e4,area=front+side;
+    var base=c.sistema==='pleg'?P.balPleg:P.balCorr;
+    var vf=c.vidrio==='dvh'?(P.dvh+P.lam):P.lam;
+    var p=area*base*(1+lineaPct(c.linea)/100)*(1+vf/100)*(1+colorPct(c.color)/100);
+    if(c.cortina)p+=front*P.cortina;
+    if(c.coloc)p*=1+P.coloc/100;
+    r.precio=p*c.cant;
+    var rf=reparto(c.frente,c.sistema),rs=ln?reparto(c.prof,c.sistema):null;
+    var npan=rf.n+(rs?rs.n*ln:0);
+    var ladoTxt=c.lados==='0'?'':c.lados==='ambos'?' + 2 laterales de '+c.prof+' cm':' + lateral '+(c.lados==='izq'?'izq.':'der.')+' de '+c.prof+' cm';
+    r.panos=npan+' paños'+(c.sistema==='corr'?' corredizos':' plegadizos');
+    r.corto='Balcón '+(c.sistema==='pleg'?'plegadizo':'corredizo')+' '+c.frente+' cm'+(ln?' en '+(ln===2?'U':'L'):'');
+    r.desc='Cerramiento de balcón '+(c.sistema==='pleg'?'plegadizo':'corredizo')+': frente '+c.frente+' cm'+ladoTxt+' · alto '+c.alto+' cm · '+r.panos+' · '+(c.vidrio==='dvh'?'DVH con laminado':'laminado 3+3')+' · '+colorDe(tab,c.color)[1].toLowerCase()+' · línea '+lineaNom(c.linea)+(c.cortina?' · con cortina de PVC':'')+(c.coloc?' · con colocación':' · sin colocación');
+  }else if(tab==='puerta'){
+    var m2=c.ancho*c.alto/1e4,bp=c.modelo==='piv'?P.piv:c.modelo==='alg'?P.alg:P.chapa;
+    var pp=m2*bp;
+    if(c.modelo==='piv')pp*=1+colorPct(c.color)/100;
+    if(c.modelo==='chapa')pp*=1+colorPct(c.color)/100;
+    var vfp=c.vidrio==='dvh'?(P.dvh+P.lam):P.lam;
+    if(c.relleno==='vidriada')pp*=1+vfp/100*0.8;
+    if(c.relleno==='visor')pp*=1.06;
+    if(c.lateral!=='no')pp+=c.latAncho*c.alto/1e4*P.vFijo*(1+vfp/100)*(1+lineaPct('ref')/100);
+    if(c.coloc)pp*=1+P.coloc/100;
+    r.precio=pp*c.cant;
+    var nom=c.modelo==='piv'?'Puerta pivotante Spaider 80':c.modelo==='alg'?'Puerta de algarrobo':'Puerta de chapa';
+    var rel=c.relleno==='vidriada'?'vidriada':c.relleno==='visor'?'con visor vertical':'ciega con listones';
+    r.panos='1 hoja'+(c.lateral!=='no'?' + paño fijo':'');
+    r.corto=nom.replace('Puerta ','Puerta ')+' '+c.ancho+'×'+c.alto;
+    r.desc=nom+': '+c.ancho+' × '+c.alto+' cm · '+rel+(c.lateral!=='no'?' · paño fijo '+(c.lateral==='izq'?'izquierdo':'derecho')+' de '+c.latAncho+' cm':'')+((c.relleno!=='ciega'||c.lateral!=='no')?' · '+VID[c.vidrio]:'')+' · '+colorDe(tab,c.color)[1].toLowerCase()+(c.coloc?' · con colocación':' · sin colocación');
+  }else{
+    var mv=c.ancho*c.alto/1e4,bv={corr:P.vCorr,abrir:P.vAbrir,pbal:P.vPbal,fijo:P.vFijo,vluz:P.vVluz}[c.tipo];
+    var pv=mv*bv;
+    if(c.mat==='pvc')pv*=1+P.pvc/100;else pv*=1+lineaPct(c.linea)/100;
+    pv*=1+(c.vidrio==='dvh'?P.dvh:c.vidrio==='lam'?P.lam:0)/100;
+    pv*=1+colorPct(c.color)/100;
+    if(c.mosq&&c.tipo!=='fijo')pv+=mv*P.mosq*(c.tipo==='corr'||c.tipo==='pbal'?0.5:1);
+    if(c.cortina)pv+=mv*P.cortina;
+    if(c.coloc)pv*=1+P.coloc/100;
+    r.precio=pv*c.cant;
+    var tn={corr:'Ventana corrediza',abrir:'Ventana de abrir',pbal:'Puerta balcón corrediza',fijo:'Paño fijo',vluz:'Ventiluz'}[c.tipo];
+    var hj=(c.tipo==='corr'||c.tipo==='pbal'||c.tipo==='abrir')?c.hojas+(c.hojas===1?' hoja':' hojas'):(c.tipo==='fijo'?'fijo':'1 hoja');
+    r.panos=hj;
+    r.corto=tn+' '+c.ancho+'×'+c.alto;
+    r.desc=tn+': '+c.ancho+' × '+c.alto+' cm · '+(c.tipo!=='fijo'?hj+' · ':'')+(c.mat==='pvc'?'PVC':'aluminio línea '+lineaNom(c.linea))+' · '+VID[c.vidrio]+' · '+colorDe(tab,c.color)[1].toLowerCase()+(c.mosq&&c.tipo!=='fijo'?' · mosquitero':'')+(c.cortina?' · cortina de PVC':'')+(c.coloc?' · con colocación':' · sin colocación');
+  }
+  if(c.cant>1)r.desc+=' · x'+c.cant;
+  return r;
+}
+
+/* ---------- Dibujo SVG ---------- */
+var INK='#E9E4D6',DIM='#E2683C',GL='rgba(207,227,223,.22)',GLS='#CFE3DF',MUTE='#6F8A86';
+function frameCol(tab,c){return colorDe(tab,c.color)[2]}
+function dimH(x1,x2,y,txt,small){
+  var t=small?10:12.5;
+  return '<g stroke="'+DIM+'" stroke-width="1"><line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'"/><line x1="'+x1+'" y1="'+(y-5)+'" x2="'+x1+'" y2="'+(y+5)+'"/><line x1="'+x2+'" y1="'+(y-5)+'" x2="'+x2+'" y2="'+(y+5)+'"/><line x1="'+(x1-3)+'" y1="'+(y+3)+'" x2="'+(x1+3)+'" y2="'+(y-3)+'"/><line x1="'+(x2-3)+'" y1="'+(y+3)+'" x2="'+(x2+3)+'" y2="'+(y-3)+'"/></g>'+
+    '<text x="'+((x1+x2)/2)+'" y="'+(y-5)+'" fill="'+DIM+'" font-size="'+t+'" text-anchor="middle" font-family="Readex Pro,sans-serif">'+txt+'</text>';
+}
+function dimV(x,y1,y2,txt){
+  return '<g stroke="'+DIM+'" stroke-width="1"><line x1="'+x+'" y1="'+y1+'" x2="'+x+'" y2="'+y2+'"/><line x1="'+(x-5)+'" y1="'+y1+'" x2="'+(x+5)+'" y2="'+y1+'"/><line x1="'+(x-5)+'" y1="'+y2+'" x2="'+(x+5)+'" y2="'+y2+'"/><line x1="'+(x-3)+'" y1="'+(y1+3)+'" x2="'+(x+3)+'" y2="'+(y1-3)+'"/><line x1="'+(x-3)+'" y1="'+(y2+3)+'" x2="'+(x+3)+'" y2="'+(y2-3)+'"/></g>'+
+    '<text x="'+(x-7)+'" y="'+((y1+y2)/2)+'" fill="'+DIM+'" font-size="12.5" font-family="Readex Pro,sans-serif" transform="rotate(-90 '+(x-7)+' '+((y1+y2)/2)+')" text-anchor="middle">'+txt+'</text>';
+}
+function hatch(id){return '<pattern id="'+id+'" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="'+MUTE+'" stroke-width="1.2"/></pattern>'}
+
+/* Puente Colgante esquemático de fondo */
+function puente(x,y,w,op){
+  var h=w*0.22,t1=x+w*0.28,t2=x+w*0.72,s='';
+  s+='<g opacity="'+op+'" stroke="'+INK+'" fill="none" stroke-width="1.1">';
+  s+='<line x1="'+x+'" y1="'+y+'" x2="'+(x+w)+'" y2="'+y+'"/>';
+  [t1,t2].forEach(function(t){s+='<path d="M'+(t-7)+' '+y+' V'+(y-h)+' H'+(t+7)+' V'+y+' M'+(t-7)+' '+(y-h*0.35)+' Q'+t+' '+(y-h*0.6)+' '+(t+7)+' '+(y-h*0.35)+'"/>'});
+  s+='<path d="M'+x+' '+(y-3)+' Q'+((x+t1)/2)+' '+(y-h*0.25)+' '+t1+' '+(y-h)+' Q'+((t1+t2)/2)+' '+(y+2)+' '+t2+' '+(y-h)+' Q'+((t2+x+w)/2)+' '+(y-h*0.25)+' '+(x+w)+' '+(y-3)+'"/>';
+  for(var i=1;i<12;i++){var xx=t1+(t2-t1)*i/12,p=(xx-(t1+t2)/2)/((t2-t1)/2),yy=y-h*(p*p)*0.95-2;s+='<line x1="'+xx+'" y1="'+yy+'" x2="'+xx+'" y2="'+y+'" stroke-width=".6"/>'}
+  s+='</g>';return s;
+}
+
+function drawBalcon(c){
+  var ln=ladosN(c.lados),izq=c.lados==='izq'||c.lados==='ambos',der=c.lados==='der'||c.lados==='ambos';
+  var fc=frameCol('balcon',c);
+  /* PLANTA */
+  var W=640,H=300,mx=60,availW=W-2*mx,availH=H-110;
+  var s=Math.min(availW/c.frente,availH/c.prof);
+  var bw=c.frente*s,bd=c.prof*s,x0=(W-bw)/2,y0=46,yF=y0+bd;
+  var o='<defs>'+hatch('hb')+'</defs>';
+  o+='<rect x="'+(x0-14)+'" y="'+(y0-14)+'" width="'+(bw+28)+'" height="14" fill="url(#hb)" stroke="'+INK+'" stroke-width="1"/>';
+  if(!izq)o+='<rect x="'+(x0-14)+'" y="'+y0+'" width="14" height="'+bd+'" fill="url(#hb)" stroke="'+INK+'" stroke-width="1"/>';
+  if(!der)o+='<rect x="'+(x0+bw)+'" y="'+y0+'" width="14" height="'+bd+'" fill="url(#hb)" stroke="'+INK+'" stroke-width="1"/>';
+  o+='<text x="'+(x0+bw/2)+'" y="'+(y0-20)+'" fill="'+MUTE+'" font-size="10.5" text-anchor="middle" letter-spacing="2" font-family="Readex Pro,sans-serif">LIVING · PUERTA AL BALCÓN</text>';
+  o+='<rect x="'+x0+'" y="'+y0+'" width="'+bw+'" height="'+bd+'" fill="rgba(233,228,214,.04)" stroke="'+MUTE+'" stroke-dasharray="3 4"/>';
+  /* frente */
+  function tramoPlanta(ax,ay,bx,by,len,horizontal){
+    var rp=reparto(len,c.sistema),out='',L=horizontal?(bx-ax):(by-ay),pw=L/rp.n;
+    for(var i=0;i<rp.n;i++){
+      var a=i*pw,b=(i+1)*pw;
+      if(c.sistema==='corr'){
+        var k=i%rp.hojas,off=(k%2?-3.5:3.5),ex=(k<rp.hojas-1?6:0);
+        if(horizontal)out+='<line x1="'+(ax+a)+'" y1="'+(ay+off)+'" x2="'+(ax+b+ex)+'" y2="'+(ay+off)+'" stroke="'+fc+'" stroke-width="4.5"/><line x1="'+(ax+a)+'" y1="'+(ay+off)+'" x2="'+(ax+b+ex)+'" y2="'+(ay+off)+'" stroke="'+GLS+'" stroke-width="1.4"/>';
+        else out+='<line x1="'+(ax+off)+'" y1="'+(ay+a)+'" x2="'+(ax+off)+'" y2="'+(ay+b+ex)+'" stroke="'+fc+'" stroke-width="4.5"/><line x1="'+(ax+off)+'" y1="'+(ay+a)+'" x2="'+(ax+off)+'" y2="'+(ay+b+ex)+'" stroke="'+GLS+'" stroke-width="1.4"/>';
+      }else{
+        if(horizontal)out+='<line x1="'+(ax+a+1)+'" y1="'+ay+'" x2="'+(ax+b-1)+'" y2="'+ay+'" stroke="'+fc+'" stroke-width="4.5"/><line x1="'+(ax+a+1)+'" y1="'+ay+'" x2="'+(ax+b-1)+'" y2="'+ay+'" stroke="'+GLS+'" stroke-width="1.4"/><circle cx="'+(ax+b)+'" cy="'+ay+'" r="2.2" fill="'+INK+'"/>';
+        else out+='<line x1="'+ax+'" y1="'+(ay+a+1)+'" x2="'+ax+'" y2="'+(ay+b-1)+'" stroke="'+fc+'" stroke-width="4.5"/><line x1="'+ax+'" y1="'+(ay+a+1)+'" x2="'+ax+'" y2="'+(ay+b-1)+'" stroke="'+GLS+'" stroke-width="1.4"/><circle cx="'+ax+'" cy="'+(ay+b)+'" r="2.2" fill="'+INK+'"/>';
+      }
+      if(c.sistema==='corr'&&horizontal&&i%rp.hojas===0&&rp.tramos>1&&i>0)out+='<line x1="'+(ax+a)+'" y1="'+(ay-9)+'" x2="'+(ax+a)+'" y2="'+(ay+9)+'" stroke="'+INK+'" stroke-width="1.4"/>';
+    }
+    if(c.sistema==='pleg'&&horizontal){ /* estiba de paños plegados */
+      var zx=ax+4,zy=ay,zz='M'+zx+' '+zy;for(var j=0;j<Math.min(rp.n,8);j++){zz+=' L'+(zx+(j%2?0:9))+' '+(zy-6-j*5.5)}
+      out+='<path d="'+zz+'" stroke="'+GLS+'" stroke-dasharray="2 2" fill="none"/>';
+    }
+    return {svg:out,rp:rp};
+  }
+  var tf=tramoPlanta(x0,yF,x0+bw,yF,c.frente,true);o+=tf.svg;
+  if(izq)o+=tramoPlanta(x0,y0,x0,yF,c.prof,false).svg;
+  if(der)o+=tramoPlanta(x0+bw,y0,x0+bw,yF,c.prof,false).svg;
+  /* sol: rayos desde la calle */
+  var inten={N:.75,O:1,E:.55,S:.12}[c.orient],nR=Math.max(1,Math.round(inten*7));
+  for(var r=0;r<nR;r++){var rx=x0+bw*(r+0.5)/nR+(c.orient==='O'?14:c.orient==='E'?-14:0);
+    o+='<line x1="'+(rx+(c.orient==='O'?18:c.orient==='E'?-18:0))+'" y1="'+(H-20)+'" x2="'+rx+'" y2="'+(yF+46)+'" stroke="'+DIM+'" stroke-width="1" opacity="'+(0.25+inten*0.5)+'" stroke-dasharray="4 3"/>'}
+  /* brújula */
+  var ang={S:0,N:180,E:90,O:-90}[c.orient]; /* rotar para que la orientación quede abajo */
+  var cx=24,cy=24;
+  o+='<g transform="translate('+cx+' '+cy+') rotate('+ang+')"><circle r="16" fill="none" stroke="'+MUTE+'"/><path d="M0 -14 L5 3 L0 0 L-5 3Z" fill="'+INK+'"/><text y="-19" fill="'+INK+'" font-size="10" text-anchor="middle" font-family="Readex Pro,sans-serif" transform="rotate('+(-ang)+' 0 -23)">N</text></g>';
+  /* cotas */
+  o+=dimH(x0,x0+bw,yF+36,c.frente+' cm');
+  var rp=tf.rp;if(rp.n<=12&&bw/rp.n>26){for(var i=0;i<rp.n;i++){var a=x0+bw*i/rp.n,b=x0+bw*(i+1)/rp.n;o+='<text x="'+((a+b)/2)+'" y="'+(yF+20)+'" fill="'+INK+'" font-size="9.5" text-anchor="middle" font-family="Readex Pro,sans-serif" opacity=".8">'+Math.round(rp.ancho)+'</text>'}}
+  o+=dimV(izq?x0-30:x0-24,y0,yF,c.prof+' cm');
+  o+='<text x="'+(x0+bw/2)+'" y="'+(y0+bd/2+4)+'" fill="'+MUTE+'" font-size="11" text-anchor="middle" font-family="Readex Pro,sans-serif" letter-spacing="2">BALCÓN</text>';
+  o+='<text x="'+(x0+bw/2)+'" y="'+(H-6)+'" fill="'+MUTE+'" font-size="10.5" text-anchor="middle" letter-spacing="2" font-family="Readex Pro,sans-serif">CALLE · RÍO</text>';
+  $('#svg1').setAttribute('viewBox','0 0 '+W+' '+H);$('#svg1').innerHTML=o;
+
+  /* VISTA desde adentro */
+  var W2=640,H2=340,sw=Math.min((W2-140)/c.frente,(H2-80)/c.alto),vw=c.frente*sw,vh=c.alto*sw,vx=(W2-vw)/2,vy=26,vb=vy+vh;
+  var v='<defs>'+hatch('hv')+'<clipPath id="cv"><rect x="'+vx+'" y="'+vy+'" width="'+vw+'" height="'+vh+'"/></clipPath></defs>';
+  /* paisaje a través del vidrio */
+  v+='<g clip-path="url(#cv)">';
+  var sunX={E:vx+vw*0.18,N:vx+vw*0.5,O:vx+vw*0.82,S:-100}[c.orient],sunY={E:vy+vh*0.42,N:vy+vh*0.22,O:vy+vh*0.48,S:-100}[c.orient];
+  v+='<circle cx="'+sunX+'" cy="'+sunY+'" r="'+Math.max(10,vh*0.08)+'" fill="'+DIM+'" opacity=".8"/>';
+  var horizon=vy+vh*0.66;
+  v+='<rect x="'+vx+'" y="'+horizon+'" width="'+vw+'" height="'+(vb-horizon)+'" fill="#8A6A45" opacity=".35"/>';
+  for(var k=0;k<4;k++)v+='<line x1="'+vx+'" y1="'+(horizon+6+k*7)+'" x2="'+(vx+vw)+'" y2="'+(horizon+6+k*7)+'" stroke="'+INK+'" stroke-width=".5" stroke-dasharray="'+(10+k*4)+' '+(14+k*3)+'" opacity=".35"/>';
+  v+=puente(vx+vw*0.12,horizon,Math.min(vw*0.76,420),.55);
+  v+='</g>';
+  /* losa y piso */
+  v+='<rect x="'+(vx-18)+'" y="'+(vy-14)+'" width="'+(vw+36)+'" height="14" fill="url(#hv)" stroke="'+INK+'"/>';
+  v+='<rect x="'+(vx-18)+'" y="'+vb+'" width="'+(vw+36)+'" height="10" fill="url(#hv)" stroke="'+INK+'"/>';
+  /* baranda existente 100 cm */
+  var by=vb-100*sw;
+  v+='<line x1="'+vx+'" y1="'+by+'" x2="'+(vx+vw)+'" y2="'+by+'" stroke="'+MUTE+'" stroke-width="3"/>';
+  for(var bx=vx+6;bx<vx+vw;bx+=9)v+='<line x1="'+bx+'" y1="'+by+'" x2="'+bx+'" y2="'+vb+'" stroke="'+MUTE+'" stroke-width="1"/>';
+  /* paños */
+  var rpv=reparto(c.frente,c.sistema),pw=vw/rpv.n,top=vy+(c.cortina?20*sw:0);
+  v+='<rect x="'+vx+'" y="'+vy+'" width="'+vw+'" height="'+vh+'" fill="none" stroke="'+fc+'" stroke-width="5"/>';
+  for(var i2=0;i2<rpv.n;i2++){
+    var px=vx+i2*pw;
+    v+='<rect x="'+(px+2)+'" y="'+(top+2)+'" width="'+(pw-4)+'" height="'+(vb-top-4)+'" fill="'+GL+'" stroke="'+fc+'" stroke-width="3.2"/>';
+    v+='<line x1="'+(px+pw*0.25)+'" y1="'+(vb-12)+'" x2="'+(px+pw*0.62)+'" y2="'+(top+vh*0.25)+'" stroke="#fff" stroke-width="1" opacity=".18"/>';
+    if(c.sistema==='corr'){var kk=i2%rpv.hojas;if(kk===0||kk===rpv.hojas-1){var dir=kk===0?1:-1,ay2=top+(vb-top)*0.55,ax2=px+pw/2;v+='<path d="M'+(ax2-dir*10)+' '+ay2+' h'+(dir*20)+' m'+(-dir*6)+' -5 l'+(dir*6)+' 5 l'+(-dir*6)+' 5" stroke="'+INK+'" fill="none" stroke-width="1.2"/>'}}
+    else{if(i2<rpv.n-1)v+='<circle cx="'+(px+pw)+'" cy="'+(top+14)+'" r="2" fill="'+INK+'"/><circle cx="'+(px+pw)+'" cy="'+(vb-14)+'" r="2" fill="'+INK+'"/>'}
+  }
+  if(c.sistema==='corr'&&rpv.tramos>1){for(var t=1;t<rpv.tramos;t++){var tx=vx+vw*t/rpv.tramos;v+='<line x1="'+tx+'" y1="'+top+'" x2="'+tx+'" y2="'+vb+'" stroke="'+fc+'" stroke-width="6"/>'}}
+  if(c.cortina){v+='<rect x="'+vx+'" y="'+vy+'" width="'+vw+'" height="'+(20*sw)+'" fill="#D9D6CC" stroke="'+INK+'"/>';for(var ly=vy+5;ly<vy+20*sw;ly+=4)v+='<line x1="'+vx+'" y1="'+ly+'" x2="'+(vx+vw)+'" y2="'+ly+'" stroke="#9A9A90" stroke-width=".6"/>';v+='<text x="'+(vx+vw/2)+'" y="'+(vy+20*sw/2+4)+'" fill="#13272B" font-size="10" text-anchor="middle" font-family="Readex Pro,sans-serif" letter-spacing="1.5">CORTINA DE PVC</text>'}
+  if(izq){v+='<path d="M'+vx+' '+vy+' L'+(vx-38)+' '+(vy+18)+' L'+(vx-38)+' '+(vb-8)+' L'+vx+' '+vb+'Z" fill="'+GL+'" stroke="'+fc+'" stroke-width="3"/>'}
+  if(der){v+='<path d="M'+(vx+vw)+' '+vy+' L'+(vx+vw+38)+' '+(vy+18)+' L'+(vx+vw+38)+' '+(vb-8)+' L'+(vx+vw)+' '+vb+'Z" fill="'+GL+'" stroke="'+fc+'" stroke-width="3"/>'}
+  v+=dimH(vx,vx+vw,vb+28,c.frente+' cm');
+  v+=dimV(vx+vw+(der?54:20),vy,vb,c.alto+' cm');
+  v+='<text x="'+(vx-6-(izq?40:0))+'" y="'+(by+4)+'" fill="'+MUTE+'" font-size="9.5" text-anchor="end" font-family="Readex Pro,sans-serif">baranda</text>';
+  $('#svg2').setAttribute('viewBox','0 0 '+W2+' '+H2);$('#svg2').innerHTML=v;
+  $('#rot1').textContent='Planta · el sol entra por la calle';$('#rot2').textContent='Vista desde el living';
+}
+
+function drawPuerta(c){
+  var fc=colorDe('puerta',c.color)[2],lat=c.lateral!=='no'?c.latAncho:0,tot=c.ancho+lat;
+  var W=640,H=380,s=Math.min((W-160)/tot,(H-70)/c.alto),dw=c.ancho*s,lw=lat*s,dh=c.alto*s,x0=(W-(dw+lw))/2,y0=20,yb=y0+dh;
+  var dx=c.lateral==='izq'?x0+lw:x0,lx=c.lateral==='izq'?x0:x0+dw;
+  var o='<defs>'+hatch('hp')+'</defs>';
+  o+='<rect x="'+(x0-30)+'" y="'+(y0-12)+'" width="'+(dw+lw+60)+'" height="'+(dh+12)+'" fill="url(#hp)" opacity=".55"/>';
+  o+='<rect x="'+x0+'" y="'+y0+'" width="'+(dw+lw)+'" height="'+dh+'" fill="#13272B"/>';
+  o+='<line x1="'+(x0-40)+'" y1="'+yb+'" x2="'+(x0+dw+lw+40)+'" y2="'+yb+'" stroke="'+INK+'" stroke-width="1.5"/>';
+  var marco=c.modelo==='alg'?'#5A3620':fc;
+  o+='<rect x="'+x0+'" y="'+y0+'" width="'+(dw+lw)+'" height="'+dh+'" fill="none" stroke="'+marco+'" stroke-width="6"/>';
+  if(lw){o+='<rect x="'+(lx+5)+'" y="'+(y0+5)+'" width="'+(lw-8)+'" height="'+(dh-8)+'" fill="'+GL+'" stroke="'+marco+'" stroke-width="2"/><text x="'+(lx+lw/2)+'" y="'+(y0+dh/2)+'" fill="'+INK+'" font-size="11" text-anchor="middle" font-family="Readex Pro,sans-serif">F</text>'}
+  var hx=dx+6,hy=y0+6,hw=dw-12,hh=dh-6;
+  if(c.modelo==='piv'){
+    if(c.relleno==='vidriada'){o+='<rect x="'+hx+'" y="'+hy+'" width="'+hw+'" height="'+hh+'" fill="'+fc+'"/><rect x="'+(hx+8)+'" y="'+(hy+8)+'" width="'+(hw-16)+'" height="'+(hh-16)+'" fill="#2B4C50" stroke="'+INK+'" stroke-width=".6"/><line x1="'+(hx+hw*.2)+'" y1="'+(hy+hh*.8)+'" x2="'+(hx+hw*.7)+'" y2="'+(hy+hh*.2)+'" stroke="#fff" opacity=".2"/>'}
+    else{o+='<rect x="'+hx+'" y="'+hy+'" width="'+hw+'" height="'+hh+'" fill="'+fc+'" stroke="'+INK+'" stroke-width=".6"/>';for(var y=hy+10;y<hy+hh-4;y+=Math.max(7,11*s/1.6))o+='<line x1="'+(hx+3)+'" y1="'+y+'" x2="'+(hx+hw-3)+'" y2="'+y+'" stroke="'+(c.color==='negro'?'#3a3a3a':'rgba(0,0,0,.22)')+'" stroke-width="1.2"/>';
+      if(c.relleno==='visor'){o+='<rect x="'+(hx+hw*0.62)+'" y="'+(hy+hh*0.12)+'" width="'+(hw*0.12)+'" height="'+(hh*0.7)+'" fill="'+GLS+'" opacity=".8"/>'}}
+    var pvx=c.lateral==='izq'?hx+hw-hw*0.22:hx+hw*0.22;
+    o+='<circle cx="'+pvx+'" cy="'+(hy+3)+'" r="3" fill="'+DIM+'"/><circle cx="'+pvx+'" cy="'+(yb-3)+'" r="3" fill="'+DIM+'"/><line x1="'+pvx+'" y1="'+(hy+3)+'" x2="'+pvx+'" y2="'+(yb-3)+'" stroke="'+DIM+'" stroke-dasharray="3 4" opacity=".7"/>';
+    var tx=c.lateral==='izq'?hx+12:hx+hw-16;
+    o+='<rect x="'+tx+'" y="'+(hy+hh*0.2)+'" width="5" height="'+(hh*0.55)+'" rx="2" fill="#C9CCC6" stroke="#13272B" stroke-width=".6"/>';
+    o+='<text x="'+pvx+'" y="'+(y0-4)+'" fill="'+DIM+'" font-size="9.5" text-anchor="middle" font-family="Readex Pro,sans-serif">eje</text>';
+  }else if(c.modelo==='alg'){
+    o+='<rect x="'+hx+'" y="'+hy+'" width="'+hw+'" height="'+hh+'" fill="'+fc+'"/>';
+    for(var g=0;g<14;g++)o+='<path d="M'+(hx+hw*g/14)+' '+hy+' q'+(hw*0.02)+' '+(hh/2)+' 0 '+hh+'" stroke="rgba(0,0,0,.18)" fill="none" stroke-width=".7"/>';
+    var cols=2,rows=c.relleno==='visor'?2:3,pad=10,cw=(hw-pad*(cols+1))/cols,ch=(hh-pad*(rows+1))/rows;
+    for(var cI=0;cI<cols;cI++)for(var rI=0;rI<rows;rI++){var rx=hx+pad+cI*(cw+pad),ry=hy+pad+rI*(ch+pad);
+      if(c.relleno==='visor'&&rI===0)o+='<rect x="'+rx+'" y="'+ry+'" width="'+cw+'" height="'+ch+'" fill="'+GL+'" stroke="rgba(0,0,0,.4)" stroke-width="2"/>';
+      else o+='<rect x="'+rx+'" y="'+ry+'" width="'+cw+'" height="'+ch+'" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/><rect x="'+(rx+4)+'" y="'+(ry+4)+'" width="'+(cw-8)+'" height="'+(ch-8)+'" fill="none" stroke="rgba(255,255,255,.15)"/>'}
+    var kx=c.lateral==='izq'?hx+8:hx+hw-12;o+='<circle cx="'+kx+'" cy="'+(hy+hh*0.52)+'" r="3.5" fill="#C9A86A"/>';
+  }else{
+    o+='<rect x="'+hx+'" y="'+hy+'" width="'+hw+'" height="'+hh+'" fill="'+fc+'" stroke="'+INK+'" stroke-width=".6"/>';
+    var pr=c.relleno==='visor'?[[.12,.08,.76,.34,1],[.12,.5,.34,.42],[.54,.5,.34,.42]]:[[.12,.06,.34,.4],[.54,.06,.34,.4],[.12,.52,.34,.42],[.54,.52,.34,.42]];
+    pr.forEach(function(q){o+='<rect x="'+(hx+hw*q[0])+'" y="'+(hy+hh*q[1])+'" width="'+(hw*q[2])+'" height="'+(hh*q[3])+'" fill="'+(q[4]?GLS:'none')+'" opacity="'+(q[4]?.7:1)+'" stroke="rgba(0,0,0,.35)" stroke-width="1.6"/>'});
+    var kx2=c.lateral==='izq'?hx+8:hx+hw-12;o+='<rect x="'+(kx2-2)+'" y="'+(hy+hh*0.48)+'" width="4" height="16" fill="#C9CCC6"/>';
+  }
+  o+=dimH(dx,dx+dw,yb+26,c.ancho+' cm');
+  if(lw)o+=dimH(lx,lx+lw,yb+26,lat+'',true);
+  o+=dimV(x0+dw+lw+22,y0,yb,c.alto+' cm');
+  $('#svg2').setAttribute('viewBox','0 0 '+W+' '+H);$('#svg2').innerHTML=o;
+
+  /* Planta del giro */
+  var W1=640,H1=230,s1=Math.min((W1-160)/tot,1.3),pw2=c.ancho*s1,plw=lat*s1,px0=(W1-pw2-plw)/2,py=70;
+  var pdx=c.lateral==='izq'?px0+plw:px0,plx=c.lateral==='izq'?px0:px0+pw2;
+  var p='<defs>'+hatch('hpp')+'</defs>';
+  p+='<rect x="'+(px0-90)+'" y="'+(py-8)+'" width="90" height="16" fill="url(#hpp)" stroke="'+INK+'"/><rect x="'+(px0+pw2+plw)+'" y="'+(py-8)+'" width="90" height="16" fill="url(#hpp)" stroke="'+INK+'"/>';
+  if(plw)p+='<line x1="'+plx+'" y1="'+py+'" x2="'+(plx+plw)+'" y2="'+py+'" stroke="'+GLS+'" stroke-width="3"/>';
+  p+='<text x="'+(W1/2)+'" y="16" fill="'+MUTE+'" font-size="10.5" text-anchor="middle" letter-spacing="2" font-family="Readex Pro,sans-serif">VEREDA</text><text x="'+(W1/2)+'" y="'+(H1-8)+'" fill="'+MUTE+'" font-size="10.5" text-anchor="middle" letter-spacing="2" font-family="Readex Pro,sans-serif">ADENTRO</text>';
+  if(c.modelo==='piv'){
+    var pv=c.lateral==='izq'?pdx+pw2*0.78:pdx+pw2*0.22,a1=pv-pdx,a2=pdx+pw2-pv,ang=72*Math.PI/180;
+    var e1x=pv-Math.cos(ang)*a1,e1y=py-Math.sin(ang)*a1,e2x=pv+Math.cos(ang)*a2,e2y=py+Math.sin(ang)*a2;
+    p+='<line x1="'+e1x+'" y1="'+e1y+'" x2="'+e2x+'" y2="'+e2y+'" stroke="'+fc+'" stroke-width="5"/><line x1="'+e1x+'" y1="'+e1y+'" x2="'+e2x+'" y2="'+e2y+'" stroke="'+INK+'" stroke-width=".8"/>';
+    p+='<path d="M'+pdx+' '+py+' A'+a1+' '+a1+' 0 0 1 '+e1x+' '+e1y+'" stroke="'+DIM+'" fill="none" stroke-dasharray="3 3"/><path d="M'+(pdx+pw2)+' '+py+' A'+a2+' '+a2+' 0 0 1 '+e2x+' '+e2y+'" stroke="'+DIM+'" fill="none" stroke-dasharray="3 3"/>';
+    p+='<circle cx="'+pv+'" cy="'+py+'" r="3.5" fill="'+DIM+'"/>';
+  }else{
+    var hinge=c.lateral==='izq'?pdx+pw2:pdx,dir=c.lateral==='izq'?-1:1,ex=hinge+dir*Math.cos(Math.PI*80/180)*pw2,ey=py+Math.sin(Math.PI*80/180)*pw2*0.9;
+    p+='<line x1="'+hinge+'" y1="'+py+'" x2="'+ex+'" y2="'+ey+'" stroke="'+fc+'" stroke-width="5"/>';
+    p+='<path d="M'+(hinge+dir*pw2)+' '+py+' Q'+(hinge+dir*pw2)+' '+ey+' '+ex+' '+ey+'" stroke="'+DIM+'" fill="none" stroke-dasharray="3 3"/>';
+  }
+  p+=dimH(pdx,pdx+pw2,py-22,c.ancho+' cm');
+  $('#svg1').setAttribute('viewBox','0 0 '+W1+' '+H1);$('#svg1').innerHTML=p;
+  $('#rot1').textContent=c.modelo==='piv'?'Planta · giro sobre el eje':'Planta · abre hacia adentro';$('#rot2').textContent='Vista desde la vereda';
+}
+
+function drawVentana(c){
+  var fc=colorDe('ventana',c.color)[2];
+  if(c.mat==='pvc'&&c.color==='blanco')fc='#F7F7F3';
+  var W=640,H=380,s=Math.min((W-150)/c.ancho,(H-80)/c.alto),w=c.ancho*s,h=c.alto*s,x0=(W-w)/2,y0=(c.cortina?40:24),yb=y0+h;
+  var o='<defs>'+hatch('hw')+'</defs>';
+  o+='<rect x="'+(x0-24)+'" y="'+(y0-(c.cortina?34:16))+'" width="'+(w+48)+'" height="'+(h+(c.cortina?34:16)+16)+'" fill="url(#hw)" opacity=".5"/>';
+  if(c.cortina){o+='<rect x="'+(x0-2)+'" y="'+(y0-26)+'" width="'+(w+4)+'" height="24" fill="#D9D6CC" stroke="'+INK+'"/>';for(var l=y0-22;l<y0-2;l+=4)o+='<line x1="'+x0+'" y1="'+l+'" x2="'+(x0+w)+'" y2="'+l+'" stroke="#9A9A90" stroke-width=".6"/>'}
+  o+='<rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" fill="#13272B" stroke="'+fc+'" stroke-width="7"/>';
+  var n=(c.tipo==='corr'||c.tipo==='pbal'||c.tipo==='abrir')?c.hojas:1,hw=w/n;
+  for(var i=0;i<n;i++){
+    var hx=x0+i*hw+3,hy=y0+3,ww=hw-6,hh=h-6;
+    o+='<rect x="'+hx+'" y="'+hy+'" width="'+ww+'" height="'+hh+'" fill="'+fc+'" stroke="'+INK+'" stroke-width=".5"/>';
+    o+='<rect x="'+(hx+5)+'" y="'+(hy+5)+'" width="'+(ww-10)+'" height="'+(hh-10)+'" fill="'+(c.vidrio==='dvh'?'#35585B':'#2B4C50')+'" stroke="'+INK+'" stroke-width=".5"/>';
+    if(c.vidrio==='dvh')o+='<rect x="'+(hx+9)+'" y="'+(hy+9)+'" width="'+(ww-18)+'" height="'+(hh-18)+'" fill="none" stroke="'+GLS+'" stroke-width=".6" opacity=".6"/>';
+    o+='<line x1="'+(hx+ww*.2)+'" y1="'+(hy+hh*.85)+'" x2="'+(hx+ww*.65)+'" y2="'+(hy+hh*.2)+'" stroke="#fff" opacity=".15"/>';
+    if(c.mosq&&c.tipo!=='fijo'&&(i===n-1)){for(var m=hy+9;m<hy+hh-6;m+=5)o+='<line x1="'+(hx+6)+'" y1="'+m+'" x2="'+(hx+ww-6)+'" y2="'+m+'" stroke="'+INK+'" stroke-width=".35" opacity=".5"/>'}
+    var cx=hx+ww/2,cy=hy+hh/2;
+    if(c.tipo==='corr'||c.tipo==='pbal'){var d=i<n/2?1:-1;o+='<path d="M'+(cx-d*14)+' '+cy+' h'+(d*28)+' m'+(-d*7)+' -6 l'+(d*7)+' 6 l'+(-d*7)+' 6" stroke="'+INK+'" fill="none" stroke-width="1.4"/>'}
+    else if(c.tipo==='abrir'){var hl=(n===2&&i===1)?hx+ww:hx,op=(n===2&&i===1)?hx:hx+ww;o+='<path d="M'+op+' '+hy+' L'+hl+' '+cy+' L'+op+' '+(hy+hh)+'" stroke="'+DIM+'" fill="none" stroke-dasharray="5 4"/>'}
+    else if(c.tipo==='vluz'){o+='<path d="M'+hx+' '+(hy+hh)+' L'+cx+' '+hy+' L'+(hx+ww)+' '+(hy+hh)+'" stroke="'+DIM+'" fill="none" stroke-dasharray="5 4"/>'}
+    else{o+='<text x="'+cx+'" y="'+(cy+5)+'" fill="'+INK+'" font-size="14" text-anchor="middle" font-family="Readex Pro,sans-serif">F</text>'}
+  }
+  o+='<rect x="'+(x0-10)+'" y="'+yb+'" width="'+(w+20)+'" height="6" fill="'+INK+'" opacity=".6"/>';
+  o+=dimH(x0,x0+w,yb+32,c.ancho+' cm');
+  o+=dimV(x0+w+26,y0,yb,c.alto+' cm');
+  if(n>1&&w/n>40){for(var j=0;j<n;j++)o+='<text x="'+(x0+w*(j+.5)/n)+'" y="'+(yb+17)+'" fill="'+INK+'" font-size="10" text-anchor="middle" opacity=".75" font-family="Readex Pro,sans-serif">'+Math.round(c.ancho/n)+'</text>'}
+  $('#svg2').setAttribute('viewBox','0 0 '+W+' '+H);$('#svg2').innerHTML=o;
+
+  /* Corte del perfil (planta) */
+  var W1=640,H1=180,s1=Math.min(500/c.ancho,2.4),pw=c.ancho*s1,px=(W1-pw)/2,py=88;
+  var p='<defs>'+hatch('hc')+'</defs><rect x="'+(px-80)+'" y="'+(py-20)+'" width="80" height="40" fill="url(#hc)" stroke="'+INK+'"/><rect x="'+(px+pw)+'" y="'+(py-20)+'" width="80" height="40" fill="url(#hc)" stroke="'+INK+'"/>';
+  p+='<rect x="'+px+'" y="'+(py-10)+'" width="'+pw+'" height="20" fill="none" stroke="'+fc+'" stroke-width="2.5"/>';
+  for(var k=0;k<n;k++){var a=px+pw*k/n,b=px+pw*(k+1)/n,off=(c.tipo==='corr'||c.tipo==='pbal')?(k%2?-4:4):0;
+    p+='<line x1="'+(a+3)+'" y1="'+(py+off)+'" x2="'+(b-3+((c.tipo==='corr'||c.tipo==='pbal')&&k<n-1?8:0))+'" y2="'+(py+off)+'" stroke="'+fc+'" stroke-width="5"/><line x1="'+(a+3)+'" y1="'+(py+off)+'" x2="'+(b-3)+'" y2="'+(py+off)+'" stroke="'+GLS+'" stroke-width="'+(c.vidrio==='dvh'?3:1.3)+'"/>'}
+  if(c.mosq&&c.tipo!=='fijo')p+='<line x1="'+(px+pw/2)+'" y1="'+(py-12)+'" x2="'+(px+pw-3)+'" y2="'+(py-12)+'" stroke="'+INK+'" stroke-dasharray="2 2"/><text x="'+(px+pw*0.75)+'" y="'+(py-18)+'" fill="'+MUTE+'" font-size="9.5" text-anchor="middle" font-family="Readex Pro,sans-serif">mosquitero</text>';
+  p+='<text x="'+(W1/2)+'" y="'+(py+44)+'" fill="'+MUTE+'" font-size="10.5" text-anchor="middle" letter-spacing="2" font-family="Readex Pro,sans-serif">'+(c.mat==='pvc'?'PERFIL PVC':'PERFIL ALUMINIO · '+lineaNom(c.linea).toUpperCase())+' · '+VID[c.vidrio].toUpperCase()+'</text>';
+  p+='<text x="'+(W1/2)+'" y="'+(py-34)+'" fill="'+MUTE+'" font-size="10.5" text-anchor="middle" letter-spacing="2" font-family="Readex Pro,sans-serif">AFUERA</text>';
+  $('#svg1').setAttribute('viewBox','0 0 '+W1+' '+H1);$('#svg1').innerHTML=p;
+  $('#rot1').textContent='Corte en planta';$('#rot2').textContent='Vista desde adentro';
+}
+
+var SOL={
+  N:['Mira al norte','sol buena parte del día; en verano entra alto, al mediodía. Laminado alcanza; la cortina de PVC es opcional.'],
+  O:['Mira al oeste','el sol más fuerte de la tarde, el de la siesta. Te conviene sumar cortina de PVC o DVH.'],
+  E:['Mira al este','sol de la mañana, más suave. Cortina opcional.'],
+  S:['Mira al sur','casi sin sol directo. Si buscás menos frío en invierno, DVH.']
+};
+
+/* ---------- Formularios ---------- */
+function chipsHTML(name,list,val,swatch){
+  return list.map(function(it){return '<label><input type="radio" name="'+name+'" value="'+it[0]+'"'+(it[0]===val?' checked':'')+'><span>'+(swatch?'<i class="sw" style="background:'+it[2]+'"></i>':'')+it[1]+'</span></label>'}).join('');
+}
+function panel(t){return $('[data-panel="'+t+'"]')}
+function buildDyn(){
+  /* líneas */
+  $('[data-linea]',panel('balcon')).innerHTML=chipsHTML('linea',LINEAS,S.balcon.linea);
+  var vl=$('[data-linea]',panel('ventana'));
+  vl.innerHTML=S.ventana.mat==='pvc'?'<span class="nota" style="margin:0">PVC: perfil multicámara; la serie exacta la confirma VCH.</span>':chipsHTML('linea',LINEAS,S.ventana.linea);
+  $('[data-color]',panel('balcon')).innerHTML=chipsHTML('color',COLORES,S.balcon.color,true);
+  $('[data-color]',panel('ventana')).innerHTML=chipsHTML('color',COLORES,S.ventana.color,true);
+  var pc=S.puerta.modelo==='alg'?COLOR_ALG:S.puerta.modelo==='chapa'?COLOR_CHAPA:COLORES;
+  if(!pc.some(function(x){return x[0]===S.puerta.color}))S.puerta.color=pc[0][0];
+  $('[data-color]',panel('puerta')).innerHTML=chipsHTML('color',pc,S.puerta.color,true);
+  /* hojas */
+  var v=S.ventana,ho=$('[data-hojas]',panel('ventana'));
+  if(v.tipo==='corr'||v.tipo==='pbal'){if(v.hojas<2)v.hojas=2;ho.innerHTML=chipsHTML('hojas',[[2,'2 hojas'],[3,'3 hojas'],[4,'4 hojas']].map(function(x){return [String(x[0]),x[1]]}),String(v.hojas))}
+  else if(v.tipo==='abrir'){if(v.hojas>2)v.hojas=1;ho.innerHTML=chipsHTML('hojas',[['1','1 hoja'],['2','2 hojas']],String(v.hojas))}
+  else ho.innerHTML='';
+  /* puerta: relleno según modelo */
+  var rl=$('[data-relleno]',panel('puerta'));
+  $$('input',rl).forEach(function(i){
+    var ok=!(i.value==='vidriada'&&S.puerta.modelo!=='piv');i.disabled=!ok;
+  });
+  if(S.puerta.relleno==='vidriada'&&S.puerta.modelo!=='piv')S.puerta.relleno='ciega';
+  $$('input[name=relleno]',rl).forEach(function(i){i.checked=i.value===S.puerta.relleno});
+  $('[data-lat-ancho]',panel('puerta')).hidden=S.puerta.lateral==='no';
+  $('[data-pvidrio]',panel('puerta')).style.display=(S.puerta.relleno==='ciega'&&S.puerta.lateral==='no')?'none':'';
+}
+function limites(){
+  var b=S.balcon,p=S.puerta,v=S.ventana;
+  b.frente=clamp(b.frente,150,1200);b.alto=clamp(b.alto,180,270);b.prof=clamp(b.prof,80,300);
+  var pmax=p.modelo==='piv'?180:120;p.ancho=clamp(p.ancho,80,pmax);p.alto=clamp(p.alto,200,p.modelo==='piv'?280:240);p.latAncho=clamp(p.latAncho,25,80);
+  $('#p-lim').innerHTML=p.modelo==='piv'?'Pivotante: hasta <b>180 × 280 cm</b>.':'Algarrobo y chapa: hasta <b>120 × 240 cm</b>.';
+  var lim={corr:[60,400,40,200],abrir:[40,160,40,200],pbal:[120,400,190,260],fijo:[30,400,30,260],vluz:[30,120,30,80]}[v.tipo];
+  v.ancho=clamp(v.ancho,lim[0],lim[1]);v.alto=clamp(v.alto,lim[2],lim[3]);
+  $('#v-lim').innerHTML='Para este tipo: ancho <b>'+lim[0]+'–'+lim[1]+' cm</b>, alto <b>'+lim[2]+'–'+lim[3]+' cm</b>.';
+}
+function syncInputs(t){
+  var c=S[t],f=panel(t);
+  $$('input[type=number]',f).forEach(function(i){if(document.activeElement!==i)i.value=c[i.name]});
+  $('[data-cant] output',f).textContent=c.cant;
+}
+
+/* ---------- Pedido / burbuja ---------- */
+function proxDias(){
+  var out=[],d=new Date();d.setHours(12,0,0,0);
+  var nombres=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  while(out.length<5){d.setDate(d.getDate()+1);var w=d.getDay();if(w>0&&w<6)out.push([nombres[w]+' '+d.getDate()+'/'+(d.getMonth()+1),(nombres[w].charAt(0).toUpperCase()+nombres[w].slice(1,3))+' '+d.getDate()])}
+  return out;
+}
+var DIAS=proxDias();S.cli.dia=DIAS[0][0];
+$('#dias').innerHTML=DIAS.map(function(d,i){return '<label><input type="radio" name="dia" value="'+d[0]+'"'+(i===0?' checked':'')+'><span>'+d[1]+'</span></label>'}).join('');
+
+function itemsPedido(){
+  if(S.cart.length)return S.cart.map(function(it){return {tab:it.tab,cfg:it.cfg,r:calc(it.tab,it.cfg)}});
+  return [{tab:S.tab,cfg:S[S.tab],r:calc(S.tab,S[S.tab]),borrador:true}];
+}
+function mensaje(){
+  var its=itemsPedido(),tot=0,l=[];
+  l.push('Hola VCH! Armé este pedido en la mesa de dibujo de la web:');
+  l.push('');
+  its.forEach(function(it,i){tot+=it.r.precio;l.push((i+1)+') '+it.r.desc+' — '+money(it.r.precio))});
+  l.push('');
+  l.push('Total estimado: '+money(tot));
+  l.push('Seña para fabricar ('+P.sena+'%): '+money(tot*P.sena/100)+' en efectivo');
+  if(its.some(function(it){return it.tab==='balcon'})){var bo=(its.filter(function(it){return it.tab==='balcon'})[0]).cfg.orient;l.push('El balcón mira al '+{N:'norte',E:'este',O:'oeste',S:'sur'}[bo]+'.')}
+  l.push('');
+  l.push('Nombre: '+(S.cli.nombre.trim()||'—'));
+  l.push('Barrio: '+(S.cli.barrio.trim()||'—'));
+  l.push('Visita de medición: '+(S.cli.visita?'sí, el '+S.cli.dia+' '+(S.cli.franja==='mañana'?'por la mañana':'después del mediodía'):'no por ahora'));
+  return {txt:l.join('\n'),tot:tot};
+}
+
+var typingT=null;
+function render(){
+  limites();buildDyn();syncInputs(S.tab);
+  var c=S[S.tab],r=calc(S.tab,c);
+  if(S.tab==='balcon')drawBalcon(c);else if(S.tab==='puerta')drawPuerta(c);else drawVentana(c);
+  $('.lamina').classList.toggle('chica',S.tab!=='balcon');
+  $('#lamTit').textContent={balcon:'Lámina 01 · Cerramiento de balcón',puerta:'Lámina 02 · Puerta de frente',ventana:'Lámina 03 · Ventanas y puertas'}[S.tab];
+  $('#rPieza').textContent=r.corto;$('#rPanos').textContent=r.panos;$('#rTotal').textContent=money(r.precio);$('#precioPieza').textContent=money(r.precio);
+  if(S.tab==='balcon'){var so=SOL[c.orient];$('#rSol').innerHTML='<b>'+so[0]+':</b><span>'+so[1]+'</span>';$('#rSol').hidden=false;
+    var rf=reparto(c.frente,c.sistema);
+    $('#b-reparto').innerHTML=c.sistema==='corr'?'Frente: <b>'+rf.tramos+(rf.tramos>1?' tramos':' tramo')+' de '+rf.hojas+' hojas</b> de unos '+Math.round(rf.ancho)+' cm cada una.':'Frente: <b>'+rf.n+' paños</b> de unos '+Math.round(rf.ancho)+' cm que se pliegan a la izquierda.';
+  }else $('#rSol').hidden=true;
+  /* carrito */
+  var ul=$('#items');
+  if(!S.cart.length)ul.innerHTML='<li><span class="vacio">Todavía no sumaste nada. Si mandás así, va la pieza que estás dibujando.</span></li>';
+  else ul.innerHTML=S.cart.map(function(it,i){var rr=calc(it.tab,it.cfg);return '<li><span class="i">'+String(i+1).padStart(2,'0')+'</span><span class="d"><b>'+rr.corto+'</b>'+rr.desc.split(': ').slice(1).join(': ')+'</span><span class="p num">'+money(rr.precio)+'<span class="ej">Precio de ejemplo</span></span><span class="acc"><button type="button" data-edit="'+i+'">Editar</button><button type="button" data-del="'+i+'">Quitar</button></span></li>'}).join('');
+  var m=mensaje();
+  $('#tot').textContent=money(m.tot);$('#sena').textContent=money(m.tot*P.sena/100);$('#senaPct').textContent=P.sena;$('#bmTot').textContent=money(m.tot);
+  var esc=$('#escribiendo');esc.classList.add('on');clearTimeout(typingT);typingT=setTimeout(function(){esc.classList.remove('on')},650);
+  var now=new Date();
+  $('#burbuja').innerHTML='';$('#burbuja').appendChild(document.createTextNode(m.txt));
+  var hs=document.createElement('span');hs.className='hora';hs.textContent=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')+' ✓✓';$('#burbuja').appendChild(hs);
+  $('#btnWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m.txt);
+  renderDueno(m);
+}
+
+/* ---------- Eventos ---------- */
+$$('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+  S.tab=b.dataset.tab;
+  $$('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+  $$('.panel').forEach(function(p){p.hidden=p.dataset.panel!==S.tab});
+  render();
+})});
+$$('.panel').forEach(function(f){
+  var t=f.dataset.panel;
+  f.addEventListener('input',function(e){
+    var i=e.target,c=S[t];if(!i.name)return;
+    if(i.type==='number'){if(i.value==='')return;c[i.name]=+i.value}
+    else if(i.type==='checkbox')c[i.name]=i.checked;
+    else if(i.type==='radio')c[i.name]=(i.name==='hojas')?+i.value:i.value;
+    render();
+  });
+  f.addEventListener('change',function(e){if(e.target.type==='number'){S[t][e.target.name]=+e.target.value||0;limites();e.target.value=S[t][e.target.name];render()}});
+  $$('[data-cant] button',f).forEach(function(b){b.addEventListener('click',function(){S[t].cant=clamp(S[t].cant+(+b.dataset.d),1,30);render()})});
+});
+$('#btnSumar').addEventListener('click',function(){
+  S.cart.push({tab:S.tab,cfg:clone(S[S.tab])});render();
+  var b=$('#btnSumar');b.textContent='Sumada ✓ · dibujá la próxima';setTimeout(function(){b.textContent='Sumar a la obra'},1600);
+});
+$('#items').addEventListener('click',function(e){
+  var d=e.target.getAttribute('data-del'),ed=e.target.getAttribute('data-edit');
+  if(d!==null){S.cart.splice(+d,1);render()}
+  if(ed!==null){var it=S.cart.splice(+ed,1)[0];S[it.tab]=clone(it.cfg);var tb=$('.tabs button[data-tab="'+it.tab+'"]');
+    $$('.panel').forEach(function(p){var c=S[p.dataset.panel];$$('input[type=radio],input[type=checkbox]',p).forEach(function(i){if(i.type==='radio')i.checked=String(c[i.name])===i.value;else i.checked=!!c[i.name]})});
+    tb.click();document.getElementById('mesa').scrollIntoView({behavior:'smooth'})}
+});
+$('#c-nombre').addEventListener('input',function(e){S.cli.nombre=e.target.value;render()});
+$('#c-barrio').addEventListener('input',function(e){S.cli.barrio=e.target.value;render()});
+$('#c-visita').addEventListener('change',function(e){S.cli.visita=e.target.checked;$('#dias').hidden=$('#franja').hidden=!S.cli.visita;render()});
+$('#dias').addEventListener('change',function(e){S.cli.dia=e.target.value;render()});
+$('#franja').addEventListener('change',function(e){S.cli.franja=e.target.value;render()});
+
+/* ---------- Abierto / cerrado ---------- */
+(function(){
+  try{
+    var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Argentina/Buenos_Aires',weekday:'short',hour:'numeric',hour12:false}).formatToParts(new Date());
+    var wd='',hr=0;parts.forEach(function(p){if(p.type==='weekday')wd=p.value;if(p.type==='hour')hr=+p.value%24});
+    var lab=['Mon','Tue','Wed','Thu','Fri'].indexOf(wd)>=0,ab=lab&&hr>=8&&hr<17;
+    var e=$('#estado');if(ab){e.classList.add('abierto');e.querySelector('span').textContent='Abierto · hasta las 17'}
+    else e.querySelector('span').textContent='Cerrado · abre lun a vie 8 h';
+  }catch(err){}
+})();
+
+/* ---------- Modo dueño ---------- */
+var EJ=[
+  {barrio:'Candioti',hora:'09:12',txt:'1) Cerramiento de balcón corredizo: frente 420 cm · alto 245 cm · 6 paños corredizos · laminado 3+3 · blanco · línea estándar · con colocación\nVisita de medición: sí, jueves por la mañana',cfg:['balcon',{frente:420,alto:245,prof:130,lados:'0',sistema:'corr',orient:'N',vidrio:'lam',linea:'std',color:'blanco',cortina:false,coloc:true,cant:1}]},
+  {barrio:'Guadalupe',hora:'11:40',txt:'1) Puerta pivotante Spaider 80: 120 × 250 cm · ciega con listones · paño fijo derecho de 40 cm · negro · con colocación\nVisita de medición: sí, viernes después del mediodía',cfg:['puerta',{modelo:'piv',ancho:120,alto:250,relleno:'ciega',lateral:'der',latAncho:40,vidrio:'lam',color:'negro',coloc:true,cant:1}]},
+  {barrio:'Barrio Sur',hora:'16:05',txt:'1) Ventana corrediza: 150 × 110 cm · 2 hojas · aluminio · DVH · blanco · mosquitero · con colocación · x3\nVisita de medición: no por ahora',cfg:['ventana',{tipo:'corr',mat:'alu',linea:'std',ancho:150,alto:110,hojas:2,vidrio:'dvh',color:'blanco',mosq:true,cortina:false,coloc:true,cant:3}]}
+];
+function renderDueno(m){
+  var html='<div class="msg nueva"><span class="q">Recién entrada · la que estás armando ahora</span>'+esc(m.txt)+'<span class="hora">ahora</span></div>';
+  EJ.forEach(function(e){var r=calc(e.cfg[0],e.cfg[1]);html+='<div class="msg"><span class="q">Consulta de ejemplo · '+e.barrio+'</span>'+esc(e.txt+'\nTotal estimado: '+money(r.precio))+' (Precio de ejemplo)<span class="hora">'+e.hora+'</span></div>'});
+  $('#entrante').innerHTML=html;
+  var senas=EJ.map(function(e){var r=calc(e.cfg[0],e.cfg[1]);return {d:calc(e.cfg[0],e.cfg[1]).corto,b:e.barrio,s:r.precio*P.sena/100,t:r.precio}});
+  var ts=0,tv=0;$('#senas tbody').innerHTML=senas.map(function(x){ts+=x.s;tv+=x.t;return '<tr><td>'+x.d+'</td><td>'+x.b+'</td><td class="r num">'+money(x.s)+'<span class="ej">Precio de ejemplo</span></td></tr>'}).join('')+'<tr><td colspan="2"><b>Total cobrado</b></td><td class="r num"><b>'+money(ts)+'</b><span class="ej">Precio de ejemplo</span></td></tr>';
+  $('#kSenas').textContent=money(ts);
+  $('#aCom').textContent=money(tv*0.08);
+  var mins=14*18;$('#kHoras').textContent=(Math.round(mins/6)/10).toString().replace('.',',')+' h';
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+(function agenda(){
+  var hoy=new Date(),lun=new Date(hoy);var wd=hoy.getDay();lun.setDate(hoy.getDate()-((wd+6)%7));
+  var dn=['Lun','Mar','Mié','Jue','Vie'];
+  var ev=[[['col','8 h · Colocación balcón · Candioti'],['med','14 h · Medición · Centro']],[['med','9 h · Medición · Guadalupe'],['lib','Tarde libre']],[['col','8 h · Colocación puerta pivotante'],['med','15 h · Medición · Santo Tomé']],[['med','9:30 · Medición · Candioti'],['col','13 h · Colocación ventanas · Barrio Sur']],[['med','10 h · Medición · Guadalupe'],['lib','15 h libre']]];
+  $('#agenda').innerHTML=dn.map(function(n,i){var d=new Date(lun);d.setDate(lun.getDate()+i);return '<div><span class="dia">'+n+' '+d.getDate()+'/'+(d.getMonth()+1)+'</span>'+ev[i].map(function(e){return '<span class="ev '+e[0]+'">'+e[1]+'</span>'}).join('')+'</div>'}).join('');
+})();
+function tablaPrecios(){
+  $('#tablaPrecios').innerHTML=ROWS.map(function(r){
+    if(r[0]==='g')return '<tr><th colspan="3" style="padding-top:14px">'+r[1]+'</th></tr>';
+    var pr=r[2].indexOf('$')===0;
+    return '<tr><td>'+r[1]+'</td><td class="r"><input type="number" min="0" step="'+(pr?1000:1)+'" data-k="'+r[0]+'" value="'+P[r[0]]+'" aria-label="'+r[1]+'"></td><td style="font-size:11.5px;color:var(--gris)">'+r[2]+(pr?'<span class="ej">Precio de ejemplo</span>':'')+'</td></tr>';
+  }).join('');
+}
+tablaPrecios();
+$('#tablaPrecios').addEventListener('input',function(e){var k=e.target.dataset.k;if(!k)return;var v=parseFloat(e.target.value);if(!isFinite(v)||v<0)return;P[k]=v;saveP();render()});
+$('#btnReset').addEventListener('click',function(){for(var k in DEF)P[k]=DEF[k];saveP();tablaPrecios();render()});
+function setDueno(on){
+  document.body.classList.toggle('modo-dueno',on);
+  $('#btnDueno').setAttribute('aria-pressed',on?'true':'false');
+  $('#btnDueno').textContent=on?'Ver como cliente':'Ver como dueño';
+  window.scrollTo(0,0);
+}
+$('#btnDueno').addEventListener('click',function(){setDueno(!document.body.classList.contains('modo-dueno'))});
+$('#btnVolver').addEventListener('click',function(){setDueno(false)});
+
+render();
+})();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="VCH Aberturas de Aluminio"></script>
+</body>
+</html>
