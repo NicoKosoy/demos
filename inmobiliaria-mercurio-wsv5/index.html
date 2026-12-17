@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Inmobiliaria Mercurio · Libro de propiedades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#F3F1EC; --hoja:#FBFAF7; --tinta:#1C1F26; --gris:#5E6470; --plata:#A9B0B8; --linea:#D9D6CE;
+  --sello:#B83E28; --sello-2:#8F2E1D; --wa:#E6F4DA; --wa-tinta:#1F3A12;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--papel);color:var(--tinta);font:15px/1.5 "IBM Plex Sans",sans-serif}
+a{color:inherit}
+.firma{font-size:12px;color:var(--gris);padding:8px 16px;text-align:center;border-bottom:1px solid var(--linea);letter-spacing:.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:28px 0 18px;border-bottom:3px double var(--tinta)}
+.marca{font-family:Cinzel,serif;font-weight:700;font-size:44px;letter-spacing:.16em;line-height:1}
+.marca small{display:block;font-family:"IBM Plex Sans";font-weight:400;font-size:12px;letter-spacing:.08em;color:var(--gris);margin-top:8px;text-transform:uppercase}
+.tabs{display:flex;gap:4px;background:var(--hoja);border:1px solid var(--linea);padding:4px;border-radius:999px}
+.tabs button{border:0;background:transparent;font:500 14px "IBM Plex Sans";padding:8px 16px;border-radius:999px;cursor:pointer;color:var(--gris)}
+.tabs button[aria-selected=true]{background:var(--tinta);color:#fff}
+.lema{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;padding:36px 0 28px;align-items:end}
+.lema h1{font-family:Cinzel,serif;font-weight:500;font-size:clamp(28px,3.6vw,46px);line-height:1.12;margin:0;letter-spacing:.02em}
+.lema h1 em{font-style:normal;color:var(--sello)}
+.lema ul{margin:0;padding:0;list-style:none;font-size:14px;color:var(--gris);border-left:1px solid var(--linea);padding-left:20px}
+.lema li{padding:3px 0}
+.lema li b{color:var(--tinta);font-weight:600}
+.posts{display:flex;gap:12px;margin-top:14px}
+.posts figure{margin:0;width:96px;height:96px;border-radius:6px;overflow:hidden;background:var(--tinta);position:relative}
+.posts img{width:100%;height:100%;object-fit:cover;display:block}
+.posts .ilus{position:absolute;inset:0;display:none;place-items:center;font-family:Cinzel;color:var(--plata);font-size:28px}
+.posts figure.sin img{display:none}.posts figure.sin .ilus{display:grid}
+.posts p{font-size:12px;color:var(--gris);margin:6px 0 0;align-self:center;max-width:180px}
+
+.libro{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;padding-bottom:48px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0;border-top:1px solid var(--tinta);border-bottom:1px solid var(--linea);position:sticky;top:0;background:var(--papel);z-index:5}
+.filtros .et{font:600 11px "IBM Plex Sans";letter-spacing:.12em;text-transform:uppercase;color:var(--gris);margin-right:4px}
+.chip{border:1px solid var(--linea);background:var(--hoja);padding:6px 12px;border-radius:999px;font:500 13px "IBM Plex Sans";cursor:pointer;color:var(--tinta)}
+.chip[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.filtros select{font:500 13px "IBM Plex Sans";padding:6px 10px;border:1px solid var(--linea);border-radius:999px;background:var(--hoja)}
+.conteo{margin-left:auto;font-size:13px;color:var(--gris)}
+
+table.asientos{width:100%;border-collapse:collapse;margin-top:6px}
+.asientos th{font:600 11px "IBM Plex Sans";letter-spacing:.1em;text-transform:uppercase;color:var(--gris);text-align:left;padding:10px 8px;border-bottom:1px solid var(--tinta)}
+.asientos td{padding:14px 8px;border-bottom:1px solid var(--linea);vertical-align:top}
+.asientos tr.fila{cursor:pointer}
+.asientos tr.fila:hover td{background:var(--hoja)}
+.asientos tr.fila.abierta td{background:var(--hoja);border-bottom-color:transparent}
+.ref{font-family:Cinzel;font-size:13px;color:var(--sello);white-space:nowrap}
+.dir{font-family:Cinzel;font-weight:700;font-size:17px;letter-spacing:.03em}
+.dir span{display:block;font-family:"IBM Plex Sans";font-weight:400;font-size:13px;color:var(--gris);letter-spacing:0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.precio{font-weight:600;white-space:nowrap}
+.ej{display:block;font-size:10.5px;font-weight:400;color:var(--gris);letter-spacing:.02em}
+.sellito{display:inline-block;font:600 10px "IBM Plex Sans";letter-spacing:.08em;text-transform:uppercase;color:var(--sello);border:1.5px solid var(--sello);border-radius:3px;padding:1px 5px;transform:rotate(-2deg);margin-top:4px}
+.ficha td{background:var(--hoja);padding:4px 8px 22px}
+.ficha-in{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ficha h4{font:600 11px "IBM Plex Sans";letter-spacing:.12em;text-transform:uppercase;color:var(--gris);margin:8px 0 6px}
+.ficha ul{margin:0;padding-left:18px}
+.ficha li{padding:2px 0}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{border:1px solid var(--tinta);background:var(--tinta);color:#fff;font:500 13px "IBM Plex Sans";padding:9px 14px;border-radius:4px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.claro{background:transparent;color:var(--tinta)}
+.btn.sello{background:var(--sello);border-color:var(--sello)}
+.btn.sello:hover{background:var(--sello-2)}
+.fuente{font-size:12px;color:var(--gris);margin-top:8px}
+
+aside.columna{position:sticky;top:12px;align-self:start;display:flex;flex-direction:column;gap:16px}
+.caja{background:var(--hoja);border:1px solid var(--linea);border-radius:8px;padding:18px}
+.caja h3{font-family:Cinzel;font-size:16px;letter-spacing:.06em;margin:0 0 10px}
+.caja label{display:block;font-size:12px;color:var(--gris);margin:8px 0 3px}
+.caja input,.caja select{width:100%;font:14px "IBM Plex Sans";padding:8px 10px;border:1px solid var(--linea);border-radius:4px;background:#fff}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chat{background:#EFE9DF;border-radius:8px;padding:14px;margin-top:12px}
+.chat .quien{font-size:11px;color:var(--gris);margin-bottom:6px}
+.burbuja{background:var(--wa);color:var(--wa-tinta);border-radius:10px 10px 2px 10px;padding:10px 12px;font-size:13.5px;white-space:pre-wrap;box-shadow:0 1px 0 rgba(0,0,0,.06);margin-left:24px;position:relative}
+.burbuja .hora{display:block;text-align:right;font-size:10.5px;color:#5b7a4a;margin-top:4px}
+.cursor{display:inline-block;width:7px;height:14px;background:var(--wa-tinta);vertical-align:-2px;animation:t 1s steps(1) infinite;margin-left:1px}
+@keyframes t{50%{opacity:0}}
+.wa-btn{display:block;text-align:center;margin-top:12px;background:#1F7A3A;color:#fff;text-decoration:none;font-weight:600;padding:11px;border-radius:6px}
+
+.comparador{margin-top:8px}
+.comparador table{width:100%;border-collapse:collapse;font-size:13px}
+.comparador th,.comparador td{padding:6px 4px;border-bottom:1px solid var(--linea);text-align:left}
+.comparador th{font-weight:600}
+.comparador .mejor{color:var(--sello);font-weight:600}
+.vacio{font-size:13px;color:var(--gris)}
+
+section.bloque{border-top:3px double var(--tinta);padding:36px 0}
+.bloque h2{font-family:Cinzel;font-weight:500;font-size:28px;margin:0 0 6px;letter-spacing:.03em}
+.bloque .bajada{color:var(--gris);margin:0 0 20px}
+.tasa{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.pasos{list-style:none;margin:0;padding:0;counter-reset:p}
+.pasos li{counter-increment:p;padding:10px 0 10px 44px;position:relative;border-bottom:1px solid var(--linea)}
+.pasos li::before{content:counter(p,upper-roman);position:absolute;left:0;top:8px;font-family:Cinzel;font-weight:700;color:var(--sello);font-size:18px}
+
+/* dueño */
+#vista-duenio{display:none;padding:28px 0 48px}
+body.duenio #vista-libro{display:none}
+body.duenio #vista-duenio{display:block}
+.marca-ej{display:inline-block;font:600 11px "IBM Plex Sans";letter-spacing:.12em;text-transform:uppercase;background:var(--tinta);color:#fff;padding:4px 10px;border-radius:3px}
+.tablero{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea);margin-top:18px}
+.kpi{background:var(--hoja);padding:16px}
+.kpi b{display:block;font-family:Cinzel;font-size:26px}
+.kpi span{font-size:12px;color:var(--gris)}
+.semana{width:100%;border-collapse:collapse;font-size:13px}
+.semana th{font:600 11px "IBM Plex Sans";text-transform:uppercase;letter-spacing:.08em;color:var(--gris);text-align:left;padding:6px;border-bottom:1px solid var(--tinta)}
+.semana td{padding:6px;border-bottom:1px solid var(--linea);vertical-align:top}
+.turno{display:block;background:var(--wa);border-radius:4px;padding:3px 6px;margin:2px 0;font-size:12px}
+.turno.libre{background:transparent;border:1px dashed var(--linea);color:var(--gris)}
+.inbox .burbuja{margin:0 0 10px 0}
+.paravos ul{margin:0;padding:0;list-style:none}
+.paravos li{padding:10px 0 10px 28px;border-bottom:1px solid var(--linea);position:relative}
+.paravos li::before{content:"";position:absolute;left:4px;top:18px;width:10px;height:10px;border:2px solid var(--sello);transform:rotate(45deg)}
+footer{border-top:1px solid var(--linea);padding:18px 0 28px;font-size:12px;color:var(--gris);text-align:center}
+
+@media (max-width:980px){
+  .libro{grid-template-columns:1fr}
+  aside.columna{position:static}
+  .lema,.tasa,.tablero{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  header.top{flex-direction:column;align-items:flex-start}
+  .marca{font-size:34px}
+  .asientos thead{display:none}
+  .asientos tr.fila{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--linea)}
+  .asientos tr.fila td{border:0;padding:0}
+  .asientos tr.fila td.c-ref{grid-column:1/-1}
+  .asientos tr.fila td.c-dir{grid-column:1}
+  .asientos tr.fila td.c-pre{grid-column:2;grid-row:2/4;text-align:right}
+  .asientos tr.fila td.c-dat{grid-column:1;font-size:13px;color:var(--gris)}
+  .asientos tr.fila td.c-m2{display:none}
+  .ficha td{display:block}
+  .ficha-in{grid-template-columns:1fr}
+  .filtros{position:static}
+}
+</style>
+</head>
+<body>
+<div class="firma">Prototipo preparado para Inmobiliaria Mercurio · 17 de diciembre de 2026</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="marca">MERCURIO<small>Inmobiliaria · Matrícula N° 1439 · Chacabuco 987, Venado Tuerto</small></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-v="libro">Propiedades</button>
+      <button role="tab" aria-selected="false" data-v="duenio">Ver como dueño</button>
+    </div>
+  </header>
+</div>
+
+<main id="vista-libro">
+  <div class="wrap">
+    <section class="lema">
+      <div>
+        <h1>Casi cinco décadas vendiendo Venado Tuerto. <em>Ahora todas las casas en un solo libro.</em></h1>
+        <div class="posts">
+          <figure><img src="https://img5.findglocal.com/058/917/2039422410589170.jpg" alt="Foto publicada por Inmobiliaria Mercurio" loading="lazy" onerror="this.parentNode.classList.add('sin')"><div class="ilus">M</div></figure>
+          <figure><img src="https://img5.findglocal.com/165/720/1795408741657206.jpg" alt="Foto publicada por Inmobiliaria Mercurio" loading="lazy" onerror="this.parentNode.classList.add('sin')"><div class="ilus">M</div></figure>
+          <p>Fotos y avisos tomados de sus publicaciones en Facebook e Instagram.</p>
+        </div>
+      </div>
+      <ul>
+        <li><b>Hoy:</b> cada casa vive en un posteo que se pierde en el muro</li>
+        <li><b>Acá:</b> filtrar, comparar y pedir visita en 3 toques</li>
+        <li><b>Al final:</b> el WhatsApp les llega con la casa, el día y la forma de pago</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="wrap libro">
+    <div>
+      <div class="filtros" id="filtros">
+        <span class="et">Filtrar</span>
+        <button class="chip" data-tipo="Casa" aria-pressed="false">Casas</button>
+        <button class="chip" data-tipo="Dúplex" aria-pressed="false">Dúplex</button>
+        <button class="chip" id="f-credito" aria-pressed="false">Apta crédito</button>
+        <select id="f-dorm" aria-label="Dormitorios"><option value="0">Dormitorios</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option></select>
+        <select id="f-precio" aria-label="Precio máximo"><option value="0">Hasta USD…</option><option value="60000">USD 60.000</option><option value="90000">USD 90.000</option><option value="120000">USD 120.000</option><option value="160000">USD 160.000</option></select>
+        <span class="conteo" id="conteo"></span>
+      </div>
+      <table class="asientos">
+        <thead><tr><th>Ref.</th><th>Dirección</th><th>Datos</th><th>Superficie</th><th>Precio</th></tr></thead>
+        <tbody id="lista"></tbody>
+      </table>
+      <p class="fuente">Las 5 propiedades salen de sus avisos publicados entre febrero y noviembre de 2026. Precios como figuran en el aviso.</p>
+    </div>
+
+    <aside class="columna">
+      <div class="caja" id="pedido">
+        <h3>Pedir visita</h3>
+        <label for="p-prop">Propiedad</label>
+        <select id="p-prop"></select>
+        <div class="dos">
+          <div><label for="p-dia">Día</label><input type="date" id="p-dia"></div>
+          <div><label for="p-hora">Horario</label><select id="p-hora"><option>Mañana (9 a 12)</option><option>Tarde (15 a 18)</option><option>Sábado (9 a 13)</option></select></div>
+        </div>
+        <div class="dos">
+          <div><label for="p-pago">Forma de pago</label><select id="p-pago"><option>Contado</option><option>Con crédito hipotecario</option><option>Vendo otra y compro</option></select></div>
+          <div><label for="p-nombre">Tu nombre</label><input id="p-nombre" placeholder="Ej.: Laura"></div>
+        </div>
+        <div class="chat">
+          <div class="quien">Así le llega a Mercurio por WhatsApp</div>
+          <div class="burbuja" id="burbuja"></div>
+        </div>
+        <a class="wa-btn" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      </div>
+
+      <div class="caja comparador">
+        <h3>Comparador</h3>
+        <div id="comp"><p class="vacio">Tocá “Comparar” en hasta 3 propiedades y las ves lado a lado, con el dólar por metro cubierto.</p></div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="bloque">
+    <div class="wrap tasa">
+      <div>
+        <h2>¿Querés vender? Tasamos tu casa</h2>
+        <p class="bajada">Para los propietarios de Venado Tuerto que quieren saber cuánto vale.</p>
+        <ol class="pasos">
+          <li>Cargás dirección, tipo y metros</li>
+          <li>Mercurio te escribe para coordinar la visita</li>
+          <li>Recibís la tasación por escrito, firmada por matriculado</li>
+        </ol>
+      </div>
+      <div class="caja">
+        <h3>Datos de tu propiedad</h3>
+        <label for="t-dir">Dirección</label><input id="t-dir" placeholder="Ej.: Belgrano al 500">
+        <div class="dos">
+          <div><label for="t-tipo">Tipo</label><select id="t-tipo"><option>Casa</option><option>Departamento</option><option>Dúplex</option><option>Lote</option><option>Local</option></select></div>
+          <div><label for="t-m2">m² cubiertos</label><input id="t-m2" inputmode="numeric" placeholder="Ej.: 140"></div>
+        </div>
+        <label for="t-nom">Tu nombre</label><input id="t-nom" placeholder="Ej.: Martín">
+        <a class="btn sello" id="t-wa" target="_blank" rel="noopener" style="margin-top:14px;width:100%;text-align:center">Pedir tasación por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section id="vista-duenio">
+  <div class="wrap">
+    <span class="marca-ej">Panel de ejemplo</span>
+    <h2 style="font-family:Cinzel;font-weight:500;font-size:30px;margin:12px 0 0">Lo que ve Mercurio del otro lado</h2>
+    <div class="kpis">
+      <div class="kpi"><b>23</b><span>consultas esta semana (ejemplo)</span></div>
+      <div class="kpi"><b>9</b><span>visitas agendadas (ejemplo)</span></div>
+      <div class="kpi"><b>2</b><span>tasaciones pedidas (ejemplo)</span></div>
+      <div class="kpi"><b>USD 1.000</b><span>reserva cobrada antes de firmar (ejemplo)</span></div>
+    </div>
+    <div class="tablero">
+      <div class="caja inbox">
+        <h3>Consultas que entraron</h3>
+        <div class="burbuja">Hola Mercurio, soy Laura. Quiero visitar la casa de LAVALLE AL 100 (3 dorm., USD 115.000).
+Día: jueves 18/12 · Tarde (15 a 18)
+Pago: con crédito hipotecario<span class="hora">10:42</span></div>
+        <div class="burbuja">Hola Mercurio, soy Diego. Quiero visitar el dúplex de PRINGLES AL 200 (USD 53.000).
+Día: sábado 20/12 · Sábado (9 a 13)
+Pago: contado<span class="hora">11:15</span></div>
+        <div class="burbuja">Hola, soy Martín. Quiero tasar una casa en Belgrano al 500, 140 m² cubiertos.<span class="hora">12:03</span></div>
+      </div>
+      <div class="caja">
+        <h3>Visitas de la semana</h3>
+        <table class="semana">
+          <thead><tr><th>Día</th><th>Mañana</th><th>Tarde</th></tr></thead>
+          <tbody>
+            <tr><td>Lun 15</td><td><span class="turno">Roca al 300</span></td><td><span class="turno libre">Libre</span></td></tr>
+            <tr><td>Mar 16</td><td><span class="turno libre">Libre</span></td><td><span class="turno">Almafuerte al 500</span></td></tr>
+            <tr><td>Mié 17</td><td><span class="turno">Francia al 600</span></td><td><span class="turno">Roca al 300</span></td></tr>
+            <tr><td>Jue 18</td><td><span class="turno libre">Libre</span></td><td><span class="turno">Lavalle al 100</span></td></tr>
+            <tr><td>Sáb 20</td><td><span class="turno">Pringles al 200</span></td><td>—</td></tr>
+          </tbody>
+        </table>
+        <h3 style="margin-top:18px">Frente al portal</h3>
+        <table class="semana">
+          <tr><td>Aviso destacado en portal, por mes</td><td class="num">se paga siempre</td></tr>
+          <tr><td>Su propio catálogo, por mes</td><td class="num">menos que un mes de portal</td></tr>
+          <tr><td>Comisión por consulta o reserva</td><td class="num">$0</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="caja paravos" style="margin-top:24px">
+      <h3>Para vos, Mercurio</h3>
+      <ul>
+        <li>Menos mensajes repetidos: la consulta llega con la casa, el día y la forma de pago</li>
+        <li>Agenda de visitas con cupos de mañana, tarde y sábado, según su horario real</li>
+        <li>Reserva que entra antes de sacar la casa de la venta</li>
+        <li>Sin comisión por consulta: el catálogo es suyo, con su matrícula y su dirección</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>Prototipo de demostración preparado para Inmobiliaria Mercurio por Resolviendo Kos · No es la web oficial</footer>
+
+<script>
+const WA="5493462554000";
+const P=[
+ {ref:"M-01",dir:"Francia al 600",tipo:"Casa",dorm:3,cub:235,ter:377.6,precio:null,credito:false,fecha:"02/11/2026",
+  det:["Terreno de 10 x 37,76 m","Planta baja: living comedor, cocina, lavadero y garage","Dormitorio principal con vestidor y baño","Pileta y quincho","Planta alta: 2 dormitorios con balcón y baño"]},
+ {ref:"M-02",dir:"Lavalle al 100",tipo:"Casa",dorm:3,cub:141.52,ter:185.5,precio:115000,credito:false,fecha:"24/10/2026",
+  det:["3 dormitorios","Garage","Asador y patio","Terreno de 185,50 m²"]},
+ {ref:"M-03",dir:"Pringles al 200",tipo:"Dúplex",dorm:1,cub:null,ter:null,precio:53000,credito:false,fecha:"22/10/2026",
+  det:["Dúplex","Dormitorio en planta alta"]},
+ {ref:"M-04",dir:"Roca al 300",tipo:"Casa",dorm:3,cub:null,ter:null,precio:82000,credito:true,fecha:"19/10/2026",
+  det:["Pleno centro","3 dormitorios","Garage","Amplio jardín","Apta crédito"]},
+ {ref:"M-05",dir:"Almafuerte al 500",tipo:"Casa",dorm:3,cub:181,ter:227,precio:155000,credito:false,fecha:"20/02/2026",
+  det:["3 dormitorios, 1 en suite","Cochera","Galería con asador","Terreno de 227 m²"]}
+];
+const usd=n=>n==null?"Consultar":"USD "+n.toLocaleString("es-AR");
+const m2=n=>n==null?"—":n.toLocaleString("es-AR")+" m²";
+let abierta=null, comparar=new Set(), filtro={tipo:null,credito:false,dorm:0,precio:0};
+
+function pasa(p){
+  if(filtro.tipo&&p.tipo!==filtro.tipo)return false;
+  if(filtro.credito&&!p.credito)return false;
+  if(filtro.dorm&&p.dorm<filtro.dorm)return false;
+  if(filtro.precio&&(p.precio==null||p.precio>filtro.precio))return false;
+  return true;
+}
+function render(){
+  const tb=document.getElementById("lista"); tb.innerHTML="";
+  const vis=P.filter(pasa);
+  document.getElementById("conteo").textContent=vis.length+" de "+P.length+" propiedades";
+  if(!vis.length){tb.innerHTML='<tr><td colspan="5" class="vacio" style="padding:20px 8px">Ninguna con esos filtros. Probá sacando uno.</td></tr>';}
+  vis.forEach(p=>{
+    const tr=document.createElement("tr"); tr.className="fila"+(abierta===p.ref?" abierta":"");
+    tr.innerHTML=`<td class="c-ref"><span class="ref">${p.ref}</span></td>
+      <td class="c-dir"><div class="dir">${p.dir.toUpperCase()}<span>${p.tipo} · aviso del ${p.fecha}</span></div>${p.credito?'<span class="sellito">Apta crédito</span>':''}</td>
+      <td class="c-dat num">${p.dorm} dorm.</td>
+      <td class="c-m2 num">${p.cub?m2(p.cub)+" cub.":"m² a confirmar"}<span class="ej">${p.ter?m2(p.ter)+" terreno":""}</span></td>
+      <td class="c-pre"><span class="precio">${usd(p.precio)}</span><span class="ej">Precio de ejemplo</span></td>`;
+    tr.onclick=()=>{abierta=abierta===p.ref?null:p.ref;render();};
+    tb.appendChild(tr);
+    if(abierta===p.ref){
+      const f=document.createElement("tr"); f.className="ficha";
+      const pm=(p.precio&&p.cub)?"USD "+Math.round(p.precio/p.cub).toLocaleString("es-AR")+" por m² cubierto":"Dólar por m²: a completar con el dato del aviso";
+      f.innerHTML=`<td colspan="5"><div class="ficha-in"><div><h4>Qué tiene</h4><ul>${p.det.map(d=>`<li>${d}</li>`).join("")}</ul></div>
+        <div><h4>Números</h4><ul><li>${pm}</li><li>Superficie cubierta: ${m2(p.cub)}</li><li>Terreno: ${m2(p.ter)}</li></ul>
+        <div class="acciones"><button class="btn" data-visita="${p.ref}">Pedir visita</button><button class="btn claro" data-comp="${p.ref}">${comparar.has(p.ref)?"Quitar del comparador":"Comparar"}</button></div></div></div></td>`;
+      tb.appendChild(f);
+    }
+  });
+  tb.querySelectorAll("[data-visita]").forEach(b=>b.onclick=e=>{e.stopPropagation();document.getElementById("p-prop").value=b.dataset.visita;burbuja();document.getElementById("pedido").scrollIntoView({behavior:"smooth",block:"start"});});
+  tb.querySelectorAll("[data-comp]").forEach(b=>b.onclick=e=>{e.stopPropagation();const r=b.dataset.comp;if(comparar.has(r))comparar.delete(r);else{if(comparar.size>=3)comparar.delete([...comparar][0]);comparar.add(r);}render();comp();});
+}
+function comp(){
+  const c=document.getElementById("comp"); const sel=P.filter(p=>comparar.has(p.ref));
+  if(!sel.length){c.innerHTML='<p class="vacio">Tocá “Comparar” en hasta 3 propiedades y las ves lado a lado, con el dólar por metro cubierto.</p>';return;}
+  const ppm=p=>(p.precio&&p.cub)?Math.round(p.precio/p.cub):null;
+  const vals=sel.map(ppm).filter(v=>v!=null); const min=vals.length?Math.min(...vals):null;
+  const fila=(t,f)=>`<tr><th>${t}</th>${sel.map(f).join("")}</tr>`;
+  c.innerHTML=`<table>${fila("",p=>`<th>${p.dir}</th>`)}${fila("Precio",p=>`<td>${usd(p.precio)}<span class="ej">Precio de ejemplo</span></td>`)}${fila("Dorm.",p=>`<td>${p.dorm}</td>`)}${fila("Cubierta",p=>`<td>${m2(p.cub)}</td>`)}${fila("Terreno",p=>`<td>${m2(p.ter)}</td>`)}${fila("USD/m²",p=>{const v=ppm(p);return `<td class="${v!=null&&v===min&&sel.length>1?'mejor':''}">${v==null?'—':v.toLocaleString('es-AR')}</td>`;})}</table>`;
+}
+const sp=document.getElementById("p-prop");
+P.forEach(p=>{const o=document.createElement("option");o.value=p.ref;o.textContent=`${p.dir} · ${usd(p.precio)}`;sp.appendChild(o);});
+sp.value="M-02";
+const d=new Date();d.setDate(d.getDate()+1);document.getElementById("p-dia").valueAsDate=d;
+
+let escribiendo=null;
+function texto(){
+  const p=P.find(x=>x.ref===sp.value);
+  const nom=document.getElementById("p-nombre").value.trim()||"(tu nombre)";
+  const dia=document.getElementById("p-dia").value; let diaTxt="(elegí el día)";
+  if(dia){const [y,m,dd]=dia.split("-");const f=new Date(+y,+m-1,+dd);diaTxt=f.toLocaleDateString("es-AR",{weekday:"long",day:"2-digit",month:"2-digit"});}
+  return `Hola Mercurio, soy ${nom}. Quiero visitar ${p.tipo==="Dúplex"?"el dúplex":"la casa"} de ${p.dir.toUpperCase()} (${p.dorm} dorm., ${usd(p.precio)}) · Ref. ${p.ref}.
+Día: ${diaTxt} · ${document.getElementById("p-hora").value}
+Pago: ${document.getElementById("p-pago").value.toLowerCase()}`;
+}
+function burbuja(){
+  const t=texto(), b=document.getElementById("burbuja");
+  document.getElementById("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(t);
+  clearInterval(escribiendo); let i=Math.max(0,Math.min(b.dataset.len?+b.dataset.len:0,t.length)-0);
+  const prev=b.dataset.txt||""; let comun=0; while(comun<prev.length&&comun<t.length&&prev[comun]===t[comun])comun++;
+  i=comun; b.dataset.txt=t;
+  const hora=new Date().toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"});
+  escribiendo=setInterval(()=>{i=Math.min(t.length,i+3);b.innerHTML=esc(t.slice(0,i))+(i<t.length?'<span class="cursor"></span>':'<span class="hora">'+hora+' ✓✓</span>');if(i>=t.length)clearInterval(escribiendo);},16);
+}
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+["p-prop","p-dia","p-hora","p-pago","p-nombre"].forEach(id=>document.getElementById(id).addEventListener("input",burbuja));
+
+function tasa(){
+  const t=`Hola Mercurio, soy ${document.getElementById("t-nom").value.trim()||"(tu nombre)"}. Quiero tasar ${document.getElementById("t-tipo").value.toLowerCase()==="lote"?"un lote":"una "+document.getElementById("t-tipo").value.toLowerCase()} en ${document.getElementById("t-dir").value.trim()||"(dirección)"}, ${document.getElementById("t-m2").value.trim()||"—"} m² cubiertos.`;
+  document.getElementById("t-wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(t);
+}
+["t-dir","t-tipo","t-m2","t-nom"].forEach(id=>document.getElementById(id).addEventListener("input",tasa));
+
+document.querySelectorAll(".filtros .chip[data-tipo]").forEach(b=>b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";document.querySelectorAll(".filtros .chip[data-tipo]").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed",on);filtro.tipo=on?b.dataset.tipo:null;render();});
+document.getElementById("f-credito").onclick=e=>{filtro.credito=!filtro.credito;e.target.setAttribute("aria-pressed",filtro.credito);render();};
+document.getElementById("f-dorm").onchange=e=>{filtro.dorm=+e.target.value;render();};
+document.getElementById("f-precio").onchange=e=>{filtro.precio=+e.target.value;render();};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));document.body.classList.toggle("duenio",b.dataset.v==="duenio");window.scrollTo({top:0});});
+
+render();burbuja();tasa();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Inmobiliaria Mercurio"></script>
+</body>
+</html>
