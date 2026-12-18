@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Punta Manzano · Cabañas y Suites en Puerto Manzano</title>
+<meta name="description" content="Prototipo de demostración de reservas directas para Punta Manzano, cabañas y suites a orillas del Nahuel Huapi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,500&family=M+PLUS+2:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lago:#0C2E45;--abismo:#081F30;--agua:#1E5673;--somero:#CFE2E8;--linea:#7FB0C6;
+  --vela:#F7F4EC;--papel:#EEE8DA;--madera:#8B5A2F;--madera-cl:#C08A55;--boya:#C2452D;
+  --tinta:#172330;--gris:#55626D;--ok:#2F7D5B;--ocu:#B9C5CB;
+  --serif:"STIX Two Text","Times New Roman",Georgia,serif;
+  --sans:"M PLUS 2","Segoe UI",system-ui,sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--vela);color:var(--tinta);font-family:var(--sans);font-size:16px;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--agua)}
+button,input,select{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.ej{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--gris);font-weight:400;white-space:nowrap;text-transform:none}
+.ej.inv{color:#A9C3D1}
+.firma{font-family:var(--mono);font-size:11.5px;color:var(--gris);text-align:center;padding:7px 16px;border-bottom:1px solid #E2DCCD;background:var(--vela)}
+/* header */
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,244,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid #E2DCCD}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta)}
+.brand img{height:40px;width:auto}
+.brand b{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.01em}
+.brand small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--gris);letter-spacing:.08em;text-transform:uppercase}
+nav.links{margin-left:auto;display:flex;gap:18px;font-size:14px}
+nav.links a{text-decoration:none;color:var(--tinta)}
+nav.links a:hover{color:var(--agua)}
+.modo{display:flex;border:1px solid var(--lago);border-radius:999px;overflow:hidden;flex-shrink:0}
+.modo button{border:0;background:transparent;color:var(--lago);padding:7px 13px;font-size:13px;font-weight:500;cursor:pointer}
+.modo button[aria-pressed="true"]{background:var(--lago);color:var(--vela)}
+@media(max-width:900px){nav.links{display:none}.modo{margin-left:auto}}
+@media(max-width:420px){.brand b{font-size:17px}.brand small{display:none}.modo button{padding:7px 10px;font-size:12.5px}}
+/* hero chart */
+.hero{position:relative;background:var(--lago);color:var(--vela);overflow:hidden}
+.hero svg.chart{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;padding-top:56px;padding-bottom:64px;align-items:center}
+.coord{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--linea)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5.4vw,66px);line-height:1.04;margin:14px 0 18px;letter-spacing:-.01em}
+.hero h1 em{color:var(--madera-cl);font-style:italic}
+.hero ul.hechos{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:8px;font-size:15.5px}
+.hero ul.hechos li{display:flex;gap:10px;align-items:flex-start}
+.hero ul.hechos svg{flex-shrink:0;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:9px;border:0;border-radius:6px;padding:13px 20px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.madera{background:var(--madera-cl);color:#1E130A}
+.btn.madera:hover{background:#D19A63}
+.btn.linea{background:transparent;color:var(--vela);border:1px solid var(--linea)}
+.btn.lago{background:var(--lago);color:var(--vela)}
+.btn.wa{background:#1E7A4C;color:#fff;width:100%;justify-content:center;font-size:16px;padding:15px}
+.btn.wa:hover{background:#17663F}
+.acciones{display:flex;gap:12px;flex-wrap:wrap}
+.inset{position:relative;border:1px solid var(--linea);padding:10px;background:rgba(8,31,48,.6)}
+.inset::before,.inset::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--madera-cl)}
+.inset::before{top:-4px;left:-4px;border-right:0;border-bottom:0}
+.inset::after{bottom:-4px;right:-4px;border-left:0;border-top:0}
+.inset img{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--abismo)}
+.inset figcaption{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:11px;color:var(--linea);padding-top:8px;letter-spacing:.04em}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:28px;padding-top:36px;padding-bottom:44px}}
+/* leyenda de carta */
+.leyenda{background:var(--abismo);color:var(--somero);border-top:1px solid #23506A}
+.leyenda .wrap{display:flex;flex-wrap:wrap;gap:6px 26px;padding-top:14px;padding-bottom:14px;font-size:13.5px}
+.leyenda .tit{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--madera-cl);width:100%}
+.leyenda span.i{display:inline-flex;gap:8px;align-items:center}
+/* sections */
+section{padding:72px 0}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--madera)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,46px);line-height:1.08;margin:8px 0 14px;letter-spacing:-.01em}
+h2 em{font-style:italic;color:var(--agua)}
+.bajada{color:var(--gris);max-width:60ch;margin:0 0 28px}
+/* signature: cuadro de calados */
+#elegir{background:var(--papel);position:relative}
+.calado{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:start}
+.panelc{background:var(--vela);border:1px solid #D9D1BE;padding:20px}
+.panelc h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:0 0 12px}
+.stepper{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1px solid var(--lago);background:var(--vela);color:var(--lago);font-size:22px;cursor:pointer;line-height:1}
+.stepper output{font-family:var(--serif);font-size:44px;min-width:64px;text-align:center;line-height:1}
+.stepper small{color:var(--gris);font-size:13px}
+.quiero{display:grid;gap:8px;margin:0;padding:0;border:0}
+.quiero legend{font-size:13px;color:var(--gris);margin-bottom:6px;padding:0}
+.quiero label{display:flex;gap:10px;align-items:center;font-size:14.5px;cursor:pointer;padding:7px 10px;border:1px solid #E2DCCD;border-radius:6px;background:#fff}
+.quiero input{accent-color:var(--agua);width:18px;height:18px}
+.veredicto{margin-top:18px;padding:14px;background:var(--lago);color:var(--vela);border-radius:6px}
+.veredicto b{font-family:var(--serif);font-weight:400;font-size:21px;display:block;line-height:1.2}
+.veredicto p{margin:6px 0 10px;font-size:13.5px;color:var(--somero)}
+.veredicto .btn{padding:9px 14px;font-size:14px}
+.mesa{display:grid;gap:10px}
+.fila{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;background:var(--vela);border:1px solid #D9D1BE;padding:12px 14px;transition:opacity .25s,border-color .25s,box-shadow .25s}
+.fila.no{opacity:.42}
+.fila.top{border-color:var(--agua);box-shadow:0 0 0 2px var(--agua) inset}
+.fila .nom{font-family:var(--serif);font-size:19px;line-height:1.15}
+.fila .nom small{display:block;font-family:var(--mono);font-size:11px;color:var(--gris);margin-top:3px}
+.barra{position:relative;height:30px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/14 - 1px),#E2DCCD calc(100%/14 - 1px) calc(100%/14))}
+.barra .m2{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#D7E6EC,#BCD6E1);border-right:2px solid var(--agua)}
+.barra .m2 span{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:12px;color:var(--lago)}
+.pers{display:flex;gap:3px;margin-top:8px;flex-wrap:wrap}
+.pers i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--agua);display:block}
+.pers i.on{background:var(--agua)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid #CFC6B1;color:var(--tinta);background:#fff}
+.chip.si{border-color:var(--agua);background:#E4EFF3;color:var(--lago);font-weight:500}
+.nota-cap{font-family:var(--mono);font-size:11.5px;color:var(--gris);margin-top:12px}
+@media(max-width:900px){.calado{grid-template-columns:1fr}}
+@media(max-width:560px){.fila{grid-template-columns:1fr;gap:6px}}
+/* unidades */
+.unidad{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;padding:34px 0;border-top:1px solid #DDD5C3;align-items:start}
+.unidad:nth-of-type(even){grid-template-columns:1fr 1.25fr}
+.unidad:nth-of-type(even) .galeria{order:2}
+.galeria,.ficha{min-width:0}
+.galeria .main{background:var(--somero);border:1px solid #CFDDE2}
+.galeria .main img{width:100%;aspect-ratio:3/2;object-fit:contain;background:var(--somero)}
+.thumbs{display:flex;gap:8px;margin-top:8px;overflow-x:auto;padding-bottom:4px}
+.thumbs button{flex:0 0 84px;height:62px;padding:0;border:2px solid transparent;background:var(--somero);cursor:pointer}
+.thumbs button[aria-current="true"]{border-color:var(--madera)}
+.thumbs img{width:100%;height:100%;object-fit:contain}
+.ficha h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.2vw,38px);margin:4px 0 6px;line-height:1.05}
+.ficha .cap{display:inline-flex;align-items:baseline;gap:8px;background:var(--lago);color:var(--vela);padding:6px 12px;border-radius:4px;margin:6px 0 14px}
+.ficha .cap b{font-family:var(--serif);font-size:26px;font-weight:400;line-height:1}
+.ficha dl{margin:0 0 16px;display:grid;gap:0}
+.ficha dl div{display:flex;align-items:baseline;gap:8px;padding:6px 0;border-bottom:1px dotted #BFB59F;font-size:14.5px}
+.ficha dt{color:var(--gris)}
+.ficha dd{margin:0 0 0 auto;text-align:right;font-weight:500}
+.ficha .desde{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-bottom:14px}
+.ficha .desde b{font-family:var(--serif);font-size:26px;font-weight:400}
+@media(max-width:860px){.unidad,.unidad:nth-of-type(even){grid-template-columns:minmax(0,1fr);gap:16px}.unidad:nth-of-type(even) .galeria{order:0}}
+/* temporadas */
+#temporadas{background:var(--lago);color:var(--vela);position:relative;overflow:hidden}
+#temporadas .kicker{color:var(--madera-cl)}
+#temporadas h2 em{color:var(--linea)}
+#temporadas .bajada{color:var(--somero)}
+.tabla-wrap{overflow-x:auto;border:1px solid #2C6283;position:relative;background:rgba(8,31,48,.5)}
+table.tar{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+table.tar th,table.tar td{padding:11px 12px;border-bottom:1px solid #22506B;text-align:left;vertical-align:top}
+table.tar th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--linea);font-weight:400}
+table.tar td.p b{font-family:var(--serif);font-weight:400;font-size:17px;display:block}
+table.tar td small{color:#A9C3D1;display:block;font-size:12px}
+.marca{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.temp-notas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 28px;margin:22px 0 0;padding:0;list-style:none;font-size:14px;color:var(--somero)}
+.temp-notas li{display:flex;gap:9px}
+.temp-notas svg{flex-shrink:0;margin-top:3px}
+/* reserva */
+#reservar{background:var(--vela)}
+.reserva{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+.cal{background:#fff;border:1px solid #DDD5C3;padding:16px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cal-head b{font-family:var(--serif);font-weight:400;font-size:21px;text-transform:capitalize}
+.cal-head button{width:38px;height:38px;border:1px solid #CFC6B1;background:var(--vela);border-radius:50%;cursor:pointer;font-size:16px;color:var(--lago)}
+.cal-rot{font-family:var(--mono);font-size:11px;color:var(--gris);margin:0 0 10px}
+.meses{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mes h4{margin:0 0 6px;font-family:var(--serif);font-weight:400;font-size:17px;text-transform:capitalize}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.grid7 .dw{font-family:var(--mono);font-size:10.5px;color:var(--gris);text-align:center;padding:2px 0}
+.dia{border:0;background:#EAF3F6;color:var(--tinta);aspect-ratio:1;border-radius:4px;font-size:13px;cursor:pointer;padding:0;position:relative}
+.dia:hover{outline:2px solid var(--agua)}
+.dia.ocu{background:var(--ocu);color:#5E6B73;text-decoration:line-through}
+.dia.pas{background:transparent;color:#B8B2A4;cursor:default;outline:0}
+.dia.sel{background:var(--agua);color:#fff;text-decoration:none}
+.dia.ext{background:var(--lago);color:#fff;text-decoration:none}
+.dia.alta::after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:var(--madera-cl)}
+.cal-ley{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--gris);margin-top:12px}
+.cal-ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+@media(max-width:620px){.meses{grid-template-columns:1fr}.mes+.mes{display:none}}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.form label{display:grid;gap:4px;font-size:13px;color:var(--gris)}
+.form label.full{grid-column:1/-1}
+.form input,.form select{border:1px solid #CFC6B1;border-radius:6px;padding:11px 10px;background:#fff;color:var(--tinta);font-size:15px;width:100%;min-width:0}
+.form input:focus,.form select:focus{outline:2px solid var(--agua);border-color:var(--agua)}
+.avisos{display:grid;gap:6px;margin-top:12px}
+.aviso{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;padding:8px 11px;border-radius:6px;background:#E7F0F3;color:var(--lago)}
+.aviso.warm{background:#F4E7D8;color:#6A3F17}
+.aviso.mal{background:#F6E0DA;color:#8A2D1B}
+.aviso svg{flex-shrink:0;margin-top:2px}
+.cuenta{margin-top:14px;border-top:1px solid #DDD5C3}
+.cuenta div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px dotted #CFC6B1;font-size:14.5px;flex-wrap:wrap}
+.cuenta div b{font-family:var(--serif);font-weight:400;font-size:19px}
+.cuenta .tot b{font-size:24px}
+/* chat */
+.telefono{background:#0B141A;border-radius:22px;padding:10px;position:sticky;top:80px;box-shadow:0 20px 40px -18px rgba(8,31,48,.5)}
+.tel-head{display:flex;align-items:center;gap:10px;padding:8px 10px 12px;color:#E9EDEF}
+.tel-head .av{width:36px;height:36px;border-radius:50%;background:var(--madera-cl);display:grid;place-items:center;font-family:var(--serif);color:#1E130A;font-size:16px;flex-shrink:0}
+.tel-head b{font-size:14.5px;display:block;font-weight:500}
+.tel-head small{font-size:11.5px;color:#8696A0}
+.chat{background:#0B141A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M0 40 Q20 30 40 40 T80 40' fill='none' stroke='%23182229' stroke-width='1.2'/%3E%3C/svg%3E");border-radius:14px;padding:16px 12px;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end}
+.chat .dia-chat{align-self:center;font-size:11px;background:#182229;color:#8696A0;padding:3px 10px;border-radius:6px;margin-bottom:10px}
+.burbuja{align-self:flex-end;max-width:94%;background:#005C4B;color:#E9EDEF;border-radius:9px 0 9px 9px;padding:9px 11px 6px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word;position:relative;font-family:var(--sans)}
+.burbuja::before{content:"";position:absolute;right:-7px;top:0;border-left:8px solid #005C4B;border-bottom:8px solid transparent}
+.burbuja .hora{display:block;text-align:right;font-size:10.5px;color:#9FC9BF;margin-top:4px}
+.burbuja mark{background:rgba(255,255,255,.16);color:inherit;border-radius:3px;transition:background 1.2s}
+.burbuja mark.fade{background:transparent}
+.typing{align-self:flex-end;font-size:11.5px;color:#8696A0;margin-top:6px;min-height:16px}
+.tel-pie{padding:10px 4px 4px;display:grid;gap:8px}
+.tel-pie .demo{display:flex;justify-content:center;gap:8px;font-size:12px;color:#8696A0}
+.mp{width:100%;justify-content:center;background:#E9EDEF;color:#0B141A;font-size:14.5px}
+@media(max-width:900px){.reserva{grid-template-columns:1fr}.telefono{position:static}}
+@media(max-width:480px){.form{grid-template-columns:1fr}}
+/* zona */
+#zona{background:var(--papel)}
+.zona{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.rumbos{list-style:none;margin:0;padding:0;border-top:1px solid #CFC6B1}
+.rumbos li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid #CFC6B1;align-items:start}
+.rumbos .rb{font-family:var(--mono);font-size:11px;color:var(--madera);border:1px solid var(--madera-cl);border-radius:50%;width:48px;height:48px;display:grid;place-items:center;text-align:center;line-height:1.1}
+.rumbos b{font-family:var(--serif);font-weight:400;font-size:19px;display:block}
+.rumbos span{font-size:14px;color:var(--gris)}
+.mapa{background:var(--lago);padding:12px}
+.mapa svg{width:100%;height:auto;display:block}
+.mapa a{display:flex;justify-content:center;margin-top:10px}
+@media(max-width:860px){.zona{grid-template-columns:1fr}}
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.faq dl{margin:0}
+.faq div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #DDD5C3;font-size:14.5px}
+.faq dt{font-weight:700}
+.faq dd{margin:0}
+.faq .conf{font-family:var(--mono);font-size:12px;color:var(--madera);background:#F4E7D8;padding:1px 6px;border-radius:3px}
+@media(max-width:760px){.faq{grid-template-columns:1fr}.faq div{grid-template-columns:1fr;gap:2px}}
+/* footer */
+footer{background:var(--abismo);color:var(--somero);padding:44px 0 26px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
+footer b.t{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--vela);display:block;margin-bottom:6px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+footer a{color:var(--vela)}
+.legal{margin-top:30px;padding-top:14px;border-top:1px solid #23506A;font-family:var(--mono);font-size:11.5px;color:#8FB0C1;text-align:center}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr}}
+/* dueño */
+#duenio{display:none;background:var(--papel);min-height:70vh}
+body.owner #duenio{display:block}
+body.owner main.huesped{display:none}
+.panel-tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:var(--boya);color:#fff;padding:3px 9px;border-radius:3px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#CFC6B1;border:1px solid #CFC6B1;margin:22px 0}
+.kpis div{background:var(--vela);padding:16px}
+.kpis b{font-family:var(--serif);font-weight:400;font-size:30px;display:block;line-height:1.1}
+.kpis small{color:var(--gris);font-size:13px}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}}
+.dgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:start}
+@media(max-width:900px){.dgrid{grid-template-columns:1fr}}
+.caja{background:var(--vela);border:1px solid #D9D1BE;padding:18px}
+.caja h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:0 0 4px}
+.caja .sub{font-size:13px;color:var(--gris);margin:0 0 12px}
+.inbox{display:grid;gap:12px}
+.inbox .item{background:#0B141A;border-radius:10px;padding:10px}
+.inbox .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#8696A0;margin-bottom:6px;flex-wrap:wrap}
+.inbox .estado{font-weight:700}
+.inbox .burbuja{max-width:100%;align-self:auto;font-size:13px}
+.agenda-wrap{overflow-x:auto}
+table.agenda{border-collapse:separate;border-spacing:3px;width:100%;min-width:520px;font-size:12.5px}
+table.agenda th{font-family:var(--mono);font-weight:400;font-size:11px;color:var(--gris);text-align:center;padding:2px}
+table.agenda th.u{text-align:left;font-family:var(--sans);font-size:13px;color:var(--tinta);font-weight:500;white-space:nowrap}
+table.agenda td{height:34px;border-radius:4px;text-align:center;font-size:11px}
+td.lib{background:#E4EFF3;color:var(--agua)}
+td.oc{background:var(--lago);color:var(--vela)}
+td.dir{background:var(--madera-cl);color:#1E130A;font-weight:700}
+.senias div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dotted #CFC6B1;font-size:14px;flex-wrap:wrap}
+.ahorro{background:var(--lago);color:var(--vela);padding:20px;margin-top:20px}
+.ahorro b.big{font-family:var(--serif);font-weight:400;font-size:40px;display:block;line-height:1.1;color:var(--madera-cl)}
+.ahorro ul{margin:10px 0 0;padding-left:18px;color:var(--somero);font-size:14px}
+.paravos{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.paravos ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.paravos li{display:flex;gap:10px;font-size:15px}
+.paravos li svg{flex-shrink:0;margin-top:3px}
+.ojo{background:#F4E7D8;border-left:4px solid var(--madera);padding:14px 16px;font-size:14px}
+.ojo b{display:block;font-family:var(--serif);font-weight:600;font-size:17px;margin-bottom:4px}
+.ojo ul{margin:6px 0 0;padding-left:18px}
+@media(max-width:760px){.paravos{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(30px);background:var(--lago);color:var(--vela);padding:11px 16px;border-radius:6px;font-size:14px;opacity:0;visibility:hidden;transition:.3s;z-index:60;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--madera-cl);outline-offset:2px}
+</style>
+<script>
+var FALLBACK="data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600"><rect width="900" height="600" fill="#0C2E45"/><g fill="none" stroke="#2C6283" stroke-width="1.3">'+[0,1,2,3,4,5,6].map(function(i){return '<path d="M-20 '+(380+i*30)+' C200 '+(350+i*30)+' 380 '+(410+i*30)+' 560 '+(372+i*30)+' S820 '+(350+i*30)+' 940 '+(380+i*30)+'"/>';}).join('')+'</g><path d="M0 330 L130 200 L210 270 L330 120 L450 260 L560 170 L700 280 L800 210 L900 290 V360 H0Z" fill="#081F30"/><path d="M300 160 L330 120 L362 160 L345 150 L330 165 L316 150Z" fill="#F7F4EC" opacity=".85"/><path d="M535 200 L560 170 L585 202 L560 192Z" fill="#F7F4EC" opacity=".7"/><g transform="translate(360 262)"><path d="M0 70 V26 L90 -18 L180 26 V70Z" fill="#8B5A2F"/><path d="M-16 30 L90 -32 L196 30" fill="none" stroke="#C08A55" stroke-width="10" stroke-linejoin="round"/><rect x="30" y="34" width="34" height="26" fill="#F2C98A"/><rect x="116" y="34" width="34" height="26" fill="#F2C98A"/><rect x="76" y="30" width="28" height="40" fill="#3B2412"/><rect x="-30" y="70" width="240" height="8" fill="#C08A55"/></g><path d="M0 360 H900" stroke="#7FB0C6" stroke-width="1.5"/><text x="450" y="540" font-family="Georgia,serif" font-style="italic" font-size="28" text-anchor="middle" fill="#CFE2E8">Punta Manzano · Lago Nahuel Huapi</text><text x="450" y="572" font-family="monospace" font-size="14" text-anchor="middle" fill="#7FB0C6" letter-spacing="3">ILUSTRACIÓN · LA FOTO NO CARGÓ</text></svg>');
+function fb(img){img.onerror=null;img.src=FALLBACK;img.alt="Ilustración de Punta Manzano (la foto no cargó)";}
+</script>
+</head>
+<body>
+<div class="firma">Prototipo preparado para Punta Manzano · 18 de diciembre de 2026</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">
+      <img src="https://puntamanzano.com.ar/img/punta-manzano-cartel.png" alt="" onerror="this.style.display='none'">
+      <span><b>Punta Manzano</b><small>Cabañas y Suites · Puerto Manzano</small></span>
+    </a>
+    <nav class="links" aria-label="Secciones">
+      <a href="#elegir">¿Cuál me sirve?</a>
+      <a href="#unidades">Unidades</a>
+      <a href="#temporadas">Tarifas</a>
+      <a href="#reservar">Reservar</a>
+      <a href="#zona">Zona</a>
+    </nav>
+    <div class="modo" role="group" aria-label="Cambiar vista">
+      <button type="button" id="vHues" aria-pressed="true">Huésped</button>
+      <button type="button" id="vDuen" aria-pressed="false">Ver como dueño</button>
+    </div>
+  </div>
+</header>
+
+<main class="huesped" id="inicio">
+  <section class="hero" style="padding:0">
+    <svg class="chart" id="heroChart" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+    <div class="wrap">
+      <div>
+        <div class="coord">Puerto Manzano · Villa La Angostura · Neuquén</div>
+        <h1>Tres cabañas, dos suites y <em>una bajada propia</em> al Nahuel Huapi.</h1>
+        <ul class="hechos">
+          <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 10c2-2 4-2 6 0s4 2 6 0M1 14c2-2 4-2 6 0s4 2 6 0" fill="none" stroke="#C08A55" stroke-width="1.6"/></svg>Bajada privada al lago y pileta exterior climatizada en verano</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14V7l6-5 6 5v7z" fill="none" stroke="#C08A55" stroke-width="1.6"/></svg>De 40 m² para dos a 140 m² para ocho personas</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="#C08A55" stroke-width="1.6"/><path d="M8 4v4l3 2" fill="none" stroke="#C08A55" stroke-width="1.6"/></svg>Elegís fechas, ves el total y la seña, y el mensaje sale armado</li>
+        </ul>
+        <div class="acciones">
+          <a class="btn madera" href="#elegir">¿Cuántos son? Te digo cuál</a>
+          <a class="btn linea" href="#reservar">Ver disponibilidad</a>
+        </div>
+      </div>
+      <figure class="inset" style="margin:0">
+        <img src="https://puntamanzano.com.ar/img/picture/mobile/magna.jpg" alt="Cabaña Magna de Punta Manzano, foto publicada en su web" onerror="fb(this)">
+        <figcaption><span>Cabaña Magna</span><span>deck privado con acceso al lago</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="leyenda" aria-label="Servicios del complejo">
+    <div class="wrap">
+      <span class="tit">Leyenda · lo que tiene el complejo</span>
+      <span class="i"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 11c2-2 5-2 7 0s5 2 7 0" fill="none" stroke="#7FB0C6" stroke-width="1.6"/><path d="M9 2v7" stroke="#C08A55" stroke-width="1.6"/></svg>Bajada privada al lago</span>
+      <span class="i"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="6" width="14" height="9" rx="2" fill="none" stroke="#7FB0C6" stroke-width="1.6"/><path d="M4 10c1.5-1 3-1 4.5 0s3 1 4.5 0" fill="none" stroke="#7FB0C6" stroke-width="1.3"/></svg>Pileta climatizada (solo verano)</span>
+      <span class="i"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 8h12M4 8l1 8M14 8l-1 8M6 5c0-2 2-2 2-4M10 5c0-2 2-2 2-4" fill="none" stroke="#7FB0C6" stroke-width="1.6"/></svg>Parrilla y horno Tromen en los decks</span>
+      <span class="i"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15l8-8M9 5l4 4M12 2l4 4" fill="none" stroke="#7FB0C6" stroke-width="1.6"/></svg>Limpieza diaria</span>
+      <span class="i"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="3" width="14" height="9" rx="1" fill="none" stroke="#7FB0C6" stroke-width="1.6"/><path d="M6 15h6" stroke="#7FB0C6" stroke-width="1.6"/></svg>Smart TV, DirecTV y wifi</span>
+      <span class="i"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M10 1L4 10h5l-1 7 6-9H9z" fill="none" stroke="#C08A55" stroke-width="1.6" stroke-linejoin="round"/></svg>Grupo electrógeno propio</span>
+    </div>
+  </div>
+
+  <!-- ELEMENTO FIRMA -->
+  <section id="elegir">
+    <div class="wrap">
+      <div class="kicker">Carta de unidades</div>
+      <h2>¿Cuántos son y <em>qué quieren?</em></h2>
+      <p class="bajada">Las cinco unidades frente a frente, con su capacidad real. Marcá lo que les importa y te decimos cuál conviene.</p>
+      <div class="calado">
+        <div class="panelc">
+          <h3>Somos…</h3>
+          <div class="stepper">
+            <button type="button" id="pMenos" aria-label="Una persona menos">−</button>
+            <output id="pNum" aria-live="polite">4</output>
+            <button type="button" id="pMas" aria-label="Una persona más">+</button>
+            <small>personas</small>
+          </div>
+          <fieldset class="quiero">
+            <legend>Y queremos…</legend>
+            <label><input type="checkbox" value="deck">Deck con acceso al lago</label>
+            <label><input type="checkbox" value="suite">Habitación en suite</label>
+            <label><input type="checkbox" value="lav">Lavavajillas</label>
+            <label><input type="checkbox" value="estufa">Estufa de combustión lenta</label>
+            <label><input type="checkbox" value="balcon">Balcón privado</label>
+            <label><input type="checkbox" value="king">Cama king</label>
+          </fieldset>
+          <div class="veredicto" id="veredicto" aria-live="polite"></div>
+        </div>
+        <div>
+          <div class="mesa" id="mesa"></div>
+          <div class="nota-cap">Barra = superficie (cada marca, 10 m²) · círculos = plazas · los llenos son las personas de tu grupo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="unidades">
+    <div class="wrap">
+      <div class="kicker">Las cinco unidades</div>
+      <h2>Fichas con capacidad <em>clara</em></h2>
+      <div id="fichas"></div>
+    </div>
+  </section>
+
+  <section id="temporadas">
+    <svg class="chart" id="tempChart" aria-hidden="true" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;opacity:.5"></svg>
+    <div class="wrap" style="position:relative">
+      <div class="kicker">Temporadas 2026 – 2027</div>
+      <h2>Lo que cuesta, <em>por noche y por unidad</em></h2>
+      <p class="bajada">Valores de ejemplo para mostrar cómo funciona. El complejo carga los suyos.</p>
+      <div class="tabla-wrap"><table class="tar" id="tarifas"></table></div>
+      <ul class="temp-notas">
+        <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#C08A55" stroke-width="1.6"/></svg>Pileta climatizada abierta en verano (diciembre a marzo)</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 12L7 2l6 10z" fill="none" stroke="#C08A55" stroke-width="1.6"/></svg>Esquí en Cerro Bayo: de mediados de junio a septiembre, según nieve</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="3" width="10" height="9" fill="none" stroke="#C08A55" stroke-width="1.6"/></svg>Vacaciones de invierno 2027: fechas a confirmar por provincia</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10" stroke="#C08A55" stroke-width="1.6"/></svg>Estadía mínima: a confirmar con el complejo</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="reservar">
+    <div class="wrap">
+      <div class="kicker">Reserva directa</div>
+      <h2>Elegí fechas y mirá <em>el mensaje que le llega a Punta Manzano</em></h2>
+      <div class="reserva">
+        <div>
+          <div class="cal">
+            <div class="cal-head">
+              <button type="button" id="calPrev" aria-label="Mes anterior">‹</button>
+              <b id="calTit"></b>
+              <button type="button" id="calNext" aria-label="Mes siguiente">›</button>
+            </div>
+            <p class="cal-rot">Disponibilidad de ejemplo · se sincroniza con Booking y Airbnb</p>
+            <div class="meses" id="meses"></div>
+            <div class="cal-ley">
+              <span><i style="background:#EAF3F6"></i>Libre</span>
+              <span><i style="background:var(--ocu)"></i>Ocupado (ejemplo)</span>
+              <span><i style="background:var(--agua)"></i>Tu estadía</span>
+              <span><i style="background:#fff;border:1px solid #ddd;position:relative"></i><span style="color:var(--madera-cl)">●</span> temporada alta</span>
+            </div>
+          </div>
+          <div class="form">
+            <label>Llegada (check-in 15 h)<input type="date" id="fIn"></label>
+            <label>Salida (check-out 11 h)<input type="date" id="fOut"></label>
+            <label>Personas<select id="fPers"></select></label>
+            <label>Unidad<select id="fUni"></select></label>
+            <label class="full">Nombre de quien reserva<input type="text" id="fNom" placeholder="Nombre y apellido" autocomplete="name"></label>
+          </div>
+          <div class="avisos" id="avisos"></div>
+          <div class="cuenta" id="cuenta"></div>
+        </div>
+        <div class="telefono" aria-label="Vista previa del mensaje de WhatsApp">
+          <div class="tel-head">
+            <div class="av">PM</div>
+            <div><b>Punta Manzano</b><small>+54 9 2944 68-7131</small></div>
+          </div>
+          <div class="chat">
+            <span class="dia-chat">Así le llega a Punta Manzano</span>
+            <div class="burbuja" id="burbuja"></div>
+            <div class="typing" id="typing"></div>
+          </div>
+          <div class="tel-pie">
+            <button type="button" class="btn mp" id="btnMP">Pagar seña por Mercado Pago (demo)</button>
+            <a class="btn wa" id="waBtn" href="https://wa.me/5492944687131" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Enviar este mensaje por WhatsApp</a>
+            <div class="demo">Seña 30% · se confirma al acreditarse</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="zona">
+    <div class="wrap">
+      <div class="kicker">Alrededores</div>
+      <h2>Desde Puerto Manzano, <em>para todos lados</em></h2>
+      <div class="zona">
+        <ul class="rumbos">
+          <li><span class="rb">VLA</span><div><b>Centro de Villa La Angostura</b><span>A unos kilómetros por la costa del lago</span></div></li>
+          <li><span class="rb">Bosque</span><div><b>Bosque de Arrayanes</b><span>Parque nacional en la península de Quetrihué</span></div></li>
+          <li><span class="rb">Esquí</span><div><b>Cerro Bayo</b><span>Centro de esquí de la villa · temporada de invierno</span></div></li>
+          <li><span class="rb">RN 40</span><div><b>Ruta de los Siete Lagos</b><span>Rumbo a San Martín de los Andes</span></div></li>
+          <li><span class="rb">Agua</span><div><b>Laguna Verde y Río Correntoso</b><span>Paseos cortos y pesca en la zona</span></div></li>
+        </ul>
+        <div class="mapa">
+          <svg viewBox="0 0 520 360" role="img" aria-label="Esquema de ubicación: Punta Manzano en Puerto Manzano, sobre el Lago Nahuel Huapi, cerca de Villa La Angostura">
+            <rect width="520" height="360" fill="#0C2E45"/>
+            <g id="mapLines" fill="none" stroke="#2C6283" stroke-width="1"></g>
+            <path d="M0 0 H520 V110 C440 120 400 90 350 120 C310 145 300 170 260 160 C220 150 200 120 150 130 C100 140 60 120 0 125Z" fill="#163E57"/>
+            <path d="M0 0 H520 V110 C440 120 400 90 350 120 C310 145 300 170 260 160 C220 150 200 120 150 130 C100 140 60 120 0 125Z" fill="none" stroke="#7FB0C6" stroke-width="1.5"/>
+            <path d="M170 128 C175 190 210 250 190 330 C220 300 230 240 222 150Z" fill="#163E57" stroke="#7FB0C6" stroke-width="1.2"/>
+            <circle cx="120" cy="118" r="6" fill="#F7F4EC"/><text x="112" y="100" fill="#F7F4EC" font-family="DM Mono,monospace" font-size="12" text-anchor="middle">Villa La Angostura</text>
+            <text x="205" y="300" fill="#CFE2E8" font-family="DM Mono,monospace" font-size="10.5" transform="rotate(-72 205 300)">Península Quetrihué · Arrayanes</text>
+            <circle cx="345" cy="122" r="9" fill="#C08A55" stroke="#F7F4EC" stroke-width="2"/>
+            <text x="345" y="98" fill="#F7F4EC" font-family="Georgia,serif" font-style="italic" font-size="17" text-anchor="middle">Punta Manzano</text>
+            <text x="360" y="148" fill="#CFE2E8" font-family="DM Mono,monospace" font-size="11">Puerto Manzano</text>
+            <path d="M40 40 L70 20" stroke="#CFE2E8" stroke-width="1"/><text x="76" y="22" fill="#CFE2E8" font-family="DM Mono,monospace" font-size="11">Cerro Bayo ↗</text>
+            <text x="300" y="250" fill="#7FB0C6" font-family="Georgia,serif" font-style="italic" font-size="22" letter-spacing="3">Lago Nahuel Huapi</text>
+            <g transform="translate(470 300)"><circle r="22" fill="none" stroke="#7FB0C6"/><path d="M0 -20 L5 0 L0 20 L-5 0Z" fill="#C08A55"/><text y="-26" fill="#CFE2E8" font-family="DM Mono,monospace" font-size="10" text-anchor="middle">N</text></g>
+            <text x="12" y="350" fill="#7FB0C6" font-family="DM Mono,monospace" font-size="9.5">Esquema orientativo, sin escala</text>
+          </svg>
+          <a class="btn madera" href="https://www.google.com/maps/search/?api=1&amp;query=Punta+Manzano+Puerto+Manzano+Villa+La+Angostura+Neuqu%C3%A9n" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:60px">
+    <div class="wrap">
+      <div class="kicker">Antes de venir</div>
+      <h2>Preguntas <em>frecuentes</em></h2>
+      <div class="faq">
+        <dl>
+          <div><dt>Check-in</dt><dd>Desde las 15 h</dd></div>
+          <div><dt>Check-out</dt><dd>Hasta las 11 h</dd></div>
+          <div><dt>Limpieza</dt><dd>Diaria, incluida</dd></div>
+          <div><dt>Pileta</dt><dd>Exterior climatizada · solo en verano</dd></div>
+          <div><dt>Comidas</dt><dd>No hay restaurante ni bar · parrilla y horno Tromen en los decks</dd></div>
+        </dl>
+        <dl>
+          <div><dt>Mascotas</dt><dd><span class="conf">a confirmar con el complejo</span></dd></div>
+          <div><dt>Estadía mínima</dt><dd><span class="conf">a confirmar con el complejo</span></dd></div>
+          <div><dt>Ropa blanca</dt><dd><span class="conf">a confirmar con el complejo</span></dd></div>
+          <div><dt>Conexión</dt><dd>Wifi, Smart TV y DirecTV</dd></div>
+          <div><dt>Cortes de luz</dt><dd>Grupo electrógeno propio</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- VISTA DUEÑO -->
+<section id="duenio" aria-label="Vista del dueño">
+  <div class="wrap">
+    <span class="panel-tag">Panel de ejemplo</span>
+    <h2>Así se ve <em>del lado de Punta Manzano</em></h2>
+    <p class="bajada">Consultas que llegan ya armadas, cupos por unidad y señas cobradas. Datos de ejemplo.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="dgrid">
+      <div class="caja">
+        <h3>Consultas que entraron</h3>
+        <p class="sub">Panel de ejemplo · cada una llega con el mismo formato de la burbuja</p>
+        <div class="inbox" id="inbox"></div>
+      </div>
+      <div>
+        <div class="caja">
+          <h3>Cupos de la semana</h3>
+          <p class="sub">Panel de ejemplo · 21 al 27 de diciembre de 2026</p>
+          <div class="agenda-wrap"><table class="agenda" id="agenda"></table></div>
+          <div class="cal-ley"><span><i style="background:#E4EFF3"></i>Libre</span><span><i style="background:var(--lago)"></i>Ocupado (Booking/Airbnb)</span><span><i style="background:var(--madera-cl)"></i>Reserva directa</span></div>
+        </div>
+        <div class="caja" style="margin-top:20px">
+          <h3>Señas cobradas</h3>
+          <p class="sub">Panel de ejemplo · Mercado Pago</p>
+          <div class="senias" id="senias"></div>
+        </div>
+        <div class="ahorro">
+          <span class="panel-tag" style="background:var(--madera-cl);color:#1E130A">Panel de ejemplo</span>
+          <p style="margin:12px 0 0;color:var(--somero)">Lo que no se paga de comisión con estas reservas directas</p>
+          <b class="big" id="ahorroN"></b>
+          <ul id="ahorroL"></ul>
+        </div>
+      </div>
+    </div>
+    <div class="paravos">
+      <div class="caja">
+        <h3>Para vos, Punta Manzano</h3>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8l4 4 8-9" fill="none" stroke="#2F7D5B" stroke-width="2"/></svg>Menos mensajes repetidos: el huésped ya llega con fechas, personas, unidad y total</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8l4 4 8-9" fill="none" stroke="#2F7D5B" stroke-width="2"/></svg>Agenda con cupos de las 5 unidades, sincronizada con Booking y Airbnb</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8l4 4 8-9" fill="none" stroke="#2F7D5B" stroke-width="2"/></svg>La seña del 30% entra por Mercado Pago antes de confirmar</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8l4 4 8-9" fill="none" stroke="#2F7D5B" stroke-width="2"/></svg>Sin comisión por reserva: lo que cobra el intermediario queda en el complejo</li>
+        </ul>
+      </div>
+      <div class="ojo">
+        <b>Un detalle que vimos en tu web</b>
+        <ul>
+          <li>Las fichas dicen Rustique hasta 6 y Superior hasta 8</li>
+          <li>El pie de página dice Rustique 4 y Superior 6</li>
+          <li>Acá usamos las fichas; si no es así, se corrige en un minuto</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><b class="t">Punta Manzano</b>Cabañas y Suites · Puerto Manzano, Villa La Angostura, Neuquén · a orillas del Lago Nahuel Huapi</div>
+      <div><ul>
+        <li>WhatsApp: <a href="https://wa.me/5492944687131" target="_blank" rel="noopener">+54 9 2944 68-7131</a></li>
+        <li><a href="mailto:info@puntamanzano.com.ar">info@puntamanzano.com.ar</a></li>
+        <li>Instagram: <a href="https://www.instagram.com/puntamanzano/" target="_blank" rel="noopener">@puntamanzano</a></li>
+      </ul></div>
+      <div><ul>
+        <li>Check-in 15 h · Check-out 11 h</li>
+        <li>3 cabañas y 2 suites</li>
+        <li><a href="https://puntamanzano.com.ar/" target="_blank" rel="noopener">puntamanzano.com.ar</a></li>
+      </ul></div>
+    </div>
+    <div class="legal">Prototipo de demostración preparado para Punta Manzano por Resolviendo Kos · No es la web oficial</div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var IMG="https://puntamanzano.com.ar/img/";
+var WA="5492944687131";
+var fmt=function(n){return "$"+Math.round(n).toLocaleString("es-AR")};
+var EJ='<span class="ej">Precio de ejemplo</span>';
+
+/* ---------- carta batimétrica ---------- */
+function contours(svg,w,h,cx,cy,n,seed,color){
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  var out="";
+  for(var k=1;k<=n;k++){
+    var r=k*(Math.max(w,h)/n)*0.62,pts=[];
+    for(var a=0;a<=64;a++){
+      var t=a/64*Math.PI*2;
+      var rr=r*(1+0.13*Math.sin(3*t+seed+k*.35)+0.07*Math.cos(5*t+seed*2-k*.2));
+      pts.push([cx+rr*Math.cos(t)*1.35,cy+rr*Math.sin(t)*.8]);
+    }
+    var d="M"+pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1)}).join(" L")+"Z";
+    out+='<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+(k%4===0?1.4:.7)+'" opacity="'+(k%4===0?.55:.35)+'"/>';
+  }
+  for(var x=0;x<=w;x+=w/12){out+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+h+'" stroke="'+color+'" stroke-width=".4" opacity=".18"/>';}
+  for(var y=0;y<=h;y+=h/8){out+='<line x1="0" y1="'+y+'" x2="'+w+'" y2="'+y+'" stroke="'+color+'" stroke-width=".4" opacity=".18"/>';}
+  svg.innerHTML=out;
+}
+contours($("#heroChart"),1200,700,980,560,16,1.2,"#7FB0C6");
+contours($("#tempChart"),1200,700,120,80,14,2.7,"#7FB0C6");
+(function(){var g=$("#mapLines"),o="";for(var i=0;i<9;i++){var y=170+i*20;o+='<path d="M0 '+(y+8)+' C120 '+(y-6)+' 260 '+(y+18)+' 380 '+y+' S500 '+(y+10)+' 520 '+y+'" opacity="'+(0.9-i*.07)+'"/>';}g.innerHTML=o;})();
+
+/* ---------- unidades ---------- */
+var U=[
+ {id:"R",n:"Cabaña Rustique",m2:120,cap:6,camas:"1 cama king + 2 camas dobles",f:{king:1},extra:["Cama king"],pr:340000,foto:"rustique",ph:["picture/mobile/rustique.jpg","grid/rustique-1.jpg","grid/rustique-2.jpg","grid/rustique-3.jpg","grid/rustique-4.jpg","grid/rustique-5.jpg"]},
+ {id:"S",n:"Cabaña Superior",m2:140,cap:8,camas:"Habitación en suite",f:{suite:1,lav:1},extra:["Habitación en suite","Lavavajillas"],pr:420000,ph:["picture/mobile/superior.jpg","grid/superior-1.jpg","grid/superior-2.jpg","grid/superior-3.jpg","grid/superior-4.jpg","grid/superior-5.jpg"]},
+ {id:"M",n:"Cabaña Magna",m2:140,cap:4,camas:"Cocina con isla",f:{deck:1,estufa:1},extra:["Deck privado con acceso al lago","Estufa de combustión lenta","Cocina con isla"],pr:320000,ph:["picture/mobile/magna.jpg","grid/magna-1.jpg","grid/magna-2.jpg","grid/magna-3.jpg","grid/magna-4.jpg","grid/magna-5.jpg"]},
+ {id:"N1",n:"Suite Natura I",m2:40,cap:2,camas:"Cama king",f:{king:1,balcon:1},extra:["Cama king","Balcón privado"],pr:150000},
+ {id:"N2",n:"Suite Natura II",m2:40,cap:2,camas:"Cama king",f:{king:1,balcon:1},extra:["Cama king","Balcón privado"],pr:150000}
+];
+var NATPH=["picture/mobile/suite.jpg","grid/suite-1.jpg","grid/suite-2.jpg","grid/suite-3.jpg","grid/suite-4.jpg","grid/suite-5.jpg","grid/suite-6.jpg"];
+var FEATN={deck:"Deck con acceso al lago",suite:"Habitación en suite",lav:"Lavavajillas",estufa:"Estufa de combustión lenta",balcon:"Balcón privado",king:"Cama king"};
+var byId={};U.forEach(function(u){byId[u.id]=u});
+
+/* fichas */
+var FICHAS=[
+ {u:U[0],t:"Para familias o grupos de amigos",dl:[["Superficie","120 m²"],["Capacidad","hasta 6 personas"],["Camas","1 king + 2 dobles"],["Deck","parrilla y horno Tromen"]],ph:U[0].ph},
+ {u:U[1],t:"La más grande del complejo",dl:[["Superficie","140 m²"],["Capacidad","hasta 8 personas"],["Habitación","en suite"],["Cocina","con lavavajillas"],["Deck","parrilla y horno Tromen"]],ph:U[1].ph},
+ {u:U[2],t:"La que tiene el lago en el deck",dl:[["Superficie","140 m²"],["Capacidad","4 personas"],["Cocina","con isla"],["Calefacción","estufa de combustión lenta"],["Deck","privado, con acceso al lago"]],ph:U[2].ph},
+ {u:U[3],t:"Dos suites iguales, para parejas",nombre:"Suite Natura",cuantas:"2 unidades",dl:[["Superficie","40 m²"],["Capacidad","2 personas"],["Cama","king"],["Balcón","privado"]],ph:NATPH}
+];
+$("#fichas").innerHTML=FICHAS.map(function(F,i){
+  var nombre=F.nombre||F.u.n;
+  return '<article class="unidad" data-i="'+i+'">'+
+   '<div class="galeria"><div class="main"><img data-main src="'+IMG+F.ph[0]+'" alt="'+nombre+' de Punta Manzano, foto publicada en su web" loading="lazy" onerror="fb(this)"></div>'+
+   '<div class="thumbs">'+F.ph.map(function(p,j){return '<button type="button" aria-label="Ver foto '+(j+1)+' de '+nombre+'" aria-current="'+(j===0)+'" data-src="'+IMG+p+'"><img src="'+IMG+p+'" alt="" loading="lazy" onerror="fb(this)"></button>'}).join("")+'</div></div>'+
+   '<div class="ficha"><div class="kicker">'+F.t+(F.cuantas?' · '+F.cuantas:'')+'</div><h3>'+nombre+'</h3>'+
+   '<div class="cap"><b>'+F.u.cap+'</b><span>personas como máximo</span></div>'+
+   '<dl>'+F.dl.map(function(d){return '<div><dt>'+d[0]+'</dt><dd>'+d[1]+'</dd></div>'}).join("")+'</dl>'+
+   '<div class="desde"><span>Desde</span><b>'+fmt(F.u.pr*0.65)+'</b><span>por noche</span>'+EJ+'</div>'+
+   '<button type="button" class="btn lago" data-reservar="'+F.u.id+'">Reservar '+nombre+'</button></div></article>';
+}).join("");
+document.querySelectorAll(".unidad").forEach(function(a){
+  var main=a.querySelector("[data-main]");
+  a.querySelectorAll(".thumbs button").forEach(function(b){
+    b.addEventListener("click",function(){
+      main.onerror=function(){fb(main)};main.src=b.getAttribute("data-src");
+      a.querySelectorAll(".thumbs button").forEach(function(x){x.setAttribute("aria-current",x===b)});
+    });
+  });
+});
+
+/* ---------- fechas y temporadas ---------- */
+function D(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function S(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function add(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function inR(s,a,b){return s>=a&&s<=b}
+function temporada(d){
+  var s=S(d),m=d.getMonth()+1;
+  if(inR(s,"2026-12-26","2027-02-28"))return {k:"alta",n:"Verano alto",f:1};
+  if(inR(s,"2027-03-25","2027-03-28"))return {k:"alta",n:"Semana Santa",f:1};
+  if(inR(s,"2027-04-02","2027-04-04"))return {k:"alta",n:"Fin de semana largo",f:1};
+  if(inR(s,"2027-07-10","2027-07-25"))return {k:"alta",n:"Invierno · vacaciones",f:1};
+  if(m===12||m===3)return {k:"media",n:"Temporada media",f:.8};
+  if((m===6&&d.getDate()>=15)||m===7||m===8||m===9)return {k:"media",n:"Esquí · Cerro Bayo",f:.8};
+  if(m===1||m===2)return {k:"alta",n:"Verano alto",f:1};
+  return {k:"baja",n:"Temporada baja",f:.65};
+}
+var TEMPS=[
+ {n:"Verano alto",c:"#C08A55",f:1,d:"26 dic 2026 – 28 feb 2027",x:"Incluye Navidad, Año Nuevo y Carnaval (6 al 9 feb)"},
+ {n:"Semana Santa",c:"#C08A55",f:1,d:"25 – 28 mar 2027",x:"Y fin de semana largo 2 – 4 abr"},
+ {n:"Invierno · vacaciones",c:"#C08A55",f:1,d:"10 – 25 jul 2027",x:"Fechas a confirmar · pico de esquí"},
+ {n:"Media",c:"#7FB0C6",f:.8,d:"19 – 25 dic · marzo · 15 jun – 30 sep",x:"Marzo con pileta · invierno con Cerro Bayo"},
+ {n:"Baja",c:"#CFE2E8",f:.65,d:"abril a mediados de junio · octubre y noviembre",x:"Sin feriados largos"}
+];
+var UT=[U[0],U[1],U[2],U[3]];
+$("#tarifas").innerHTML='<thead><tr><th>Temporada</th><th>Fechas</th>'+UT.map(function(u){return '<th>'+(u.id==="N1"?"Suite Natura":u.n.replace("Cabaña ",""))+' · '+u.cap+' pers.</th>'}).join("")+'</tr></thead><tbody>'+
+ TEMPS.map(function(t){return '<tr><td><span class="marca" style="background:'+t.c+'"></span>'+t.n+'</td><td>'+t.d+'<small>'+t.x+'</small></td>'+UT.map(function(u){return '<td class="p"><b>'+fmt(u.pr*t.f)+'</b><span class="ej inv">Precio de ejemplo</span><small>por noche</small></td>'}).join("")+'</tr>'}).join("")+'</tbody>';
+
+/* ---------- ocupación de ejemplo (determinística) ---------- */
+var HOY=new Date(2026,11,18);
+var OCU={};
+(function(){
+  var seed=7;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+  U.forEach(function(u,ui){
+    OCU[u.id]={};var d=add(HOY,Math.floor(rnd()*3)+ui%2),fin=new Date(2027,10,30);
+    while(d<fin){
+      var alta=temporada(d).k==="alta";
+      var gap=alta?Math.floor(rnd()*3):Math.floor(rnd()*9)+2;
+      d=add(d,gap);
+      var len=Math.floor(rnd()*(alta?6:4))+2;
+      for(var i=0;i<len;i++){OCU[u.id][S(add(d,i))]=1}
+      d=add(d,len);
+    }
+  });
+})();
+
+/* ---------- combinaciones ---------- */
+function opciones(p){
+  var res=[];
+  for(var mask=1;mask<32;mask++){
+    var set=U.filter(function(u,i){return mask&(1<<i)});
+    var cap=set.reduce(function(a,u){return a+u.cap},0);
+    if(cap<p)continue;
+    var minimal=set.every(function(x){return cap-x.cap<p});
+    if(!minimal)continue;
+    res.push({ids:set.map(function(u){return u.id}),cap:cap,n:set.length});
+  }
+  res.sort(function(a,b){return a.n-b.n||(a.cap-p)-(b.cap-p)||a.ids.join().localeCompare(b.ids.join())});
+  var seen={},out=[];
+  res.forEach(function(r){var k=r.ids.map(function(i){return i[0]}).sort().join("");if(!seen[k]){seen[k]=1;out.push(r)}});
+  return out.slice(0,7);
+}
+function nombreSet(ids){return ids.map(function(i){return byId[i].n}).join(" + ")}
+
+/* ---------- elemento firma ---------- */
+var pers=4,quiero={};
+function renderMesa(){
+  $("#pNum").textContent=pers;
+  var q=Object.keys(quiero).filter(function(k){return quiero[k]});
+  var score=function(u){return q.filter(function(k){return u.f[k]}).length};
+  var fit=U.filter(function(u){return u.cap>=pers});
+  var best=null;
+  fit.forEach(function(u){if(!best||score(u)>score(best)||(score(u)===score(best)&&u.cap<best.cap))best=u});
+  var showU=[U[0],U[1],U[2],U[3]];
+  $("#mesa").innerHTML=showU.map(function(u){
+    var nat=u.id==="N1";var no=u.cap<pers;
+    var top=best&&best.id===u.id;
+    var cir="";for(var i=0;i<8;i++){if(i<u.cap)cir+='<i class="'+(i<Math.min(pers,u.cap)?"on":"")+'"></i>'}
+    return '<div class="fila'+(no?" no":"")+(top?" top":"")+'"><div class="nom">'+(nat?"Suite Natura":u.n)+'<small>'+(nat?"2 unidades · ":"")+u.cap+' personas'+(no?' · no alcanza':'')+'</small></div>'+
+    '<div><div class="barra" aria-hidden="true"><div class="m2" style="width:'+(u.m2/140*100)+'%"><span>'+u.m2+' m²</span></div></div>'+
+    '<div class="pers" aria-label="'+u.cap+' plazas">'+cir+'</div>'+
+    '<div class="chips">'+Object.keys(FEATN).filter(function(k){return u.f[k]}).map(function(k){return '<span class="chip'+(quiero[k]?" si":"")+'">'+FEATN[k]+'</span>'}).join("")+'</div></div></div>';
+  }).join("");
+  var v=$("#veredicto"),sug;
+  if(best){
+    var falt=q.filter(function(k){return !best.f[k]}).map(function(k){return FEATN[k].toLowerCase()});
+    sug={ids:[best.id]};
+    v.innerHTML='<b>'+(best.id[0]==="N"?"Suite Natura":best.n)+'</b><p>Para '+pers+(pers===1?' persona':' personas')+' · hasta '+best.cap+' · '+best.m2+' m²'+(falt.length?'<br>No tiene: '+falt.join(", "):(q.length?'<br>Tiene todo lo que marcaste':''))+'</p><button type="button" class="btn madera" id="usar">Ver fechas para esta</button>';
+  }else{
+    var o=opciones(pers)[0];sug=o;
+    v.innerHTML='<b>'+nombreSet(o.ids)+'</b><p>Ninguna unidad sola alcanza para '+pers+'. Juntas suman '+o.cap+' plazas.</p><button type="button" class="btn madera" id="usar">Ver fechas para el grupo</button>';
+  }
+  $("#usar").onclick=function(){setPers(pers);setUni(sug.ids.join("+"));location.hash="#reservar";$("#reservar").scrollIntoView({behavior:"smooth"})};
+}
+$("#pMenos").onclick=function(){if(pers>1){pers--;renderMesa()}};
+$("#pMas").onclick=function(){if(pers<22){pers++;renderMesa()}};
+document.querySelectorAll(".quiero input").forEach(function(c){c.onchange=function(){quiero[c.value]=c.checked;renderMesa()}});
+
+/* ---------- simulador ---------- */
+var st={ci:"2027-01-08",co:"2027-01-12",p:4,uni:"M",nom:""};
+var fP=$("#fPers"),fU=$("#fUni");
+for(var i=1;i<=22;i++){var o=document.createElement("option");o.value=i;o.textContent=i+(i===1?" persona":" personas");fP.appendChild(o)}
+function llenarUnis(){
+  var single=U.filter(function(u){return u.cap>=st.p}).map(function(u){return {ids:[u.id],cap:u.cap}});
+  var lista=single.length?single:opciones(st.p);
+  if(single.length&&st.p>2){}
+  fU.innerHTML=lista.map(function(o){return '<option value="'+o.ids.join("+")+'">'+nombreSet(o.ids)+' · hasta '+o.cap+'</option>'}).join("");
+  var vals=lista.map(function(o){return o.ids.join("+")});
+  if(vals.indexOf(st.uni)<0)st.uni=vals[0];
+  fU.value=st.uni;
+}
+function setPers(p){st.p=p;fP.value=p;llenarUnis();render()}
+function setUni(u){llenarUnis();if([].some.call(fU.options,function(o){return o.value===u})){st.uni=u;fU.value=u}render()}
+fP.onchange=function(){setPers(+fP.value)};
+fU.onchange=function(){st.uni=fU.value;render()};
+$("#fIn").onchange=function(){st.ci=this.value;if(!st.co||st.co<=st.ci)st.co=S(add(D(st.ci),3));render()};
+$("#fOut").onchange=function(){st.co=this.value;render()};
+$("#fNom").oninput=function(){st.nom=this.value;render()};
+$("#fIn").min=S(HOY);$("#fOut").min=S(add(HOY,1));
+document.querySelectorAll("[data-reservar]").forEach(function(b){b.onclick=function(){
+  var u=byId[b.getAttribute("data-reservar")];if(st.p>u.cap)setPers(u.cap);setUni(u.id);$("#reservar").scrollIntoView({behavior:"smooth"});
+}});
+
+var DIAS=["dom","lun","mar","mié","jue","vie","sáb"];
+var MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+function lindo(s){var d=D(s);return DIAS[d.getDay()]+" "+d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear()}
+function calc(){
+  var ids=st.uni.split("+");
+  if(!st.ci||!st.co||st.co<=st.ci)return null;
+  var n=0,tot=0,temps={},pile=false,esqui=false,ocup=false;
+  for(var d=D(st.ci);S(d)<st.co;d=add(d,1)){
+    var t=temporada(d),m=d.getMonth()+1;n++;temps[t.n]=(temps[t.n]||0)+1;
+    ids.forEach(function(id){tot+=byId[id].pr*t.f;if(OCU[id][S(d)])ocup=true});
+    if(m===12||m<=3)pile=true;
+    if((m===6&&d.getDate()>=15)||m===7||m===8||m===9)esqui=true;
+  }
+  var tn=Object.keys(temps).sort(function(a,b){return temps[b]-temps[a]});
+  return {ids:ids,n:n,tot:tot,sena:tot*.3,temps:tn,pile:pile,esqui:esqui,ocup:ocup};
+}
+var prevLines=[];
+function texto(c){
+  var L=["Hola Punta Manzano! Quiero reservar:"];
+  L.push("• Unidad: "+(c?nombreSet(c.ids):nombreSet(st.uni.split("+"))));
+  L.push("• Llegada: "+(st.ci?lindo(st.ci)+" (check-in 15 h)":"a definir"));
+  L.push("• Salida: "+(st.co&&c?lindo(st.co)+" (check-out 11 h)":"a definir"));
+  if(c)L.push("• Noches: "+c.n);
+  L.push("• Personas: "+st.p);
+  if(c){L.push("• Temporada: "+c.temps.join(" / "));L.push("• Total: "+fmt(c.tot));L.push("• Seña 30% por Mercado Pago: "+fmt(c.sena));}
+  L.push("• A nombre de: "+(st.nom.trim()||"…"));
+  L.push("¿Me confirman disponibilidad? Gracias!");
+  return L;
+}
+var tTimer;
+function render(){
+  $("#fIn").value=st.ci||"";$("#fOut").value=st.co||"";fP.value=st.p;
+  var c=calc();
+  /* avisos */
+  var av="";
+  var icoW='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 9c2-2 4-2 7 0s5 2 7 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  var icoM='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 14L8 2l7 12z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  var icoX='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4.5M8 11v.5" stroke="currentColor" stroke-width="1.8"/></svg>';
+  if(c){
+    av+=c.pile?'<div class="aviso">'+icoW+'Pileta climatizada abierta en esas fechas (temporada de verano)</div>':'<div class="aviso warm">'+icoW+'La pileta climatizada abre solo en verano: en esas fechas está cerrada</div>';
+    if(c.esqui)av+='<div class="aviso">'+icoM+'Caen en temporada de esquí del Cerro Bayo (según nieve)</div>';
+    if(c.ocup)av+='<div class="aviso mal">'+icoX+'Esas fechas figuran ocupadas en el calendario de ejemplo: probá otras o consultá</div>';
+  }else{av='<div class="aviso warm">'+icoX+'Elegí llegada y salida en el calendario</div>'}
+  $("#avisos").innerHTML=av;
+  $("#cuenta").innerHTML=c?
+    '<div><span>'+c.n+' noches · '+nombreSet(c.ids)+'</span><span>'+c.temps.join(" / ")+'</span></div>'+
+    '<div class="tot"><span>Total</span><span><b>'+fmt(c.tot)+'</b> '+EJ+'</span></div>'+
+    '<div><span>Seña 30% por Mercado Pago (demo)</span><span><b>'+fmt(c.sena)+'</b> '+EJ+'</span></div>'+
+    '<div><span>Saldo al llegar</span><span><b>'+fmt(c.tot-c.sena)+'</b> '+EJ+'</span></div>':"";
+  /* burbuja */
+  var L=texto(c),h=new Date();
+  var html=L.map(function(l,i){var esc=l.replace(/&/g,"&amp;").replace(/</g,"&lt;");return (prevLines.length&&prevLines[i]!==l)?'<mark>'+esc+'</mark>':esc}).join("\n");
+  $("#burbuja").innerHTML=html+'<span class="hora">'+String(h.getHours()).padStart(2,"0")+":"+String(h.getMinutes()).padStart(2,"0")+' ✓✓</span>';
+  if(prevLines.length&&prevLines.join()!==L.join()){
+    $("#typing").textContent="escribiendo…";clearTimeout(tTimer);
+    tTimer=setTimeout(function(){$("#typing").textContent="";document.querySelectorAll("#burbuja mark").forEach(function(m){m.classList.add("fade")})},900);
+  }
+  prevLines=L;
+  $("#waBtn").href="https://wa.me/"+WA+"?text="+encodeURIComponent(L.join("\n"));
+  renderCal();
+}
+
+/* ---------- calendario ---------- */
+var vista=new Date(2027,0,1),clickStep=0;
+function renderCal(){
+  var ids=st.uni.split("+");
+  var html="";
+  for(var k=0;k<2;k++){
+    var m=new Date(vista.getFullYear(),vista.getMonth()+k,1);
+    html+='<div class="mes"><h4>'+MESES[m.getMonth()]+' '+m.getFullYear()+'</h4><div class="grid7">'+["L","M","M","J","V","S","D"].map(function(x){return '<span class="dw">'+x+'</span>'}).join("");
+    var off=(m.getDay()+6)%7;for(var i=0;i<off;i++)html+='<span></span>';
+    var dim=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+    for(var d=1;d<=dim;d++){
+      var dd=new Date(m.getFullYear(),m.getMonth(),d),s=S(dd),cls="dia";
+      var pas=dd<HOY;
+      if(pas)cls+=" pas";
+      else{
+        if(ids.some(function(id){return OCU[id][s]}))cls+=" ocu";
+        if(temporada(dd).k==="alta")cls+=" alta";
+        if(st.ci&&st.co&&s>=st.ci&&s<st.co)cls+=" sel";
+        if(s===st.ci||s===st.co)cls+=" ext";
+      }
+      html+='<button type="button" class="'+cls+'" data-d="'+s+'" '+(pas?'disabled ':'')+'aria-label="'+lindo(s)+(cls.indexOf("ocu")>0?' ocupado':' libre')+'">'+d+'</button>';
+    }
+    html+='</div></div>';
+  }
+  $("#meses").innerHTML=html;
+  var mm=vista;$("#calTit").textContent=MESES[mm.getMonth()]+" "+mm.getFullYear();
+  document.querySelectorAll("#meses .dia:not(.pas)").forEach(function(b){b.onclick=function(){
+    var s=b.getAttribute("data-d");
+    if(clickStep===0||s<=st.ci){st.ci=s;st.co="";clickStep=1}else{st.co=s;clickStep=0}
+    render();
+  }});
+}
+$("#calPrev").onclick=function(){var p=new Date(vista.getFullYear(),vista.getMonth()-1,1);if(p>=new Date(2026,11,1)){vista=p;renderCal()}};
+$("#calNext").onclick=function(){var n=new Date(vista.getFullYear(),vista.getMonth()+1,1);if(n<=new Date(2027,10,1)){vista=n;renderCal()}};
+
+/* MP demo */
+var toastT;function toast(t){var e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove("on")},3200)}
+$("#btnMP").onclick=function(){var c=calc();toast(c?"Demo: acá se abriría el pago de la seña de "+fmt(c.sena)+" por Mercado Pago":"Primero elegí las fechas")};
+
+/* ---------- vista dueño ---------- */
+function modo(owner){
+  document.body.classList.toggle("owner",owner);
+  $("#vHues").setAttribute("aria-pressed",!owner);$("#vDuen").setAttribute("aria-pressed",owner);
+  window.scrollTo({top:0});
+}
+$("#vHues").onclick=function(){modo(false)};
+$("#vDuen").onclick=function(){modo(true)};
+
+var EJR=[
+ {h:"Huésped 1",ids:["S"],ci:"2027-01-15",co:"2027-01-20",p:7,est:"Seña cobrada",c:"#2F7D5B",hora:"hoy 09:12"},
+ {h:"Huésped 2",ids:["M"],ci:"2027-02-06",co:"2027-02-10",p:4,est:"Seña cobrada",c:"#2F7D5B",hora:"hoy 11:40"},
+ {h:"Huésped 3",ids:["N1"],ci:"2027-03-25",co:"2027-03-28",p:2,est:"Esperando seña",c:"#B0651F",hora:"ayer 22:05"},
+ {h:"Huésped 4",ids:["R","N2"],ci:"2027-07-12",co:"2027-07-17",p:8,est:"Esperando seña",c:"#B0651F",hora:"ayer 18:31"}
+];
+function calcE(e){var n=0,t=0;for(var d=D(e.ci);S(d)<e.co;d=add(d,1)){n++;e.ids.forEach(function(id){t+=byId[id].pr*temporada(d).f})}return {n:n,tot:t,sena:t*.3}}
+var sumT=0,sumS=0,cob=0;
+$("#inbox").innerHTML=EJR.map(function(e){
+  var c=calcE(e);if(e.est==="Seña cobrada"){sumS+=c.sena;cob++}sumT+=c.tot;
+  var tx=["Hola Punta Manzano! Quiero reservar:","• Unidad: "+nombreSet(e.ids),"• Llegada: "+lindo(e.ci)+" (check-in 15 h)","• Salida: "+lindo(e.co)+" (check-out 11 h)","• Noches: "+c.n,"• Personas: "+e.p,"• Total: "+fmt(c.tot)+"  (precio de ejemplo)","• Seña 30% por Mercado Pago: "+fmt(c.sena),"• A nombre de: "+e.h].join("\n");
+  return '<div class="item"><div class="meta"><span>'+e.h+' · '+e.hora+'</span><span class="estado" style="color:'+(e.est==="Seña cobrada"?"#53C08B":"#E0A060")+'">'+e.est+'</span></div><div class="burbuja">'+tx+'</div></div>';
+}).join("");
+$("#kpis").innerHTML='<div><b>'+EJR.length+'</b><small>consultas armadas esta semana</small></div><div><b>'+cob+'</b><small>señas cobradas</small></div><div><b>'+fmt(sumS)+'</b><small>ya acreditado '+EJ+'</small></div><div><b>'+fmt(sumT)+'</b><small>en reservas directas '+EJ+'</small></div>';
+/* agenda semana 21-27 dic */
+var ini=new Date(2026,11,21),dias=[];for(var j=0;j<7;j++)dias.push(add(ini,j));
+var DIRECTO={"S":["2026-12-23","2026-12-24","2026-12-25"],"N1":["2026-12-26","2026-12-27"]};
+$("#agenda").innerHTML='<thead><tr><th></th>'+dias.map(function(d){return '<th>'+DIAS[d.getDay()]+'<br>'+d.getDate()+'</th>'}).join("")+'</tr></thead><tbody>'+
+ U.map(function(u){return '<tr><th class="u">'+u.n.replace("Cabaña ","")+'</th>'+dias.map(function(d){var s=S(d);
+   if(DIRECTO[u.id]&&DIRECTO[u.id].indexOf(s)>=0)return '<td class="dir">Directa</td>';
+   return OCU[u.id][s]?'<td class="oc">Ocup.</td>':'<td class="lib">Libre</td>'}).join("")+'</tr>'}).join("")+'</tbody>';
+$("#senias").innerHTML=EJR.map(function(e){var c=calcE(e);return '<div><span>'+e.h+' · '+nombreSet(e.ids)+'</span><span><b>'+fmt(c.sena)+'</b> '+(e.est==="Seña cobrada"?'<span style="color:var(--ok);font-weight:700">cobrada</span>':'<span style="color:#B0651F;font-weight:700">pendiente</span>')+' '+EJ+'</span></div>'}).join("");
+$("#ahorroN").innerHTML=fmt(sumT*.15)+' <span class="ej inv">Precio de ejemplo</span>';
+$("#ahorroL").innerHTML='<li>4 reservas directas por '+fmt(sumT)+' <span class="ej inv">Precio de ejemplo</span></li><li>Comisión de Booking ≈ 15% que no se paga</li><li>Además: la seña entra antes de confirmar</li>';
+
+/* init */
+llenarUnis();setPers(4);setUni("M");renderMesa();
+})();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Punta Manzano"></script>
+</body>
+</html>
