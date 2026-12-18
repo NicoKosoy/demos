@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Valuartia · Carta de costa · Prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Lexend+Zetta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#efe8db; --sand2:#e4dac8; --paper:#f8f4ec; --ink:#10262e; --ink2:#2f4a52; --sea:#1f5866; --sea2:#9cc1bf; --foam:#d6e6e2;
+  --buoy:#e0532a; --line:#cbbfa9; --wa:#e7fbd9; --wa-dark:#075e54;
+  --f-d:'Cormorant',Georgia,serif; --f-b:'Hanken Grotesk',system-ui,sans-serif; --f-l:'Lexend Zetta',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-b);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:inherit}
+.lab{font-family:var(--f-l);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.ej{font-size:11px;color:#7a6c55;font-weight:500;white-space:nowrap}
+
+/* firma */
+.firma{font-size:12px;color:#6b5f4b;padding:8px 24px;border-bottom:1px solid var(--line);display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.firma b{color:var(--ink);font-weight:600}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;position:sticky;top:0;background:rgba(248,244,236,.94);backdrop-filter:blur(6px);z-index:30;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:34px;width:auto}
+.brand .txt{font-family:var(--f-d);font-size:26px;font-weight:700;letter-spacing:.02em;display:none}
+.brand small{font-family:var(--f-l);font-size:9px;color:var(--ink2);letter-spacing:.08em}
+nav.top{display:flex;gap:22px;font-size:14px}
+nav.top a{text-decoration:none;color:var(--ink2)}
+nav.top a:hover{color:var(--buoy)}
+.modo{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;font-size:13px;font-weight:600;flex-shrink:0}
+.modo button{border:0;background:none;padding:8px 14px}
+.modo button.on{background:var(--ink);color:var(--paper)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:0;border-bottom:1px solid var(--line)}
+.hero .l{padding:64px 48px 48px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.hero h1{font-family:var(--f-d);font-weight:600;font-size:clamp(44px,6.4vw,92px);line-height:.94;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--sea)}
+.hero p.sub{max-width:520px;color:var(--ink2);font-size:17px;margin-top:18px}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink)}
+.cifras div{padding:14px 12px 0 0}
+.cifras strong{display:block;font-family:var(--f-d);font-size:34px;font-weight:600;line-height:1}
+.hero .r{position:relative;min-height:440px;background:var(--sea)}
+.hero .r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .r .tag{position:absolute;left:18px;bottom:18px;background:var(--paper);padding:10px 14px;max-width:80%}
+.hero .r .tag b{font-family:var(--f-d);font-size:22px;display:block;line-height:1.1}
+
+/* main split */
+.split{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:0}
+.carta{position:sticky;top:69px;height:calc(100vh - 69px);border-right:1px solid var(--line);background:var(--foam);display:flex;flex-direction:column}
+.carta-h{padding:18px 20px 10px;display:flex;justify-content:space-between;align-items:baseline}
+.carta-h h2{font-family:var(--f-d);font-size:28px;font-weight:600}
+.carta svg{flex:1;width:100%;min-height:0}
+.carta .nota{padding:8px 20px 14px;font-size:12px;color:var(--ink2)}
+.pin{cursor:pointer}
+.pin circle.p{fill:var(--paper);stroke:var(--ink);stroke-width:1.6;transition:all .2s}
+.pin text{font-family:var(--f-l);font-size:9px;fill:var(--ink);pointer-events:none}
+.pin.on circle.p,.pin:hover circle.p{fill:var(--buoy);stroke:var(--buoy)}
+.pin.on text,.pin:hover text{fill:#fff}
+.pin.off{opacity:.18}
+
+.lista{padding:28px 32px 40px}
+.filtros{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end;padding-bottom:18px;border-bottom:1.5px solid var(--ink);margin-bottom:6px}
+.fg{display:flex;flex-direction:column;gap:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--ink2);background:transparent;border-radius:999px;padding:5px 12px;font-size:13px}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+input[type=range]{accent-color:var(--buoy);width:180px}
+.cuenta{margin-left:auto;font-size:13px;color:var(--ink2)}
+.row{display:grid;grid-template-columns:64px 190px 1fr auto;gap:22px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start;transition:background .2s}
+.row.hl{background:linear-gradient(90deg,rgba(224,83,42,.07),transparent)}
+.row .num{font-family:var(--f-l);font-size:26px;font-weight:600;color:var(--sea);line-height:1}
+.row .num small{display:block;font-size:9px;color:var(--ink2);margin-top:6px;font-weight:400}
+.row .ph{aspect-ratio:4/3;background:var(--sand2);overflow:hidden}
+.row .ph img{width:100%;height:100%;object-fit:cover}
+.row h3{font-family:var(--f-d);font-size:27px;font-weight:600;line-height:1.05}
+.row .donde{font-size:13px;color:var(--ink2);margin:4px 0 10px}
+.datos{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}
+.datos span b{font-weight:700}
+.rasgos{margin-top:8px;font-size:13px;color:var(--ink2);list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px}
+.rasgos li::before{content:"— ";color:var(--buoy)}
+.precio{text-align:right;min-width:150px}
+.precio .usd{font-family:var(--f-d);font-size:30px;font-weight:700;line-height:1}
+.estado{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border:1px solid var(--buoy);color:var(--buoy);margin-bottom:6px}
+.acc{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--ink);background:transparent;padding:8px 14px;font-size:13px;font-weight:600;border-radius:2px}
+.btn.fill{background:var(--ink);color:var(--paper)}
+.btn.buoy{background:var(--buoy);border-color:var(--buoy);color:#fff}
+.vacio{padding:40px 0;color:var(--ink2);display:none}
+
+/* secciones */
+section.blk{padding:72px 24px;border-top:1px solid var(--line)}
+.wrap{max-width:1180px;margin:0 auto}
+.blk h2{font-family:var(--f-d);font-size:clamp(34px,4.2vw,54px);font-weight:600;line-height:1}
+.blk .intro{color:var(--ink2);max-width:560px;margin-top:10px}
+.cons{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:36px;align-items:start}
+.form{display:flex;flex-direction:column;gap:20px}
+select,input[type=text],input[type=number]{font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--ink);background:var(--paper);border-radius:2px;width:100%;color:var(--ink)}
+.check{display:flex;gap:10px;align-items:center;font-size:14px}
+.check input{accent-color:var(--buoy);width:18px;height:18px}
+
+/* whatsapp */
+.chat{background:#e5ddd5 radial-gradient(circle at 20% 30%,rgba(255,255,255,.25) 0 2px,transparent 3px) 0 0/22px 22px;border-radius:14px;overflow:hidden;border:1px solid #c9beb0;position:sticky;top:90px}
+.chat-h{background:var(--wa-dark);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.chat-h .av{width:34px;height:34px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;font-family:var(--f-d);font-weight:700;font-size:18px}
+.chat-h small{display:block;opacity:.8;font-size:11px}
+.chat-b{padding:18px 14px 22px;min-height:230px}
+.bub{background:var(--wa);border-radius:8px 0 8px 8px;padding:10px 12px 18px;margin-left:auto;max-width:92%;font-size:14px;line-height:1.45;white-space:pre-wrap;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.bub .hr{position:absolute;right:8px;bottom:3px;font-size:10px;color:#667}
+.bub .cur{display:inline-block;width:7px;height:14px;background:var(--wa-dark);vertical-align:-2px;animation:b 1s steps(1) infinite;margin-left:1px}
+@keyframes b{50%{opacity:0}}
+.chat-f{padding:12px 14px;background:#f0ebe4;display:flex;justify-content:flex-end}
+.wa-btn{background:#1fa855;color:#fff;border:0;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+
+/* calculadora */
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;margin-top:32px}
+.calc table{width:100%;border-collapse:collapse;font-size:15px}
+.calc td{padding:12px 0;border-bottom:1px solid var(--line)}
+.calc td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.calc input[type=number]{width:76px;padding:4px 6px;font-size:14px;display:inline-block}
+.calc .tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:700;font-size:18px}
+.calc .big{font-family:var(--f-d);font-size:64px;font-weight:700;line-height:1}
+
+/* tasacion */
+.tas{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:32px;align-items:start}
+.pasos{list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:36px 1fr;gap:10px;font-size:15px}
+.pasos li::before{content:counter(p,decimal-leading-zero);font-family:var(--f-l);font-size:12px;color:var(--buoy);padding-top:3px}
+
+/* ficha */
+.ficha-bg{position:fixed;inset:0;background:rgba(16,38,46,.55);z-index:60;display:none}
+.ficha{position:fixed;top:0;right:0;height:100%;width:min(640px,100%);background:var(--paper);z-index:61;transform:translateX(100%);transition:transform .3s ease;overflow-y:auto}
+.ficha.open{transform:none}
+.ficha-bg.open{display:block}
+.ficha .gal{display:grid;grid-template-columns:2fr 1fr;gap:4px;height:340px;background:var(--sand2)}
+.ficha .gal img{width:100%;height:100%;object-fit:cover}
+.ficha .gal .c2{display:grid;grid-template-rows:1fr 1fr;gap:4px;min-height:0}
+.ficha .gal .c2 img{min-height:0}
+.ficha .in{padding:24px 28px 40px}
+.ficha h3{font-family:var(--f-d);font-size:38px;font-weight:600;line-height:1}
+.ficha .cerrar{position:absolute;top:12px;right:12px;background:var(--paper);border:0;width:38px;height:38px;border-radius:50%;font-size:20px;z-index:2}
+.tabla{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
+.tabla td{padding:9px 0;border-bottom:1px solid var(--line)}
+.tabla td:first-child{color:var(--ink2);width:45%}
+.fuente{font-size:12px;color:var(--ink2);margin-top:14px}
+
+/* dueño */
+#duenio{display:none}
+body.owner #cliente{display:none}
+body.owner #duenio{display:block}
+.pe{display:inline-block;font-family:var(--f-l);font-size:9px;letter-spacing:.06em;background:var(--buoy);color:#fff;padding:4px 8px;margin-bottom:12px}
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1.5px solid var(--ink);margin-top:28px}
+.dash>div{padding:18px;border-right:1px solid var(--line)}
+.dash>div:last-child{border-right:0}
+.dash strong{font-family:var(--f-d);font-size:44px;font-weight:700;display:block;line-height:1}
+.own{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;margin-top:36px}
+.inbox{display:flex;flex-direction:column;gap:12px}
+.inbox .bub{margin-left:0;max-width:100%;border-radius:0 8px 8px 8px}
+.inbox .meta{font-size:12px;color:var(--ink2);margin-bottom:4px;display:flex;justify-content:space-between}
+.agenda{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;font-size:12px}
+.agenda .d{font-family:var(--f-l);font-size:9px;text-align:center;padding:6px 0;border-bottom:1.5px solid var(--ink)}
+.agenda .s{padding:6px;min-height:46px;background:var(--sand);border-left:3px solid transparent}
+.agenda .s.v{background:var(--foam);border-left-color:var(--sea)}
+.agenda .s.r{background:#fbe2d8;border-left-color:var(--buoy)}
+.agenda .s.f{background:transparent;border:1px dashed var(--line);color:#a0937c}
+.cobros{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}
+.cobros td,.cobros th{padding:9px 0;border-bottom:1px solid var(--line);text-align:left}
+.cobros th{font-family:var(--f-l);font-size:9px;font-weight:400;color:var(--ink2)}
+.cobros td:last-child,.cobros th:last-child{text-align:right}
+.ahorro{background:var(--ink);color:var(--paper);padding:26px;margin-top:22px}
+.ahorro .lab{color:var(--sea2)}
+.ahorro strong{font-family:var(--f-d);font-size:52px;display:block;line-height:1;margin:8px 0}
+.paravos{margin-top:48px;border-top:1.5px solid var(--ink);padding-top:24px;display:grid;grid-template-columns:.8fr 1.2fr;gap:36px}
+.paravos ul{list-style:none;display:grid;gap:12px}
+.paravos li{display:grid;grid-template-columns:26px 1fr;font-size:16px}
+.paravos li::before{content:"→";color:var(--buoy);font-weight:700}
+
+footer{padding:28px 24px 40px;border-top:1.5px solid var(--ink);font-size:13px;color:var(--ink2);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* responsive */
+@media (max-width:980px){
+  nav.top{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero .l{padding:40px 16px 28px}
+  .hero .r{min-height:300px}
+  .split{grid-template-columns:1fr}
+  .carta{position:relative;top:0;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .carta svg{height:340px}
+  .lista{padding:20px 16px 32px}
+  .row{grid-template-columns:40px 1fr;gap:10px 14px}
+  .row .num{font-size:18px}
+  .row .ph{grid-column:2;aspect-ratio:16/9}
+  .row .txt{grid-column:1/-1}
+  .row .precio{grid-column:1/-1;text-align:left;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+  .row .precio .acc{margin:0;justify-content:flex-start}
+  .cons,.calc,.tas,.own,.paravos{grid-template-columns:1fr;gap:28px}
+  .chat{position:relative;top:0}
+  section.blk{padding:52px 16px}
+  .dash{grid-template-columns:1fr 1fr}
+  .dash>div:nth-child(2){border-right:0}
+  .dash>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .firma,header{padding-left:16px;padding-right:16px}
+  .ficha .gal{height:240px}
+  .ficha .in{padding:20px 16px 32px}
+  .agenda{font-size:10px;grid-template-columns:repeat(3,1fr)}
+  .agenda .d.x,.agenda .s.x{display:none}
+  .filtros{gap:14px 18px}
+  .cuenta{margin-left:0;width:100%}
+  footer{padding:24px 16px 36px}
+}
+@media (max-width:420px){
+  .brand small{display:none}
+  .modo button{padding:7px 10px;font-size:12px}
+  .cifras strong{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<div class="firma">
+  <span>Prototipo preparado para <b>Valuartia Inmobiliaria</b> · 18 de diciembre de 2026</span>
+  <span>81 reseñas en Google · Rada Tilly y Comodoro Rivadavia</span>
+</div>
+
+<header>
+  <a class="brand" href="#top" aria-label="Valuartia">
+    <img src="https://valuartia.com/wp-content/uploads/2025/04/valuartia-logo.webp" alt="Valuartia" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <span class="txt">VALUARTIA</span>
+    <small>RADA TILLY · COMODORO</small>
+  </a>
+  <nav class="top">
+    <a href="#propiedades">Propiedades</a>
+    <a href="#consulta">Consulta</a>
+    <a href="#gastos">Gastos de compra</a>
+    <a href="#tasar">Tasá tu casa</a>
+  </nav>
+  <div class="modo" role="tablist">
+    <button class="on" id="bCli" onclick="modo(false)">Cliente</button>
+    <button id="bDue" onclick="modo(true)">Ver como dueño</button>
+  </div>
+</header>
+
+<main id="cliente">
+<section class="hero" id="top">
+  <div class="l">
+    <div>
+      <div class="lab">Valuartia Inmobiliaria · Golfo San Jorge</div>
+      <h1 style="margin-top:14px">18 metros de mar en <em>Punta Sur.</em></h1>
+      <p class="sub">La casa de la costanera de Rada Tilly y seis propiedades más de Valuartia, ubicadas sobre la costa: de la Av. Rivadavia a Km 4 y de ahí a Rada Tilly.</p>
+    </div>
+    <div class="cifras">
+      <div><strong>7</strong><span class="lab">propiedades reales</span></div>
+      <div><strong>54–240</strong><span class="lab">m² útiles</span></div>
+      <div><strong>2</strong><span class="lab">ciudades, una costa</span></div>
+    </div>
+  </div>
+  <div class="r">
+    <img src="https://valuartia.com/wp-content/uploads/2026/12/1.webp" alt="Casa costanera en Rada Tilly" data-ref="01" onerror="fb(this)">
+    <div class="tag"><span class="lab">Ref. 01 · Costanera Punta Sur</span><b>Una planta, 184 m² y vista al mar</b></div>
+  </div>
+</section>
+
+<div class="split" id="propiedades">
+  <aside class="carta">
+    <div class="carta-h"><h2>Carta de costa</h2><span class="lab">Tocá un número</span></div>
+    <svg id="mapa" viewBox="0 0 300 520" preserveAspectRatio="xMidYMid meet" aria-label="Esquema de la costa de Comodoro a Rada Tilly">
+      <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="6" stroke="#9cc1bf" stroke-width="1"/></pattern></defs>
+      <!-- mar -->
+      <rect x="0" y="0" width="300" height="520" fill="#d6e6e2"/>
+      <!-- tierra -->
+      <path d="M300 0 L120 0 C128 40 112 70 124 104 C134 132 118 160 128 190 C140 226 150 250 140 282 C132 310 150 336 170 352 C186 366 176 392 160 404 C146 416 150 440 168 452 C182 462 178 486 160 500 L150 520 L300 520 Z" fill="#efe8db" stroke="#10262e" stroke-width="1.6"/>
+      <!-- isobatas -->
+      <path d="M100 0 C108 40 92 72 104 104 C114 132 98 160 108 190 C120 226 128 252 118 282 C110 312 128 340 148 356 C162 368 154 392 140 404 C126 416 130 440 148 454 C160 464 156 488 140 502 L130 520" fill="none" stroke="#9cc1bf" stroke-width="1" stroke-dasharray="3 4"/>
+      <path d="M70 0 C78 44 62 76 74 108 C84 136 68 166 78 196 C90 232 96 258 88 288 C80 318 98 346 120 362 C132 372 124 396 110 410 C98 422 100 444 118 458 C128 468 124 492 110 506 L100 520" fill="none" stroke="#9cc1bf" stroke-width="1" stroke-dasharray="3 4"/>
+      <text x="22" y="250" font-family="Cormorant" font-style="italic" font-size="22" fill="#1f5866" transform="rotate(-90 22 250)">Golfo San Jorge</text>
+      <!-- etiquetas -->
+      <g font-family="Lexend Zetta" font-size="7.5" fill="#2f4a52">
+        <text x="180" y="62">KM 4</text>
+        <text x="182" y="112">KM 3 · SAAVEDRA</text>
+        <text x="188" y="198">CENTRO</text>
+        <text x="188" y="208" font-size="6.5">COMODORO RIVADAVIA</text>
+        <text x="200" y="300">CHENQUE / RUTA 3</text>
+        <text x="200" y="392">RADA TILLY</text>
+        <text x="186" y="488">PUNTA SUR</text>
+      </g>
+      <path d="M150 250 L176 300" stroke="#cbbfa9" stroke-width="1"/>
+      <line x1="236" y1="228" x2="236" y2="360" stroke="#10262e" stroke-width=".8" stroke-dasharray="2 3"/>
+      <text x="242" y="298" font-family="Hanken Grotesk" font-size="8" fill="#2f4a52">≈ 12 km</text>
+      <!-- rosa -->
+      <g transform="translate(262 40)"><circle r="16" fill="none" stroke="#10262e" stroke-width=".8"/><path d="M0 -20 L4 0 L0 20 L-4 0 Z" fill="#10262e"/><text y="-24" text-anchor="middle" font-family="Lexend Zetta" font-size="8">N</text></g>
+      <g id="pins"></g>
+    </svg>
+    <div class="nota">Esquema de ubicación, no a escala. Las zonas salen de cada aviso publicado.</div>
+  </aside>
+
+  <div class="lista">
+    <div class="filtros">
+      <div class="fg"><span class="lab">Dónde</span><div class="chips" data-f="ciudad"><button class="chip on" data-v="">Todo</button><button class="chip" data-v="Comodoro">Comodoro</button><button class="chip" data-v="Rada Tilly">Rada Tilly</button></div></div>
+      <div class="fg"><span class="lab">Tipo</span><div class="chips" data-f="tipo"><button class="chip on" data-v="">Todos</button><button class="chip" data-v="Casa">Casa</button><button class="chip" data-v="Dúplex">Dúplex</button><button class="chip" data-v="Departamento">Depto.</button></div></div>
+      <div class="fg"><span class="lab">Dormitorios</span><div class="chips" data-f="dorm"><button class="chip on" data-v="0">Todos</button><button class="chip" data-v="3">3 o más</button></div></div>
+      <div class="fg"><span class="lab">Hasta USD <b id="maxv">420.000</b></span><input type="range" id="max" min="76000" max="420000" step="2000" value="420000"></div>
+      <label class="check"><input type="checkbox" id="disp"> Solo disponibles</label>
+      <span class="cuenta" id="cuenta"></span>
+    </div>
+    <div id="rows"></div>
+    <div class="vacio" id="vacio">Ninguna propiedad cumple esos filtros. Probá subir el tope de precio.</div>
+  </div>
+</div>
+
+<section class="blk" id="consulta">
+  <div class="wrap">
+    <div class="lab">Consulta directa · sin portales en el medio</div>
+    <h2>Elegí, y mirá el mensaje que le llega a Valuartia.</h2>
+    <p class="intro">El mensaje se arma solo con la propiedad, el día de visita y la forma de pago. Así nadie pregunta dos veces "¿cuál era?".</p>
+    <div class="cons">
+      <div class="form">
+        <div class="fg"><span class="lab">Propiedad</span><select id="cProp"></select></div>
+        <div class="fg"><span class="lab">Día para visitarla</span><div class="chips" id="cDia"></div></div>
+        <div class="fg"><span class="lab">Horario</span><div class="chips" id="cHora"><button class="chip on" data-v="a la mañana">Mañana</button><button class="chip" data-v="a la tarde">Tarde</button></div></div>
+        <div class="fg"><span class="lab">¿Cómo pensás pagar?</span><div class="chips" id="cPago"><button class="chip on" data-v="contado">Contado</button><button class="chip" data-v="con crédito hipotecario">Crédito</button><button class="chip" data-v="con permuta">Permuta</button></div></div>
+        <label class="check"><input type="checkbox" id="cSena"> Quiero dejar una seña de reserva si me gusta</label>
+        <div class="fg"><span class="lab">Tu nombre</span><input type="text" id="cNom" placeholder="Ej.: Laura" maxlength="40"></div>
+      </div>
+      <div class="chat">
+        <div class="chat-h"><div class="av">V</div><div>Valuartia Inmobiliaria<small>WhatsApp · +54 9 297 405-3632</small></div></div>
+        <div class="chat-b"><div class="bub" id="bub"></div></div>
+        <div class="chat-f"><a class="wa-btn" id="waBtn" href="#" target="_blank" rel="noopener">Enviar por WhatsApp ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="gastos" style="background:var(--sand)">
+  <div class="wrap">
+    <div class="lab">Herramienta para el comprador</div>
+    <h2>¿Cuánto hace falta en mano, además del precio?</h2>
+    <p class="intro">Elegí una propiedad y ajustá los porcentajes. Son valores de ejemplo para que el comprador llegue a la visita con números.</p>
+    <div class="calc">
+      <table>
+        <tr><td>Propiedad</td><td><select id="gProp" style="max-width:260px"></select></td></tr>
+        <tr><td>Precio publicado <span class="ej">· precio de ejemplo</span></td><td id="gPre"></td></tr>
+        <tr><td>Escritura y gastos notariales <input type="number" id="gEsc" value="3" step="0.5" min="0" max="10"> %</td><td id="gEscV"></td></tr>
+        <tr><td>Honorarios inmobiliaria <input type="number" id="gHon" value="4" step="0.5" min="0" max="10"> %</td><td id="gHonV"></td></tr>
+        <tr><td>Seña de reserva <input type="number" id="gSen" value="1" step="0.5" min="0" max="10"> % <span class="ej">· a cuenta del precio</span></td><td id="gSenV"></td></tr>
+        <tr class="tot"><td>Total estimado de la operación</td><td id="gTot"></td></tr>
+      </table>
+      <div>
+        <span class="lab">Gastos sobre el precio</span>
+        <div class="big" id="gBig"></div>
+        <p style="margin-top:12px;color:var(--ink2);font-size:14px">Porcentajes de ejemplo, editables. Valuartia los ajusta con sus valores reales al publicar.</p>
+        <button class="btn fill" style="margin-top:18px" onclick="document.getElementById('cProp').value=document.getElementById('gProp').value;armar();location.hash='consulta'">Consultar esta propiedad</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="tasar">
+  <div class="wrap">
+    <div class="lab">Para propietarios</div>
+    <h2>Tu casa no se vende. Contanos cuál es.</h2>
+    <p class="intro">Valuartia ya ofrece home staging y una guía para propietarios. Esta sección trae al vendedor con los datos cargados.</p>
+    <div class="tas">
+      <div>
+        <div class="form">
+          <div class="fg"><span class="lab">Zona</span><select id="tZona"><option>Rada Tilly</option><option>Centro, Comodoro</option><option>Km 3 / Saavedra</option><option>Km 4</option><option>Otra zona de Comodoro</option></select></div>
+          <div class="fg"><span class="lab">Tipo</span><div class="chips" id="tTipo"><button class="chip on" data-v="casa">Casa</button><button class="chip" data-v="dúplex">Dúplex</button><button class="chip" data-v="departamento">Depto.</button><button class="chip" data-v="terreno">Terreno</button></div></div>
+          <div class="fg"><span class="lab">Metros cubiertos aprox.</span><input type="number" id="tM2" value="120" min="20" max="2000"></div>
+          <div class="fg"><span class="lab">¿Hace cuánto está publicada?</span><div class="chips" id="tHace"><button class="chip on" data-v="todavía no la publiqué">No la publiqué</button><button class="chip" data-v="está publicada hace menos de 6 meses">Menos de 6 meses</button><button class="chip" data-v="está publicada hace más de 6 meses">Más de 6 meses</button></div></div>
+        </div>
+        <ol class="pasos">
+          <li>Tasación con comparables de la zona.</li>
+          <li>Home staging para que las fotos vendan.</li>
+          <li>Ficha propia con su link para mandar a cada interesado.</li>
+        </ol>
+      </div>
+      <div class="chat">
+        <div class="chat-h"><div class="av">V</div><div>Valuartia Inmobiliaria<small>Tasación</small></div></div>
+        <div class="chat-b"><div class="bub" id="tBub"></div></div>
+        <div class="chat-f"><a class="wa-btn" id="tBtn" href="#" target="_blank" rel="noopener">Pedir tasación ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<main id="duenio">
+<section class="blk" style="border-top:0">
+  <div class="wrap">
+    <span class="pe">PANEL DE EJEMPLO</span>
+    <h2>Lo que ve Valuartia del otro lado.</h2>
+    <p class="intro">Números inventados para mostrar cómo funciona. Con la web andando, se llenan solos.</p>
+    <div class="dash">
+      <div><span class="lab">Consultas esta semana</span><strong>23</strong><span class="ej">ejemplo</span></div>
+      <div><span class="lab">Visitas agendadas</span><strong>9</strong><span class="ej">ejemplo</span></div>
+      <div><span class="lab">Reservas con seña</span><strong>2</strong><span class="ej">ejemplo</span></div>
+      <div><span class="lab">Pedidos de tasación</span><strong>4</strong><span class="ej">ejemplo</span></div>
+    </div>
+    <div class="own">
+      <div>
+        <h3 style="font-family:var(--f-d);font-size:28px;margin-bottom:14px">Consultas que entraron</h3>
+        <div class="inbox" id="inbox"></div>
+      </div>
+      <div>
+        <h3 style="font-family:var(--f-d);font-size:28px;margin-bottom:14px">Visitas de la semana</h3>
+        <div class="agenda" id="agenda"></div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:8px;color:var(--ink2)"><span>■ <span style="color:var(--sea)">visita</span></span><span>■ <span style="color:var(--buoy)">reserva</span></span><span>□ libre</span></div>
+        <h3 style="font-family:var(--f-d);font-size:28px;margin:26px 0 0">Señas cobradas</h3>
+        <table class="cobros">
+          <tr><th>Propiedad</th><th>Fecha</th><th>Seña</th></tr>
+          <tr><td>Casa 240 m², Rada Tilly</td><td>12/12</td><td>USD 3.300 <span class="ej">ejemplo</span></td></tr>
+          <tr><td>Dúplex a estrenar, Km 4</td><td>16/12</td><td>USD 1.400 <span class="ej">ejemplo</span></td></tr>
+        </table>
+        <div class="ahorro">
+          <span class="lab">Frente a un portal · ejemplo</span>
+          <strong>ARS 0</strong>
+          <span>de comisión por cada consulta que entra por su propia web. El comprador llega directo, con la propiedad indicada.</span>
+        </div>
+      </div>
+    </div>
+    <div class="paravos">
+      <div><div class="lab">Para vos</div><h2 style="margin-top:8px">Federico, esto es lo que te ahorra.</h2></div>
+      <ul>
+        <li>Menos mensajes repetidos: cada consulta llega con la propiedad, el día y la forma de pago.</li>
+        <li>Agenda de visitas con horarios, sin ir y venir por WhatsApp.</li>
+        <li>La seña de reserva queda pedida antes de confirmar la visita final.</li>
+        <li>Sin comisión ni cupo por aviso: la web es de Valuartia, no de un portal.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="ficha-bg" id="fichaBg" onclick="cerrar()"></div>
+<aside class="ficha" id="ficha" aria-hidden="true"></aside>
+
+<footer>
+  <span>Prototipo de demostración preparado para Valuartia Inmobiliaria por Resolviendo Kos · No es la web oficial</span>
+  <span>Propiedades, fotos y precios tomados de valuartia.com (diciembre 2026)</span>
+</footer>
+
+<script>
+const WA='5492974053632';
+const P=[
+ {id:1,ref:'01',t:'Casa costanera',ciudad:'Rada Tilly',donde:'Costanera de Punta Sur, Rada Tilly',tipo:'Casa',usd:420000,dorm:3,ban:2,m2:184,terr:355,coch:1,est:'Disponible',rasgos:['Una sola planta','18 m lineales de vista al mar','Orientación este'],fotos:['https://valuartia.com/wp-content/uploads/2026/12/1.webp','https://valuartia.com/wp-content/uploads/2026/12/3.webp'],url:'https://valuartia.com/propiedades/venta-casa-costanera-rada-tilly/',x:176,y:470},
+ {id:2,ref:'02',t:'Casa de 240 m²',ciudad:'Rada Tilly',donde:'Rada Tilly',tipo:'Casa',usd:330000,dorm:4,ban:2,m2:240,terr:null,coch:2,est:'Reservado',rasgos:['Suite con guardarropa','Sala de juegos en planta alta','Patio parquizado con parrilla'],fotos:['https://valuartia.com/wp-content/uploads/2026/09/img_0603.webp','https://valuartia.com/wp-content/uploads/2026/09/img_0592.webp'],url:'https://valuartia.com/propiedades/venta-240-m2-en-rada-tilly/',x:196,y:418},
+ {id:3,ref:'03',t:'Casa para entrar a vivir',ciudad:'Comodoro',donde:'Marchiori 1766, a 200 m de Ciudad Judicial',tipo:'Casa',usd:225000,dorm:4,ban:4,m2:237,terr:350,coch:1,est:'Disponible',rasgos:['3 baños + toilette','Terreno de 350 m²','Lista para mudarse'],fotos:['https://valuartia.com/wp-content/uploads/2026/04/img_6551-de-tamano-grande1.webp','https://valuartia.com/wp-content/uploads/2026/04/img_6552-de-tamano-grande1.webp','https://valuartia.com/wp-content/uploads/2026/04/img_6553-de-tamano-grande1.webp'],url:'https://valuartia.com/propiedades/venta-casa-para-entrar-a-vivir-comodoro-rivadavia/',x:166,y:232},
+ {id:4,ref:'04',t:'Dúplex a estrenar en esquina',ciudad:'Comodoro',donde:'Km 4, Comodoro Rivadavia',tipo:'Dúplex',usd:140000,dorm:2,ban:2,m2:95,terr:null,coch:1,est:'A estrenar',rasgos:['Obra 2026','Losa radiante','Terreno de calle a calle'],fotos:['https://valuartia.com/wp-content/uploads/2026/07/img_9638.webp','https://valuartia.com/wp-content/uploads/2026/07/img_9605.webp'],url:'https://valuartia.com/propiedades/venta-duplex-comodoro-rivadavia/',x:150,y:70},
+ {id:5,ref:'05',t:'Dúplex en esquina',ciudad:'Rada Tilly',donde:'Calle Turkovick, Rada Tilly',tipo:'Dúplex',usd:110000,dorm:2,ban:2,m2:90,terr:null,coch:1,est:'Disponible',rasgos:['Construido en 2020','Losa radiante','No apto crédito hipotecario'],fotos:['https://valuartia.com/wp-content/uploads/2026/12/archivo_028.webp','https://valuartia.com/wp-content/uploads/2026/12/archivo_004.webp'],url:'https://valuartia.com/propiedades/venta-duplex-rada-tilly/',x:212,y:376},
+ {id:6,ref:'06',t:'Departamento a estrenar',ciudad:'Comodoro',donde:'Barrio Saavedra, Km 3',tipo:'Departamento',usd:82400,dorm:2,ban:2,m2:80,terr:null,coch:0,est:'A estrenar',rasgos:['Cielorrasos de yeso','Muebles de cocina a medida'],fotos:['https://valuartia.com/wp-content/uploads/2026/11/14_fachada.webp','https://valuartia.com/wp-content/uploads/2026/11/01_entrada.webp'],url:'https://valuartia.com/propiedades/venta-propiedad-en-barrio-saveedra-comodoro-rivadavia/',x:142,y:122},
+ {id:7,ref:'07',t:'Departamento con vista al mar',ciudad:'Comodoro',donde:'Av. Rivadavia 943, Edificio Ledesma, 5.º piso',tipo:'Departamento',usd:76000,dorm:2,ban:1,m2:54,terr:null,coch:0,est:'Disponible',rasgos:['Quinto piso','Vista al mar','Pleno centro'],fotos:['https://valuartia.com/wp-content/uploads/2026/08/img_0217.webp','https://valuartia.com/wp-content/uploads/2026/08/img_0213.webp'],url:'https://valuartia.com/propiedades/venta-departamento-comodoro-rivadavia/',x:140,y:190}
+];
+const fmt=n=>'USD '+Math.round(n).toLocaleString('es-AR');
+function fb(img){
+  img.onerror=null;
+  const r=img.dataset.ref||'';
+  const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect width='400' height='300' fill='#d6e6e2'/><path d='M0 210 Q50 195 100 210 T200 210 T300 210 T400 210 V300 H0Z' fill='#9cc1bf'/><path d='M0 235 Q50 220 100 235 T200 235 T300 235 T400 235 V300 H0Z' fill='#1f5866'/><path d='M120 210 V140 L180 100 L240 140 V210Z' fill='#efe8db' stroke='#10262e' stroke-width='3'/><rect x='168' y='160' width='24' height='50' fill='#10262e'/><text x='200' y='70' text-anchor='middle' font-family='Georgia' font-size='24' fill='#10262e'>Ref. ${r}</text></svg>`;
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+const F={ciudad:'',tipo:'',dorm:0,max:420000,disp:false};
+let sel=null;
+function rowHTML(p){
+  return `<article class="row" id="r${p.id}" data-id="${p.id}">
+   <div class="num">${p.ref}<small>${p.ciudad.toUpperCase()}</small></div>
+   <div class="ph"><img loading="lazy" src="${p.fotos[0]}" alt="${p.t}" data-ref="${p.ref}" onerror="fb(this)"></div>
+   <div class="txt"><h3>${p.t}</h3><div class="donde">${p.donde}</div>
+     <div class="datos"><span><b>${p.m2}</b> m² útiles</span>${p.terr?`<span><b>${p.terr}</b> m² terreno</span>`:''}<span><b>${p.dorm}</b> dorm.</span><span><b>${p.ban}</b> baños</span>${p.coch?`<span><b>${p.coch}</b> cochera${p.coch>1?'s':''}</span>`:''}</div>
+     <ul class="rasgos">${p.rasgos.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+   <div class="precio">${p.est!=='Disponible'?`<span class="estado">${p.est.toUpperCase()}</span>`:''}<div class="usd">${fmt(p.usd)}</div><span class="ej">precio de ejemplo</span>
+     <div class="acc"><button class="btn" onclick="abrir(${p.id})">Ficha</button><button class="btn buoy" onclick="consultar(${p.id})">Consultar</button></div></div>
+  </article>`;
+}
+function filtrar(){
+  const ok=P.filter(p=>(!F.ciudad||p.ciudad===F.ciudad)&&(!F.tipo||p.tipo===F.tipo)&&p.dorm>=F.dorm&&p.usd<=F.max&&(!F.disp||p.est!=='Reservado'));
+  document.getElementById('rows').innerHTML=ok.map(rowHTML).join('');
+  document.getElementById('vacio').style.display=ok.length?'none':'block';
+  document.getElementById('cuenta').textContent=ok.length+' de '+P.length+' propiedades';
+  const ids=ok.map(p=>p.id);
+  document.querySelectorAll('.pin').forEach(g=>g.classList.toggle('off',!ids.includes(+g.dataset.id)));
+  document.querySelectorAll('.row').forEach(r=>{r.addEventListener('mouseenter',()=>hl(+r.dataset.id));r.addEventListener('mouseleave',()=>hl(null))});
+}
+function hl(id){
+  document.querySelectorAll('.pin').forEach(g=>g.classList.toggle('on',+g.dataset.id===id));
+  document.querySelectorAll('.row').forEach(r=>r.classList.toggle('hl',+r.dataset.id===id));
+}
+function pins(){
+  const g=document.getElementById('pins');
+  g.innerHTML=P.map(p=>`<g class="pin" data-id="${p.id}" transform="translate(${p.x} ${p.y})"><line x1="0" y1="0" x2="-14" y2="0" stroke="#10262e" stroke-width=".8"/><circle class="p" r="11"/><text text-anchor="middle" dy="3.2">${p.ref}</text></g>`).join('');
+  g.querySelectorAll('.pin').forEach(el=>{
+    const id=+el.dataset.id;
+    el.addEventListener('mouseenter',()=>hl(id));
+    el.addEventListener('mouseleave',()=>hl(null));
+    el.addEventListener('click',()=>{const r=document.getElementById('r'+id); if(r){r.scrollIntoView({behavior:'smooth',block:'center'});hl(id)} else abrir(id)});
+  });
+}
+document.querySelectorAll('.filtros .chips').forEach(c=>c.addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b) return;
+  c.querySelectorAll('.chip').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  const k=c.dataset.f; F[k]=k==='dorm'?+b.dataset.v:b.dataset.v; filtrar();
+}));
+document.getElementById('max').addEventListener('input',e=>{F.max=+e.target.value;document.getElementById('maxv').textContent=F.max.toLocaleString('es-AR');filtrar()});
+document.getElementById('disp').addEventListener('change',e=>{F.disp=e.target.checked;filtrar()});
+
+function abrir(id){
+  const p=P.find(x=>x.id===id); const f=document.getElementById('ficha');
+  const fo=p.fotos;
+  f.innerHTML=`<button class="cerrar" onclick="cerrar()" aria-label="Cerrar">×</button>
+   <div class="gal"><img src="${fo[0]}" alt="" data-ref="${p.ref}" onerror="fb(this)"><div class="c2"><img src="${fo[1]||fo[0]}" alt="" data-ref="${p.ref}" onerror="fb(this)"><img src="${fo[2]||fo[1]||fo[0]}" alt="" data-ref="${p.ref}" onerror="fb(this)"></div></div>
+   <div class="in"><div class="lab">Ref. ${p.ref} · ${p.ciudad} · ${p.est}</div><h3 style="margin-top:8px">${p.t}</h3><div class="donde" style="color:var(--ink2);margin-top:6px">${p.donde}</div>
+   <div style="margin-top:16px"><span style="font-family:var(--f-d);font-size:40px;font-weight:700">${fmt(p.usd)}</span> <span class="ej">precio de ejemplo</span></div>
+   <table class="tabla"><tr><td>Tipo</td><td>${p.tipo}</td></tr><tr><td>Superficie útil</td><td>${p.m2} m²</td></tr>${p.terr?`<tr><td>Terreno</td><td>${p.terr} m²</td></tr>`:''}<tr><td>Dormitorios</td><td>${p.dorm}</td></tr><tr><td>Baños</td><td>${p.ban}</td></tr><tr><td>Cocheras</td><td>${p.coch||'—'}</td></tr><tr><td>Destacado</td><td>${p.rasgos.join(' · ')}</td></tr></table>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn buoy" onclick="cerrar();consultar(${p.id})">Consultar por WhatsApp</button><button class="btn" onclick="cerrar();document.getElementById('gProp').value=${p.id};calc();location.hash='gastos'">Calcular gastos</button><button class="btn" onclick="window.print()">Imprimir ficha</button></div>
+   <p class="fuente">Datos tomados del aviso publicado en valuartia.com.</p></div>`;
+  f.classList.add('open'); f.setAttribute('aria-hidden','false'); document.getElementById('fichaBg').classList.add('open');
+}
+function cerrar(){document.getElementById('ficha').classList.remove('open');document.getElementById('fichaBg').classList.remove('open');document.getElementById('ficha').setAttribute('aria-hidden','true')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
+
+/* consulta */
+const cProp=document.getElementById('cProp'),gProp=document.getElementById('gProp');
+P.forEach(p=>{const o=`<option value="${p.id}">${p.ref} · ${p.t} · ${p.ciudad}</option>`;cProp.insertAdjacentHTML('beforeend',o);gProp.insertAdjacentHTML('beforeend',o)});
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const dias=[];let d=new Date();
+while(dias.length<5){d=new Date(d.getTime()+864e5); if(d.getDay()!==0) dias.push(new Date(d))}
+document.getElementById('cDia').innerHTML=dias.map((x,i)=>`<button class="chip${i===0?' on':''}" data-v="el ${DIAS[x.getDay()]} ${x.getDate()}/${x.getMonth()+1}">${DIAS[x.getDay()].slice(0,3)} ${x.getDate()}</button>`).join('');
+['cDia','cHora','cPago','tTipo','tHace'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;b.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');id[0]==='t'?tasar():armar()}));
+const v=id=>{const b=document.querySelector('#'+id+' .chip.on');return b?b.dataset.v:''};
+let typer=null;
+function escribir(el,txt){
+  clearInterval(typer);
+  const prev=el.dataset.t||''; let i=0;
+  while(i<prev.length&&i<txt.length&&prev[i]===txt[i]) i++;
+  el.dataset.t=txt;
+  const hr=new Date().toTimeString().slice(0,5);
+  typer=setInterval(()=>{i=Math.min(txt.length,i+3);el.innerHTML=esc(txt.slice(0,i))+(i<txt.length?'<span class="cur"></span>':'')+`<span class="hr">${hr} ✓✓</span>`;if(i>=txt.length)clearInterval(typer)},16);
+}
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function armar(){
+  const p=P.find(x=>x.id===+cProp.value); const nom=document.getElementById('cNom').value.trim();
+  let t=`Hola Valuartia${nom?', soy '+nom:''}. Me interesa la propiedad Ref. ${p.ref}: ${p.t} (${p.donde}), ${fmt(p.usd)}.\n\n`+
+  `• Visita: ${v('cDia')}, ${v('cHora')}\n• Pago: ${v('cPago')}\n`;
+  if(document.getElementById('cSena').checked) t+=`• Si me gusta, quiero dejar seña de reserva (1% de ejemplo: ${fmt(p.usd*0.01)})\n`;
+  t+=`\n¿Me confirman el horario? Gracias${nom?'':'.'}`+(nom?`, ${nom}.`:'');
+  escribir(document.getElementById('bub'),t);
+  document.getElementById('waBtn').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+}
+function consultar(id){cProp.value=id;armar();document.getElementById('consulta').scrollIntoView({behavior:'smooth'})}
+['cProp','cNom','cSena'].forEach(id=>document.getElementById(id).addEventListener('input',armar));
+document.getElementById('cSena').addEventListener('change',armar);
+
+/* tasación */
+let typer2=null;
+function tasar(){
+  const t=`Hola Valuartia. Quiero tasar mi ${v('tTipo')} en ${document.getElementById('tZona').value}, de unos ${document.getElementById('tM2').value} m² cubiertos. ${v('tHace').charAt(0).toUpperCase()+v('tHace').slice(1)}. ¿Cuándo pueden venir a verla?`;
+  const el=document.getElementById('tBub'); el.innerHTML=esc(t)+`<span class="hr">${new Date().toTimeString().slice(0,5)} ✓✓</span>`;
+  document.getElementById('tBtn').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+}
+['tZona','tM2'].forEach(id=>document.getElementById(id).addEventListener('input',tasar));
+
+/* calculadora */
+function calc(){
+  const p=P.find(x=>x.id===+gProp.value); const g=id=>Math.max(0,+document.getElementById(id).value||0)/100;
+  const e=p.usd*g('gEsc'),h=p.usd*g('gHon'),s=p.usd*g('gSen');
+  document.getElementById('gPre').textContent=fmt(p.usd);
+  document.getElementById('gEscV').textContent=fmt(e);
+  document.getElementById('gHonV').textContent=fmt(h);
+  document.getElementById('gSenV').textContent=fmt(s);
+  document.getElementById('gTot').textContent=fmt(p.usd+e+h);
+  document.getElementById('gBig').textContent=fmt(e+h);
+}
+['gProp','gEsc','gHon','gSen'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+
+/* dueño */
+function modo(o){document.body.classList.toggle('owner',o);document.getElementById('bDue').classList.toggle('on',o);document.getElementById('bCli').classList.toggle('on',!o);window.scrollTo({top:0})}
+const IN=[
+ {n:'Laura',h:'hoy 10:42',p:P[0],dia:'el sábado',hor:'a la mañana',pago:'contado'},
+ {n:'Martín',h:'hoy 09:15',p:P[3],dia:'el lunes',hor:'a la tarde',pago:'con crédito hipotecario'},
+ {n:'Sofía',h:'ayer 19:03',p:P[6],dia:'el martes',hor:'a la tarde',pago:'contado'}
+];
+document.getElementById('inbox').innerHTML=IN.map(c=>`<div><div class="meta"><span>${c.n} · WhatsApp</span><span>${c.h}</span></div><div class="bub">Hola Valuartia, soy ${c.n}. Me interesa la propiedad Ref. ${c.p.ref}: ${c.p.t} (${c.p.donde}), ${fmt(c.p.usd)}.
+
+• Visita: ${c.dia}, ${c.hor}
+• Pago: ${c.pago}</div></div>`).join('')+'<span class="ej">Consultas de ejemplo</span>';
+const AG=[['LUN',[['v','10:00 Ref.04'],['f','libre'],['v','17:30 Ref.06']]],['MAR',[['f','libre'],['v','11:00 Ref.07'],['f','libre']]],['MIÉ',[['v','10:30 Ref.03'],['f','libre'],['r','18:00 Ref.02']]],['JUE',[['f','libre'],['v','12:00 Ref.05'],['v','17:00 Ref.01']]],['VIE',[['v','09:30 Ref.06'],['f','libre'],['f','libre']]],['SÁB',[['v','10:00 Ref.01'],['r','11:30 Ref.04'],['f','libre']]]];
+let ah='';AG.forEach((c,i)=>ah+=`<div class="d${i>2?' x':''}">${c[0]}</div>`);
+for(let k=0;k<3;k++)AG.forEach((c,i)=>ah+=`<div class="s ${c[1][k][0]}${i>2?' x':''}">${c[1][k][1]}</div>`);
+document.getElementById('agenda').innerHTML=ah;
+
+pins();filtrar();armar();tasar();calc();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Valuartia Inmobiliaria"></script>
+</body>
+</html>
