@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Orden de trabajo online · Alutemplex (prototipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vina+Sans&family=Ysabeau+Infant:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Google+Sans+Code:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#F3F5F1;
+  --hoja:#FFFFFF;
+  --tinta:#132220;
+  --tinta-2:#3C4B48;
+  --gris:#68736F;
+  --linea:#D5DCD6;
+  --canto:#2F7F6C;      /* verde del canto del vidrio */
+  --canto-2:#CFE5DD;
+  --canto-3:#E7F2EE;
+  --alu:#AEB6B5;        /* aluminio natural */
+  --alu-osc:#56605E;
+  --sello:#BF4B2C;      /* sello de la orden */
+  --wa:#DCF8C6;
+  --wa-bg:#E9E2D8;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:"Ysabeau Infant",system-ui,sans-serif;font-size:16px;line-height:1.45}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--canto);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.cod{font-family:"Google Sans Code",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.ej{font-size:10.5px;font-weight:600;color:var(--gris);letter-spacing:.03em;white-space:nowrap;font-family:"Ysabeau Infant",sans-serif}
+h1,h2,h3{font-family:"Vina Sans","Ysabeau Infant",sans-serif;font-weight:400;margin:0;letter-spacing:.015em;line-height:1}
+
+/* firma */
+.firma{font-size:12.5px;color:var(--gris);border-bottom:1px solid var(--linea);padding:8px 0}
+.firma .w{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+/* cabecera tipo vidriera */
+.vidriera{padding:22px 0 0}
+.vidriera .w{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:end}
+.rotulo{display:flex;align-items:center;gap:14px}
+.rotulo .logo{width:58px;height:58px;border-radius:4px;background:#fff;border:1px solid var(--linea);object-fit:contain}
+.rotulo .logo-alt{width:58px;height:58px;border-radius:4px;background:var(--tinta);color:var(--canto-2);display:grid;place-items:center;font-family:"Vina Sans";font-size:30px}
+.rotulo b{display:block;font-family:"Vina Sans";font-weight:400;font-size:44px;line-height:.9;letter-spacing:.03em}
+.rotulo small{display:block;font-size:13px;color:var(--gris);margin-top:4px}
+.dir{font-size:13.5px;color:var(--tinta-2);text-align:right;line-height:1.35}
+.dir span{display:block}
+.modo{display:flex;gap:0;border:1.5px solid var(--tinta);border-radius:4px;overflow:hidden;align-self:center}
+.modo button{border:0;background:var(--hoja);padding:9px 14px;font-weight:700;font-size:13.5px;cursor:pointer}
+.modo button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.faja{margin-top:18px;border-top:2px solid var(--tinta);border-bottom:1px solid var(--tinta);display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.faja::-webkit-scrollbar{display:none}
+.faja span{flex:0 0 auto;padding:7px 16px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-right:1px solid var(--linea);white-space:nowrap}
+.faja span:first-child{padding-left:0}
+
+/* encabezado de la orden */
+.titular{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding:30px 0 12px;align-items:end}
+.titular h1{font-size:clamp(44px,6.2vw,88px)}
+.titular h1 em{font-style:normal;color:var(--canto)}
+.titular ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:15px;color:var(--tinta-2)}
+.titular li{display:grid;grid-template-columns:22px 1fr;gap:6px}
+.titular li b{font-family:"Google Sans Code";font-size:12px;color:var(--canto);padding-top:2px}
+
+/* mesa: plano + orden */
+.mesa{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start;padding:14px 0 40px}
+.plano{position:sticky;top:12px;background:var(--canto-3);border:1px solid var(--canto-2);border-radius:6px;padding:16px 16px 12px;overflow:hidden}
+.plano .cab{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:var(--alu-osc);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.plano svg{display:block;width:100%;height:auto;margin-top:6px}
+.plano .pie{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px dashed var(--alu);padding-top:10px;font-size:13px}
+.plano .pie b{font-family:"Google Sans Code";font-size:22px;display:block;line-height:1.1}
+.cuadric{background-image:linear-gradient(var(--canto-2) 1px,transparent 1px),linear-gradient(90deg,var(--canto-2) 1px,transparent 1px);background-size:22px 22px;background-position:-1px -1px;border-radius:4px}
+
+.orden{background:var(--hoja);border:1px solid var(--linea);border-radius:6px;box-shadow:0 1px 0 var(--linea),0 14px 30px -22px rgba(19,34,32,.35);position:relative}
+.orden>header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:2px solid var(--tinta)}
+.orden>header h2{font-size:30px}
+.orden>header .nro{font-family:"Google Sans Code";font-size:12px;color:var(--gris);text-align:right}
+.sello{position:absolute;right:18px;top:58px;transform:rotate(-8deg);border:2px solid var(--sello);color:var(--sello);font-family:"Vina Sans";font-size:17px;letter-spacing:.06em;padding:2px 10px;border-radius:3px;opacity:.85;pointer-events:none}
+.paso{padding:14px 18px;border-bottom:1px solid var(--linea)}
+.paso>.et{display:flex;gap:10px;align-items:baseline;margin-bottom:9px}
+.paso>.et b{font-family:"Google Sans Code";font-size:12px;color:#fff;background:var(--tinta);border-radius:3px;padding:1px 6px}
+.paso>.et span{font-weight:700;font-size:14.5px}
+.paso>.et small{color:var(--gris);font-size:12.5px;margin-left:auto}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tabs button{border:1.5px solid var(--linea);background:var(--papel);border-radius:5px;padding:9px 6px 8px;cursor:pointer;text-align:center;font-weight:700;font-size:13.5px;line-height:1.15}
+.tabs button svg{display:block;margin:0 auto 4px;width:34px;height:30px}
+.tabs button[aria-pressed=true]{border-color:var(--tinta);background:var(--tinta);color:#fff}
+.tabs button[aria-pressed=true] svg *{stroke:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1.5px solid var(--linea);background:#fff;border-radius:5px;padding:7px 10px;font-size:13.5px;cursor:pointer;text-align:left;line-height:1.2}
+.chips button small{display:block;font-size:11px;color:var(--gris);font-weight:600}
+.chips button[aria-pressed=true]{border-color:var(--canto);background:var(--canto);color:#fff}
+.chips button[aria-pressed=true] small{color:var(--canto-2)}
+.med{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.med label{display:block;font-size:11.5px;font-weight:700;color:var(--gris);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.med input{width:100%;border:1.5px solid var(--linea);border-radius:5px;padding:9px 10px;font-family:"Google Sans Code";font-size:15px;background:#fff}
+.med .hint{font-size:11.5px;color:var(--gris);margin-top:3px}
+.tog{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:14px}
+.tog label{display:flex;gap:7px;align-items:center;cursor:pointer}
+.tog input{width:18px;height:18px;accent-color:var(--canto)}
+
+/* muestrario de vidrios */
+.muestrario{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.muestra{border:1.5px solid var(--linea);background:#fff;border-radius:5px;padding:5px;cursor:pointer;text-align:left}
+.muestra svg{display:block;width:100%;height:46px;border-radius:3px}
+.muestra span{display:block;font-size:12px;font-weight:700;margin-top:4px;line-height:1.1}
+.muestra small{display:block;font-size:10.5px;color:var(--gris)}
+.muestra .ej{display:block;white-space:normal;line-height:1.15}
+.chips button[aria-pressed=true] .ej{color:#E3F1EC}
+.muestra[aria-pressed=true]{border-color:var(--canto);box-shadow:inset 0 0 0 1.5px var(--canto)}
+
+/* renglones */
+.renglones{margin:0;padding:0;list-style:none}
+.renglones li{display:grid;grid-template-columns:28px 46px 1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dotted var(--linea);font-size:14px}
+.renglones li:last-child{border-bottom:0}
+.renglones .n{font-family:"Google Sans Code";font-size:12px;color:var(--gris)}
+.renglones svg{width:46px;height:38px}
+.renglones .d small{display:block;color:var(--gris);font-size:12px}
+.renglones .p{font-family:"Google Sans Code";text-align:right;font-size:13.5px}
+.renglones .p .ej{display:block}
+.renglones .x{border:0;background:none;cursor:pointer;color:var(--gris);font-size:18px;padding:2px 6px}
+.vacio{font-size:13.5px;color:var(--gris);padding:6px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:5px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:14.5px;text-decoration:none}
+.btn-l{background:var(--papel);border:1.5px solid var(--tinta);color:var(--tinta)}
+.btn-wa{background:#1F8F55;color:#fff}
+.btn-wa:hover{background:#18784A}
+.totales{padding:14px 18px;display:grid;gap:6px;background:var(--papel);border-bottom:1px solid var(--linea)}
+.totales div{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:14px}
+.totales .big{font-size:15px;font-weight:700;border-top:1.5px solid var(--tinta);padding-top:8px;margin-top:2px}
+.totales .big .cod{font-size:24px}
+.totales .cod{font-size:14.5px}
+.datos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.datos label{display:block;font-size:11.5px;font-weight:700;color:var(--gris);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.datos input,.datos select{width:100%;border:1.5px solid var(--linea);border-radius:5px;padding:9px 10px;background:#fff;font-size:15px}
+
+/* burbuja */
+.chat{background:var(--wa-bg);border-radius:6px;padding:12px;margin-top:12px}
+.chat .quien{font-size:11.5px;color:#5c6a66;margin-bottom:6px;display:flex;justify-content:space-between}
+.burbuja{background:var(--wa);border-radius:8px 0 8px 8px;padding:9px 11px 18px;font-size:13.5px;white-space:pre-wrap;position:relative;margin-left:22px;box-shadow:0 1px 0 rgba(0,0,0,.08);min-height:40px}
+.burbuja::after{content:"";position:absolute;right:-7px;top:0;border-left:8px solid var(--wa);border-bottom:8px solid transparent}
+.burbuja .hora{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#6b7c72}
+.burbuja .cursor{display:inline-block;width:7px;height:14px;background:#1F8F55;vertical-align:-2px;margin-left:1px;animation:parp 1s steps(2) infinite}
+@keyframes parp{50%{opacity:0}}
+.envio{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.envio small{color:var(--gris);font-size:12px;flex:1 1 200px}
+
+/* trabajos */
+.trabajos{padding:34px 0 10px;border-top:2px solid var(--tinta)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec h2{font-size:clamp(34px,4vw,52px)}
+.sec p{margin:0;color:var(--gris);font-size:14px}
+.tira{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.tira figure{margin:0;scroll-snap-align:start;background:#fff;border:1px solid var(--linea);border-radius:5px;overflow:hidden}
+.tira img,.tira .ilu{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--canto-3)}
+.tira figcaption{font-size:12.5px;padding:7px 9px;color:var(--tinta-2);font-weight:600}
+
+.oferta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--tinta);border-radius:6px;overflow:hidden;margin:26px 0}
+.oferta div{padding:16px;border-right:1px solid var(--linea);background:#fff}
+.oferta div:last-child{border-right:0}
+.oferta h3{font-size:24px;margin-bottom:8px}
+.oferta ul{margin:0;padding-left:16px;font-size:14px;color:var(--tinta-2);display:grid;gap:3px}
+
+.despues{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 30px;padding:0;list-style:none;counter-reset:d}
+.despues li{border-top:2px solid var(--canto);padding-top:9px;font-size:14px;counter-increment:d}
+.despues li::before{content:"0" counter(d);display:block;font-family:"Google Sans Code";font-size:12px;color:var(--canto);font-weight:600}
+.despues b{display:block;font-size:15px}
+
+/* dueño */
+.dueno{padding:24px 0 30px}
+.dueno .aviso{display:inline-block;background:var(--sello);color:#fff;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:3px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.kpi{background:#fff;border:1px solid var(--linea);border-radius:6px;padding:14px}
+.kpi small{display:block;font-size:12px;color:var(--gris);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.kpi b{display:block;font-family:"Google Sans Code";font-size:26px;margin:4px 0 2px}
+.kpi span{font-size:12.5px;color:var(--tinta-2)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+.caja{background:#fff;border:1px solid var(--linea);border-radius:6px;padding:14px 16px}
+.caja h3{font-size:26px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.caja h3 small{font-family:"Ysabeau Infant";font-size:12px;color:var(--gris);font-weight:700}
+.entrada{border-bottom:1px dotted var(--linea);padding:10px 0;display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+.entrada:last-child{border-bottom:0}
+.entrada .msg{grid-column:1/-1;background:var(--wa);border-radius:6px;padding:8px 10px;font-size:12.5px;white-space:pre-wrap}
+.estado{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;align-self:start}
+.e1{background:#FCE9D9;color:#8A3B14}.e2{background:var(--canto-2);color:#1C5547}.e3{background:#E3E7EA;color:#3B4650}
+.semana{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.dia{border:1px solid var(--linea);border-radius:5px;padding:6px;min-height:118px;font-size:12px;background:var(--papel)}
+.dia b{display:block;font-size:12px;margin-bottom:4px}
+.turno{background:#fff;border-left:3px solid var(--canto);border-radius:3px;padding:4px 5px;margin-bottom:4px;line-height:1.2}
+.turno.med{border-left-color:var(--sello)}
+.cupo{color:var(--gris);font-style:italic}
+.tabla{width:100%;border-collapse:collapse;font-size:13.5px}
+.tabla th{text-align:left;font-size:11.5px;color:var(--gris);text-transform:uppercase;letter-spacing:.06em;padding:6px 4px;border-bottom:1.5px solid var(--tinta)}
+.tabla td{padding:5px 4px;border-bottom:1px dotted var(--linea)}
+.tabla input{width:110px;border:1.5px solid var(--linea);border-radius:4px;padding:5px 7px;font-family:"Google Sans Code";font-size:13px;text-align:right}
+.paravos{background:var(--tinta);color:#E8EEEC;border-radius:6px;padding:20px;margin-top:14px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:20px}
+.paravos h3{font-size:38px;color:#fff}
+.paravos ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.paravos li{border-top:1px solid #3C4B48;padding-top:8px;font-size:14.5px}
+.paravos li b{display:block;color:var(--canto-2)}
+
+footer{border-top:2px solid var(--tinta);padding:16px 0 30px;font-size:12.5px;color:var(--gris)}
+footer .w{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+@media (max-width:980px){
+  .mesa,.titular,.grid2,.paravos{grid-template-columns:minmax(0,1fr)}
+  .plano{position:relative;top:0}
+  .oferta,.kpis,.despues{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .oferta div:nth-child(2){border-right:0}
+  .oferta div:nth-child(-n+2){border-bottom:1px solid var(--linea)}
+}
+@media (max-width:640px){
+  .vidriera .w{grid-template-columns:1fr;gap:10px}
+  .dir{text-align:left}
+  .modo{justify-self:start}
+  .rotulo b{font-size:36px}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .muestrario{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .med,.datos{grid-template-columns:1fr 1fr}
+  .med>div:last-child{grid-column:1/-1}
+  .renglones li{grid-template-columns:40px 1fr auto auto}
+  .renglones .n{display:none}
+  .oferta,.kpis,.despues,.paravos ul{grid-template-columns:minmax(0,1fr)}
+  .oferta div{border-right:0;border-bottom:1px solid var(--linea)}
+  .semana{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sello{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="firma"><div class="w">
+  <span>Prototipo preparado para <b>Alutemplex</b> · 23 de diciembre de 2026</span>
+  <span>Concepción, San Juan · Precios de ejemplo</span>
+</div></div>
+
+<header class="vidriera">
+  <div class="w">
+    <div class="rotulo">
+      <img class="logo" src="https://static.wixstatic.com/media/d5a970_75cdab2c6aa9486e9b76f22378f2c70e~mv2.png" alt="Alutemplex" onerror="this.outerHTML='<span class=&quot;logo-alt&quot;>A</span>'">
+      <div><b>ALUTEMPLEX</b><small>Carpintería de aluminio y vidrios · Representantes oficiales Oblak en San Juan</small></div>
+    </div>
+    <div class="dir">
+      <span>Tucumán 1122 (N), entre Lautaro y Colombia</span>
+      <span>Lun a vie 8:30–12:30 y 16:30–20:30 · Sáb 9–13</span>
+    </div>
+    <div class="modo" role="group" aria-label="Vista">
+      <button type="button" id="vCliente" aria-pressed="true">Vista cliente</button>
+      <button type="button" id="vDueno" aria-pressed="false">Ver como dueño</button>
+    </div>
+  </div>
+  <div class="w"><div class="faja" aria-hidden="true">
+    <span>Ventanas y puertas de aluminio</span><span>DVH</span><span>Mamparas templadas</span><span>Línea Oblak</span><span>Espejos</span><span>Vidrios de fantasía</span><span>Policarbonato</span><span>Telas mosquiteras</span>
+  </div></div>
+</header>
+
+<main id="cliente">
+  <div class="w titular">
+    <h1>Vidrio y aluminio, <em>cotizado</em> antes de pasar por Tucumán 1122.</h1>
+    <ul>
+      <li><b>01</b><span>Elegí ventana, puerta, mampara o espejo.</span></li>
+      <li><b>02</b><span>Poné las medidas y elegí el vidrio del muestrario.</span></li>
+      <li><b>03</b><span>Mirá el plano y el precio estimado al instante.</span></li>
+      <li><b>04</b><span>Mandá la orden por WhatsApp. Alutemplex coordina la medición.</span></li>
+    </ul>
+  </div>
+
+  <div class="w mesa">
+    <!-- plano -->
+    <div class="plano" aria-live="polite">
+      <div class="cab"><span id="plTit">Ventana corrediza · vista exterior</span><span class="cod" id="plEsc">cotas en cm</span></div>
+      <div class="cuadric"><svg id="svg" viewBox="0 0 560 420" role="img" aria-label="Plano de la abertura"></svg></div>
+      <div class="pie">
+        <div><small>Este renglón</small><b id="plPrecio">$0</b><span class="ej">Precio de ejemplo</span></div>
+        <div style="text-align:right"><small>Superficie</small><b class="cod" id="plM2">0,00 m²</b><span class="ej" id="plVid">Float 4 mm</span></div>
+      </div>
+    </div>
+
+    <!-- orden -->
+    <form class="orden" id="orden" onsubmit="return false">
+      <header><h2>Orden de trabajo</h2><div class="nro">N.º <span id="nro">0000</span><br>23/12/2026</div></header>
+      <div class="sello">A CONFIRMAR</div>
+
+      <div class="paso">
+        <div class="et"><b>1</b><span>Qué necesitás</span></div>
+        <div class="tabs" id="tabs"></div>
+      </div>
+
+      <div class="paso" id="pTipo">
+        <div class="et"><b>2</b><span id="tipoTit">Tipo</span><small id="tipoSub"></small></div>
+        <div class="chips" id="tipos"></div>
+      </div>
+
+      <div class="paso">
+        <div class="et"><b>3</b><span>Medidas del vano</span><small>en centímetros</small></div>
+        <div class="med">
+          <div><label for="fAn">Ancho</label><input id="fAn" type="number" inputmode="numeric" min="30" max="600" value="150"><div class="hint" id="hAn">30 a 400 cm</div></div>
+          <div><label for="fAl">Alto</label><input id="fAl" type="number" inputmode="numeric" min="30" max="300" value="110"><div class="hint" id="hAl">30 a 260 cm</div></div>
+          <div><label for="fCa">Cantidad</label><input id="fCa" type="number" inputmode="numeric" min="1" max="40" value="1"><div class="hint">iguales</div></div>
+        </div>
+        <div class="tog" id="extras"></div>
+      </div>
+
+      <div class="paso">
+        <div class="et"><b>4</b><span>Vidrio</span><small>tocá una muestra</small></div>
+        <div class="muestrario" id="muestrario"></div>
+      </div>
+
+      <div class="paso">
+        <button class="btn btn-l" type="button" id="agregar" style="width:100%">＋ Sumar este renglón a la orden</button>
+        <ul class="renglones" id="renglones" style="margin-top:8px"></ul>
+      </div>
+
+      <div class="totales">
+        <div><span>Subtotal materiales y fabricación</span><span><span class="cod" id="tSub">$0</span> <span class="ej">Precio de ejemplo</span></span></div>
+        <div><span>Colocación</span><span><span class="cod" id="tCol">$0</span> <span class="ej">Precio de ejemplo</span></span></div>
+        <div class="big"><span>Total estimado</span><span><span class="cod" id="tTot">$0</span> <span class="ej">Precio de ejemplo</span></span></div>
+        <div><span>Rango probable después de medir</span><span><span class="cod" id="tRan">—</span> <span class="ej">Precio de ejemplo</span></span></div>
+        <div><span>Seña para reservar fecha de colocación (30 %)</span><span><span class="cod" id="tSen">$0</span> <span class="ej">Precio de ejemplo</span></span></div>
+      </div>
+
+      <div class="paso" style="border-bottom:0">
+        <div class="et"><b>5</b><span>Tus datos</span></div>
+        <div class="datos">
+          <div><label for="fNom">Nombre</label><input id="fNom" autocomplete="name" placeholder="Tu nombre"></div>
+          <div><label for="fZon">Dónde es la obra</label>
+            <select id="fZon">
+              <option>Capital</option><option>Concepción</option><option>Rivadavia</option><option>Rawson</option><option>Santa Lucía</option><option>Chimbas</option><option>Pocito</option><option>Rivadavia · Marquesado</option><option>Otro departamento</option>
+            </select></div>
+          <div><label for="fMed">Medición preferida</label>
+            <select id="fMed"></select></div>
+          <div><label for="fObr">La obra está</label>
+            <select id="fObr"><option>Con vanos terminados</option><option>En construcción</option><option>Es un reemplazo</option></select></div>
+        </div>
+        <div class="chat">
+          <div class="quien"><span>Así le llega a Alutemplex</span><span>WhatsApp</span></div>
+          <div class="burbuja" id="burbuja"><span id="bTxt"></span><span class="cursor" id="cursor"></span><span class="hora" id="bHora">9:41</span></div>
+        </div>
+        <div class="envio">
+          <a class="btn btn-wa" id="enviar" href="#" target="_blank" rel="noopener">Enviar orden por WhatsApp</a>
+          <small>Precios de ejemplo. El valor final lo confirma Alutemplex después de medir en obra.</small>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <section class="w trabajos">
+    <div class="sec"><h2>Trabajos de Alutemplex</h2><p>Fotos de su web · deslizá</p></div>
+    <div class="tira" id="tira"></div>
+
+    <div class="oferta">
+      <div><h3>Aluminio</h3><ul><li>Ventanas y puertas</li><li>Banderolas</li><li>DVH</li><li>Telas mosquiteras</li></ul></div>
+      <div><h3>Templados</h3><ul><li>Mamparas de baño</li><li>Frentes y puertas de vidrio</li><li>Reparación y regulación</li><li>Barandas de vidrio</li></ul></div>
+      <div><h3>Oblak</h3><ul><li>Puertas interior y exterior</li><li>Multipunto</li><li>Oscilobatientes y proyectantes</li><li>Guillotina y corredizas</li></ul></div>
+      <div><h3>Vidrios</h3><ul><li>Float 2 a 10 mm</li><li>Espejos 3 y 4 mm</li><li>Fantasía: Martelet, Sycamore…</li><li>Policarbonato 4 y 6 mm</li></ul></div>
+    </div>
+
+    <h2 style="font-size:34px;margin-bottom:12px">Qué pasa después de enviar la orden</h2>
+    <ol class="despues">
+      <li><b>Te responden</b>con la orden ya entendida, sin ida y vuelta.</li>
+      <li><b>Miden en obra</b>en el turno que elegiste.</li>
+      <li><b>Confirmás con seña</b>y queda reservada la fecha.</li>
+      <li><b>Fabrican y colocan</b>con el precio final cerrado.</li>
+    </ol>
+  </section>
+</main>
+
+<!-- vista dueño -->
+<section id="dueno" class="w dueno" hidden>
+  <span class="aviso">Panel de ejemplo</span>
+  <h2 style="font-size:clamp(36px,4.6vw,60px);margin-top:10px">Mostrador de Alutemplex, diciembre</h2>
+  <div class="kpis">
+    <div class="kpi"><small>Órdenes que entraron</small><b>27</b><span>esta semana · datos de ejemplo</span></div>
+    <div class="kpi"><small>Con medidas cargadas</small><b>24</b><span>sin preguntar "¿cuánto sale?"</span></div>
+    <div class="kpi"><small>Señas cobradas</small><b class="cod">$1.284.000</b><span>6 colocaciones reservadas · ejemplo</span></div>
+    <div class="kpi"><small>Comisión pagada</small><b class="cod">$0</b><span>vs. ~10 % en portales de obra · ejemplo</span></div>
+  </div>
+  <div class="grid2">
+    <div class="caja">
+      <h3>Consultas que entraron <small>Panel de ejemplo</small></h3>
+      <div id="entradas"></div>
+    </div>
+    <div>
+      <div class="caja">
+        <h3>Semana de mediciones y colocaciones <small>Panel de ejemplo</small></h3>
+        <div class="semana" id="semana"></div>
+      </div>
+      <div class="caja" style="margin-top:14px">
+        <h3>Tabla de precios <small>la editan ustedes</small></h3>
+        <table class="tabla"><thead><tr><th>Concepto</th><th style="text-align:right">$ por m² / unidad</th></tr></thead><tbody id="tPrecios"></tbody></table>
+        <p style="font-size:12.5px;color:var(--gris);margin:8px 0 0">Precios de ejemplo. Al cambiarlos, el cotizador se actualiza solo.</p>
+        <button class="btn btn-l" type="button" id="resetP" style="margin-top:8px">Volver a los de ejemplo</button>
+      </div>
+    </div>
+  </div>
+  <div class="paravos">
+    <h3>Para vos, Alutemplex</h3>
+    <ul>
+      <li><b>Menos mensajes repetidos</b>La orden llega con tipo, medidas, vidrio y zona.</li>
+      <li><b>Mediciones con cupo</b>El cliente elige entre los turnos que ustedes abren.</li>
+      <li><b>Seña antes de confirmar</b>La fecha de colocación se reserva con el 30 %.</li>
+      <li><b>Sin comisión por pedido</b>El cliente les escribe directo, sin portales.</li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="w">
+  <span>Prototipo de demostración preparado para Alutemplex por Resolviendo Kos · No es la web oficial</span>
+  <span>Fotos: web de Alutemplex · Precios de ejemplo</span>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+var WA = "5492644443753"; // línea de aluminio publicada en su web
+var $ = function(s){return document.querySelector(s);};
+var ars = function(n){return "$"+Math.round(n).toLocaleString("es-AR");};
+var r1000 = function(n){return Math.round(n/1000)*1000;};
+var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
+
+/* ---------- catálogo ---------- */
+var RUB = {
+  ven:{n:"Ventana",ico:'<rect x="3" y="3" width="28" height="24" fill="none" stroke="#132220" stroke-width="2"/><line x1="17" y1="3" x2="17" y2="27" stroke="#132220" stroke-width="2"/>',
+       tit:"Tipo de ventana", sub:"aluminio, fabricación propia",
+       tipos:[{id:"corr",n:"Corrediza",s:"2 hojas"},{id:"fijo",n:"Paño fijo",s:"sin hojas"},{id:"band",n:"Banderola",s:"abre arriba"},{id:"proy",n:"Proyectante",s:"abre afuera"},{id:"oblk",n:"Oblak oscilobatiente",s:"medida estándar"}],
+       an:[30,400],al:[30,260],def:[150,110],extras:["mosq","col"]},
+  pue:{n:"Puerta",ico:'<rect x="8" y="2" width="18" height="27" fill="none" stroke="#132220" stroke-width="2"/><rect x="11" y="5" width="12" height="10" fill="none" stroke="#132220" stroke-width="1.5"/><circle cx="22" cy="18" r="1.6" fill="#132220"/>',
+       tit:"Tipo de puerta", sub:"aluminio u Oblak",
+       tipos:[{id:"pmed",n:"Medio vidrio",s:"aluminio a medida"},{id:"pent",n:"Vidrio entero",s:"aluminio a medida"},{id:"pcor",n:"Corrediza balcón",s:"2 hojas"},{id:"oblp",n:"Oblak multipunto",s:"exterior estándar"}],
+       an:[60,360],al:[180,260],def:[90,205],extras:["col"]},
+  mam:{n:"Mampara",ico:'<rect x="4" y="4" width="26" height="24" fill="none" stroke="#132220" stroke-width="2"/><line x1="17" y1="4" x2="17" y2="28" stroke="#132220" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="9" cy="9" r="2" fill="none" stroke="#132220" stroke-width="1.5"/>',
+       tit:"Tipo de mampara", sub:"templado 8 mm",
+       tipos:[{id:"mfro",n:"Frontal corrediza",s:"bañera o receptáculo"},{id:"mesq",n:"Esquinero",s:"dos lados"},{id:"mreb",n:"Rebatible",s:"puerta que abre"},{id:"mfij",n:"Paño fijo",s:"ducha abierta"}],
+       an:[60,200],al:[150,220],def:[140,190],extras:["col"]},
+  esp:{n:"Espejo / vidrio",ico:'<rect x="6" y="3" width="22" height="25" rx="2" fill="none" stroke="#132220" stroke-width="2"/><line x1="11" y1="8" x2="16" y2="13" stroke="#132220" stroke-width="1.5"/><line x1="11" y1="13" x2="20" y2="22" stroke="#132220" stroke-width="1.5"/>',
+       tit:"Qué pieza", sub:"cortado a medida",
+       tipos:[{id:"e4",n:"Espejo 4 mm",s:"canto pulido"},{id:"e3",n:"Espejo 3 mm",s:"canto pulido"},{id:"vt",n:"Vidrio de mesa",s:"float 8 mm"},{id:"pol",n:"Policarbonato",s:"alveolar 6 mm"}],
+       an:[20,300],al:[20,250],def:[60,90],extras:["col"]}
+};
+var VID = [
+  {id:"float",n:"Transparente",s:"float 4 mm / templado",k:"vFloat"},
+  {id:"dvh",n:"DVH",s:"doble vidriado",k:"vDvh"},
+  {id:"lam",n:"Laminado 3+3",s:"de seguridad",k:"vLam"},
+  {id:"mart",n:"Martelet",s:"fantasía",k:"vFan"},
+  {id:"syc",n:"Sycamore",s:"fantasía",k:"vFan"},
+  {id:"opa",n:"Opacid",s:"fantasía",k:"vFan"},
+  {id:"pac",n:"Pacífico",s:"fantasía",k:"vFan"},
+  {id:"are",n:"Arenado",s:"esmerilado",k:"vFan"},
+  {id:"arm",n:"Armado",s:"con malla",k:"vFan"},
+  {id:"sti",n:"Stipolite",s:"fantasía",k:"vFan"}
+];
+var DEF_P = {
+  corr:265000,fijo:190000,band:240000,proy:255000,oblk:310000,
+  pmed:430000,pent:460000,pcor:395000,oblp:520000,
+  mfro:330000,mesq:360000,mreb:345000,mfij:280000,
+  e4:92000,e3:78000,vt:120000,pol:48000,
+  vFloat:0,vDvh:98000,vLam:62000,vFan:22000,
+  mosq:46000,colPct:12,colMin:40000,minM2:0.5
+};
+var LBL = {corr:"Ventana corrediza (m²)",fijo:"Paño fijo (m²)",band:"Banderola (m²)",proy:"Proyectante (m²)",oblk:"Oblak oscilobatiente (m²)",
+  pmed:"Puerta medio vidrio (m²)",pent:"Puerta vidrio entero (m²)",pcor:"Puerta corrediza balcón (m²)",oblp:"Oblak multipunto (m²)",
+  mfro:"Mampara frontal corrediza (m²)",mesq:"Mampara esquinero (m²)",mreb:"Mampara rebatible (m²)",mfij:"Mampara paño fijo (m²)",
+  e4:"Espejo 4 mm (m²)",e3:"Espejo 3 mm (m²)",vt:"Vidrio de mesa 8 mm (m²)",pol:"Policarbonato 6 mm (m²)",
+  vDvh:"Adicional DVH (m²)",vLam:"Adicional laminado 3+3 (m²)",vFan:"Adicional vidrio de fantasía (m²)",
+  mosq:"Tela mosquitera (m²)",colPct:"Colocación (% del subtotal)",colMin:"Colocación mínima ($)"};
+var P;
+function loadP(){ P = JSON.parse(JSON.stringify(DEF_P)); try{var s=localStorage.getItem("alutemplex_precios"); if(s){var o=JSON.parse(s); for(var k in o){ if(k in P) P[k]=+o[k]; }}}catch(e){} }
+function saveP(){ try{localStorage.setItem("alutemplex_precios",JSON.stringify(P));}catch(e){} }
+loadP();
+
+/* ---------- estado ---------- */
+var S = {rub:"ven",tipo:"corr",an:150,al:110,ca:1,vid:"float",mosq:false,col:true};
+var items = [];
+var nro = String(1000+Math.floor(Math.random()*8999));
+$("#nro").textContent = nro;
+
+/* ---------- patrones de vidrio (SVG) ---------- */
+function pat(id,pre){
+  var p = pre+id;
+  var base = '<rect width="100%" height="100%" fill="#CFE7E0"/>';
+  switch(id){
+    case "dvh": return '<pattern id="'+p+'" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#BCDDD3"/><path d="M0 14L14 0" stroke="#fff" stroke-opacity=".55" stroke-width="1"/></pattern>';
+    case "lam": return '<pattern id="'+p+'" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#C6E2DA"/><path d="M0 5h10" stroke="#9CC9BC" stroke-width=".6"/></pattern>';
+    case "mart": return '<pattern id="'+p+'" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#D3E8E2"/><circle cx="4.5" cy="4.5" r="2.4" fill="#fff" fill-opacity=".75"/><circle cx="0" cy="0" r="1.5" fill="#A9D0C4"/><circle cx="9" cy="9" r="1.5" fill="#A9D0C4"/></pattern>';
+    case "syc": return '<pattern id="'+p+'" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="#D0E7E0"/><path d="M0 6 Q6 0 12 6 T24 6" fill="none" stroke="#fff" stroke-width="2" stroke-opacity=".8"/><path d="M0 11 Q6 5 12 11 T24 11" fill="none" stroke="#A6CDC1" stroke-width="1"/></pattern>';
+    case "opa": return '<pattern id="'+p+'" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#E3EFEB"/><rect x="0" y="0" width="3" height="3" fill="#EEF5F2"/></pattern>';
+    case "pac": return '<pattern id="'+p+'" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#CDE6DE"/><circle cx="8" cy="8" r="5.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-opacity=".85"/><circle cx="8" cy="8" r="2" fill="#AAD0C4"/></pattern>';
+    case "are": return '<pattern id="'+p+'" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#E9F2EF"/><rect x="1" y="2" width="1" height="1" fill="#D3E5DF"/><rect x="3" y="0" width="1" height="1" fill="#DCEAE5"/></pattern>';
+    case "arm": return '<pattern id="'+p+'" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#CFE7E0"/><path d="M0 0H12M0 0V12" stroke="#7FA79B" stroke-width=".7"/></pattern>';
+    case "sti": return '<pattern id="'+p+'" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#D6EAE4"/><circle cx="2" cy="2" r=".9" fill="#93C1B3"/><circle cx="5.5" cy="5" r=".7" fill="#fff"/></pattern>';
+    default: return '<pattern id="'+p+'" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#CFE7E0"/><path d="M-5 30L30 -5M10 45L45 10" stroke="#fff" stroke-opacity=".55" stroke-width="3"/></pattern>';
+  }
+}
+
+/* ---------- precio ---------- */
+function precio(st){
+  var m2 = Math.max((st.an/100)*(st.al/100), P.minM2);
+  var base = P[st.tipo]||0;
+  var v = VID.filter(function(x){return x.id===st.vid;})[0];
+  var adV = (st.rub==="esp") ? 0 : (P[v.k]||0);
+  var unit = m2*(base+adV) + (st.mosq ? m2*P.mosq : 0);
+  return {m2:m2*st.ca, sub:r1000(unit*st.ca)};
+}
+function colocacion(sub){ return sub>0 ? r1000(Math.max(sub*P.colPct/100,P.colMin)) : 0; }
+
+/* ---------- plano ---------- */
+function plano(st,opt){
+  opt = opt||{};
+  var VW=560,VH=420, mini=!!opt.mini, pre=opt.pre||"m";
+  var pad = mini?6:74;
+  var sc = Math.min((VW-pad*2)/st.an,(VH-pad*2-(mini?0:12))/st.al);
+  var W=st.an*sc,H=st.al*sc,x=(VW-W)/2+(mini?0:12),y=(VH-H)/2-(mini?0:10);
+  var rub=st.rub, t=st.tipo;
+  var fr = rub==="mam"||rub==="esp" ? (mini?1.5:4) : (mini?3:Math.max(8,Math.min(15,W*.035)));
+  var defs = '<defs>'+pat(rub==="esp"&&st.tipo!=="vt"&&st.tipo!=="pol"?"espejo":st.vid,pre)+
+    '<linearGradient id="'+pre+'esp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8EEF0"/><stop offset=".5" stop-color="#B9C6CB"/><stop offset="1" stop-color="#EEF2F3"/></linearGradient>'+
+    '<pattern id="'+pre+'pol" width="8" height="40" patternUnits="userSpaceOnUse"><rect width="8" height="40" fill="#E6F1EE"/><path d="M0 0V40" stroke="#B5D3CA" stroke-width="1.2"/></pattern></defs>';
+  var fill = "url(#"+pre+st.vid+")";
+  if(rub==="esp"){ fill = st.tipo==="pol" ? "url(#"+pre+"pol)" : (st.tipo==="vt" ? "url(#"+pre+"float)" : "url(#"+pre+"esp)"); if(st.tipo==="vt") defs = defs.replace('</defs>',pat("float",pre)+'</defs>'); }
+  var alu = "#AEB6B5", aluS="#56605E", sw = mini?1:1.6;
+  var g = "";
+  var pane = function(px,py,pw,ph){ return '<rect x="'+px+'" y="'+py+'" width="'+Math.max(pw,1)+'" height="'+Math.max(ph,1)+'" fill="'+fill+'" stroke="'+aluS+'" stroke-width="'+(sw*.6)+'"/>'; };
+  var marco = function(px,py,pw,ph,t2){ return '<rect x="'+px+'" y="'+py+'" width="'+pw+'" height="'+ph+'" fill="'+alu+'" stroke="'+aluS+'" stroke-width="'+sw+'"/>'+pane(px+t2,py+t2,pw-2*t2,ph-2*t2); };
+  var flecha = function(x1,y1,x2,y2){ return mini?"":'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#132220" stroke-width="1.2" stroke-dasharray="6 5" opacity=".65"/>'; };
+  var ix=x+fr,iy=y+fr,iW=W-2*fr,iH=H-2*fr;
+  if(rub==="ven"){
+    g += '<rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+H+'" fill="'+alu+'" stroke="'+aluS+'" stroke-width="'+sw+'"/>';
+    if(t==="corr"){
+      var hw = iW/2+fr*.4;
+      g += marco(ix,iy,hw,iH,fr*.7)+marco(ix+iW-hw,iy,hw,iH,fr*.7);
+      if(!mini) g += '<path d="M'+(ix+hw*.3)+' '+(iy+iH/2)+'h'+(hw*.4)+'m-8 -6l8 6l-8 6" fill="none" stroke="#132220" stroke-width="1.5" opacity=".6"/>';
+    } else if(t==="fijo"){ g += pane(ix,iy,iW,iH); }
+    else if(t==="band"){ g += marco(ix,iy,iW,iH,fr*.7)+flecha(ix,iy+iH,ix+iW/2,iy)+flecha(ix+iW/2,iy,ix+iW,iy+iH); }
+    else if(t==="proy"){ g += marco(ix,iy,iW,iH,fr*.7)+flecha(ix,iy,ix+iW/2,iy+iH)+flecha(ix+iW/2,iy+iH,ix+iW,iy); }
+    else { g += marco(ix,iy,iW,iH,fr*.7)+flecha(ix+iW,iy,ix,iy+iH/2)+flecha(ix,iy+iH/2,ix+iW,iy+iH)+flecha(ix,iy+iH,ix+iW/2,iy)+flecha(ix+iW/2,iy,ix+iW,iy+iH); }
+    if(st.mosq && !mini) g += '<rect x="'+(ix+iW/2)+'" y="'+iy+'" width="'+(iW/2)+'" height="'+iH+'" fill="url(#'+pre+'mq)" opacity=".55"/>';
+    if(st.mosq) defs = defs.replace('</defs>','<pattern id="'+pre+'mq" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0H3M0 0V3" stroke="#132220" stroke-width=".35"/></pattern></defs>');
+  } else if(rub==="pue"){
+    g += '<rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+H+'" fill="'+alu+'" stroke="'+aluS+'" stroke-width="'+sw+'"/>';
+    if(t==="pcor"){ var h2=iW/2+fr*.4; g+=marco(ix,iy,h2,iH,fr*.7)+marco(ix+iW-h2,iy,h2,iH,fr*.7); }
+    else if(t==="pmed"){ g += pane(ix+fr*.6,iy+fr*.6,iW-fr*1.2,iH*.5)+'<rect x="'+(ix+fr*.6)+'" y="'+(iy+iH*.5+fr*1.2)+'" width="'+(iW-fr*1.2)+'" height="'+(iH*.5-fr*1.8)+'" fill="#C3CACA" stroke="'+aluS+'" stroke-width="'+(sw*.6)+'"/>'; if(!mini) for(var k=1;k<6;k++){ g+='<line x1="'+(ix+fr*.6)+'" x2="'+(ix+iW-fr*.6)+'" y1="'+(iy+iH*.5+fr*1.2+k*(iH*.5-fr*1.8)/6)+'" y2="'+(iy+iH*.5+fr*1.2+k*(iH*.5-fr*1.8)/6)+'" stroke="'+aluS+'" stroke-width=".7" opacity=".5"/>'; } }
+    else if(t==="oblp"){ g += '<rect x="'+ix+'" y="'+iy+'" width="'+iW+'" height="'+iH+'" fill="#8E9898" stroke="'+aluS+'"/>'+pane(ix+iW*.3,iy+iH*.12,iW*.4,iH*.45); }
+    else { g += pane(ix+fr*.6,iy+fr*.6,iW-fr*1.2,iH-fr*1.2); }
+    if(!mini && t!=="pcor") g += '<rect x="'+(ix+iW-fr*2.4)+'" y="'+(iy+iH*.52)+'" width="5" height="34" rx="2.5" fill="#132220" opacity=".8"/>';
+  } else if(rub==="mam"){
+    if(t==="mesq"){ var a=W*.62; g += pane(x,y,a,H)+'<polygon points="'+(x+a)+','+y+' '+(x+W)+','+(y+H*.14)+' '+(x+W)+','+(y+H*1)+' '+(x+a)+','+(y+H)+'" fill="'+fill+'" stroke="'+aluS+'" stroke-width="'+(sw*.6)+'" opacity=".85"/>'; }
+    else if(t==="mfro"){ g += pane(x,y,W*.55,H)+pane(x+W*.45,y+2,W*.55,H-2); if(!mini) g+='<rect x="'+x+'" y="'+(y-6)+'" width="'+W+'" height="6" fill="'+alu+'" stroke="'+aluS+'"/>'; }
+    else if(t==="mreb"){ g += pane(x,y,W*.42,H)+pane(x+W*.42,y,W*.58,H)+flecha(x+W,y,x+W*.42,y+H/2)+flecha(x+W*.42,y+H/2,x+W,y+H); }
+    else { g += pane(x,y,W,H); if(!mini) g+='<rect x="'+(x+W*.2)+'" y="'+(y-14)+'" width="'+(W*.6)+'" height="4" fill="'+aluS+'"/>'; }
+    if(!mini) g += '<rect x="'+(x-8)+'" y="'+(y+H)+'" width="'+(W+16)+'" height="8" fill="#E9ECEB" stroke="'+aluS+'"/>';
+  } else {
+    g += '<rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+H+'" rx="'+(mini?1:3)+'" fill="'+fill+'" stroke="'+aluS+'" stroke-width="'+(sw*.8)+'"/>';
+    if(!mini && st.tipo!=="pol") g += '<path d="M'+(x+W*.18)+' '+(y+H*.12)+'l'+(W*.22)+' '+(W*.22)+'M'+(x+W*.18)+' '+(y+H*.26)+'l'+(W*.38)+' '+(W*.38)+'" stroke="#fff" stroke-width="3" opacity=".7"/>';
+  }
+  if(!mini){
+    var cy=y+H+30, cx=x-30;
+    g += '<g font-family="Google Sans Code,monospace" font-size="13" fill="#132220">'+
+      '<line x1="'+x+'" y1="'+cy+'" x2="'+(x+W)+'" y2="'+cy+'" stroke="#2F7F6C" stroke-width="1.2"/>'+
+      '<line x1="'+x+'" y1="'+(cy-6)+'" x2="'+x+'" y2="'+(cy+6)+'" stroke="#2F7F6C" stroke-width="1.2"/><line x1="'+(x+W)+'" y1="'+(cy-6)+'" x2="'+(x+W)+'" y2="'+(cy+6)+'" stroke="#2F7F6C" stroke-width="1.2"/>'+
+      '<rect x="'+(x+W/2-34)+'" y="'+(cy-10)+'" width="68" height="20" fill="#E7F2EE"/><text x="'+(x+W/2)+'" y="'+(cy+4.5)+'" text-anchor="middle">'+st.an+' cm</text>'+
+      '<line x1="'+cx+'" y1="'+y+'" x2="'+cx+'" y2="'+(y+H)+'" stroke="#2F7F6C" stroke-width="1.2"/>'+
+      '<line x1="'+(cx-6)+'" y1="'+y+'" x2="'+(cx+6)+'" y2="'+y+'" stroke="#2F7F6C" stroke-width="1.2"/><line x1="'+(cx-6)+'" y1="'+(y+H)+'" x2="'+(cx+6)+'" y2="'+(y+H)+'" stroke="#2F7F6C" stroke-width="1.2"/>'+
+      '<rect x="'+(cx-12)+'" y="'+(y+H/2-32)+'" width="24" height="64" fill="#E7F2EE"/><text x="'+cx+'" y="'+(y+H/2)+'" text-anchor="middle" transform="rotate(-90 '+cx+' '+(y+H/2)+')" dy="4.5">'+st.al+' cm</text></g>';
+  }
+  return defs+g;
+}
+
+/* ---------- UI ---------- */
+function tabs(){
+  $("#tabs").innerHTML = Object.keys(RUB).map(function(k){
+    return '<button type="button" data-r="'+k+'" aria-pressed="'+(S.rub===k)+'"><svg viewBox="0 0 34 30">'+RUB[k].ico+'</svg>'+RUB[k].n+'</button>';
+  }).join("");
+}
+function tipos(){
+  var R = RUB[S.rub];
+  $("#tipoTit").textContent = R.tit; $("#tipoSub").textContent = R.sub;
+  $("#tipos").innerHTML = R.tipos.map(function(t){
+    return '<button type="button" data-t="'+t.id+'" aria-pressed="'+(S.tipo===t.id)+'">'+t.n+'<small>'+t.s+' · '+ars(P[t.id])+'/m² <span class="ej">Precio de ejemplo</span></small></button>';
+  }).join("");
+  $("#hAn").textContent = R.an[0]+" a "+R.an[1]+" cm"; $("#hAl").textContent = R.al[0]+" a "+R.al[1]+" cm";
+  var ex = "";
+  if(R.extras.indexOf("mosq")>=0) ex += '<label><input type="checkbox" id="xMosq"'+(S.mosq?" checked":"")+'> Tela mosquitera <span class="ej">+'+ars(P.mosq)+'/m² · Precio de ejemplo</span></label>';
+  ex += '<label><input type="checkbox" id="xCol"'+(S.col?" checked":"")+'> Con colocación</label>';
+  $("#extras").innerHTML = ex;
+}
+function muestrario(){
+  var esp = S.rub==="esp";
+  $("#muestrario").parentNode.style.display = esp ? "none" : "";
+  var lista = S.rub==="mam" ? VID.filter(function(v){return ["dvh","arm","lam"].indexOf(v.id)<0;}) : VID;
+  if(S.rub==="mam" && ["dvh","arm","lam"].indexOf(S.vid)>=0) S.vid="float";
+  $("#muestrario").innerHTML = lista.map(function(v){
+    var ad = P[v.k]||0;
+    return '<button type="button" class="muestra" data-v="'+v.id+'" aria-pressed="'+(S.vid===v.id)+'"><svg viewBox="0 0 80 46" preserveAspectRatio="none"><defs>'+pat(v.id,"s")+'</defs><rect width="80" height="46" fill="url(#s'+v.id+')"/></svg><span>'+v.n+'</span><small>'+(ad?("+"+ars(ad)+"/m²"):"incluido")+' · <span class="ej">Precio de ejemplo</span></small></button>';
+  }).join("");
+}
+function clamp(v,a,b){ v=parseInt(v,10); if(isNaN(v)) v=a; return Math.min(b,Math.max(a,v)); }
+function leer(){
+  var R = RUB[S.rub];
+  S.an = clamp($("#fAn").value,R.an[0],R.an[1]);
+  S.al = clamp($("#fAl").value,R.al[0],R.al[1]);
+  S.ca = clamp($("#fCa").value,1,40);
+  var m=$("#xMosq"); S.mosq = !!(m&&m.checked);
+  var c=$("#xCol"); S.col = !!(c&&c.checked);
+}
+function nombreTipo(st){ var t=RUB[st.rub].tipos.filter(function(x){return x.id===st.tipo;})[0]; return t?t.n:""; }
+function nombreVid(st){ if(st.rub==="esp") return "—"; return VID.filter(function(x){return x.id===st.vid;})[0].n; }
+function dibujar(){
+  $("#svg").innerHTML = plano(S,{pre:"g"});
+  var p = precio(S);
+  $("#plPrecio").textContent = ars(p.sub);
+  $("#plM2").textContent = p.m2.toFixed(2).replace(".",",")+" m²";
+  $("#plVid").textContent = S.rub==="esp" ? nombreTipo(S) : nombreVid(S);
+  $("#plTit").textContent = (RUB[S.rub].n+" "+nombreTipo(S).toLowerCase()).replace("espejo / vidrio ","")+" · vista exterior";
+  $("#plEsc").textContent = "cotas en cm";
+  totales();
+}
+function lista(){
+  var ul = $("#renglones");
+  if(!items.length){ ul.innerHTML = '<li class="vacio" style="display:block">La orden está vacía: lo que ves en el plano se cotiza igual. Sumalo para agregar otra abertura.</li>'; return; }
+  ul.innerHTML = items.map(function(it,i){
+    var p = precio(it);
+    return '<li><span class="n">'+String(i+1).padStart(2,"0")+'</span><svg viewBox="0 0 560 420">'+plano(it,{mini:true,pre:"r"+i})+'</svg><span class="d">'+it.ca+' × '+nombreTipo(it)+'<small>'+it.an+' × '+it.al+' cm · '+(it.rub==="esp"?RUB.esp.n:nombreVid(it))+(it.mosq?' · mosquitero':'')+(it.col?'':' · sin colocación')+'</small></span><span class="p">'+ars(p.sub)+'<span class="ej">Precio de ejemplo</span></span><button type="button" class="x" data-del="'+i+'" aria-label="Quitar renglón">×</button></li>';
+  }).join("");
+}
+function todos(){ return items.length ? items : [S]; }
+function totales(){
+  var sub=0,colB=0;
+  todos().forEach(function(it){ var p=precio(it); sub+=p.sub; if(it.col) colB+=p.sub; });
+  var col = colocacion(colB);
+  var tot = sub+col;
+  $("#tSub").textContent = ars(sub); $("#tCol").textContent = ars(col); $("#tTot").textContent = ars(tot);
+  $("#tRan").textContent = tot ? ars(r1000(tot*.92))+" – "+ars(r1000(tot*1.08)) : "—";
+  $("#tSen").textContent = ars(r1000(tot*.3));
+  mensaje(tot);
+}
+/* turnos de medición */
+var DIAS=["lun","mar","mié","jue","vie","sáb"];
+function turnos(){
+  var base = new Date(2026,11,28);
+  var opts = [];
+  for(var d=0; d<6; d++){
+    var f = new Date(base); f.setDate(base.getDate()+d);
+    var lab = DIAS[d]+" "+f.getDate()+"/"+(f.getMonth()+1);
+    if(d<5){ opts.push(lab+" · 9:30"); opts.push(lab+" · 17:30"); } else opts.push(lab+" · 10:00");
+  }
+  opts.splice(3,1); opts.splice(6,1);
+  $("#fMed").innerHTML = opts.map(function(o){return "<option>"+o+"</option>";}).join("");
+}
+var tTimer=null, actual="";
+function mensaje(tot){
+  var nom = $("#fNom").value.trim();
+  var L = [];
+  L.push("Hola Alutemplex, quiero cotizar esta orden (N.º "+nro+"):");
+  todos().forEach(function(it,i){
+    L.push("• "+it.ca+" × "+nombreTipo(it)+" "+it.an+"×"+it.al+" cm"+(it.rub!=="esp"?" · "+nombreVid(it):"")+(it.mosq?" · con mosquitero":"")+(it.col?"":" · sin colocación"));
+  });
+  L.push("Total estimado: "+ars(tot)+" (precio de ejemplo)");
+  L.push("Seña 30 %: "+ars(r1000(tot*.3)));
+  L.push("Obra en "+$("#fZon").value+" · "+$("#fObr").value.toLowerCase());
+  L.push("Medición: "+$("#fMed").value);
+  L.push(nom ? "Soy "+nom+"." : "Soy … (completá tu nombre)");
+  var txt = L.join("\n");
+  var a = $("#enviar");
+  a.href = "https://wa.me/"+WA+"?text="+encodeURIComponent(txt);
+  escribir(txt);
+}
+function escribir(txt){
+  if(txt===actual) return;
+  var el = $("#bTxt");
+  var comun = 0; while(comun<actual.length && comun<txt.length && actual[comun]===txt[comun]) comun++;
+  actual = txt;
+  clearInterval(tTimer);
+  var i = comun; el.textContent = txt.slice(0,i);
+  $("#cursor").hidden = false;
+  var paso = Math.max(2,Math.ceil((txt.length-i)/45));
+  tTimer = setInterval(function(){
+    i += paso; el.textContent = txt.slice(0,i);
+    if(i>=txt.length){ clearInterval(tTimer); el.textContent = txt; $("#cursor").hidden = true; }
+  },18);
+  var d=new Date(); $("#bHora").textContent = d.getHours()+":"+String(d.getMinutes()).padStart(2,"0");
+}
+
+/* eventos */
+$("#tabs").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  S.rub=b.dataset.r; var R=RUB[S.rub]; S.tipo=R.tipos[0].id; S.an=R.def[0]; S.al=R.def[1];
+  if(S.rub==="mam") S.vid="float"; if(R.extras.indexOf("mosq")<0) S.mosq=false;
+  $("#fAn").value=S.an; $("#fAl").value=S.al;
+  tabs(); tipos(); muestrario(); dibujar();
+});
+$("#tipos").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; S.tipo=b.dataset.t; tipos(); dibujar(); });
+$("#muestrario").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; S.vid=b.dataset.v; muestrario(); dibujar(); });
+["#fAn","#fAl","#fCa"].forEach(function(s){ $(s).addEventListener("input",function(){ leer(); dibujar(); }); $(s).addEventListener("change",function(){ $(s).value = S[s==="#fAn"?"an":s==="#fAl"?"al":"ca"]; }); });
+$("#extras").addEventListener("change",function(){ leer(); dibujar(); });
+["#fNom","#fZon","#fMed","#fObr"].forEach(function(s){ $(s).addEventListener("input",totales); $(s).addEventListener("change",totales); });
+$("#agregar").addEventListener("click",function(){ leer(); items.push(JSON.parse(JSON.stringify(S))); lista(); totales(); });
+$("#renglones").addEventListener("click",function(e){ var b=e.target.closest("[data-del]"); if(!b) return; items.splice(+b.dataset.del,1); lista(); totales(); });
+
+/* fotos */
+var FOTOS = [
+  ["d5a970_e8651bb2ce124874ba77e1542b05cefc~mv2.jpeg","Carpintería de aluminio y vidrio"],
+  ["d5a970_96e3b901ae304bea8ec1840f6f567a87~mv2.jpeg","Frente de vidrio"],
+  ["d5a970_0f7deecaf0e44b64939da086ecaab614~mv2.jpg","Mampara de vidrio templado"],
+  ["d5a970_ae994b24250f413686041ab26c5e2a0b~mv2.jpeg","Mampara de baño"],
+  ["d5a970_0bdaec9e09a24ad78b3ef149ea04a33e~mv2.jpg","Línea Oblak"],
+  ["d5a970_bc1d82d04bd847cea8d2dba4dd448d0f~mv2.jpg","Puertas templadas"],
+  ["d5a970_7e87526fee4749a983d78a6aa4549aff~mv2.jpg","Tabique Profilit"],
+  ["d5a970_5268c874f84349d188e25579abc5679f~mv2.jpeg","Mampara de baño"]
+];
+var ILU = {ven:{rub:"ven",tipo:"corr",an:160,al:110,ca:1,vid:"syc"},mam:{rub:"mam",tipo:"mfro",an:140,al:190,ca:1,vid:"are"},pue:{rub:"pue",tipo:"pent",an:90,al:205,ca:1,vid:"float"}};
+window.__ilu = function(img,k){
+  var st = ILU[k]||ILU.ven;
+  var d = document.createElement("div"); d.className="ilu cuadric";
+  d.innerHTML = '<svg viewBox="0 0 560 420" style="width:100%;height:100%;display:block">'+plano(st,{mini:true,pre:"f"+Math.random().toString(36).slice(2,6)})+'</svg>';
+  img.replaceWith(d);
+};
+$("#tira").innerHTML = FOTOS.map(function(f){
+  var k = /mampara/i.test(f[1]) ? "mam" : (/puerta|frente|oblak/i.test(f[1]) ? "pue" : "ven");
+  return '<figure><img loading="lazy" src="https://static.wixstatic.com/media/'+f[0]+'/v1/fill/w_640,h_480,al_c,q_80/foto.jpg" alt="'+esc(f[1])+' · Alutemplex" onerror="window.__ilu(this,\''+k+'\')"><figcaption>'+esc(f[1])+'</figcaption></figure>';
+}).join("");
+
+/* dueño */
+var ENTR = [
+  {q:"Hace 12 min · Rivadavia",e:"e1",s:"Nueva",m:"Hola Alutemplex, quiero cotizar esta orden (N.º 4417):\n• 2 × Corrediza 150×110 cm · DVH · con mosquitero\nTotal estimado: $1.264.000 (precio de ejemplo)\nMedición: mar 29/12 · 9:30\nSoy Paula."},
+  {q:"Hace 1 h · Capital",e:"e2",s:"Medición agendada",m:"Hola Alutemplex, quiero cotizar esta orden (N.º 4409):\n• 1 × Frontal corrediza 140×190 cm · Arenado\nTotal estimado: $468.000 (precio de ejemplo)\nMedición: lun 28/12 · 17:30\nSoy Martín."},
+  {q:"Ayer · Santa Lucía",e:"e3",s:"Seña cobrada",m:"Hola Alutemplex, quiero cotizar esta orden (N.º 4388):\n• 1 × Oblak multipunto 90×205 cm\n• 3 × Banderola 60×40 cm · Martelet\nTotal estimado: $1.302.000 (precio de ejemplo)\nSoy Graciela."}
+];
+$("#entradas").innerHTML = ENTR.map(function(x){ return '<div class="entrada"><b style="font-size:13.5px">'+x.q+'</b><span class="estado '+x.e+'">'+x.s+'</span><div class="msg">'+esc(x.m)+'</div></div>'; }).join("");
+var SEM = [
+  ["lun 28",[["med","9:30 Medición · Capital"],["col","16:30 Mampara · Rawson"]]],
+  ["mar 29",[["med","9:30 Medición · Rivadavia"]]],
+  ["mié 30",[["col","8:30 3 ventanas DVH · Chimbas"]]],
+  ["jue 31",[["cupo","Cupo libre"]]],
+  ["vie 1",[["cupo","Feriado"]]],
+  ["sáb 2",[["med","10:00 Medición · Pocito"]]]
+];
+$("#semana").innerHTML = SEM.map(function(d){ return '<div class="dia"><b>'+d[0]+'</b>'+d[1].map(function(t){ return t[0]==="cupo" ? '<div class="cupo">'+t[1]+'</div>' : '<div class="turno'+(t[0]==="med"?" med":"")+'">'+t[1]+'</div>'; }).join("")+'</div>'; }).join("");
+function tablaP(){
+  $("#tPrecios").innerHTML = Object.keys(LBL).map(function(k){ return '<tr><td>'+LBL[k]+' <span class="ej">Precio de ejemplo</span></td><td style="text-align:right"><input type="number" data-k="'+k+'" value="'+P[k]+'" aria-label="'+esc(LBL[k])+'"></td></tr>'; }).join("");
+}
+$("#tPrecios").addEventListener("input",function(e){ var k=e.target.dataset.k; if(!k) return; var v=parseFloat(e.target.value); if(!isNaN(v)&&v>=0){ P[k]=v; saveP(); tipos(); muestrario(); dibujar(); lista(); } });
+$("#resetP").addEventListener("click",function(){ try{localStorage.removeItem("alutemplex_precios");}catch(e){} loadP(); tablaP(); tipos(); muestrario(); dibujar(); lista(); });
+function vista(d){
+  $("#cliente").hidden = d; $("#dueno").hidden = !d;
+  $("#vCliente").setAttribute("aria-pressed",String(!d)); $("#vDueno").setAttribute("aria-pressed",String(d));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("#vCliente").addEventListener("click",function(){vista(false);});
+$("#vDueno").addEventListener("click",function(){vista(true);});
+
+tabs(); tipos(); muestrario(); turnos(); tablaP(); lista(); dibujar();
+})();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Alutemplex"></script>
+</body>
+</html>
