@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Amalgama Cabañas · Merlo, San Luis — prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Average+Sans&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pano:#1F5A45;      /* paño de pool */
+  --pano-os:#143D2F;   /* paño en sombra */
+  --tablero:#F3EBDA;   /* cartón del tablero */
+  --carton:#E7DBC1;    /* casillero claro */
+  --madera:#8A5A35;    /* taco / troncos */
+  --tejo:#C24A2F;      /* ficha roja de tejo */
+  --mostaza:#DDA12F;   /* ficha amarilla */
+  --agua:#2F7F99;      /* pileta */
+  --agua-cl:#CFE6EA;
+  --tinta:#1D1F1A;
+  --gris:#5A5A4F;
+  --wa:#D9FDD3;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--tablero);color:var(--tinta);font-family:"Average Sans",system-ui,sans-serif;font-size:18px;line-height:1.5;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:"Lilita One","Average Sans",sans-serif;font-weight:400;letter-spacing:.005em;line-height:1.05;margin:0}
+img{max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mostaza);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.ej{font-size:.68em;font-family:"Average Sans",sans-serif;letter-spacing:.03em;text-transform:uppercase;opacity:.78;white-space:nowrap;margin-left:.35em;font-weight:400}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* firma */
+.firma{font-size:13.5px;color:var(--gris);padding:8px 0 6px;border-bottom:1px solid #d9cdb2}
+.firma .wrap{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+
+/* tablero / recorrido */
+.track{position:sticky;top:0;z-index:40;background:rgba(243,235,218,.94);backdrop-filter:blur(6px);border-bottom:2px solid var(--tinta)}
+.track .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{font-family:"Lilita One";font-size:21px;color:var(--pano);text-decoration:none;white-space:nowrap}
+.casillas{position:relative;flex:1;display:flex;gap:6px;list-style:none;margin:0;padding:0;min-width:0}
+.casillas li{flex:1;min-width:0}
+.casillas a{display:flex;align-items:center;gap:7px;height:40px;padding:0 8px;border:1.5px solid var(--tinta);border-radius:6px;background:var(--carton);text-decoration:none;font-size:14px;white-space:nowrap;overflow:hidden;transition:background .2s}
+.casillas li:nth-child(odd) a{background:#fff8ea}
+.casillas a b{font-family:"Lilita One";font-weight:400;font-size:16px;color:var(--tejo)}
+.casillas a:hover{background:var(--mostaza)}
+.casillas a[aria-current="true"]{background:var(--pano);color:#fff}
+.casillas a[aria-current="true"] b{color:var(--mostaza)}
+.ficha{position:absolute;top:-9px;left:0;width:20px;height:20px;border-radius:50%;background:var(--tejo);border:3px solid #fff;box-shadow:0 2px 0 var(--tinta),0 0 0 1.5px var(--tinta);transition:transform .18s linear;pointer-events:none}
+.btn-duenio{border:2px solid var(--tinta);background:var(--tinta);color:var(--tablero);border-radius:999px;padding:9px 16px;cursor:pointer;white-space:nowrap;font-size:15px}
+.btn-duenio:hover{background:var(--pano)}
+
+/* casillero titular de sección */
+.sec{padding:72px 0;position:relative}
+.cas-head{display:flex;align-items:flex-end;gap:18px;margin-bottom:30px}
+.cas-num{flex:none;width:86px;height:86px;border:2.5px solid var(--tinta);border-radius:10px;background:var(--mostaza);display:grid;place-items:center;font-family:"Lilita One";font-size:46px;box-shadow:5px 5px 0 var(--tinta);position:relative}
+.cas-num small{position:absolute;top:5px;left:8px;font-family:"Average Sans";font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.cas-head h2{font-size:clamp(32px,4.6vw,54px)}
+.cas-head p{margin:6px 0 0;color:var(--gris);max-width:60ch}
+.camino{height:34px;background:
+  repeating-linear-gradient(90deg,var(--tinta) 0 2px,transparent 2px 46px),
+  repeating-linear-gradient(90deg,var(--carton) 0 46px,#fff8ea 46px 92px);
+  border-top:2px solid var(--tinta);border-bottom:2px solid var(--tinta);position:relative}
+.camino span{position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:13px;text-transform:uppercase;letter-spacing:.1em;background:var(--tablero);padding:0 8px;border:1.5px solid var(--tinta);border-radius:4px}
+
+/* 1 salida */
+.salida{padding-top:44px;background:
+  linear-gradient(var(--tablero),var(--tablero)) padding-box}
+.hero{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:start}
+.hero h1{font-size:clamp(40px,6.1vw,76px);color:var(--pano-os)}
+.hero h1 em{font-style:normal;color:var(--tejo)}
+.hero .bajada{font-size:20px;margin:20px 0 18px;max-width:38ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 24px}
+.chips li{border:1.5px solid var(--tinta);border-radius:999px;padding:4px 12px;font-size:15px;background:#fff8ea}
+.dir{font-size:15px;color:var(--gris)}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--tejo);color:#fff;border:2px solid var(--tinta);border-radius:999px;padding:13px 22px;text-decoration:none;font-size:18px;box-shadow:3px 3px 0 var(--tinta);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.cta:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--tinta)}
+.cta.sec2{background:#fff8ea;color:var(--tinta)}
+.hero-foto{margin-top:40px;border:2.5px solid var(--tinta);border-radius:var(--r);background:var(--pano-os);overflow:hidden;box-shadow:8px 8px 0 var(--pano)}
+.hero-foto img{display:block;width:100%;height:auto}
+.hero-foto figcaption{color:#e9e2cf;font-size:14px;padding:8px 14px}
+
+/* tapete: armá el grupo */
+.tapete{background:var(--pano);color:#F4EEDD;border:2.5px solid var(--tinta);border-radius:20px;padding:24px;box-shadow:8px 8px 0 var(--tinta);position:relative;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.4px);background-size:6px 6px}
+.tapete:before{content:"";position:absolute;inset:9px;border:1.5px dashed rgba(244,238,221,.35);border-radius:14px;pointer-events:none}
+.tapete h2{font-size:34px;color:#fff}
+.tapete .sub{margin:4px 0 18px;font-size:16px;opacity:.85}
+.contador{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.18)}
+.contador .lbl{font-size:19px}
+.contador .lbl small{display:block;font-size:13.5px;opacity:.75}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:42px;height:42px;border-radius:50%;border:2px solid var(--tinta);background:var(--tablero);color:var(--tinta);font-family:"Lilita One";font-size:22px;line-height:1;cursor:pointer;box-shadow:0 3px 0 var(--tinta)}
+.stepper button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--tinta)}
+.stepper button:disabled{opacity:.35;cursor:not-allowed}
+.stepper output{font-family:"Lilita One";font-size:30px;min-width:34px;text-align:center}
+.edades{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 12px}
+.edades label{font-size:13.5px;display:flex;flex-direction:column;gap:3px}
+.edades select{background:var(--tablero);color:var(--tinta);border:2px solid var(--tinta);border-radius:8px;padding:5px 6px;font-size:15px}
+.fichas-grupo{display:flex;flex-wrap:wrap;gap:5px;min-height:24px;margin:6px 0 12px}
+.fichas-grupo i{width:22px;height:22px;border-radius:50%;border:2px solid var(--tinta);background:var(--mostaza);display:block;animation:pop .25s ease}
+.fichas-grupo i.m{width:16px;height:16px;margin-top:3px;background:var(--tejo)}
+.fichas-grupo i.b{width:12px;height:12px;margin-top:5px;background:#fff}
+@keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}
+.reco{background:var(--tablero);color:var(--tinta);border-radius:12px;padding:14px 16px;border:2px solid var(--tinta)}
+.reco h3{font-size:22px;color:var(--pano)}
+.reco ul{margin:8px 0 0;padding-left:18px;font-size:15.5px}
+.reco .bebe{margin-top:10px;background:var(--agua-cl);border-radius:8px;padding:8px 10px;font-size:15px;display:none}
+.reco .bebe.on{display:block}
+.tapete .acc{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+
+/* 2 cabañas */
+.unidades{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.destacada{border:2.5px solid var(--tinta);border-radius:var(--r);background:#fff8ea;overflow:hidden;box-shadow:6px 6px 0 var(--madera)}
+.destacada .foto{background:var(--pano-os);display:block}
+.destacada .foto img{display:block;width:100%;height:auto}
+.destacada .txt{padding:20px 22px}
+.u-nom{font-size:28px}
+.u-cap{display:inline-block;margin:8px 0;font-size:15px;border:1.5px solid var(--tinta);border-radius:6px;padding:2px 9px;background:var(--carton)}
+.precios{list-style:none;padding:0;margin:10px 0 0;font-size:16px}
+.precios li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:5px 0;border-top:1px dashed #cbbd9e}
+.precios b{font-family:"Lilita One";font-weight:400;font-size:20px}
+.entra{display:inline-block;font-size:13.5px;border-radius:999px;padding:3px 11px;margin-left:6px;vertical-align:middle;border:1.5px solid var(--tinta)}
+.entra.si{background:var(--pano);color:#fff}
+.entra.no{background:#efe4d0;color:var(--gris)}
+.entra.q{background:var(--mostaza)}
+.lista-u{display:flex;flex-direction:column;gap:16px}
+.fila-u{display:grid;grid-template-columns:120px 1fr;gap:16px;border:2px solid var(--tinta);border-radius:12px;background:#fff8ea;padding:14px;align-items:start}
+.fila-u:nth-child(2){background:var(--carton)}
+.fila-u .u-nom{font-size:22px}
+.fila-u svg{width:120px;height:auto;display:block}
+.album{margin-top:44px}
+.album h3{font-size:26px;margin-bottom:6px}
+.album p{margin:0 0 14px;color:var(--gris);font-size:15px}
+.tira{display:flex;gap:14px;overflow-x:auto;padding:4px 4px 16px;scroll-snap-type:x mandatory}
+.tira figure{margin:0;flex:none;scroll-snap-align:start;border:2px solid var(--tinta);border-radius:10px;background:var(--pano-os);overflow:hidden}
+.tira img{display:block;height:240px;width:auto}
+.tira .ill{height:240px;width:300px}
+
+/* ilustración de respaldo */
+.ill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--pano);color:#F4EEDD;padding:18px;text-align:center;min-height:200px;width:100%}
+.ill svg{width:min(70%,260px);height:auto}
+.ill span{font-family:"Lilita One";font-size:18px}
+.hero-foto .ill{min-height:280px}
+
+/* 3 pileta */
+.pileta{background:var(--agua-cl);border-top:2px solid var(--tinta);border-bottom:2px solid var(--tinta)}
+.pil-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.llueve{background:#fff;border:2.5px solid var(--tinta);border-radius:18px;padding:22px;box-shadow:7px 7px 0 var(--agua)}
+.llueve h3{font-size:34px;color:var(--agua)}
+.clima{display:flex;gap:8px;margin:14px 0}
+.clima button{flex:1;border:2px solid var(--tinta);background:var(--tablero);border-radius:10px;padding:9px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:15px}
+.clima button svg{width:28px;height:28px}
+.clima button[aria-pressed="true"]{background:var(--agua);color:#fff}
+.estado{list-style:none;padding:0;margin:0}
+.estado li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed #a9c7cd;font-size:16.5px}
+.estado .ok{color:var(--pano);font-weight:700;white-space:nowrap}
+.estado .mm{color:var(--madera);white-space:nowrap}
+.meses{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:16px}
+.meses div{border:1.5px solid var(--tinta);border-radius:5px;text-align:center;font-size:12.5px;padding:5px 0 3px;background:var(--agua-cl)}
+.meses div i{display:block;width:12px;height:12px;border-radius:50%;background:var(--agua);margin:3px auto 0;border:1.5px solid var(--tinta)}
+.meses-nota{font-size:14px;color:var(--gris);margin:8px 0 0}
+.pil-fotos{display:flex;flex-direction:column;gap:14px}
+.pil-fotos figure{margin:0;border:2px solid var(--tinta);border-radius:12px;overflow:hidden;background:var(--pano-os)}
+.pil-fotos img{display:block;width:100%;height:auto}
+.pil-fotos figcaption{color:#e9e2cf;font-size:14px;padding:6px 12px}
+.bul{padding-left:20px;margin:10px 0}
+.bul li{margin:4px 0}
+
+/* 4 sala de juegos */
+.sala{background:var(--pano-os);color:#F4EEDD}
+.sala .cas-head p{color:#cfc8b4}
+.sala .cas-num{background:var(--tejo);color:#fff}
+.mesa{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.juego{border:2px solid #0b2219;border-radius:12px;padding:16px;background:var(--pano);position:relative;min-height:150px}
+.juego:nth-child(1){grid-column:span 3;grid-row:span 2;min-height:320px}
+.juego:nth-child(2){grid-column:span 3}
+.juego:nth-child(3){grid-column:span 2}
+.juego:nth-child(4){grid-column:span 1;background:var(--madera)}
+.juego:nth-child(5){grid-column:span 2;background:var(--madera)}
+.juego:nth-child(6){grid-column:span 4}
+.juego h3{font-size:24px;color:#fff}
+.juego p{margin:4px 0 0;font-size:15.5px;opacity:.88}
+.juego>svg{position:absolute;right:12px;bottom:10px;width:64px;height:auto;opacity:.9}
+.juego.foto{padding:0;overflow:hidden;background:#0b2219;display:flex;flex-direction:column}
+.juego.foto img{display:block;width:100%;height:auto}
+.juego.foto .cap{padding:12px 16px}
+.incluye{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.incluye h3{font-size:24px;color:var(--mostaza)}
+.incluye ul{margin:10px 0 0;padding:0;list-style:none}
+.incluye li{padding:7px 0 7px 26px;border-top:1px solid rgba(255,255,255,.14);position:relative}
+.incluye li:before{content:"";position:absolute;left:3px;top:14px;width:11px;height:11px;border-radius:50%;background:var(--mostaza);border:2px solid #0b2219}
+
+/* 5 reserva */
+.res-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:start}
+.panel{background:#fff8ea;border:2.5px solid var(--tinta);border-radius:18px;padding:22px}
+.panel h3{font-size:24px;margin-bottom:10px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.campos label{display:flex;flex-direction:column;gap:4px;font-size:14.5px;color:var(--gris)}
+.campos .full{grid-column:1/-1}
+.campos input,.campos select,.campos textarea{border:2px solid var(--tinta);border-radius:9px;padding:9px 10px;background:#fff;font-size:16.5px;color:var(--tinta);min-width:0;width:100%}
+.grupo-mini{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:16px;background:var(--carton);border-radius:10px;padding:8px 12px}
+.grupo-mini a{font-size:14.5px}
+.cal{margin-top:18px}
+.cal-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cal-top h4{margin:0;font-family:"Lilita One";font-weight:400;font-size:21px}
+.cal-top button{border:2px solid var(--tinta);background:var(--tablero);border-radius:8px;width:40px;height:36px;cursor:pointer;font-family:"Lilita One";font-size:18px}
+.cal-top button:disabled{opacity:.3}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.dias .dn{font-size:12.5px;text-align:center;color:var(--gris);text-transform:uppercase}
+.dias button{aspect-ratio:1/1;border:1.5px solid var(--tinta);border-radius:6px;background:#fff;cursor:pointer;font-size:15px;position:relative;padding:0;min-width:0}
+.dias button.alta{background:#fbeccc}
+.dias button.carn{background:#f6d0b9}
+.dias button.ss{background:#e4ecd1}
+.dias button.inv{background:#dfe9ee}
+.dias button.ocu{background:repeating-linear-gradient(135deg,#d8cfbd 0 4px,#efe8d9 4px 8px);color:#8b8473;cursor:not-allowed;text-decoration:line-through}
+.dias button.sel{background:var(--pano);color:#fff}
+.dias button.rng{background:#a9cbb9}
+.dias button.ini:after,.dias button.fin:after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--mostaza)}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:10px;color:var(--gris)}
+.leyenda i{display:inline-block;width:12px;height:12px;border:1px solid var(--tinta);border-radius:3px;vertical-align:-1px;margin-right:4px}
+.sync{margin-top:10px;font-size:14px;background:var(--carton);border-radius:8px;padding:7px 10px}
+.aviso{color:var(--tejo);font-size:15px;min-height:1.2em;margin:8px 0 0}
+.cuenta{margin-top:14px;border-top:2px solid var(--tinta);padding-top:12px}
+.cuenta table{width:100%;border-collapse:collapse;font-size:15.5px}
+.cuenta td{padding:5px 0;border-bottom:1px dashed #cbbd9e;vertical-align:top}
+.cuenta td:last-child{text-align:right}
+.cuenta .tot td{font-size:18px;border-bottom:0}
+.cuenta .tot b{font-family:"Lilita One";font-weight:400;font-size:24px}
+.sena{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:var(--mostaza);border:2px solid var(--tinta);border-radius:10px;padding:10px 12px;margin-top:10px}
+.sena b{font-family:"Lilita One";font-weight:400;font-size:22px}
+.chat{position:sticky;top:84px;border:2.5px solid var(--tinta);border-radius:18px;overflow:hidden;background:#EFE7DA;box-shadow:7px 7px 0 var(--pano)}
+.chat-h{background:#1F4B3B;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.chat-h .av{width:38px;height:38px;border-radius:50%;background:var(--mostaza);color:var(--tinta);display:grid;place-items:center;font-family:"Lilita One";font-size:17px;border:2px solid #fff}
+.chat-h small{display:block;opacity:.8;font-size:13px}
+.chat-b{padding:16px 14px 10px;min-height:300px;background-image:radial-gradient(rgba(31,90,69,.08) 1.2px,transparent 1.5px);background-size:14px 14px}
+.chat-tag{text-align:center;font-size:12.5px;margin:0 0 10px}
+.chat-tag span{background:#fff;border-radius:7px;padding:3px 9px;color:var(--gris)}
+.burb{background:var(--wa);border-radius:10px 2px 10px 10px;padding:9px 11px 5px;margin-left:auto;max-width:94%;box-shadow:0 1px 1px rgba(0,0,0,.12);font-size:15.5px;line-height:1.42;white-space:pre-wrap;word-wrap:break-word;font-family:"Average Sans",sans-serif}
+.burb .ln{display:block;border-radius:4px;transition:background 1.2s}
+.burb .ln.nuevo{background:#fff3b0}
+.burb .hora{display:block;text-align:right;font-size:11.5px;color:#667;margin-top:3px}
+.burb .hora svg{width:16px;height:11px;vertical-align:-1px}
+.tipeando{font-size:13px;color:var(--pano);height:18px;margin:6px 2px 0;opacity:0;transition:opacity .2s}
+.tipeando.on{opacity:1}
+.chat-f{padding:12px 14px 16px;background:#f6f1e6;border-top:1.5px solid #d8ccb4}
+.wa-btn{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;background:#1F7A4E;color:#fff;text-decoration:none;border:2px solid var(--tinta);border-radius:999px;padding:13px;font-size:18px;box-shadow:3px 3px 0 var(--tinta)}
+.wa-btn:hover{background:var(--pano)}
+.chat-f p{margin:8px 0 0;font-size:13px;color:var(--gris);text-align:center}
+
+/* 6 llegada */
+.lleg-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px}
+.mapa{border:2.5px solid var(--tinta);border-radius:14px;overflow:hidden;background:var(--carton);aspect-ratio:4/3}
+.mapa iframe{width:100%;height:100%;border:0;display:block}
+.como h3,.paseos h3,.faq h3{font-size:26px;margin:0 0 8px}
+.como ul{padding-left:20px;margin:0 0 22px}
+.como li{margin:5px 0}
+.paseos{margin-top:40px}
+.paseos ol{list-style:none;counter-reset:p;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid var(--tinta);border-radius:12px;overflow:hidden}
+.paseos li{counter-increment:p;padding:14px 14px 16px;border-right:1.5px solid var(--tinta);border-bottom:1.5px solid var(--tinta);background:#fff8ea;font-size:15.5px}
+.paseos li:nth-child(4n){border-right:0}
+.paseos li:nth-child(n+5){border-bottom:0}
+.paseos li:nth-child(even){background:var(--carton)}
+.paseos li:before{content:counter(p);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pano);color:#fff;font-family:"Lilita One";margin-bottom:6px;border:2px solid var(--tinta)}
+.paseos li b{display:block;font-family:"Lilita One";font-weight:400;font-size:18px}
+.faq{margin-top:40px}
+.faq details{border:2px solid var(--tinta);border-radius:10px;background:#fff8ea;margin-bottom:8px}
+.faq summary{cursor:pointer;padding:12px 16px;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-family:"Lilita One";color:var(--tejo)}
+.faq details[open] summary:after{content:"–"}
+.faq ul{margin:0;padding:0 16px 14px 36px}
+
+/* para vos */
+.paravos{background:var(--mostaza);border-top:2.5px solid var(--tinta);border-bottom:2.5px solid var(--tinta);padding:56px 0}
+.pv{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center}
+.pv h2{font-size:clamp(34px,4.4vw,52px)}
+.pv ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pv li{background:#fff8ea;border:2px solid var(--tinta);border-radius:10px;padding:11px 14px 11px 48px;position:relative;font-size:17px}
+.pv li b{font-family:"Lilita One";font-weight:400;position:absolute;left:12px;top:9px;width:26px;height:26px;border-radius:50%;background:var(--pano);color:#fff;display:grid;place-items:center;font-size:15px}
+
+footer{background:var(--tinta);color:#d8d0bd;padding:30px 0 40px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:#fff}
+
+/* panel del dueño */
+.duenio{position:fixed;inset:0;z-index:80;background:rgba(20,30,24,.55);display:none}
+.duenio.on{display:block}
+.duenio .hoja{position:absolute;right:0;top:0;bottom:0;width:min(780px,100%);background:var(--tablero);border-left:3px solid var(--tinta);overflow-y:auto;padding:0 0 40px;animation:entra .28s ease}
+@keyframes entra{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}
+.d-top{position:sticky;top:0;background:var(--pano);color:#fff;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:2}
+.d-top h2{font-size:26px}
+.d-top small{display:block;font-size:13px;opacity:.85}
+.d-top button{background:var(--tablero);color:var(--tinta);border:2px solid var(--tinta);border-radius:999px;padding:7px 14px;cursor:pointer}
+.marca{display:inline-block;background:var(--mostaza);color:var(--tinta);font-size:12px;text-transform:uppercase;letter-spacing:.08em;padding:2px 8px;border-radius:4px;border:1.5px solid var(--tinta)}
+.d-sec{padding:20px 22px 4px}
+.d-sec h3{font-size:24px;margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{border:2px solid var(--tinta);border-radius:10px;background:#fff8ea;padding:10px 12px}
+.kpi b{display:block;font-family:"Lilita One";font-weight:400;font-size:26px}
+.kpi span{font-size:14px;color:var(--gris)}
+.consultas{display:flex;flex-direction:column;gap:10px;background:#EFE7DA;border:2px solid var(--tinta);border-radius:12px;padding:12px}
+.consultas .in{background:#fff;border-radius:2px 10px 10px 10px;padding:8px 11px;font-size:14.5px;white-space:pre-wrap;max-width:96%;box-shadow:0 1px 1px rgba(0,0,0,.1);line-height:1.4}
+.consultas .in .de{display:block;font-size:12.5px;color:var(--pano);font-weight:700;margin-bottom:2px}
+.consultas .in.nueva{outline:2.5px solid var(--mostaza)}
+.agenda{width:100%;border-collapse:collapse;font-size:14px;background:#fff8ea;border:2px solid var(--tinta)}
+.agenda th,.agenda td{border:1px solid #b8ab8e;padding:6px 4px;text-align:center}
+.agenda th:first-child,.agenda td:first-child{text-align:left;padding-left:8px}
+.agenda td.o{background:var(--pano);color:#fff}
+.agenda td.l{background:#fff}
+.tabla-wrap{overflow-x:auto}
+.senas{list-style:none;padding:0;margin:0}
+.senas li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;border-bottom:1px dashed #b8ab8e;padding:7px 0;font-size:15.5px}
+.ahorro{border:2px solid var(--tinta);border-radius:12px;background:#fff8ea;padding:14px}
+.ahorro .barra{display:flex;height:30px;border:2px solid var(--tinta);border-radius:6px;overflow:hidden;margin:8px 0}
+.ahorro .barra div{display:flex;align-items:center;padding:0 8px;font-size:13px;white-space:nowrap}
+
+/* responsive */
+@media (max-width:980px){
+  .hero,.unidades,.pil-grid,.res-grid,.lleg-grid,.pv,.incluye{grid-template-columns:1fr}
+  .chat{position:relative;top:0}
+  .paseos ol{grid-template-columns:1fr 1fr}
+  .paseos li{border-right:1.5px solid var(--tinta)!important;border-bottom:1.5px solid var(--tinta)!important}
+  .paseos li:nth-child(even){border-right:0!important}
+  .casillas a span{display:none}
+  .casillas a[aria-current="true"] span{display:inline}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .wrap{padding:0 16px}
+  .track .wrap{gap:8px;height:58px}
+  .brand{display:none}
+  .casillas{gap:4px}
+  .casillas a{padding:0;justify-content:center;height:36px}
+  .casillas a[aria-current="true"] span{display:none}
+  .btn-duenio{padding:8px 11px;font-size:14px}
+  .sec{padding:52px 0}
+  .cas-num{width:64px;height:64px;font-size:34px;box-shadow:4px 4px 0 var(--tinta)}
+  .cas-head{gap:14px}
+  .tapete{padding:18px;box-shadow:5px 5px 0 var(--tinta)}
+  .mesa{grid-template-columns:1fr 1fr}
+  .juego:nth-child(n){grid-column:span 1;grid-row:auto;min-height:130px}
+  .juego:nth-child(1),.juego:nth-child(6){grid-column:span 2}
+  .juego:nth-child(1){min-height:0}
+  .fila-u{grid-template-columns:76px 1fr;gap:12px}
+  .fila-u svg{width:76px}
+  .campos{grid-template-columns:1fr}
+  .paseos ol{grid-template-columns:1fr}
+  .paseos li{border-right:0!important}
+  .kpis{grid-template-columns:1fr}
+  .tira img{height:200px}
+  .tira .ill{height:200px;width:250px}
+  .camino span{right:12px;font-size:11px}
+  .meses{grid-template-columns:repeat(6,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>
+/* ilustraciones de respaldo si una foto no carga */
+var ILL={
+ cab:'<svg viewBox="0 0 200 130" aria-hidden="true"><rect x="0" y="108" width="200" height="22" fill="#143D2F"/><path d="M30 108V62l50-34 50 34v46z" fill="#E7DBC1" stroke="#1D1F1A" stroke-width="3"/><path d="M22 66l58-42 58 42" fill="none" stroke="#C24A2F" stroke-width="8" stroke-linejoin="round"/><rect x="66" y="74" width="28" height="34" fill="#8A5A35" stroke="#1D1F1A" stroke-width="3"/><rect x="40" y="72" width="18" height="16" fill="#CFE6EA" stroke="#1D1F1A" stroke-width="3"/><rect x="104" y="72" width="18" height="16" fill="#CFE6EA" stroke="#1D1F1A" stroke-width="3"/><path d="M140 108l18-50 18 50z" fill="#1F5A45" stroke="#F3EBDA" stroke-width="2"/><circle cx="170" cy="26" r="10" fill="#DDA12F"/></svg>',
+ pool:'<svg viewBox="0 0 200 130" aria-hidden="true"><path d="M20 56l80-38 80 38" fill="none" stroke="#F3EBDA" stroke-width="6" stroke-linejoin="round"/><rect x="28" y="56" width="144" height="58" fill="#2F7F99" stroke="#1D1F1A" stroke-width="3"/><path d="M36 76q12-8 24 0t24 0 24 0 24 0 24 0" fill="none" stroke="#CFE6EA" stroke-width="4"/><path d="M36 94q12-8 24 0t24 0 24 0 24 0 24 0" fill="none" stroke="#CFE6EA" stroke-width="4"/><path d="M150 58v40M162 58v40M150 68h12M150 80h12" stroke="#F3EBDA" stroke-width="3"/></svg>',
+ game:'<svg viewBox="0 0 200 130" aria-hidden="true"><rect x="16" y="22" width="168" height="90" rx="10" fill="#8A5A35" stroke="#1D1F1A" stroke-width="3"/><rect x="28" y="34" width="144" height="66" rx="4" fill="#2a7357"/><circle cx="110" cy="60" r="8" fill="#DDA12F" stroke="#1D1F1A" stroke-width="2"/><circle cx="126" cy="70" r="8" fill="#C24A2F" stroke="#1D1F1A" stroke-width="2"/><circle cx="110" cy="80" r="8" fill="#1D1F1A"/><circle cx="60" cy="67" r="8" fill="#F3EBDA" stroke="#1D1F1A" stroke-width="2"/><path d="M8 120L70 70" stroke="#E7DBC1" stroke-width="5" stroke-linecap="round"/></svg>',
+ view:'<svg viewBox="0 0 200 130" aria-hidden="true"><circle cx="150" cy="34" r="14" fill="#DDA12F"/><path d="M0 100l40-46 30 26 40-52 44 50 46-20v72H0z" fill="#143D2F" stroke="#F3EBDA" stroke-width="2"/><path d="M0 112q50-14 100 0t100 0v18H0z" fill="#8A5A35"/></svg>'
+};
+function fb(img){
+  var d=document.createElement('div');d.className='ill';d.setAttribute('role','img');d.setAttribute('aria-label',img.alt);
+  d.innerHTML=(ILL[img.getAttribute('data-k')]||ILL.cab)+'<span>'+img.alt+'</span>';
+  img.onerror=null;img.replaceWith(d);
+}
+</script>
+</head>
+<body>
+
+<div class="firma"><div class="wrap"><span>Prototipo preparado para Amalgama Cabañas · 24 de diciembre de 2026</span><span>Cerro Overo 480 · Merlo, San Luis</span></div></div>
+
+<nav class="track" aria-label="Recorrido del tablero">
+  <div class="wrap">
+    <a class="brand" href="#salida">Amalgama</a>
+    <ol class="casillas" id="casillas">
+      <li><a href="#salida"><b>1</b><span>Salida</span></a></li>
+      <li><a href="#cabanas"><b>2</b><span>Cabañas</span></a></li>
+      <li><a href="#pileta"><b>3</b><span>Pileta</span></a></li>
+      <li><a href="#juegos"><b>4</b><span>Sala de juegos</span></a></li>
+      <li><a href="#reserva"><b>5</b><span>Reserva</span></a></li>
+      <li><a href="#llegada"><b>6</b><span>Llegada</span></a></li>
+      <i class="ficha" id="ficha" aria-hidden="true"></i>
+    </ol>
+    <button class="btn-duenio" type="button" data-duenio>Ver como dueño</button>
+  </div>
+</nav>
+
+<main>
+<!-- 1 SALIDA -->
+<section class="sec salida" id="salida" data-cas>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="cas-head" style="margin-bottom:22px"><div class="cas-num"><small>Salida</small>1</div><p style="margin:0">Amalgama Cabañas · Merlo, San Luis<br><span class="dir">Cerro Overo 480, entre Pedernera y Los Lapachos</span></p></div>
+        <h1>Pileta cubierta climatizada los 12 meses. <em>Y una sala de juegos para cuando llueve.</em></h1>
+        <p class="bajada">Amalgama es la mezcla de todos: abuelos, chicos, primos y el perro chico de la familia.</p>
+        <ul class="chips" aria-label="Lo que hay en el complejo">
+          <li>Pileta cubierta climatizada</li><li>Pileta exterior climatizada</li><li>Pool · ping pong · tejo · metegol</li><li>Cuna, bañera y silla alta sin cargo</li><li>Mascotas chicas</li>
+        </ul>
+        <a class="cta" href="#reserva">Ver fechas y armar la consulta</a>
+      </div>
+
+      <div class="tapete" id="grupo" aria-labelledby="t-grupo">
+        <h2 id="t-grupo">Armá el grupo</h2>
+        <p class="sub">Igual que el formulario de Amalgama: mayores, menores y sus edades.</p>
+        <div class="contador">
+          <div class="lbl">Mayores<small>de 1 a 6</small></div>
+          <div class="stepper"><button type="button" data-step="ad" data-d="-1" aria-label="Quitar un mayor">−</button><output id="o-ad" aria-live="polite">2</output><button type="button" data-step="ad" data-d="1" aria-label="Sumar un mayor">+</button></div>
+        </div>
+        <div class="contador">
+          <div class="lbl">Menores<small>de 0 a 6</small></div>
+          <div class="stepper"><button type="button" data-step="me" data-d="-1" aria-label="Quitar un menor">−</button><output id="o-me" aria-live="polite">2</output><button type="button" data-step="me" data-d="1" aria-label="Sumar un menor">+</button></div>
+        </div>
+        <div class="edades" id="edades"></div>
+        <div class="fichas-grupo" id="fichas" aria-hidden="true"></div>
+        <div class="reco" aria-live="polite">
+          <h3 id="reco-t">Les entra una cabaña de 2 habitaciones</h3>
+          <ul id="reco-l"></ul>
+          <div class="bebe" id="reco-b"><b>Hay bebé en el grupo:</b> cuna, bañera y silla alta sin cargo. Ya lo sumamos al mensaje.</div>
+        </div>
+        <div class="acc">
+          <a class="cta" href="#reserva">Llevar el grupo a la reserva</a>
+          <a class="cta sec2" href="#pileta">¿Y si llueve?</a>
+        </div>
+      </div>
+    </div>
+
+    <figure class="hero-foto">
+      <img src="https://amalgamamerlo.com.ar/wp-content/uploads/2023/09/panoramica.jpg" alt="Vista panorámica de Amalgama Cabañas" data-k="view" loading="lazy" referrerpolicy="no-referrer" onerror="fb(this)">
+      <figcaption>Vista panorámica del complejo · foto de amalgamamerlo.com.ar</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="camino" aria-hidden="true"><span>Avanzá a la casilla 2</span></div>
+
+<!-- 2 CABAÑAS -->
+<section class="sec" id="cabanas" data-cas>
+  <div class="wrap">
+    <div class="cas-head"><div class="cas-num"><small>Casilla</small>2</div><div><h2>Cuatro formas de alojarse</h2><p>Según cuántos son. Arriba armaste el grupo: acá te marcamos cuál les entra.</p></div></div>
+    <div class="unidades">
+      <article class="destacada" data-u="suite">
+        <div class="foto"><img src="https://amalgamamerlo.com.ar/wp-content/uploads/2023/09/cabana-bano-en-suite.webp" alt="Cabaña de 2 habitaciones con baño en suite" data-k="cab" loading="lazy" referrerpolicy="no-referrer" onerror="fb(this)"></div>
+        <div class="txt">
+          <h3 class="u-nom">Cabaña de 2 habitaciones con baño en suite <span class="entra" data-entra></span></h3>
+          <span class="u-cap">5 a 6 personas</span>
+          <ul class="bul"><li>Dos habitaciones, una con baño en suite</li><li>Acceso a las dos piletas, solárium y sala de juegos</li><li>Desayuno opcional · Wi-Fi · cochera</li></ul>
+          <ul class="precios" data-precios="suite"></ul>
+        </div>
+      </article>
+      <div class="lista-u">
+        <article class="fila-u" data-u="cab">
+          <svg viewBox="0 0 120 100" role="img" aria-label="Ilustración: cabaña de 2 habitaciones"><rect x="4" y="4" width="112" height="92" rx="8" fill="#1F5A45"/><path d="M22 80V46l38-26 38 26v34z" fill="#E7DBC1" stroke="#1D1F1A" stroke-width="3"/><rect x="50" y="56" width="20" height="24" fill="#8A5A35" stroke="#1D1F1A" stroke-width="2.5"/><g fill="#DDA12F" stroke="#1D1F1A" stroke-width="2"><circle cx="18" cy="16" r="5"/><circle cx="32" cy="16" r="5"/><circle cx="46" cy="16" r="5"/><circle cx="74" cy="16" r="5"/><circle cx="88" cy="16" r="5"/><circle cx="102" cy="16" r="5"/></g></svg>
+          <div>
+            <h3 class="u-nom">Cabaña de 2 habitaciones <span class="entra" data-entra></span></h3>
+            <span class="u-cap">5 a 6 personas</span>
+            <ul class="precios" data-precios="cab"></ul>
+          </div>
+        </article>
+        <article class="fila-u" data-u="duplex">
+          <svg viewBox="0 0 120 100" role="img" aria-label="Ilustración: dúplex de 2 habitaciones"><rect x="4" y="4" width="112" height="92" rx="8" fill="#8A5A35"/><path d="M30 86V38l30-22 30 22v48z" fill="#F3EBDA" stroke="#1D1F1A" stroke-width="3"/><path d="M30 60h60" stroke="#1D1F1A" stroke-width="2.5"/><rect x="40" y="40" width="14" height="12" fill="#CFE6EA" stroke="#1D1F1A" stroke-width="2"/><rect x="66" y="40" width="14" height="12" fill="#CFE6EA" stroke="#1D1F1A" stroke-width="2"/><rect x="52" y="66" width="16" height="20" fill="#C24A2F" stroke="#1D1F1A" stroke-width="2"/></svg>
+          <div>
+            <h3 class="u-nom">Dúplex de 2 habitaciones con baño en suite <span class="entra" data-entra></span></h3>
+            <span class="u-cap">Capacidad: consultar</span>
+            <ul class="precios" data-precios="duplex"></ul>
+          </div>
+        </article>
+        <article class="fila-u" data-u="mono">
+          <svg viewBox="0 0 120 100" role="img" aria-label="Ilustración: monoambiente para 2"><rect x="4" y="4" width="112" height="92" rx="8" fill="#2F7F99"/><rect x="26" y="40" width="68" height="40" fill="#F3EBDA" stroke="#1D1F1A" stroke-width="3"/><path d="M22 42l38-22 38 22" fill="none" stroke="#1D1F1A" stroke-width="3"/><g fill="#DDA12F" stroke="#1D1F1A" stroke-width="2"><circle cx="50" cy="62" r="7"/><circle cx="70" cy="62" r="7"/></g></svg>
+          <div>
+            <h3 class="u-nom">Monoambiente <span class="entra" data-entra></span></h3>
+            <span class="u-cap">2 personas</span>
+            <ul class="precios" data-precios="mono"></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="album">
+      <h3>Fotos del complejo</h3>
+      <p>Enteras, sin recortes. Deslizá para ver más.</p>
+      <div class="tira" tabindex="0" aria-label="Fotos del complejo">
+        <figure><img src="https://amalgamamerlo.com.ar/wp-content/uploads/2023/09/9.jpg" alt="Amalgama Cabañas, foto 1" data-k="cab" loading="lazy" referrerpolicy="no-referrer" onerror="fb(this)"></figure>
+        <figure><img src="https://amalgamamerlo.com.ar/wp-content/uploads/2023/09/2.jpg" alt="Amalgama Cabañas, foto 2" data-k="view" loading="lazy" referrerpolicy="no-referrer" onerror="fb(this)"></figure>
+        <figure><img src="https://amalgamamerlo.com.ar/wp-content/uploads/2023/09/3.jpg" alt="Amalgama Cabañas, foto 3" data-k="pool" loading="lazy" referrerpolicy="no-referrer" onerror="fb(this)"></figure>
+        <figure><img src="https://amalgamamerlo.com.ar/wp-content/uploads/2023/09/92.jpg" alt="Amalgama Cabañas, foto 4" data-k="cab" loading="lazy" referrerpolicy="no-referrer" onerror="fb(this)"></figure>
+        <figure><img src="https://www.welcomeargentina.com/plantillas/webp/grandes/40512-00Gr.webp?1766584433" alt="Amalgama Cabañas, foto 5" data-k="view" loading="lazy" referrerpolicy="no-referrer" onerror="fb(this)"></figure>
+        <figure><img src="https://www.welcomeargentina.com/plantillas/webp/grandes/40512-01Gr.webp?1766584433" alt="Amalgama Cabañas, foto 6" data-k="pool" loading="lazy" referrerpolicy="no-referrer" onerror="fb(this)"></figure>
+        <figure><img src="https://www.welcomeargentina.com/plantillas/webp/grandes/40512-02Gr.webp?1766584433" alt="Amalgama Cabañas, foto 7" data-k="cab" loading="lazy" referrerpolicy="no-referrer" onerror="fb(this)"></figure>
+        <figure><img src="https://www.welcomeargentina.com/plantillas/webp/grandes/40512-03Gr.webp?1766584433" alt="Amalgama Cabañas, foto 8" data-k="game" loading="lazy" referrerpolicy="no-referrer" onerror="fb(this)"></figure>
+        <figure><img src="https://www.welcomeargentina.com/plantillas/webp/grandes/40512-04Gr.webp?1766584433" alt="Amalgama Cabañas, foto 9" data-k="view" loading="lazy" referrerpolicy="no-referrer" onerror="fb(this)"></figure>
+        <figure><img src="https://www.welcomeargentina.com/plantillas/webp/grandes/40512-05Gr.webp?1766584433" alt="Amalgama Cabañas, foto 10" data-k="cab" loading="lazy" referrerpolicy="no-referrer" onerror="fb(this)"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 PILETA -->
+<section class="sec pileta" id="pileta" data-cas>
+  <div class="wrap">
+    <div class="cas-head"><div class="cas-num" style="background:var(--agua);color:#fff"><small>Casilla</small>3</div><div><h2>La pileta no tiene temporada</h2><p>Una cubierta y climatizada todo el año, otra exterior climatizada con solárium.</p></div></div>
+    <div class="pil-grid">
+      <div class="llueve" aria-labelledby="t-llueve">
+        <h3 id="t-llueve">¿Y si llueve?</h3>
+        <p style="margin:4px 0 0;font-size:16px">Elegí el clima del día y mirá qué queda abierto.</p>
+        <div class="clima" role="group" aria-label="Clima del día">
+          <button type="button" data-clima="sol" aria-pressed="false"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="6" fill="#DDA12F" stroke="#1D1F1A" stroke-width="1.5"/><g stroke="#1D1F1A" stroke-width="2" stroke-linecap="round"><path d="M14 2v3M14 23v3M2 14h3M23 14h3M5.5 5.5l2 2M20.5 20.5l2 2M5.5 22.5l2-2M20.5 7.5l2-2"/></g></svg>Sol</button>
+          <button type="button" data-clima="lluvia" aria-pressed="true"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 17a5 5 0 0 1 1-10 7 7 0 0 1 13 2 4 4 0 0 1 0 8z" fill="#F3EBDA" stroke="#1D1F1A" stroke-width="1.5"/><g stroke="#2F7F99" stroke-width="2" stroke-linecap="round"><path d="M9 20l-1 4M14 20l-1 4M19 20l-1 4"/></g></svg>Lluvia</button>
+          <button type="button" data-clima="frio" aria-pressed="false"><svg viewBox="0 0 28 28" aria-hidden="true"><g stroke="#1D1F1A" stroke-width="2" stroke-linecap="round"><path d="M14 3v22M4.5 8.5l19 11M4.5 19.5l19-11"/></g><circle cx="14" cy="14" r="3" fill="#CFE6EA" stroke="#1D1F1A" stroke-width="1.5"/></svg>Frío</button>
+        </div>
+        <ul class="estado" id="estado" aria-live="polite"></ul>
+        <div class="meses" aria-label="Pileta cubierta climatizada: abierta los 12 meses">
+          <div>ene<i></i></div><div>feb<i></i></div><div>mar<i></i></div><div>abr<i></i></div><div>may<i></i></div><div>jun<i></i></div><div>jul<i></i></div><div>ago<i></i></div><div>sep<i></i></div><div>oct<i></i></div><div>nov<i></i></div><div>dic<i></i></div>
+        </div>
+        <p class="meses-nota">Cada ficha azul: pileta cubierta climatizada disponible ese mes.</p>
+      </div>
+      <div class="pil-fotos">
+        <ul class="bul" style="margin-top:0">
+          <li><b>Pileta cubierta climatizada</b>: todo el año, llueva o haga frío</li>
+          <li><b>Pileta exterior climatizada</b> con solárium</li>
+          <li>Ideal para julio y para los días de lluvia de verano</li>
+        </ul>
+        <figure><img src="https://www.welcomeargentina.com/plantillas/webp/grandes/40512-01Gr.webp?1766584433" alt="Amalgama Cabañas, el complejo" data-k="pool" loading="lazy" referrerpolicy="no-referrer" onerror="fb(this)"><figcaption>Foto del complejo</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 SALA DE JUEGOS -->
+<section class="sec sala" id="juegos" data-cas>
+  <div class="wrap">
+    <div class="cas-head"><div class="cas-num"><small>Casilla</small>4</div><div><h2>La sala de juegos</h2><p>Lo que hace que las familias vuelvan: grandes y chicos en la misma mesa.</p></div></div>
+    <div class="mesa">
+      <div class="juego foto">
+        <img src="https://amalgamamerlo.com.ar/wp-content/uploads/2023/09/juegos-para-ninos.jpg" alt="Juegos para chicos en Amalgama" data-k="game" loading="lazy" referrerpolicy="no-referrer" onerror="fb(this)">
+        <div class="cap"><h3>Juegos de troncos para chicos</h3><p>Al aire libre, a la vista de los grandes.</p></div>
+      </div>
+      <div class="juego"><h3>Pool</h3><p>El paño verde de la casa.</p><svg viewBox="0 0 64 40" aria-hidden="true"><circle cx="14" cy="20" r="9" fill="#DDA12F" stroke="#0b2219" stroke-width="2"/><circle cx="32" cy="20" r="9" fill="#C24A2F" stroke="#0b2219" stroke-width="2"/><circle cx="50" cy="20" r="9" fill="#F3EBDA" stroke="#0b2219" stroke-width="2"/></svg></div>
+      <div class="juego"><h3>Ping pong</h3><p>Torneo de primos.</p></div>
+      <div class="juego"><h3>Tejo</h3></div>
+      <div class="juego"><h3>Metegol</h3><p>Revancha asegurada.</p></div>
+      <div class="juego"><h3>Parrillas</h3><p>Para el asado de todos juntos.</p><svg viewBox="0 0 64 40" aria-hidden="true"><g stroke="#F3EBDA" stroke-width="2.5"><path d="M6 14h52M6 22h52M6 30h52"/></g><path d="M10 36l-4 4M54 36l4 4" stroke="#F3EBDA" stroke-width="2.5"/></svg></div>
+    </div>
+
+    <div class="incluye">
+      <div>
+        <h3>Qué incluye</h3>
+        <ul>
+          <li>Pileta cubierta climatizada todo el año y exterior climatizada</li>
+          <li>Solárium, sala de juegos y parrillas</li>
+          <li>Wi-Fi y cochera</li>
+          <li>Desayuno opcional</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Para familias</h3>
+        <ul>
+          <li>Cuna, bañera y silla alta sin cargo</li>
+          <li>Juegos de troncos para chicos</li>
+          <li>Mascotas chicas</li>
+          <li>Check-out a las 10:00</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="camino" aria-hidden="true"><span>Avanzá a la casilla 5</span></div>
+
+<!-- 5 RESERVA -->
+<section class="sec" id="reserva" data-cas>
+  <div class="wrap">
+    <div class="cas-head"><div class="cas-num" style="background:var(--pano);color:#fff"><small>Casilla</small>5</div><div><h2>Reservá y mirá el mensaje</h2><p>Lo que elegís a la izquierda se escribe solo en el WhatsApp de la derecha.</p></div></div>
+    <div class="res-grid">
+      <div class="panel">
+        <h3>Tu estadía</h3>
+        <div class="campos">
+          <div class="grupo-mini"><span id="g-res">2 mayores + 2 menores</span><a href="#grupo">Cambiar el grupo</a></div>
+          <label>Entrada<input type="date" id="f-in" min="2027-01-01" max="2027-12-30"></label>
+          <label>Salida<input type="date" id="f-out" min="2027-01-02" max="2027-12-31"></label>
+          <label class="full">Unidad<select id="f-u"></select></label>
+          <label>Tu nombre<input type="text" id="f-nom" placeholder="Ej.: Laura" autocomplete="given-name"></label>
+          <label>Desayuno<select id="f-des"><option value="no">Sin desayuno</option><option value="si">Con desayuno (a confirmar)</option></select></label>
+          <label class="full">Consulta (opcional)<textarea id="f-con" rows="2" placeholder="Ej.: vamos con un perro chico"></textarea></label>
+        </div>
+
+        <div class="cal" aria-label="Calendario de disponibilidad">
+          <div class="cal-top"><button type="button" id="c-prev" aria-label="Mes anterior">‹</button><h4 id="c-mes">enero 2027</h4><button type="button" id="c-next" aria-label="Mes siguiente">›</button></div>
+          <div class="dias" id="c-dias"></div>
+          <div class="leyenda"><span><i style="background:#fbeccc"></i>Verano alta</span><span><i style="background:#f6d0b9"></i>Carnaval</span><span><i style="background:#e4ecd1"></i>Semana Santa</span><span><i style="background:#dfe9ee"></i>Invierno (a confirmar)</span><span><i style="background:#fff"></i>Baja</span><span><i style="background:repeating-linear-gradient(135deg,#d8cfbd 0 3px,#efe8d9 3px 6px)"></i>Ocupado</span></div>
+          <p class="sync">Disponibilidad de ejemplo · Se sincroniza con Booking y Airbnb · sin dobles reservas</p>
+        </div>
+        <p class="aviso" id="aviso" role="status"></p>
+
+        <div class="cuenta">
+          <table><tbody id="cuenta"></tbody></table>
+          <div class="sena"><span>Seña del 30% por Mercado Pago (demo)</span><span><b id="sena">$ 0</b><span class="ej">Precio de ejemplo</span></span></div>
+        </div>
+      </div>
+
+      <div class="chat" aria-labelledby="t-chat">
+        <div class="chat-h"><div class="av">MD</div><div><b id="t-chat">Moni y Daniel · Amalgama</b><small>Así les llega tu consulta</small></div></div>
+        <div class="chat-b">
+          <p class="chat-tag"><span>Hoy</span></p>
+          <div class="burb" id="burb" aria-live="polite"></div>
+          <div class="tipeando" id="tip">escribiendo…</div>
+        </div>
+        <div class="chat-f">
+          <a class="wa-btn" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+          <p>Abre WhatsApp con este mismo texto, listo para mandar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 LLEGADA -->
+<section class="sec" id="llegada" data-cas style="padding-top:20px">
+  <div class="wrap">
+    <div class="cas-head"><div class="cas-num" style="background:var(--tejo);color:#fff"><small>Llegada</small>6</div><div><h2>Llegaste a Merlo</h2><p>Cerro Overo 480, entre Pedernera y Los Lapachos.</p></div></div>
+    <div class="lleg-grid">
+      <div class="mapa"><iframe title="Mapa: Cerro Overo 480, Merlo, San Luis" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Cerro%20Overo%20480%2C%20Merlo%2C%20San%20Luis&output=embed"></iframe></div>
+      <div class="como">
+        <h3>Cómo llegar</h3>
+        <ul>
+          <li><b>Desde Córdoba:</b> por el Valle de Traslasierra</li>
+          <li><b>Desde San Luis capital:</b> por la RN 148</li>
+          <li><b>En avión:</b> aeropuerto Valle del Conlara (Santa Rosa del Conlara), a unos 30 km</li>
+          <li><b>Al llegar:</b> cochera en el complejo</li>
+        </ul>
+        <h3>Contacto</h3>
+        <ul>
+          <li>WhatsApp: <a href="https://wa.me/5491158763097">+54 9 11 5876-3097</a></li>
+          <li>Mail: <a href="mailto:info@amalgamamerlo.com.ar">info@amalgamamerlo.com.ar</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="paseos">
+      <h3>Cuando sale el sol: Merlo cerca</h3>
+      <ol>
+        <li><b>Mirador del Sol</b>Camino de las Altas Cumbres</li>
+        <li><b>Mirador de los Cóndores</b>Vuelo en parapente</li>
+        <li><b>Algarrobo Abuelo</b>Un clásico con chicos</li>
+        <li><b>Mogote Bayo</b>Reserva natural</li>
+        <li><b>Rincón del Este</b>Arroyos y balnearios</li>
+        <li><b>Piedra Blanca</b>Arroyos y balnearios</li>
+        <li><b>Cerro de Oro</b>Sierras de los Comechingones</li>
+        <li><b>Av. del Sol</b>Centro y paseo comercial</li>
+      </ol>
+    </div>
+
+    <div class="faq">
+      <h3>Preguntas rápidas</h3>
+      <details><summary>¿Puedo ir con mi mascota?</summary><ul><li>Sí, se aceptan mascotas chicas</li><li>Avisalo en la consulta: ya queda en el mensaje</li></ul></details>
+      <details><summary>¿Hay cuna para el bebé?</summary><ul><li>Cuna, bañera y silla alta, sin cargo</li><li>Si sumás un menor de hasta 2 años, se agrega solo al mensaje</li></ul></details>
+      <details><summary>¿A qué hora es el check-in y el check-out?</summary><ul><li>Check-out: 10:00</li><li>Check-in: consultalo con Moni y Daniel</li></ul></details>
+      <details><summary>¿Hay ropa blanca?</summary><ul><li>Consultalo en el mensaje: te responden Moni y Daniel</li></ul></details>
+      <details><summary>¿Cómo se paga la seña?</summary><ul><li>En este prototipo: 30% por Mercado Pago (demo)</li><li>La reserva se confirma cuando entra la seña</li><li>El resto, como lo definan Moni y Daniel</li></ul></details>
+      <details><summary>¿El desayuno está incluido?</summary><ul><li>Es opcional: elegilo en la reserva y te lo confirman</li></ul></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- PARA VOS -->
+<section class="paravos" aria-labelledby="t-pv">
+  <div class="wrap pv">
+    <div>
+      <h2 id="t-pv">Para vos, Moni y Daniel</h2>
+      <p style="margin:10px 0 18px;font-size:18px">Lo que cambia del lado de ustedes:</p>
+      <button class="cta" type="button" data-duenio>Ver como dueño</button>
+    </div>
+    <ul>
+      <li><b>1</b>Menos mensajes repetidos: nadie más pregunta "¿tenés libre del 10 al 15?" porque lo ve en el calendario</li>
+      <li><b>2</b>La consulta llega completa: fechas, mayores, menores con edades, unidad y total</li>
+      <li><b>3</b>Agenda con cupos por tipo de unidad, sincronizada con Booking</li>
+      <li><b>4</b>La seña entra antes de confirmar, y sin comisión por reserva directa</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Prototipo de demostración preparado para Amalgama Cabañas por Resolviendo Kos · No es la web oficial</span>
+    <span>Fotos: amalgamamerlo.com.ar y welcomeargentina.com</span>
+  </div>
+</footer>
+
+<!-- PANEL DEL DUEÑO -->
+<div class="duenio" id="duenio" role="dialog" aria-modal="true" aria-labelledby="t-d">
+  <div class="hoja" tabindex="-1">
+    <div class="d-top"><div><h2 id="t-d">Panel de Moni y Daniel</h2><small>Panel de ejemplo · datos inventados para mostrar cómo se vería</small></div><button type="button" id="d-cerrar">Cerrar</button></div>
+    <div class="d-sec">
+      <div class="kpis">
+        <div class="kpi"><b>9</b><span>consultas esta semana</span></div>
+        <div class="kpi"><b>4</b><span>reservas con seña</span></div>
+        <div class="kpi"><b id="k-sen">$ 0</b><span>señas cobradas <span class="ej">Precio de ejemplo</span></span></div>
+      </div>
+    </div>
+    <div class="d-sec">
+      <h3>Consultas que entraron <span class="marca">Panel de ejemplo</span></h3>
+      <div class="consultas" id="d-cons"></div>
+    </div>
+    <div class="d-sec">
+      <h3>Cupos de la semana · 11 al 17 de enero <span class="marca">Panel de ejemplo</span></h3>
+      <div class="tabla-wrap"><table class="agenda" id="d-ag"></table></div>
+      <p style="font-size:14px;color:var(--gris);margin:6px 0 0">Verde: ocupado (Booking, Airbnb o directo) · Blanco: libre</p>
+    </div>
+    <div class="d-sec">
+      <h3>Señas cobradas <span class="marca">Panel de ejemplo</span></h3>
+      <ul class="senas" id="d-sen"></ul>
+    </div>
+    <div class="d-sec">
+      <h3>Lo que se ahorran frente a Booking <span class="marca">Panel de ejemplo</span></h3>
+      <div class="ahorro" id="d-ah"></div>
+    </div>
+    <div class="d-sec">
+      <h3>Para vos, Moni y Daniel</h3>
+      <ul class="bul">
+        <li>Menos mensajes repetidos ("¿tenés libre del 10 al 15?")</li>
+        <li>Agenda con cupos por tipo de unidad</li>
+        <li>Seña que entra antes de confirmar</li>
+        <li>Sin comisión por reserva directa</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var WA='5491158763097';
+var U={
+  suite:{n:'Cabaña de 2 habitaciones con baño en suite',cap:6,baja:126000,alta:178000},
+  cab:{n:'Cabaña de 2 habitaciones',cap:6,baja:118000,alta:168000},
+  duplex:{n:'Dúplex de 2 habitaciones con baño en suite',cap:null,baja:134000,alta:189000},
+  mono:{n:'Monoambiente',cap:2,baja:72000,alta:98000}
+};
+var ORD=['suite','cab','duplex','mono'];
+var S={ad:2,me:2,ed:[9,2],u:'suite',ini:'2027-01-14',fin:'2027-01-18',mes:0,clima:'lluvia'};
+var fmt=function(n){return '$ '+Math.round(n).toLocaleString('es-AR')};
+var EJ='<span class="ej">Precio de ejemplo</span>';
+var DN=['dom','lun','mar','mié','jue','vie','sáb'];
+var MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+
+/* fechas */
+function D(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function add(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function corta(s){var d=D(s);return DN[d.getDay()]+' '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()}
+function temporada(s){
+  if(s>='2027-02-06'&&s<='2027-02-08')return 'carn';
+  if(s>='2027-01-02'&&s<='2027-02-28')return 'alta';
+  if(s>='2027-03-25'&&s<='2027-03-27')return 'ss';
+  if(s>='2027-07-01'&&s<='2027-07-31')return 'inv';
+  return 'baja';
+}
+function precio(k,s){var u=U[k],t=temporada(s);
+  if(t==='carn')return Math.round(u.alta*1.1/1000)*1000;
+  if(t==='alta'||t==='ss')return u.alta;
+  if(t==='inv')return Math.round(u.baja*1.2/1000)*1000;
+  return u.baja;}
+function doy(s){var d=D(s);return Math.round((d-new Date(d.getFullYear(),0,1))/864e5)}
+function ocupado(k,s){
+  var i=ORD.indexOf(k),n=doy(s)+i*5;
+  if(s>='2027-02-06'&&s<='2027-02-08'&&k!=='duplex')return true;
+  if(s>='2027-01-02'&&s<='2027-02-28')return (n%9===0||n%9===1||n%9===5);
+  return (n%11===0||n%11===6);
+}
+function noches(){var a=[],d=D(S.ini),f=D(S.fin);while(d<f){a.push(iso(d));d=add(d,1)}return a}
+
+/* grupo */
+var tot=function(){return S.ad+S.me};
+var bebes=function(){return S.ed.slice(0,S.me).filter(function(e){return e<=2}).length};
+function entra(k){var c=U[k].cap;if(c===null)return 'q';return tot()<=c?'si':'no'}
+function edLabel(e){return e===0?'menos de 1 año':(e===1?'1 año':e+' años')}
+function renderEdades(){
+  var box=$('#edades');box.innerHTML='';
+  for(var i=0;i<S.me;i++){
+    if(S.ed[i]===undefined)S.ed[i]=6;
+    var l=document.createElement('label');l.textContent='Edad menor '+(i+1);
+    var sel=document.createElement('select');sel.dataset.i=i;
+    for(var e=0;e<=17;e++){var o=document.createElement('option');o.value=e;o.textContent=edLabel(e);if(e===S.ed[i])o.selected=true;sel.appendChild(o)}
+    sel.addEventListener('change',function(){S.ed[+this.dataset.i]=+this.value;upd()});
+    l.appendChild(sel);box.appendChild(l);
+  }
+}
+function renderGrupo(){
+  $('#o-ad').textContent=S.ad;$('#o-me').textContent=S.me;
+  $$('[data-step]').forEach(function(b){var k=b.dataset.step,d=+b.dataset.d,v=S[k]+d;b.disabled=k==='ad'?(v<1||v>6):(v<0||v>6)});
+  var f='';for(var i=0;i<S.ad;i++)f+='<i></i>';for(i=0;i<S.me;i++)f+='<i class="'+(S.ed[i]<=2?'b':'m')+'"></i>';$('#fichas').innerHTML=f;
+  var t=tot(),rt,rl=[];
+  if(t<=2){rt='Les entra el monoambiente';rl=['Monoambiente: para 2 personas','También cualquiera de las cabañas, si quieren más lugar']}
+  else if(t<=6){rt='Les entra una cabaña de 2 habitaciones';rl=['Cabaña de 2 habitaciones, con o sin baño en suite (5 a 6 personas)','Dúplex con baño en suite: capacidad a consultar']}
+  else{rt='Son '+t+': mejor dos unidades';rl=['Por ejemplo, una cabaña de 2 habitaciones y un monoambiente','Moni y Daniel te confirman qué combinación hay libre']}
+  $('#reco-t').textContent=rt;$('#reco-l').innerHTML=rl.map(function(x){return '<li>'+x+'</li>'}).join('');
+  $('#reco-b').classList.toggle('on',bebes()>0);
+  var gtxt=S.ad+(S.ad===1?' mayor':' mayores')+(S.me?' + '+S.me+(S.me===1?' menor':' menores'):'');
+  $('#g-res').textContent=gtxt+' · '+t+(t===1?' persona':' personas');
+  $$('[data-u]').forEach(function(a){var e=entra(a.dataset.u),s=$('[data-entra]',a);s.className='entra '+e;s.textContent=e==='si'?'Les entra':e==='no'?'No les entra':'Consultar capacidad'});
+}
+$$('[data-step]').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.step;S[k]+= +b.dataset.d;S[k]=Math.max(k==='ad'?1:0,Math.min(6,S[k]));if(k==='me')renderEdades();upd()})});
+
+/* precios de las fichas */
+ORD.forEach(function(k){var ul=$('[data-precios="'+k+'"]');if(!ul)return;var u=U[k];
+  ul.innerHTML='<li>Temporada baja <b>'+fmt(u.baja)+'</b> / noche '+EJ+'</li><li>Verano alta y Semana Santa <b>'+fmt(u.alta)+'</b> / noche '+EJ+'</li>';});
+
+/* unidad */
+function renderUnidad(){
+  var sel=$('#f-u');sel.innerHTML='';
+  if(entra(S.u)==='no'){S.u=ORD.filter(function(k){return entra(k)!=='no'})[0]||'duplex'}
+  ORD.forEach(function(k){var o=document.createElement('option');o.value=k;var e=entra(k);
+    o.textContent=U[k].n+' · '+(U[k].cap?('hasta '+U[k].cap):'capacidad a consultar')+(e==='no'?' (no entra el grupo)':'');o.disabled=e==='no';if(k===S.u)o.selected=true;sel.appendChild(o)});
+}
+$('#f-u').addEventListener('change',function(){S.u=this.value;upd()});
+
+/* calendario */
+function renderCal(){
+  var y=2027,m=S.mes,first=new Date(y,m,1),dias=new Date(y,m+1,0).getDate();
+  $('#c-mes').textContent=MN[m]+' '+y;$('#c-prev').disabled=m===0;$('#c-next').disabled=m===11;
+  var h=['lun','mar','mié','jue','vie','sáb','dom'].map(function(d){return '<span class="dn">'+d+'</span>'}).join('');
+  var off=(first.getDay()+6)%7;for(var i=0;i<off;i++)h+='<span></span>';
+  for(var d=1;d<=dias;d++){var s=iso(new Date(y,m,d)),c=[temporada(s)],oc=ocupado(S.u,s);
+    if(oc)c.push('ocu');
+    if(s===S.ini||s===S.fin)c.push('sel');else if(s>S.ini&&s<S.fin)c.push('rng');
+    if(s===S.ini)c.push('ini');if(s===S.fin)c.push('fin');
+    h+='<button type="button" class="'+c.join(' ')+'" data-d="'+s+'"'+(oc?' aria-disabled="true"':'')+' aria-label="'+d+' de '+MN[m]+(oc?', ocupado':'')+'">'+d+'</button>'}
+  $('#c-dias').innerHTML=h;
+}
+var paso=0;
+$('#c-dias').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var s=b.dataset.d;
+  if(paso===0){if(ocupado(S.u,s)){$('#aviso').textContent='Ese día ya está ocupado en esta unidad.';return}S.ini=s;S.fin=iso(add(D(s),1));paso=1}
+  else{if(s<=S.ini){if(ocupado(S.u,s))return;S.ini=s;S.fin=iso(add(D(s),1));paso=1}else{S.fin=s;paso=0}}
+  upd()});
+$('#c-prev').addEventListener('click',function(){S.mes=Math.max(0,S.mes-1);renderCal()});
+$('#c-next').addEventListener('click',function(){S.mes=Math.min(11,S.mes+1);renderCal()});
+$('#f-in').addEventListener('change',function(){if(!this.value)return;S.ini=this.value;if(S.fin<=S.ini)S.fin=iso(add(D(S.ini),2));S.mes=D(S.ini).getMonth();paso=0;upd()});
+$('#f-out').addEventListener('change',function(){if(!this.value)return;if(this.value<=S.ini){$('#aviso').textContent='La salida tiene que ser después de la entrada.';this.value=S.fin;return}S.fin=this.value;paso=0;upd()});
+['#f-nom','#f-con','#f-des'].forEach(function(id){$(id).addEventListener('input',upd);$(id).addEventListener('change',upd)});
+
+/* cálculo + burbuja */
+var ultimo=[],tm;
+function calcular(){
+  var ns=noches(),sub=0,porT={};
+  ns.forEach(function(s){var p=precio(S.u,s),t=temporada(s);sub+=p;porT[t]=porT[t]||{n:0,p:p,sum:0};porT[t].n++;porT[t].sum+=p});
+  var choque=ns.filter(function(s){return ocupado(S.u,s)});
+  return {ns:ns,sub:sub,porT:porT,choque:choque,sena:Math.round(sub*0.3/100)*100};
+}
+var TN={baja:'Temporada baja',alta:'Verano alta',carn:'Carnaval',ss:'Semana Santa',inv:'Invierno (fecha a confirmar)'};
+function mensaje(c){
+  var nom=$('#f-nom').value.trim(),con=$('#f-con').value.trim(),L=[];
+  L.push('¡Hola Moni y Daniel! '+(nom?'Soy '+nom+'. ':'')+'Quiero reservar en Amalgama:');
+  L.push('• Unidad: '+U[S.u].n);
+  L.push('• Entrada: '+corta(S.ini)+' · Salida: '+corta(S.fin)+' ('+c.ns.length+(c.ns.length===1?' noche)':' noches)'));
+  var g='• Grupo: '+S.ad+(S.ad===1?' mayor':' mayores');
+  if(S.me)g+=' + '+S.me+(S.me===1?' menor':' menores')+' ('+S.ed.slice(0,S.me).map(edLabel).join(', ')+')';
+  L.push(g);
+  if(tot()>6)L.push('• Somos '+tot()+': ¿tienen dos unidades juntas?');
+  if(bebes())L.push('• Para el bebé: cuna, bañera y silla alta sin cargo');
+  if($('#f-des').value==='si')L.push('• Con desayuno');
+  L.push('• Total: '+fmt(c.sub)+' (precio de ejemplo)');
+  L.push('• Seña 30%: '+fmt(c.sena)+' por Mercado Pago');
+  if(con)L.push('• Consulta: '+con);
+  L.push('¿Me confirman? ¡Gracias!');
+  return L;
+}
+function upd(){
+  renderGrupo();renderUnidad();
+  var c=calcular();
+  $('#f-in').value=S.ini;$('#f-out').value=S.fin;$('#f-out').min=iso(add(D(S.ini),1));
+  $('#aviso').textContent=c.choque.length?('Atención: '+c.choque.length+(c.choque.length===1?' noche ocupada':' noches ocupadas')+' en esa unidad. Probá otras fechas u otra unidad.'):(paso===1?'Ahora tocá el día de salida.':'');
+  var rows='';Object.keys(c.porT).forEach(function(t){var o=c.porT[t];rows+='<tr><td>'+TN[t]+' · '+o.n+(o.n===1?' noche':' noches')+' × '+fmt(o.p)+' '+EJ+'</td><td>'+fmt(o.sum)+' '+EJ+'</td></tr>'});
+  rows+='<tr class="tot"><td>Total · '+c.ns.length+(c.ns.length===1?' noche':' noches')+'</td><td><b>'+fmt(c.sub)+'</b> '+EJ+'</td></tr>';
+  $('#cuenta').innerHTML=rows;$('#sena').textContent=fmt(c.sena);
+  if(D(S.ini).getMonth()!==S.mes&&paso===0&&!upd.cal)S.mes=D(S.ini).getMonth();
+  renderCal();
+  var L=mensaje(c),txt=L.join('\n');
+  $('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
+  var tip=$('#tip');tip.classList.add('on');clearTimeout(tm);
+  tm=setTimeout(function(){tip.classList.remove('on')},650);
+  var b=$('#burb'),h='';
+  L.forEach(function(l){var nuevo=ultimo.length&&ultimo.indexOf(l)<0;h+='<span class="ln'+(nuevo?' nuevo':'')+'"></span>'});
+  b.innerHTML=h+'<span class="hora">'+new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})+' <svg viewBox="0 0 16 11" aria-hidden="true"><path d="M1 6l3 3 6-7M6 9l1 1 6-8" fill="none" stroke="#53bdeb" stroke-width="1.6"/></svg></span>';
+  $$('.ln',b).forEach(function(s,i){s.textContent=L[i]+(i<L.length-1?'\n':'')});
+  setTimeout(function(){$$('.ln.nuevo',b).forEach(function(s){s.classList.remove('nuevo')})},900);
+  ultimo=L;
+  window.__msg=txt;
+  renderDuenio(c,txt);
+}
+
+/* ¿y si llueve? */
+var CL={
+  sol:[['Pileta cubierta climatizada','Abierta','ok'],['Pileta exterior climatizada y solárium','Abiertas','ok'],['Sala de juegos','Abierta','ok'],['Parrillas y juegos de troncos','A full','ok']],
+  lluvia:[['Pileta cubierta climatizada','Abierta, llueva o no','ok'],['Sala de juegos: pool, ping pong, tejo, metegol','Abierta','ok'],['Pileta exterior y solárium','Mejor mañana','mm'],['Juegos de troncos','Cuando pare','mm']],
+  frio:[['Pileta cubierta climatizada','Abierta, también en julio','ok'],['Sala de juegos','Abierta','ok'],['Pileta exterior climatizada','Según el día','mm'],['Desayuno opcional en la cabaña','A pedido','ok']]
+};
+function renderClima(){
+  $$('[data-clima]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.clima===S.clima)});
+  $('#estado').innerHTML=CL[S.clima].map(function(r){return '<li><span>'+r[0]+'</span><span class="'+r[2]+'">'+r[1]+'</span></li>'}).join('');
+}
+$$('[data-clima]').forEach(function(b){b.addEventListener('click',function(){S.clima=b.dataset.clima;renderClima()})});
+
+/* panel del dueño */
+var EJM=[
+  {de:'Consulta de ejemplo · Carla',t:'¡Hola Moni y Daniel! Soy Carla. Quiero reservar en Amalgama:\n• Unidad: Cabaña de 2 habitaciones\n• Entrada: sáb 09/01/2027 · Salida: mié 13/01/2027 (4 noches)\n• Grupo: 3 mayores + 2 menores (1 año, 6 años)\n• Para el bebé: cuna, bañera y silla alta sin cargo\n• Total: $ 672.000 (precio de ejemplo)\n• Seña 30%: $ 201.600 por Mercado Pago\n¿Me confirman? ¡Gracias!'},
+  {de:'Consulta de ejemplo · Martín',t:'¡Hola Moni y Daniel! Soy Martín. Quiero reservar en Amalgama:\n• Unidad: Monoambiente\n• Entrada: jue 25/03/2027 · Salida: dom 28/03/2027 (3 noches)\n• Grupo: 2 mayores\n• Total: $ 294.000 (precio de ejemplo)\n• Seña 30%: $ 88.200 por Mercado Pago\n• Consulta: vamos con un perro chico\n¿Me confirman? ¡Gracias!'}
+];
+var SEN=[['Carla · Cabaña de 2 hab. · 09 al 13/01',201600],['Familia Ruiz · Dúplex · 15 al 20/01',283500],['Martín · Monoambiente · 25 al 28/03',88200],['Sofía · Cabaña suite · 02 al 07/02',267000]];
+function renderDuenio(c,txt){
+  $('#d-cons').innerHTML='<div class="in nueva"><span class="de">Nueva · la que estás armando ahora</span></div>'+EJM.map(function(m){return '<div class="in"><span class="de">'+m.de+'</span></div>'}).join('');
+  var ins=$$('#d-cons .in');ins[0].appendChild(document.createTextNode(txt));EJM.forEach(function(m,i){ins[i+1].appendChild(document.createTextNode(m.t))});
+  var tsum=0;$('#d-sen').innerHTML=SEN.map(function(s){tsum+=s[1];return '<li><span>'+s[0]+'</span><span>'+fmt(s[1])+' '+EJ+'</span></li>'}).join('')+'<li><b>Total en señas</b><span><b>'+fmt(tsum)+'</b> '+EJ+'</span></li>';
+  $('#k-sen').textContent=fmt(tsum);
+  var dias=[],h='<thead><tr><th>Unidad</th>';for(var i=0;i<7;i++){var d=add(D('2027-01-11'),i);dias.push(iso(d));h+='<th>'+DN[d.getDay()]+' '+d.getDate()+'</th>'}h+='</tr></thead><tbody>';
+  ORD.forEach(function(k){h+='<tr><td>'+U[k].n.replace(' con baño en suite',' suite').replace(' de 2 habitaciones',' 2 hab.')+'</td>'+dias.map(function(s){var o=ocupado(k,s);return '<td class="'+(o?'o':'l')+'">'+(o?'Ocup.':'Libre')+'</td>'}).join('')+'</tr>'});
+  $('#d-ag').innerHTML=h+'</tbody>';
+  var fact=4800000,com=fact*0.15;
+  $('#d-ah').innerHTML='<p style="margin:0">Si en enero entran 8 reservas directas por <b>'+fmt(fact)+'</b> '+EJ+'</p>'+
+   '<div class="barra" aria-hidden="true"><div style="width:85%;background:var(--pano);color:#fff">Queda para ustedes</div><div style="width:15%;background:var(--tejo);color:#fff">15%</div></div>'+
+   '<ul class="bul"><li>Por Booking (comisión ~15%): pagarían <b>'+fmt(com)+'</b> '+EJ+'</li><li>Directo por la web: <b>$ 0</b> de comisión por reserva</li><li>Ahorro del mes: <b>'+fmt(com)+'</b> '+EJ+'</li></ul>';
+}
+var lastFocus;
+function abrir(){lastFocus=document.activeElement;$('#duenio').classList.add('on');document.body.style.overflow='hidden';$('#d-cerrar').focus()}
+function cerrar(){$('#duenio').classList.remove('on');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+$$('[data-duenio]').forEach(function(b){b.addEventListener('click',abrir)});
+$('#d-cerrar').addEventListener('click',cerrar);
+$('#duenio').addEventListener('click',function(e){if(e.target===this)cerrar()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#duenio').classList.contains('on'))cerrar()});
+
+/* ficha que avanza por el tablero */
+var secs=$$('[data-cas]'),links=$$('#casillas a'),ficha=$('#ficha');
+function mover(){
+  var y=window.scrollY+window.innerHeight*0.45,tops=secs.map(function(s){return s.offsetTop}),i=0;
+  for(var k=0;k<tops.length;k++)if(y>=tops[k])i=k;
+  var f=i<tops.length-1?Math.min(1,Math.max(0,(y-tops[i])/(tops[i+1]-tops[i]))):0;
+  if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4){i=tops.length-1;f=0}
+  var ol=$('#casillas').getBoundingClientRect();
+  var c=function(n){var r=links[n].getBoundingClientRect();return r.left-ol.left+r.width/2-10};
+  var x=i<tops.length-1?c(i)+(c(i+1)-c(i))*f:c(i);
+  ficha.style.transform='translateX('+x+'px)';
+  links.forEach(function(a,n){a.setAttribute('aria-current',n===i?'true':'false')});
+}
+window.addEventListener('scroll',mover,{passive:true});window.addEventListener('resize',mover);
+
+renderEdades();renderClima();upd();mover();
+})();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Amalgama Cabañas"></script>
+</body>
+</html>
