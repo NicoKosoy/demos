@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MB Aberturas de aluminio · Cotizador con despiece (prototipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Stick+No+Bills:wght@400;600;800&family=TikTok+Sans:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2EFE6;      /* papel de la hoja de corte */
+  --paper-2:#E7E2D4;
+  --card:#FBFAF6;
+  --ink:#1F2226;        /* grafito */
+  --ink-2:#5B5F63;
+  --rule:#CFC8B6;
+  --alu:#B9BDBF;        /* aluminio natural */
+  --alu-2:#8E9396;
+  --glass:#CFE0DE;
+  --marker:#D9531E;     /* marcador de taller sobre la barra */
+  --marker-ink:#fff;
+  --bronze:#7D6243;
+  --ok:#2F6B4F;
+  --wa:#DCF8C6;
+  --wa-bg:#ECE5DD;
+  --display:"Stick No Bills", "Arial Narrow", sans-serif;
+  --body:"TikTok Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(31,34,38,.045) 27px 28px);z-index:0}
+main,header,footer,.sig{position:relative;z-index:1}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.num{font-family:var(--display);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+
+/* Firma */
+.sig{font-size:12.5px;color:var(--ink-2);padding:10px 0 0}
+.sig .wrap{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between}
+.sig b{color:var(--ink);font-weight:600}
+
+/* Cabecera tipo rótulo de barra */
+header.top{padding:18px 0 10px}
+.bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;
+  background:linear-gradient(180deg,#D4D7D8,#AEB3B5 55%,#C6CACB);border:1px solid #8E9396;border-radius:4px;
+  padding:10px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 0 rgba(0,0,0,.08)}
+.logo{height:46px;display:flex;align-items:center}
+.logo img{height:46px;width:auto;display:block}
+.logo .fallback{font-family:var(--display);font-weight:800;font-size:34px;line-height:1;letter-spacing:.04em}
+.bar .mark{font-family:var(--display);font-size:clamp(20px,3vw,30px);font-weight:600;color:var(--marker);
+  transform:rotate(-1.2deg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .where{font-size:13px;text-align:right;color:#2B2F33;line-height:1.3}
+.tabs{display:flex;gap:6px;margin-top:14px}
+.tab{border:1px solid var(--ink);background:transparent;padding:8px 14px;border-radius:3px;cursor:pointer;font-weight:600;font-size:14px}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+
+/* Titular */
+.lead{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:end;padding:22px 0 18px}
+.lead h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,6.4vw,78px);line-height:.92;margin:0;letter-spacing:.01em;text-transform:uppercase}
+.lead h1 em{font-style:normal;color:var(--marker)}
+.lead ul{margin:0;padding:0;list-style:none;font-size:15px;border-left:3px solid var(--marker);padding-left:14px}
+.lead li{margin:4px 0}
+.photo-strip{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-bottom:22px}
+.photo{position:relative;border-radius:4px;overflow:hidden;background:var(--paper-2);aspect-ratio:16/6;border:1px solid var(--rule)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo figcaption{position:absolute;left:10px;bottom:8px;background:rgba(31,34,38,.82);color:#fff;font-size:12px;padding:3px 8px;border-radius:2px}
+.photo svg{width:100%;height:100%;display:block}
+
+/* Mesa de corte: 3 columnas */
+.mesa{display:grid;grid-template-columns:330px 1fr 340px;gap:18px;align-items:start}
+.mesa>*,.wa-box>*,.ogrid>*{min-width:0}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:4px}
+.panel h2{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:24px;margin:0;letter-spacing:.03em}
+.ticket{padding:16px}
+.ticket .row{border-top:1px dashed var(--rule);padding:12px 0}
+.ticket .row:first-of-type{border-top:0}
+.lbl{display:flex;gap:8px;align-items:baseline;font-weight:600;font-size:14px;margin-bottom:6px}
+.lbl .n{font-family:var(--display);color:var(--marker);font-size:20px;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--rule);background:#fff;border-radius:3px;padding:6px 10px;font-size:13.5px;cursor:pointer;line-height:1.2}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:disabled{opacity:.38;cursor:not-allowed}
+.chip small{display:block;font-size:11px;opacity:.75}
+.sizes{display:grid;grid-template-columns:1fr 1fr 64px;gap:8px}
+.sizes>*{min-width:0}
+.field label{display:block;font-size:12px;color:var(--ink-2)}
+.field input,.field select{width:100%;padding:8px 9px;border:1px solid var(--rule);border-radius:3px;background:#fff}
+.hint{font-size:12px;color:var(--ink-2);margin-top:6px}
+.mode{display:flex;border:1px solid var(--ink);border-radius:3px;overflow:hidden}
+.mode button{flex:1;border:0;background:transparent;padding:7px 6px;font-size:13px;cursor:pointer}
+.mode button[aria-pressed="true"]{background:var(--marker);color:#fff}
+
+.plano{padding:14px 16px 10px}
+.plano .head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.plano .tag{font-size:12px;color:var(--ink-2)}
+#elev{width:100%;height:auto;display:block;margin-top:6px;background:
+  linear-gradient(var(--card),var(--card)) padding-box,
+  repeating-linear-gradient(90deg,transparent 0 19px,rgba(31,34,38,.06) 19px 20px);}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-top:4px}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:4px;border-radius:2px}
+
+/* Despiece */
+.desp{padding:14px 16px}
+.desp table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.desp td{padding:6px 0;border-bottom:1px solid var(--paper-2);vertical-align:top}
+.desp td:last-child{text-align:right;white-space:nowrap}
+.desp .bars{display:flex;gap:3px;flex-wrap:wrap;margin:8px 0 2px}
+.desp .bars span{width:22px;height:8px;background:linear-gradient(180deg,#D6D9DA,#9DA2A5);border-radius:1px}
+.total{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:10px;border-top:2px solid var(--ink)}
+.total .num{font-size:clamp(30px,3.2vw,40px);line-height:1;margin-left:auto}
+.ex{font-size:11px;color:var(--marker);font-weight:600;letter-spacing:.02em;text-transform:uppercase;margin-left:6px;white-space:nowrap}
+.sena{font-size:14px;margin-top:6px;display:flex;justify-content:space-between}
+
+/* WhatsApp */
+.wa-box{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.chat{background:var(--wa-bg);border-radius:6px;padding:14px;border:1px solid var(--rule)}
+.chat .who{font-size:12px;color:var(--ink-2);margin-bottom:8px;display:flex;justify-content:space-between}
+.bubble{background:var(--wa);border-radius:8px 8px 2px 8px;padding:10px 12px;margin-left:auto;max-width:96%;white-space:pre-wrap;font-size:14px;line-height:1.45;box-shadow:0 1px 0 rgba(0,0,0,.12);position:relative}
+.bubble .time{display:block;text-align:right;font-size:11px;color:#667;margin-top:4px}
+.caret{display:inline-block;width:7px;height:15px;background:var(--ok);vertical-align:-2px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.send{display:flex;flex-direction:column;gap:10px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:3px;padding:13px 16px;font-weight:700;cursor:pointer;text-decoration:none;font-size:15px}
+.btn-wa{background:#1E8E4F;color:#fff}
+.btn-ghost{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+.send ul{margin:0;padding-left:18px;font-size:14px}
+
+/* Tabla de precios */
+.sec{padding:30px 0 4px}
+.sec h2{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(28px,4vw,42px);margin:0 0 4px;line-height:1}
+.sec .sub{color:var(--ink-2);font-size:14px;margin:0 0 12px}
+.ptable{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--rule);font-size:14px}
+.ptable th,.ptable td{padding:8px 10px;border-bottom:1px solid var(--paper-2);text-align:left}
+.ptable th{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2);background:var(--paper-2)}
+.ptable input{width:110px;padding:5px 7px;border:1px solid var(--rule);border-radius:3px;background:#fff;font-variant-numeric:tabular-nums}
+.ptable td small{color:var(--marker);font-weight:600;font-size:11px}
+.scroll{overflow-x:auto}
+
+/* Lineas */
+.lineas{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule);background:var(--card)}
+.linea{padding:16px;border-right:1px solid var(--rule)}
+.linea:last-child{border-right:0}
+.linea h3{font-family:var(--display);font-size:30px;margin:0;font-weight:600;line-height:1}
+.linea .perfil{height:46px;margin:8px 0}
+.linea ul{margin:0;padding-left:18px;font-size:14px}
+.linea a{font-size:13px;color:var(--ink)}
+
+/* Dueño */
+.owner{padding:10px 0 20px}
+.owner .ribbon{display:inline-block;background:var(--ink);color:#fff;font-size:12px;padding:3px 8px;border-radius:2px;letter-spacing:.04em;text-transform:uppercase}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:12px}
+.kpi .num{font-size:36px;line-height:1}
+.kpi span{font-size:13px;color:var(--ink-2)}
+.ogrid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.inbox .msg{background:var(--wa);border-radius:6px;padding:9px 11px;margin:8px 0;font-size:13px;white-space:pre-wrap}
+.inbox .msg b{display:block;font-size:12px;color:var(--ok)}
+.agenda{width:100%;border-collapse:collapse;font-size:13px}
+.agenda th,.agenda td{border:1px solid var(--rule);padding:6px;text-align:center}
+.agenda th{background:var(--paper-2);font-weight:600}
+.agenda td.busy{background:var(--ink);color:#fff}
+.agenda td.free{color:var(--ok);font-weight:600}
+.forv{margin-top:16px;background:var(--ink);color:#F2EFE6;border-radius:4px;padding:18px 20px}
+.forv h3{font-family:var(--display);font-size:30px;margin:0 0 8px;font-weight:600;color:#fff}
+.forv ul{margin:0;padding-left:18px;display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}
+.save{margin-top:14px;font-size:14px}
+.save table{width:100%;border-collapse:collapse}
+.save td{padding:5px 0;border-bottom:1px solid var(--paper-2)}
+.save td:last-child{text-align:right}
+
+footer{padding:34px 0 40px;font-size:13px;color:var(--ink-2)}
+footer .wrap{border-top:1px solid var(--rule);padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:1080px){
+  .mesa{grid-template-columns:1fr 1fr}
+  .plano{grid-column:1/-1;order:-1}
+}
+@media (max-width:720px){
+  .bar{grid-template-columns:auto 1fr}
+  .bar .where{grid-column:1/-1;text-align:left}
+  .lead{grid-template-columns:1fr;gap:14px}
+  .photo-strip{grid-template-columns:1fr}
+  .photo{aspect-ratio:16/8}
+  .photo.second{display:none}
+  .mesa{grid-template-columns:1fr}
+  .wa-box{grid-template-columns:1fr}
+  .lineas{grid-template-columns:1fr}
+  .linea{border-right:0;border-bottom:1px solid var(--rule)}
+  .kpis{grid-template-columns:1fr 1fr}
+  .ogrid{grid-template-columns:1fr}
+  .forv ul{grid-template-columns:1fr}
+  .total .num{font-size:34px}
+}
+</style>
+</head>
+<body>
+
+<div class="sig"><div class="wrap">
+  <span>Prototipo preparado para <b>MB Aberturas de aluminio</b> · 24 de diciembre de 2026</span>
+  <span>Independencia 547 · Las Heras, Mendoza</span>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <div class="bar">
+    <div class="logo">
+      <img src="https://mbaberturasmendoza.com/wp-content/uploads/2026/10/logo-mb-transparente.png" alt="MB Aberturas de aluminio"
+        onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'fallback',textContent:'MB'}))">
+    </div>
+    <div class="mark" aria-hidden="true">corte propio · Las Heras</div>
+    <div class="where">Herrero · Modena 90 · Modena 45<br>Lun a vie 8 a 18 h</div>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Vista">
+    <button class="tab" role="tab" aria-selected="true" aria-controls="v-cliente" id="t-cliente">Cotizar una abertura</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="v-duenio" id="t-duenio">Ver como dueño</button>
+  </div>
+</div></header>
+
+<main>
+<section id="v-cliente" role="tabpanel" aria-labelledby="t-cliente">
+  <div class="wrap">
+    <div class="lead">
+      <h1>Cortamos acá.<br>Cotizá <em>acá</em>.</h1>
+      <ul>
+        <li>Elegís tipo, línea y medidas.</li>
+        <li>Ves el plano con cotas y el despiece en barras.</li>
+        <li>Te llevás un precio estimado al instante.</li>
+        <li>El pedido le llega a MB por WhatsApp, listo para medir.</li>
+      </ul>
+    </div>
+
+    <div class="photo-strip">
+      <figure class="photo" style="margin:0">
+        <img src="https://mbaberturasmendoza.com/wp-content/uploads/2026/10/cubico-hero.jpg" alt="Perfiles de aluminio de MB en Las Heras" loading="lazy"
+          onerror="this.replaceWith(window.barsArt())">
+        <figcaption>Stock permanente de perfiles · Las Heras</figcaption>
+      </figure>
+      <figure class="photo second" style="margin:0">
+        <img src="https://mbaberturasmendoza.com/wp-content/uploads/2026/10/cubico-deposito.jpg" alt="Depósito de perfiles de MB" loading="lazy"
+          onerror="this.replaceWith(window.barsArt())">
+        <figcaption>Depósito Cúbico</figcaption>
+      </figure>
+    </div>
+
+    <div class="mesa">
+      <!-- Ticket de pedido -->
+      <div class="panel ticket" aria-label="Pedido">
+        <h2>Hoja de pedido</h2>
+        <div class="row">
+          <div class="lbl"><span class="n">00</span>¿Quién cotiza?</div>
+          <div class="mode" role="group" aria-label="Tipo de cliente">
+            <button type="button" data-mode="part" aria-pressed="true">Particular</button>
+            <button type="button" data-mode="inst" aria-pressed="false">Instalador / por mayor</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="lbl"><span class="n">01</span>Tipo de abertura</div>
+          <div class="chips" id="tipos"></div>
+        </div>
+        <div class="row">
+          <div class="lbl"><span class="n">02</span>Línea</div>
+          <div class="chips" id="lineas"></div>
+          <div class="hint" id="lineaHint"></div>
+        </div>
+        <div class="row">
+          <div class="lbl"><span class="n">03</span>Medidas (cm)</div>
+          <div class="sizes">
+            <div class="field"><label for="w">Ancho</label><input id="w" type="number" inputmode="numeric" min="40" max="400" value="150"></div>
+            <div class="field"><label for="h">Alto</label><input id="h" type="number" inputmode="numeric" min="40" max="260" value="110"></div>
+            <div class="field"><label for="q">Cant.</label><input id="q" type="number" inputmode="numeric" min="1" max="99" value="1"></div>
+          </div>
+          <div class="hint" id="sizeHint"></div>
+        </div>
+        <div class="row">
+          <div class="lbl"><span class="n">04</span>Vidrio</div>
+          <div class="chips" id="vidrios"></div>
+        </div>
+        <div class="row">
+          <div class="lbl"><span class="n">05</span>Color del perfil</div>
+          <div class="chips" id="colores"></div>
+          <div class="hint">Colores de ejemplo: MB los confirma.</div>
+        </div>
+        <div class="row">
+          <div class="lbl"><span class="n">06</span>Medición y datos</div>
+          <div class="field" style="margin-bottom:8px"><label for="fecha">Día para ir a medir</label><select id="fecha"></select></div>
+          <div class="field" style="margin-bottom:8px"><label for="nombre">Nombre</label><input id="nombre" type="text" placeholder="Ej.: Laura" autocomplete="given-name"></div>
+          <div class="field"><label for="zona">Barrio o departamento</label><input id="zona" type="text" placeholder="Ej.: Las Heras, El Challao"></div>
+        </div>
+      </div>
+
+      <!-- Plano -->
+      <div class="panel plano">
+        <div class="head"><h2>Plano en vivo</h2><span class="tag" id="planoTag"></span></div>
+        <svg id="elev" viewBox="0 0 600 440" role="img" aria-label="Vista de la abertura con medidas"></svg>
+        <div class="legend">
+          <span><i style="background:var(--alu)"></i>Perfil</span>
+          <span><i style="background:var(--glass)"></i>Vidrio</span>
+          <span><i style="background:var(--marker)"></i>Cotas</span>
+          <span>Vista desde el interior</span>
+        </div>
+      </div>
+
+      <!-- Despiece -->
+      <div class="panel desp">
+        <h2>Despiece y precio</h2>
+        <div class="bars" id="barsVis" aria-hidden="true"></div>
+        <div style="font-size:13px;color:var(--ink-2)" id="barsTxt"></div>
+        <table id="despiece"></table>
+        <div class="total">
+          <span>Total estimado<span class="ex">Precio de ejemplo</span></span>
+          <span class="num" id="total">$0</span>
+        </div>
+        <div class="sena"><span>Seña para agendar la medición (30 %)<span class="ex">Precio de ejemplo</span></span><b class="num" id="sena" style="font-size:20px">$0</b></div>
+        <div class="hint" id="modeHint"></div>
+      </div>
+    </div>
+
+    <!-- WhatsApp -->
+    <div class="wa-box">
+      <div class="chat" aria-live="polite">
+        <div class="who"><span>Así le llega a MB</span><span>WhatsApp · 261 509-4823</span></div>
+        <div class="bubble"><span id="waText"></span><span class="caret" id="caret"></span><span class="time" id="waTime"></span></div>
+      </div>
+      <div class="send">
+        <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">Enviar este pedido por WhatsApp</a>
+        <button class="btn btn-ghost" type="button" id="addBtn">Sumar otra abertura al pedido</button>
+        <ul id="cartList"></ul>
+        <div class="hint">El mensaje se arma con lo que elegís. Nadie tiene que volver a preguntar medidas ni línea.</div>
+      </div>
+    </div>
+
+    <!-- Líneas -->
+    <div class="sec">
+      <h2>Las tres líneas que corta MB</h2>
+      <p class="sub">Datos de su web. Los catálogos son los de MB.</p>
+      <div class="lineas">
+        <div class="linea">
+          <h3>Herrero</h3>
+          <svg class="perfil" viewBox="0 0 160 46" aria-hidden="true"><rect x="2" y="14" width="156" height="18" fill="#B9BDBF" stroke="#1F2226"/><rect x="2" y="14" width="18" height="18" fill="#8E9396"/></svg>
+          <ul><li>Económica y tradicional.</li><li>Para cuando manda el presupuesto.</li><li>Corrediza, de abrir, paño fijo.</li></ul>
+          <a href="https://mbaberturasmendoza.com/wp-content/uploads/2026/10/catalogo-herrero-cubico.pdf" target="_blank" rel="noopener">Catálogo Herrero (PDF)</a>
+        </div>
+        <div class="linea">
+          <h3>Modena 90</h3>
+          <svg class="perfil" viewBox="0 0 160 46" aria-hidden="true"><rect x="2" y="8" width="156" height="30" fill="#B9BDBF" stroke="#1F2226"/><rect x="30" y="14" width="100" height="18" fill="#CFE0DE" stroke="#1F2226"/></svg>
+          <ul><li>Gama media-alta, buena relación precio.</li><li>Hermética: acepta DVH o laminado.</li><li>Cierres laterales, más segura.</li></ul>
+          <a href="https://mbaberturasmendoza.com/wp-content/uploads/2026/10/catalogo-modena-90-cubico.pdf" target="_blank" rel="noopener">Catálogo Modena 90 (PDF)</a>
+        </div>
+        <div class="linea">
+          <h3>Modena 45</h3>
+          <svg class="perfil" viewBox="0 0 160 46" aria-hidden="true"><polygon points="2,8 158,8 136,38 24,38" fill="#B9BDBF" stroke="#1F2226"/><line x1="2" y1="8" x2="24" y2="38" stroke="#D9531E" stroke-width="2"/><line x1="158" y1="8" x2="136" y2="38" stroke="#D9531E" stroke-width="2"/></svg>
+          <ul><li>Esquinas a 45°, perfil más fino.</li><li>Ideal batientes y oscilobatientes.</li><li>Alto rendimiento.</li></ul>
+          <a href="https://mbaberturasmendoza.com/wp-content/uploads/2026/10/catalogo-modena-45-cubico.pdf" target="_blank" rel="noopener">Catálogo Modena 45 (PDF)</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla editable -->
+    <div class="sec">
+      <h2>Tabla de precios</h2>
+      <p class="sub">La cambia MB, sin programador. Todo se recalcula al instante. <span class="ex">Precios de ejemplo</span></p>
+      <div class="scroll"><table class="ptable" id="ptable"></table></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-duenio" role="tabpanel" aria-labelledby="t-duenio" hidden>
+  <div class="wrap owner">
+    <span class="ribbon">Panel de ejemplo · datos inventados para mostrar cómo se ve</span>
+    <div class="lead" style="padding-top:12px">
+      <h1>Lo que ve <em>MB</em><br>el lunes a las 8.</h1>
+      <ul>
+        <li>Pedidos con medidas, línea y vidrio.</li>
+        <li>Mediciones agendadas por día.</li>
+        <li>Señas cobradas antes de ir a medir.</li>
+        <li>Particulares e instaladores separados.</li>
+      </ul>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="num">23</div><span>pedidos esta semana</span></div>
+      <div class="kpi"><div class="num">9</div><span>mediciones agendadas</span></div>
+      <div class="kpi"><div class="num">$ 1.284.000</div><span>señas cobradas <span class="ex">Precio de ejemplo</span></span></div>
+      <div class="kpi"><div class="num">6</div><span>pedidos de instaladores</span></div>
+    </div>
+    <div class="ogrid">
+      <div class="panel inbox" style="padding:14px 16px">
+        <h2>Pedidos que entraron</h2>
+        <div class="msg"><b>Lun 9:12 · Particular · El Challao</b>Hola MB, soy Carla. Quiero cotizar:
+• 2 × Ventana corrediza Modena 90 · 150 × 110 cm · DVH · Negro
+Total estimado: $ 1.010.800 (precio de ejemplo) · Seña: $ 303.240
+Medición: miércoles</div>
+        <div class="msg"><b>Lun 10:40 · Instalador · Godoy Cruz</b>Hola MB, soy Diego (instalador). Quiero cotizar:
+• 6 × Paño fijo Herrero · 80 × 60 cm · Simple 4 mm · Blanco
+Despiece: 17 barras de 6 m
+Total estimado: $ 655.200 (precio de ejemplo)</div>
+        <div class="msg"><b>Mar 8:05 · Particular · Luján de Cuyo</b>Hola MB, soy Andrés. Quiero cotizar:
+• 1 × Puerta de abrir Modena 45 · 90 × 205 cm · Laminado 3+3 · Bronce
+Medición: jueves</div>
+      </div>
+      <div>
+        <div class="panel" style="padding:14px 16px">
+          <h2>Mediciones de la semana</h2>
+          <div class="scroll"><table class="agenda" style="margin-top:8px">
+            <tr><th></th><th>Lun</th><th>Mar</th><th>Mié</th><th>Jue</th><th>Vie</th></tr>
+            <tr><th>9 h</th><td class="busy">Las Heras</td><td class="busy">Ciudad</td><td class="busy">El Challao</td><td class="free">libre</td><td class="busy">Maipú</td></tr>
+            <tr><th>11 h</th><td class="free">libre</td><td class="busy">Godoy Cruz</td><td class="free">libre</td><td class="busy">Luján</td><td class="free">libre</td></tr>
+            <tr><th>15 h</th><td class="busy">Guaymallén</td><td class="free">libre</td><td class="busy">Las Heras</td><td class="free">libre</td><td class="free">libre</td></tr>
+          </table></div>
+          <div class="hint">El cliente solo ve los cupos libres al elegir el día.</div>
+        </div>
+        <div class="panel save" style="padding:14px 16px;margin-top:12px">
+          <h2>Ventas por canal propio vs. intermediario</h2>
+          <table>
+            <tr><td>Ventas del mes por el cotizador <span class="ex">Ejemplo</span></td><td class="num">$ 9.400.000</td></tr>
+            <tr><td>Si se vendiera por un marketplace (≈ 13 %) <span class="ex">Ejemplo</span></td><td class="num">−$ 1.222.000</td></tr>
+            <tr><td><b>Comisión que MB no paga</b> <span class="ex">Ejemplo</span></td><td class="num"><b>$ 1.222.000</b></td></tr>
+          </table>
+          <div class="hint">Números de ejemplo para mostrar la cuenta.</div>
+        </div>
+      </div>
+    </div>
+    <div class="forv">
+      <h3>Para vos, MB</h3>
+      <ul>
+        <li>Menos "¿cuánto sale una ventana?" repetido por WhatsApp.</li>
+        <li>Agenda de mediciones con cupos, sin superponer.</li>
+        <li>La seña entra antes de salir a medir.</li>
+        <li>Sin comisión por pedido: el canal es tuyo.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>Prototipo de demostración preparado para MB Aberturas de aluminio por Resolviendo Kos · No es la web oficial</span>
+  <span>Precios, colores y panel: de ejemplo</span>
+</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var fmt = function(n){ return "$\u00a0" + Math.round(n).toLocaleString("es-AR"); };
+
+  window.barsArt = function(){
+    var ns="http://www.w3.org/2000/svg", s=document.createElementNS(ns,"svg");
+    s.setAttribute("viewBox","0 0 400 150"); s.setAttribute("preserveAspectRatio","xMidYMid slice"); s.setAttribute("aria-hidden","true");
+    var h='<rect width="400" height="150" fill="#E7E2D4"/>';
+    for(var i=0;i<11;i++){ var y=12+i*12; h+='<rect x="'+(i%2?18:6)+'" y="'+y+'" width="'+(370-(i%3)*14)+'" height="8" fill="'+(i%4?"#B9BDBF":"#9DA2A5")+'" stroke="#8E9396" stroke-width=".6"/>'; }
+    h+='<text x="300" y="140" font-family="Stick No Bills, sans-serif" font-size="18" fill="#D9531E">6 m</text>';
+    s.innerHTML=h; return s;
+  };
+
+  var TIPOS = [
+    {id:"corr", n:"Ventana corrediza", lines:["herr","m90"], hojas:2},
+    {id:"abrir", n:"Ventana de abrir", lines:["herr","m90","m45"], hojas:1},
+    {id:"osci", n:"Oscilobatiente", lines:["m45"], hojas:1},
+    {id:"fijo", n:"Paño fijo", lines:["herr","m90","m45"], hojas:0},
+    {id:"puerta", n:"Puerta de abrir", lines:["herr","m45"], hojas:1}
+  ];
+  var LINEAS = {herr:"Herrero", m90:"Modena 90", m45:"Modena 45"};
+  var LHINT = {herr:"Económica. Vidrio simple o laminado.", m90:"Hermética. Lleva DVH o laminado.", m45:"Esquinas a 45°. Batiente y oscilobatiente."};
+  var VIDRIOS = [
+    {id:"s4", n:"Simple 4 mm", lines:["herr"]},
+    {id:"lam", n:"Laminado 3+3", lines:["herr","m90","m45"]},
+    {id:"dvh", n:"DVH", lines:["m90","m45"]}
+  ];
+  var COLORES = [{id:"bl",n:"Blanco",c:"#F4F4F1"},{id:"ng",n:"Negro",c:"#2A2B2D"},{id:"na",n:"Natural",c:"#B9BDBF"},{id:"br",n:"Bronce",c:"#7D6243"}];
+
+  // Precios de ejemplo por m2 (ARS) según tipo y línea
+  var P = {
+    corr:{herr:210000, m90:310000},
+    abrir:{herr:235000, m90:335000, m45:365000},
+    osci:{m45:420000},
+    fijo:{herr:150000, m90:215000, m45:240000},
+    puerta:{herr:265000, m45:410000}
+  };
+  var EXTRA = {vidrio:{s4:0, lam:38000, dvh:92000}, color:{bl:0, ng:0.08, na:0.04, br:0.10}, mayor:0.12, minM2:0.6};
+
+  var st = {tipo:"corr", linea:"m90", vidrio:"dvh", color:"ng", w:150, h:110, q:1, mode:"part", cart:[]};
+  var $ = function(id){ return document.getElementById(id); };
+
+  function chip(label, sel, dis, on, small){
+    var b=document.createElement("button"); b.type="button"; b.className="chip";
+    b.setAttribute("aria-pressed", sel?"true":"false"); b.disabled=!!dis;
+    b.innerHTML = label + (small?'<small>'+small+'</small>':''); b.addEventListener("click", on); return b;
+  }
+  function tipoObj(){ return TIPOS.filter(function(t){return t.id===st.tipo;})[0]; }
+
+  function fix(){
+    var t=tipoObj();
+    if(t.lines.indexOf(st.linea)<0) st.linea=t.lines[t.lines.length>1?1:0];
+    var v=VIDRIOS.filter(function(x){return x.id===st.vidrio;})[0];
+    if(v.lines.indexOf(st.linea)<0) st.vidrio = st.linea==="herr" ? "s4" : "dvh";
+    if(st.tipo==="puerta" && st.h<180){ st.h=205; $("h").value=205; if(st.w>120){st.w=90;$("w").value=90;} }
+  }
+
+  function renderChips(){
+    var T=$("tipos"); T.innerHTML="";
+    TIPOS.forEach(function(t){ T.appendChild(chip(t.n, st.tipo===t.id, false, function(){ st.tipo=t.id; fix(); update(); })); });
+    var L=$("lineas"); L.innerHTML="";
+    var t=tipoObj();
+    Object.keys(LINEAS).forEach(function(k){ L.appendChild(chip(LINEAS[k], st.linea===k, t.lines.indexOf(k)<0, function(){ st.linea=k; fix(); update(); })); });
+    $("lineaHint").textContent = LHINT[st.linea];
+    var V=$("vidrios"); V.innerHTML="";
+    VIDRIOS.forEach(function(v){ V.appendChild(chip(v.n, st.vidrio===v.id, v.lines.indexOf(st.linea)<0, function(){ st.vidrio=v.id; update(); })); });
+    var C=$("colores"); C.innerHTML="";
+    COLORES.forEach(function(c){ var b=chip('<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+c.c+';border:1px solid #888;margin-right:5px"></span>'+c.n, st.color===c.id, false, function(){ st.color=c.id; update(); }); C.appendChild(b); });
+  }
+
+  function calc(s){
+    s = s || st;
+    var m2 = Math.max(EXTRA.minM2, (s.w/100)*(s.h/100));
+    var base = P[s.tipo][s.linea]*m2;
+    var vid = EXTRA.vidrio[s.vidrio]*m2;
+    var col = (base)*EXTRA.color[s.color];
+    var unit = base+vid+col;
+    var desc = s.mode==="inst" ? unit*EXTRA.mayor : 0;
+    var t=TIPOS.filter(function(x){return x.id===s.tipo;})[0];
+    var per = 2*(s.w+s.h)/100;
+    var factor = t.hojas===2 ? 2.15 : t.hojas===1 ? 1.95 : 1.05;
+    var metros = per*factor*s.q;
+    var barras = Math.ceil(metros*1.08/6);
+    return {m2:m2, base:base, vid:vid, col:col, unit:unit, desc:desc, total:(unit-desc)*s.q, metros:metros, barras:barras};
+  }
+
+  function svgEl(tag, attrs, txt){
+    var e=document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for(var k in attrs) e.setAttribute(k, attrs[k]); if(txt!=null) e.textContent=txt; return e;
+  }
+  function draw(){
+    var S=$("elev"); while(S.firstChild) S.removeChild(S.firstChild);
+    var maxW=470, maxH=330, sc=Math.min(maxW/st.w, maxH/st.h);
+    var W=st.w*sc, H=st.h*sc, x0=(600-W)/2+20, y0=(400-H)/2+6;
+    var col=COLORES.filter(function(c){return c.id===st.color;})[0].c;
+    var fw = st.linea==="m90"?12:st.linea==="m45"?10:8;
+    S.appendChild(svgEl("rect",{x:x0,y:y0,width:W,height:H,fill:col,stroke:"#1F2226","stroke-width":1.4}));
+    var t=tipoObj();
+    function pane(x,y,w,h){ S.appendChild(svgEl("rect",{x:x,y:y,width:w,height:h,fill:"#CFE0DE",stroke:"#1F2226","stroke-width":.8})); if(st.vidrio==="dvh"){ S.appendChild(svgEl("rect",{x:x+4,y:y+4,width:w-8,height:h-8,fill:"none",stroke:"#8FB3AF","stroke-width":.8,"stroke-dasharray":"3 3"})); } }
+    var ix=x0+fw, iy=y0+fw, iw=W-2*fw, ih=H-2*fw;
+    if(t.hojas===2){
+      var hw=iw/2+fw/2;
+      S.appendChild(svgEl("rect",{x:ix,y:iy,width:hw,height:ih,fill:col,stroke:"#1F2226","stroke-width":.8}));
+      S.appendChild(svgEl("rect",{x:ix+iw-hw,y:iy,width:hw,height:ih,fill:col,stroke:"#1F2226","stroke-width":.8}));
+      pane(ix+fw,iy+fw,hw-2*fw,ih-2*fw); pane(ix+iw-hw+fw,iy+fw,hw-2*fw,ih-2*fw);
+      var ay=iy+ih/2;
+      S.appendChild(svgEl("path",{d:"M"+(ix+hw*.3)+" "+ay+" h"+(hw*.4)+" m-8 -6 l8 6 l-8 6",fill:"none",stroke:"#1F2226","stroke-width":1.4}));
+      S.appendChild(svgEl("path",{d:"M"+(ix+iw-hw*.3)+" "+ay+" h"+(-hw*.4)+" m8 -6 l-8 6 l8 6",fill:"none",stroke:"#1F2226","stroke-width":1.4}));
+    } else if(t.hojas===1){
+      S.appendChild(svgEl("rect",{x:ix,y:iy,width:iw,height:ih,fill:col,stroke:"#1F2226","stroke-width":.8}));
+      if(st.tipo==="puerta"){ var ph=ih*.42; pane(ix+fw,iy+fw,iw-2*fw,ph); S.appendChild(svgEl("rect",{x:ix+fw,y:iy+fw*2+ph,width:iw-2*fw,height:ih-ph-3*fw,fill:"#A9AEB0",stroke:"#1F2226","stroke-width":.8})); S.appendChild(svgEl("rect",{x:ix+iw-fw-14,y:iy+ih*.52,width:5,height:26,fill:"#1F2226"})); }
+      else pane(ix+fw,iy+fw,iw-2*fw,ih-2*fw);
+      S.appendChild(svgEl("path",{d:"M"+(ix+fw)+" "+(iy+fw)+" L"+(ix+iw-fw)+" "+(iy+ih/2)+" L"+(ix+fw)+" "+(iy+ih-fw),fill:"none",stroke:"#1F2226","stroke-width":1,"stroke-dasharray":"6 4"}));
+      if(st.tipo==="osci") S.appendChild(svgEl("path",{d:"M"+(ix+fw)+" "+(iy+ih-fw)+" L"+(ix+iw/2)+" "+(iy+fw)+" L"+(ix+iw-fw)+" "+(iy+ih-fw),fill:"none",stroke:"#D9531E","stroke-width":1,"stroke-dasharray":"6 4"}));
+    } else {
+      pane(ix,iy,iw,ih);
+      S.appendChild(svgEl("text",{x:ix+iw/2,y:iy+ih/2+8,"text-anchor":"middle","font-family":"Stick No Bills, sans-serif","font-size":26,fill:"#1F2226"},"F"));
+    }
+    if(st.linea==="m45"){ [[x0,y0,1,1],[x0+W,y0,-1,1],[x0,y0+H,1,-1],[x0+W,y0+H,-1,-1]].forEach(function(c){ S.appendChild(svgEl("line",{x1:c[0],y1:c[1],x2:c[0]+c[2]*fw,y2:c[1]+c[3]*fw,stroke:"#D9531E","stroke-width":1.4})); }); }
+    // cotas
+    var cy=y0+H+22, cx=x0-22, m="#D9531E";
+    S.appendChild(svgEl("line",{x1:x0,y1:cy,x2:x0+W,y2:cy,stroke:m,"stroke-width":1.2}));
+    S.appendChild(svgEl("line",{x1:x0,y1:cy-7,x2:x0,y2:cy+7,stroke:m})); S.appendChild(svgEl("line",{x1:x0+W,y1:cy-7,x2:x0+W,y2:cy+7,stroke:m}));
+    S.appendChild(svgEl("text",{x:x0+W/2,y:cy+22,"text-anchor":"middle","font-family":"Stick No Bills, sans-serif","font-size":22,fill:m},st.w+" cm"));
+    S.appendChild(svgEl("line",{x1:cx,y1:y0,x2:cx,y2:y0+H,stroke:m,"stroke-width":1.2}));
+    S.appendChild(svgEl("line",{x1:cx-7,y1:y0,x2:cx+7,y2:y0,stroke:m})); S.appendChild(svgEl("line",{x1:cx-7,y1:y0+H,x2:cx+7,y2:y0+H,stroke:m}));
+    var tv=svgEl("text",{x:cx-10,y:y0+H/2,"text-anchor":"middle","font-family":"Stick No Bills, sans-serif","font-size":22,fill:m,transform:"rotate(-90 "+(cx-10)+" "+(y0+H/2)+")"},st.h+" cm");
+    S.appendChild(tv);
+    $("planoTag").textContent = t.n+" · "+LINEAS[st.linea]+" · "+VIDRIOS.filter(function(v){return v.id===st.vidrio;})[0].n;
+  }
+
+  function fechas(){
+    var sel=$("fecha"), d=new Date(2026,11,28), dias=["dom","lun","mar","mié","jue","vie","sáb"], ocup={1:1,3:1};
+    var n=0, out=[];
+    while(out.length<6){ var dw=d.getDay(); if(dw>0&&dw<6){ var lleno=!!ocup[n++]; out.push({v:dias[dw]+" "+d.getDate()+"/"+(d.getMonth()+1), full:lleno}); } d.setDate(d.getDate()+1); }
+    out.forEach(function(o,i){ var op=document.createElement("option"); op.value=o.v; op.textContent=o.v+(o.full?" · sin cupo":" · hay cupo"); op.disabled=o.full; if(i===0) op.selected=true; sel.appendChild(op); });
+  }
+
+  function itemLine(s){
+    var t=TIPOS.filter(function(x){return x.id===s.tipo;})[0];
+    return "• "+s.q+" × "+t.n+" "+LINEAS[s.linea]+" · "+s.w+" × "+s.h+" cm · "+VIDRIOS.filter(function(v){return v.id===s.vidrio;})[0].n+" · "+COLORES.filter(function(c){return c.id===s.color;})[0].n;
+  }
+
+  var typing=null;
+  function message(){
+    var items = st.cart.concat([st]);
+    var tot=0, barras=0; items.forEach(function(s){ var c=calc(s); tot+=c.total; barras+=c.barras; });
+    var nombre=$("nombre").value.trim(), zona=$("zona").value.trim();
+    var txt = "Hola MB, soy "+(nombre||"___")+(st.mode==="inst"?" (instalador)":"")+". Quiero cotizar:\n"+items.map(itemLine).join("\n")+
+      "\nDespiece aprox.: "+barras+" barras de 6 m"+
+      "\nTotal estimado: "+fmt(tot)+" (precio de ejemplo)"+
+      "\nSeña para medir: "+fmt(tot*0.3)+
+      "\nMedición: "+$("fecha").value+(zona?" · "+zona:"");
+    return txt;
+  }
+  function typeMsg(txt){
+    var el=$("waText"), caret=$("caret"); if(typing) clearInterval(typing);
+    var cur=el.textContent, i=0;
+    while(i<cur.length && i<txt.length && cur[i]===txt[i]) i++;
+    el.textContent=txt.slice(0,i); caret.hidden=false;
+    typing=setInterval(function(){ i+=3; el.textContent=txt.slice(0,i); if(i>=txt.length){ clearInterval(typing); typing=null; el.textContent=txt; caret.hidden=true; } },16);
+    var d=new Date(); $("waTime").textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)+" ✓✓";
+    $("waBtn").href="https://wa.me/5492615094823?text="+encodeURIComponent(txt);
+  }
+
+  function despiece(){
+    var c=calc(), t=tipoObj();
+    var rows=[
+      ["Superficie", c.m2.toFixed(2).replace(".",",")+" m²"+(c.m2===EXTRA.minM2?" (mínimo)":"")],
+      ["Perfilería "+LINEAS[st.linea]+" · "+t.n, fmt(c.base)],
+      ["Vidrio "+VIDRIOS.filter(function(v){return v.id===st.vidrio;})[0].n, fmt(c.vid)],
+      ["Color "+COLORES.filter(function(x){return x.id===st.color;})[0].n, fmt(c.col)]
+    ];
+    if(c.desc) rows.push(["Precio por mayor (−12 %)", "−"+fmt(c.desc)]);
+    rows.push(["Unidades", "× "+st.q]);
+    var T=$("despiece"); T.innerHTML="";
+    rows.forEach(function(r){ var tr=document.createElement("tr"); tr.innerHTML="<td>"+r[0]+"</td><td class='num' style='font-size:17px'>"+r[1]+"</td>"; T.appendChild(tr); });
+    var B=$("barsVis"); B.innerHTML=""; for(var i=0;i<Math.min(c.barras,40);i++){ B.appendChild(document.createElement("span")); }
+    $("barsTxt").textContent = c.metros.toFixed(1).replace(".",",")+" m de perfil ≈ "+c.barras+" barras de 6 m (con 8 % de corte)";
+    $("total").textContent=fmt(c.total); $("sena").textContent=fmt(c.total*0.3);
+    $("modeHint").textContent = st.mode==="inst" ? "Precio por mayor de ejemplo para instaladores y constructoras." : "Incluye medición. Colocación a confirmar por MB.";
+  }
+
+  function renderTable(){
+    var T=$("ptable"); var cols=["herr","m90","m45"];
+    var h="<tr><th>Tipo · $/m²</th>"+cols.map(function(c){return "<th>"+LINEAS[c]+"</th>";}).join("")+"</tr>";
+    TIPOS.forEach(function(t){
+      h+="<tr><td>"+t.n+"</td>"+cols.map(function(c){ return P[t.id][c]!=null ? "<td><input type='number' step='5000' data-t='"+t.id+"' data-l='"+c+"' value='"+P[t.id][c]+"' aria-label='"+t.n+" "+LINEAS[c]+"'> <small>ejemplo</small></td>" : "<td style='color:#aaa'>—</td>"; }).join("")+"</tr>";
+    });
+    h+="<tr><td>Vidrio laminado / DVH · $/m²</td><td><input type='number' step='1000' data-v='lam' value='"+EXTRA.vidrio.lam+"'> <small>ejemplo</small></td><td><input type='number' step='1000' data-v='dvh' value='"+EXTRA.vidrio.dvh+"'> <small>ejemplo</small></td><td></td></tr>";
+    T.innerHTML=h;
+    T.addEventListener("input", function(e){ var i=e.target; var v=parseFloat(i.value)||0; if(i.dataset.t) P[i.dataset.t][i.dataset.l]=v; if(i.dataset.v) EXTRA.vidrio[i.dataset.v]=v; update(); });
+  }
+
+  function renderCart(){
+    var U=$("cartList"); U.innerHTML="";
+    st.cart.forEach(function(s,i){ var li=document.createElement("li"); li.textContent=itemLine(s).slice(2)+" — "+fmt(calc(s).total)+" (precio de ejemplo) "; var x=document.createElement("button"); x.type="button"; x.className="chip"; x.textContent="quitar"; x.style.padding="1px 6px"; x.addEventListener("click",function(){ st.cart.splice(i,1); update(); }); li.appendChild(x); U.appendChild(li); });
+  }
+
+  function update(){
+    st.w=Math.min(400,Math.max(40,parseInt($("w").value,10)||40));
+    st.h=Math.min(260,Math.max(40,parseInt($("h").value,10)||40));
+    st.q=Math.min(99,Math.max(1,parseInt($("q").value,10)||1));
+    $("sizeHint").textContent = (st.w>300||st.h>240) ? "Medida grande: MB confirma si conviene dividir en módulos." : "Medida de hueco terminado. MB la verifica al medir.";
+    renderChips(); draw(); despiece(); renderCart(); typeMsg(message());
+  }
+
+  document.querySelectorAll(".mode button").forEach(function(b){ b.addEventListener("click", function(){ st.mode=b.dataset.mode; document.querySelectorAll(".mode button").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); }); update(); }); });
+  ["w","h","q","nombre","zona","fecha"].forEach(function(id){ $(id).addEventListener("input", update); $(id).addEventListener("change", update); });
+  $("addBtn").addEventListener("click", function(){ st.cart.push({tipo:st.tipo,linea:st.linea,vidrio:st.vidrio,color:st.color,w:st.w,h:st.h,q:st.q,mode:st.mode}); update(); });
+
+  var tabs=[["t-cliente","v-cliente"],["t-duenio","v-duenio"]];
+  tabs.forEach(function(p){ $(p[0]).addEventListener("click", function(){ tabs.forEach(function(q){ var on=q[0]===p[0]; $(q[0]).setAttribute("aria-selected", on?"true":"false"); $(q[1]).hidden=!on; }); window.scrollTo({top:0,behavior:"smooth"}); }); });
+
+  fechas(); renderTable(); update();
+})();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="MB Aberturas de aluminio"></script>
+</body>
+</html>
