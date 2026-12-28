@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>La Estancia · Revista del pueblo del molino · Verano 2027 · Prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mirza:wght@400;500;600;700&family=Inder&display=swap" rel="stylesheet">
+<script>
+/* Ilustraciones de respaldo si una foto no carga (nunca un hueco) */
+function ilusSVG(tipo, rotulo){
+  var piedra='#8F8B82', papel='#F3EEE2', pino='#203A2C', tronco='#7A4E2E', tul='#E9B10F', tinta='#1E1B16';
+  var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560">'+
+  '<rect width="800" height="560" fill="'+papel+'"/>'+
+  '<circle cx="640" cy="130" r="46" fill="'+tul+'"/>'+
+  '<path d="M0 330 L120 190 L210 280 L330 140 L450 270 L560 170 L690 290 L800 210 L800 560 L0 560Z" fill="'+piedra+'" opacity=".55"/>'+
+  '<path d="M300 158 L330 140 L360 160 L345 172 L330 160 L315 174Z" fill="#fff" opacity=".8"/>'+
+  '<path d="M0 400 Q200 360 400 395 T800 380 L800 560 L0 560Z" fill="'+pino+'" opacity=".9"/>';
+  if(tipo==='hab'){
+    s+='<rect x="190" y="250" width="420" height="230" fill="#E7DFCF" stroke="'+tinta+'" stroke-width="3"/>'+
+    '<rect x="240" y="370" width="320" height="70" rx="6" fill="#fff" stroke="'+tinta+'" stroke-width="3"/>'+
+    '<rect x="240" y="330" width="320" height="44" rx="6" fill="'+tronco+'"/>'+
+    '<rect x="262" y="350" width="90" height="26" rx="10" fill="'+papel+'" stroke="'+tinta+'" stroke-width="2"/>'+
+    '<rect x="448" y="350" width="90" height="26" rx="10" fill="'+papel+'" stroke="'+tinta+'" stroke-width="2"/>'+
+    '<rect x="330" y="270" width="140" height="44" fill="#BFD3D9" stroke="'+tinta+'" stroke-width="3"/>';
+  } else {
+    s+='<rect x="250" y="360" width="300" height="60" fill="'+piedra+'" stroke="'+tinta+'" stroke-width="3"/>';
+    for(var i=0;i<5;i++){ s+='<line x1="'+(262+i*62)+'" y1="362" x2="'+(282+i*62)+'" y2="418" stroke="'+tinta+'" stroke-width="1.5" opacity=".5"/>'; }
+    for(var j=0;j<6;j++){ s+='<rect x="250" y="'+(250+j*18)+'" width="300" height="18" fill="'+tronco+'" stroke="'+tinta+'" stroke-width="1.5"/>'; }
+    s+='<path d="M220 255 L400 150 L580 255Z" fill="'+pino+'" stroke="'+tinta+'" stroke-width="3"/>'+
+    '<rect x="370" y="330" width="56" height="90" fill="'+tinta+'"/>'+
+    '<rect x="285" y="285" width="52" height="40" fill="'+tul+'" stroke="'+tinta+'" stroke-width="2"/>'+
+    '<rect x="463" y="285" width="52" height="40" fill="'+tul+'" stroke="'+tinta+'" stroke-width="2"/>';
+  }
+  s+='<rect x="0" y="500" width="800" height="60" fill="'+tinta+'"/>'+
+  '<text x="400" y="538" font-family="Georgia,serif" font-size="24" fill="'+papel+'" text-anchor="middle">'+(rotulo||'La Estancia · Trevelin')+'</text></svg>';
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+}
+function planoSVG(){
+  var t='#1E1B16', p='#F3EEE2', m='#7A4E2E';
+  var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520"><rect width="800" height="520" fill="'+p+'"/>'+
+  '<g font-family="Georgia,serif" font-size="18" fill="'+t+'">'+
+  '<text x="40" y="44" font-size="22">Planta baja</text><text x="430" y="44" font-size="22">Planta alta</text>'+
+  '<rect x="40" y="64" width="340" height="400" fill="none" stroke="'+t+'" stroke-width="5"/>'+
+  '<line x1="40" y1="300" x2="250" y2="300" stroke="'+m+'" stroke-width="8"/>'+
+  '<text x="70" y="200">Living-comedor</text><text x="70" y="226" font-size="14">sofá cama</text>'+
+  '<circle cx="320" cy="130" r="22" fill="none" stroke="'+t+'" stroke-width="3"/><text x="270" y="180" font-size="14">salamandra</text>'+
+  '<text x="70" y="290" font-size="14">barra</text><text x="70" y="380">Cocina</text>'+
+  '<rect x="430" y="64" width="330" height="400" fill="none" stroke="'+t+'" stroke-width="5"/>'+
+  '<line x1="430" y1="270" x2="760" y2="270" stroke="'+t+'" stroke-width="4"/>'+
+  '<text x="460" y="150">Dormitorio principal</text><text x="460" y="176" font-size="14">cama doble · placard · AA</text>'+
+  '<rect x="600" y="40" width="120" height="24" fill="none" stroke="'+t+'" stroke-width="3"/><text x="610" y="32" font-size="14">balconcito</text>'+
+  '<text x="460" y="360">Segundo dormitorio</text><text x="460" y="386" font-size="14">cucheta + cama simple</text>'+
+  '<text x="40" y="500" font-size="14">Esquema ilustrativo · el plano real está en cabanaslaestancia.com.ar</text></g></svg>';
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+}
+function fb(img){
+  if(img.dataset.fb) return; img.dataset.fb='1';
+  img.src = img.dataset.plano ? planoSVG() : ilusSVG(img.dataset.tipo||'cab', img.dataset.rotulo);
+  img.classList.add('ilus');
+}
+</script>
+<style>
+:root{
+  --papel:#EFEADF;
+  --hoja:#F8F5EE;
+  --tinta:#1E1B16;
+  --gris:#625D54;
+  --piedra:#8F8B82;
+  --piedra-cl:#D9D4C8;
+  --tronco:#7A4E2E;
+  --tronco-cl:#EAD9C8;
+  --pino:#203A2C;
+  --pino-cl:#DCE5DC;
+  --tulipan:#E9B10F;
+  --tulipan-cl:#FBEDB8;
+  --rojo:#B6402A;
+  --wa-fondo:#E9E2D6;
+  --wa-burbuja:#D9FDD3;
+  --display:"Mirza", Georgia, "Times New Roman", serif;
+  --texto:"Inder", "Trebuchet MS", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--texto);font-size:16px;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--pino)}
+:focus-visible{outline:3px solid var(--tulipan);outline-offset:3px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;margin:0;line-height:1.02}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.ej{font-family:var(--texto);font-size:10.5px;letter-spacing:.03em;color:var(--gris);font-weight:400;white-space:nowrap;text-transform:none;font-style:normal}
+.kicker{font-family:var(--texto);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--tronco)}
+.folio{display:flex;justify-content:space-between;gap:12px;border-top:3px double var(--tinta);border-bottom:1px solid var(--tinta);padding:6px 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:34px}
+.folio b{font-family:var(--display);font-size:15px;letter-spacing:.02em;text-transform:none}
+section{padding:64px 0}
+ul.vin{list-style:none;margin:0;padding:0}
+ul.vin li{position:relative;padding:8px 0 8px 22px;border-top:1px solid var(--piedra-cl)}
+ul.vin li:first-child{border-top:0}
+ul.vin li::before{content:"";position:absolute;left:2px;top:17px;width:9px;height:9px;background:var(--tulipan);border:1.5px solid var(--tinta);transform:rotate(45deg)}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--gris);padding-top:8px;border-top:1px solid var(--piedra-cl);margin-top:8px}
+img.foto{width:100%;height:auto;background:var(--hoja)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 20px;border:2px solid var(--tinta);background:var(--tinta);color:var(--hoja);font-family:var(--display);font-size:18px;text-decoration:none;cursor:pointer;border-radius:0}
+.btn.sec{background:transparent;color:var(--tinta)}
+.btn.wa{background:#1F7A4C;border-color:#1F7A4C;color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* Firma */
+.firma{font-size:12.5px;color:var(--gris);padding:8px 0;border-bottom:1px solid var(--piedra-cl);background:var(--hoja)}
+.firma .wrap{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between}
+
+/* Barra */
+.barra{position:sticky;top:0;z-index:30;background:rgba(239,234,223,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--tinta)}
+.barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta)}
+.marca img{height:36px;width:auto}
+.marca span{font-family:var(--display);font-size:20px;font-weight:700}
+.barra nav{display:flex;gap:18px;align-items:center}
+.barra nav a.l{color:var(--tinta);text-decoration:none;font-size:14px}
+.barra nav a.l:hover{text-decoration:underline}
+.btn-dueno{min-height:42px;padding:8px 14px;font-size:16px;background:var(--tulipan);color:var(--tinta);border-color:var(--tinta)}
+
+/* Portada */
+.portada{padding:34px 0 56px}
+.cabecera{display:grid;grid-template-columns:1fr auto;align-items:end;border-bottom:6px solid var(--tinta);padding-bottom:10px;gap:18px}
+.cabecera h1{font-size:clamp(64px,13vw,168px);letter-spacing:-.02em;line-height:.82;color:var(--pino)}
+.cabecera h1 em{font-style:normal;color:var(--tronco)}
+.edicion{text-align:right;font-size:13px;line-height:1.35;text-transform:uppercase;letter-spacing:.1em}
+.edicion b{display:block;font-family:var(--display);font-size:30px;letter-spacing:0;text-transform:none;color:var(--tinta);background:var(--tulipan);padding:2px 10px;margin-bottom:6px}
+.subcab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:8px 0 22px;border-bottom:1px solid var(--tinta)}
+.tapa{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:34px;padding-top:26px}
+.tapa figure{position:relative}
+.tapa .foto{border:1px solid var(--tinta)}
+.hola{position:absolute;left:-14px;top:-18px;background:var(--tulipan);border:2px solid var(--tinta);padding:6px 16px 4px;font-family:var(--display);font-size:46px;line-height:1;transform:rotate(-4deg)}
+.titular{font-size:clamp(34px,4.3vw,54px);color:var(--tinta);margin:6px 0 14px}
+.titular span{color:var(--pino)}
+.bajada{font-size:17px;margin:0 0 20px;max-width:34em}
+.lineas{list-style:none;margin:0 0 24px;padding:0;border-top:2px solid var(--tinta)}
+.lineas li{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--piedra)}
+.lineas li b{font-family:var(--display);font-size:28px;line-height:1;color:var(--tronco)}
+.lineas a{color:var(--tinta);text-decoration:none}
+.lineas a:hover strong{text-decoration:underline}
+.lineas strong{font-family:var(--display);font-size:20px;display:block;line-height:1.1}
+.lineas small{color:var(--gris);font-size:13.5px}
+.codigo{display:flex;align-items:flex-end;gap:12px;margin-top:18px;font-size:11px;color:var(--gris);letter-spacing:.06em}
+.codigo svg{height:44px;width:auto}
+
+/* Sumario */
+.sumario{background:var(--pino);color:var(--hoja)}
+.sumario .folio{border-color:var(--hoja);color:var(--hoja)}
+.sum-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:start}
+.sum-grid h2{font-size:clamp(54px,8vw,104px);color:var(--tulipan);line-height:.9}
+.sum-grid .intro{margin-top:18px;font-size:17px;max-width:24em;color:#E4E9E2}
+.indice{list-style:none;padding:0;margin:0;counter-reset:none}
+.indice li a{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:baseline;padding:12px 0;border-bottom:1px dotted rgba(248,245,238,.45);color:var(--hoja);text-decoration:none}
+.indice li a:hover .t{color:var(--tulipan)}
+.indice .t{font-family:var(--display);font-size:23px;line-height:1.1}
+.indice .t small{display:block;font-family:var(--texto);font-size:13px;color:#BCC9BE}
+.indice .p{font-family:var(--display);font-size:30px;color:var(--tulipan)}
+
+/* Editorial */
+.edit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.cita{font-family:var(--display);font-size:clamp(38px,5.2vw,68px);line-height:1;margin:0;color:var(--pino)}
+.cita::before{content:"“";color:var(--tulipan);display:block;font-size:1.4em;line-height:.6;margin-bottom:12px}
+.cita-de{margin-top:16px;font-size:14px;color:var(--gris)}
+.datos-casa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--tinta)}
+.datos-casa div{padding:14px 12px 14px 0;border-bottom:1px solid var(--piedra-cl)}
+.datos-casa b{display:block;font-family:var(--display);font-size:34px;line-height:1;color:var(--tronco)}
+.datos-casa span{font-size:14px}
+
+/* Nota de tapa */
+.nota{background:var(--hoja);border-top:1px solid var(--tinta);border-bottom:1px solid var(--tinta)}
+.nota-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:30px}
+.nota-head h2{font-size:clamp(46px,7vw,92px);color:var(--tinta)}
+.nota-head h2 span{color:var(--tronco)}
+.nota-head p{margin:0;font-size:17px}
+.capital::first-letter{font-family:var(--display);font-size:3.4em;float:left;line-height:.8;padding:6px 8px 0 0;color:var(--pino)}
+.foto-grande{border:1px solid var(--tinta);margin-bottom:14px}
+.fotos-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;margin-top:22px}
+.fotos-2 .foto{border:1px solid var(--tinta)}
+.plano-bloque{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:34px;margin-top:48px;align-items:start}
+.plano-marco{border:1px solid var(--tinta);background:#fff;padding:12px;position:relative}
+.plano-marco .sello{position:absolute;right:12px;top:12px;background:var(--tulipan);border:1.5px solid var(--tinta);font-size:12px;padding:3px 8px}
+.anot{list-style:none;margin:0;padding:0;counter-reset:a}
+.anot li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--piedra-cl)}
+.anot li::before{counter-increment:a;content:counter(a);width:28px;height:28px;border-radius:50%;background:var(--pino);color:var(--hoja);font-family:var(--display);font-size:16px;display:grid;place-items:center}
+.anot h4{font-size:16px;letter-spacing:.12em;text-transform:uppercase;font-family:var(--texto);font-weight:400;color:var(--tronco);margin:20px 0 4px}
+.ficha{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
+.ficha th,.ficha td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--piedra-cl);vertical-align:top}
+.ficha th{font-weight:400;color:var(--gris);width:42%}
+.precio-desde{margin-top:18px;padding:14px 16px;border:2px solid var(--tinta);background:var(--tulipan-cl);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.precio-desde b{font-family:var(--display);font-size:30px}
+
+/* Hostería: doble página */
+.doble{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--tinta);background:var(--hoja);position:relative}
+.doble::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0));box-shadow:0 0 18px rgba(0,0,0,.18)}
+.pag{padding:34px}
+.pag.izq{border-right:1px solid var(--piedra)}
+.pag .num{font-family:var(--display);font-size:14px;color:var(--gris);display:flex;justify-content:space-between;margin-top:26px;border-top:1px solid var(--piedra-cl);padding-top:8px}
+.pag h2{font-size:clamp(40px,5vw,66px);color:var(--pino);margin:8px 0 16px}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:2px solid var(--tinta);margin:18px 0}
+.cats div{padding:14px}
+.cats div+div{border-left:2px solid var(--tinta);background:var(--tronco-cl)}
+.cats h3{font-size:24px}
+.cats p{margin:6px 0 0;font-size:14px}
+.cats .pr{font-family:var(--display);font-size:24px;display:block;margin-top:8px}
+.hab-fotos{display:grid;gap:16px}
+.hab-fotos .foto{border:1px solid var(--tinta)}
+.hab-fotos .par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+
+/* Servicios */
+.serv-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:0;border-top:2px solid var(--tinta)}
+.serv-grid > div{padding:20px 22px 10px 0}
+.serv-grid > div + div{padding-left:22px;border-left:1px solid var(--piedra)}
+.serv-grid h2{font-size:clamp(40px,5vw,62px);color:var(--tronco)}
+.serv-grid h3{font-size:22px;margin-bottom:8px}
+.ico{display:inline-block;width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.pagos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pagos span{border:1.5px solid var(--tinta);padding:4px 10px;font-size:13px;background:var(--hoja)}
+
+/* Temporadas */
+.temp{background:var(--tinta);color:var(--hoja)}
+.temp .folio{border-color:var(--hoja)}
+.temp h2{font-size:clamp(44px,6vw,78px);color:var(--tulipan);margin-bottom:8px}
+.temp .ej{color:#B9B2A4}
+.tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:22px}
+.tarifas{width:100%;min-width:640px;border-collapse:collapse;font-size:15px}
+.tarifas th,.tarifas td{padding:12px 10px;border-bottom:1px solid rgba(248,245,238,.25);text-align:left;vertical-align:top}
+.tarifas thead th{font-weight:400;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#C9C2B3}
+.tarifas td b{font-family:var(--display);font-size:20px;font-weight:600;color:var(--hoja)}
+.tarifas .tn{font-family:var(--display);font-size:20px;color:var(--tulipan)}
+.tarifas small{color:#B9B2A4}
+.reglas-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 34px;margin-top:22px;font-size:14px;color:#DAD3C4}
+.reglas-mini li::before{background:var(--tulipan)}
+.temp ul.vin li{border-color:rgba(248,245,238,.2)}
+
+/* Calendario */
+.cal-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);gap:28px;align-items:start}
+.mes{border:1.5px solid var(--tinta);background:var(--hoja);padding:14px}
+.mes h3{font-size:24px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.dias .dn{font-size:11px;text-align:center;color:var(--gris);text-transform:uppercase}
+.dias button{aspect-ratio:1/1;min-height:36px;border:1px solid var(--piedra-cl);background:#fff;font-family:var(--texto);font-size:14px;cursor:pointer;padding:0;color:var(--tinta);position:relative}
+.dias button.oc{background:repeating-linear-gradient(135deg,var(--piedra-cl) 0 4px,#EDE9E0 4px 8px);color:#8b867c;text-decoration:line-through;cursor:not-allowed}
+.dias button.sel{background:var(--pino);color:#fff;border-color:var(--pino)}
+.dias button.ran{background:var(--pino-cl)}
+.dias button .tt{position:absolute;left:3px;right:3px;bottom:2px;height:3px}
+.t-alta .tt{background:var(--tulipan)} .t-carnaval .tt{background:var(--rojo)} .t-santa .tt{background:var(--tronco)}
+.t-invierno .tt{background:#5D7F95} .t-tulipanes .tt{background:#D9536B}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;margin-top:12px}
+.leyenda i{display:inline-block;width:14px;height:8px;margin-right:5px;vertical-align:1px;border:1px solid var(--tinta)}
+.sync{border:2px solid var(--tinta);padding:16px;background:var(--tulipan-cl)}
+.sync h3{font-size:22px;margin-bottom:8px}
+.cal-nav{display:flex;gap:8px;margin-bottom:14px;align-items:center;flex-wrap:wrap}
+.cal-nav button{min-height:40px;min-width:40px;border:1.5px solid var(--tinta);background:var(--hoja);cursor:pointer;font-size:18px}
+.cal-nav select{min-height:40px;border:1.5px solid var(--tinta);background:var(--hoja);font-family:var(--texto);font-size:15px;padding:0 8px}
+
+/* Mixta + cupón */
+.mixta{background:var(--tronco-cl);border-top:1px solid var(--tinta)}
+.mixta-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:34px}
+.mixta-head h2{font-size:clamp(46px,7vw,90px);color:var(--tronco)}
+.mixta-head h2 span{color:var(--pino);display:block}
+.esquema{display:flex;align-items:stretch;gap:0;border:2px solid var(--tinta);background:var(--hoja)}
+.esquema div{flex:1;padding:12px 14px;font-size:14px}
+.esquema div + div{border-left:2px dashed var(--tinta)}
+.esquema b{font-family:var(--display);font-size:20px;display:block}
+.reserva{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px;align-items:start}
+.cupon{background:var(--hoja);border:2px dashed var(--tinta);padding:26px;position:relative}
+.cupon .tijera{position:absolute;top:-15px;left:24px;background:var(--tronco-cl);padding:0 6px}
+.cupon .tijera svg{width:26px;height:26px}
+.cupon h3{font-size:32px;margin-bottom:4px}
+.cupon .sub{font-size:14px;color:var(--gris);margin:0 0 16px}
+fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
+legend{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--tronco);margin-bottom:8px;padding:0}
+.opciones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--tinta)}
+.opciones label{display:block;padding:10px 12px;cursor:pointer;font-family:var(--display);font-size:17px;line-height:1.15;min-height:56px}
+.opciones label + label{border-left:2px solid var(--tinta)}
+.opciones label small{display:block;font-family:var(--texto);font-size:12px;color:var(--gris)}
+.opciones input{position:absolute;opacity:0;pointer-events:none}
+.opciones label:has(input:checked){background:var(--pino);color:#fff}
+.opciones label:has(input:checked) small{color:#CFE0D3}
+.opciones label:has(input:focus-visible){outline:3px solid var(--tulipan);outline-offset:-3px}
+.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.campo label{display:block;font-size:13px;color:var(--gris);margin-bottom:4px}
+.campo input,.campo select{width:100%;min-height:46px;border:1.5px solid var(--tinta);background:#fff;font-family:var(--texto);font-size:16px;padding:8px 10px;border-radius:0;color:var(--tinta)}
+.bloque-u{border-top:1px solid var(--piedra);padding-top:14px;margin-top:4px}
+.bloque-u h4{font-size:20px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-top:10px;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--pino);margin-top:1px}
+.aviso3{display:inline-block;background:var(--tulipan);border:1.5px solid var(--tinta);padding:2px 8px;font-size:12.5px;margin-top:10px}
+.cuenta{margin-top:18px;border-top:3px double var(--tinta)}
+.cuenta .fila{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--piedra-cl);font-size:15px;flex-wrap:wrap}
+.cuenta .fila span:last-child{text-align:right}
+.cuenta .tot{font-family:var(--display);font-size:26px;border-bottom:2px solid var(--tinta)}
+.cuenta .sena{font-family:var(--display);font-size:20px;color:var(--pino)}
+.err{color:var(--rojo);font-size:14px;margin-top:8px;min-height:1em}
+
+/* Burbuja WhatsApp */
+.chat{position:sticky;top:76px;border:2px solid var(--tinta);background:var(--wa-fondo);overflow:hidden}
+.chat-top{display:flex;align-items:center;gap:10px;background:#1F5C45;color:#fff;padding:10px 14px}
+.chat-top .av{width:38px;height:38px;border-radius:50%;background:var(--hoja);color:var(--pino);font-family:var(--display);display:grid;place-items:center;overflow:hidden;flex:none}
+.chat-top .av img{width:32px;height:auto}
+.chat-top b{display:block;font-size:15px;font-weight:400}
+.chat-top small{font-size:12px;color:#CFE6DA}
+.chat-body{padding:16px 14px 18px;min-height:300px;background-image:radial-gradient(rgba(30,27,22,.05) 1px,transparent 1px);background-size:14px 14px}
+.chat-fecha{text-align:center;margin-bottom:12px}
+.chat-fecha span{background:#fff;font-size:11.5px;padding:3px 10px;border-radius:8px;color:var(--gris)}
+.burbuja{background:var(--wa-burbuja);border-radius:10px 0 10px 10px;padding:10px 12px 20px;margin-left:8%;position:relative;font-family:var(--texto);font-size:14.5px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.burbuja::after{content:"";position:absolute;right:-8px;top:0;border-left:8px solid var(--wa-burbuja);border-bottom:10px solid transparent}
+.burbuja .hora{position:absolute;right:10px;bottom:4px;font-size:11px;color:#667}
+.burbuja.esc{opacity:.55}
+.tipeando{font-size:12.5px;color:var(--gris);margin:0 0 8px 8%;height:18px}
+.chat-pie{padding:14px;border-top:1px solid var(--piedra);background:var(--hoja)}
+.chat-pie .btn{width:100%;justify-content:center}
+.chat-pie p{font-size:12.5px;color:var(--gris);margin:8px 0 0}
+
+/* Alrededores */
+.alr-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
+.alr-grid h2{font-size:clamp(44px,6vw,78px);color:var(--pino);margin-bottom:16px}
+.mapa{border:1.5px solid var(--tinta);background:var(--hoja)}
+.mapa svg{width:100%;height:auto;display:block}
+.lugares{list-style:none;margin:0;padding:0}
+.lugares li{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--piedra)}
+.lugares b{font-family:var(--display);font-size:22px;color:var(--tronco);line-height:1.1}
+.lugares strong{font-family:var(--display);font-size:19px;display:block;line-height:1.15}
+.lugares span{font-size:14px;color:var(--gris)}
+
+/* FAQ */
+.faq{background:var(--hoja);border-top:1px solid var(--tinta)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
+.faq h2{font-size:clamp(44px,6vw,78px);color:var(--tronco)}
+details{border-bottom:1px solid var(--tinta)}
+details summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font-family:var(--display);font-size:21px;position:relative}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:28px;color:var(--tronco)}
+details[open] summary::after{content:"–"}
+details ul{margin:0 0 16px}
+
+/* Para vos */
+.paravos{background:var(--tulipan);border-top:2px solid var(--tinta);border-bottom:2px solid var(--tinta)}
+.pv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
+.paravos h2{font-size:clamp(42px,6vw,76px)}
+.paravos ul.vin li{border-color:rgba(30,27,22,.25);font-size:17px}
+.paravos ul.vin li::before{background:var(--pino)}
+
+/* Pie */
+footer{background:var(--pino);color:#E4E9E2;padding:44px 0 34px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px}
+footer a{color:var(--tulipan)}
+footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.25);padding-top:16px;font-size:13px;color:#C6D2C8}
+footer h3{font-size:30px;color:var(--tulipan);margin-bottom:8px}
+
+/* Panel dueño */
+.panel{position:fixed;inset:0;z-index:60;background:rgba(30,27,22,.6);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.panel.abierto{display:block}
+.panel-in{max-width:1080px;margin:26px auto;background:var(--hoja);border:2px solid var(--tinta);position:relative}
+.panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-bottom:2px solid var(--tinta);background:var(--papel);position:sticky;top:0;z-index:2}
+.panel-top h2{font-size:30px}
+.marca-ej{display:inline-block;background:var(--rojo);color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;margin-left:8px;vertical-align:middle;font-family:var(--texto)}
+.cerrar{min-width:46px;min-height:46px;border:2px solid var(--tinta);background:#fff;font-size:24px;cursor:pointer}
+.panel-body{padding:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px}
+.panel-body h3{font-size:22px;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--tinta)}
+.kpis div{padding:12px 14px}
+.kpis div+div{border-left:1px solid var(--tinta)}
+.kpis b{display:block;font-family:var(--display);font-size:26px;line-height:1.1}
+.kpis span{font-size:13px;color:var(--gris)}
+.consulta{background:var(--wa-fondo);padding:10px;margin-bottom:10px;border:1px solid var(--piedra-cl)}
+.consulta .quien{font-size:12.5px;color:var(--gris);display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.consulta .burbuja{margin-left:0;font-size:13px;padding-bottom:18px}
+.estado{font-size:11.5px;padding:1px 7px;border:1px solid var(--tinta);background:#fff}
+.estado.ok{background:var(--pino);color:#fff;border-color:var(--pino)}
+.agenda-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.agenda{border-collapse:collapse;width:100%;min-width:520px;font-size:13px}
+.agenda th,.agenda td{border:1px solid var(--piedra-cl);padding:7px 5px;text-align:center}
+.agenda th:first-child,.agenda td:first-child{text-align:left;white-space:nowrap}
+.agenda td.oc{background:var(--pino);color:#fff}
+.agenda td.se{background:var(--tulipan-cl)}
+.agenda td.li{color:var(--gris)}
+.senas{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.senas td{padding:7px 4px;border-bottom:1px solid var(--piedra-cl);vertical-align:top}
+.senas td:last-child{text-align:right}
+.ahorro{border:2px solid var(--tinta);background:var(--tulipan-cl);padding:14px;margin-top:16px}
+.ahorro b{font-family:var(--display);font-size:28px}
+.protocolo{border-left:4px solid var(--rojo);padding:8px 12px;background:#fff;margin-top:16px;font-size:14px}
+
+@media (max-width:980px){
+  .tapa,.sum-grid,.edit-grid,.nota-head,.plano-bloque,.reserva,.alr-grid,.faq-grid,.pv-grid,.mixta-head{grid-template-columns:minmax(0,1fr);gap:26px}
+  .cal-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .cal-grid .sync{grid-column:1/-1}
+  .serv-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .serv-grid > div:first-child{grid-column:1/-1;padding-right:0}
+  .serv-grid > div:nth-child(2){padding-left:0;border-left:0}
+  .chat{position:relative;top:0}
+  .panel-body{grid-template-columns:minmax(0,1fr)}
+  .barra nav a.l{display:none}
+}
+@media (max-width:720px){
+  .wrap{padding:0 18px}
+  section{padding:48px 0}
+  .doble{grid-template-columns:minmax(0,1fr)}
+  .doble::after{display:none}
+  .pag{padding:22px 18px}
+  .pag.izq{border-right:0;border-bottom:1px solid var(--piedra)}
+  .cal-grid{grid-template-columns:minmax(0,1fr)}
+  .serv-grid{grid-template-columns:minmax(0,1fr)}
+  .serv-grid > div + div{padding-left:0;border-left:0;border-top:1px solid var(--piedra)}
+  .reglas-mini{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpis div:nth-child(3){border-left:0}
+  .kpis div:nth-child(n+3){border-top:1px solid var(--tinta)}
+  .cabecera{grid-template-columns:minmax(0,1fr)}
+  .edicion{text-align:left}
+  .edicion b{display:table}
+  .hola{font-size:34px;left:-6px;top:-14px}
+  .opciones{grid-template-columns:minmax(0,1fr)}
+  .opciones label + label{border-left:0;border-top:2px solid var(--tinta)}
+  .cupon{padding:20px 14px}
+  .campos{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .campos .ancho{grid-column:1/-1}
+  .esquema{flex-direction:column}
+  .esquema div + div{border-left:0;border-top:2px dashed var(--tinta)}
+  .cats{grid-template-columns:minmax(0,1fr)}
+  .cats div+div{border-left:0;border-top:2px solid var(--tinta)}
+  .panel-in{margin:0;border:0;min-height:100%}
+  .panel-body{padding:16px}
+  .panel-top{padding:12px 16px}
+  .panel-top h2{font-size:23px}
+  .marca span{font-size:17px}
+  .marca img{height:30px}
+  .folio{font-size:11px}
+  .datos-casa b{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<div class="firma"><div class="wrap">
+  <span>Prototipo preparado para Hostería y Cabañas La Estancia · 28 dic 2026</span>
+  <span>Trevelin, Chubut · Alarcón 598</span>
+</div></div>
+
+<header class="barra"><div class="wrap">
+  <a class="marca" href="#tapa" aria-label="La Estancia, ir a la portada">
+    <img src="https://cabanaslaestancia.com.ar/images/logo-laestancia.svg" alt="" onerror="this.style.display='none'">
+    <span>La Estancia</span>
+  </a>
+  <nav>
+    <a class="l" href="#sumario">Sumario</a>
+    <a class="l" href="#cabanas">Cabañas</a>
+    <a class="l" href="#hosteria">Hostería</a>
+    <a class="l" href="#cupon">Reservar</a>
+    <button class="btn btn-dueno" type="button" id="duenoBtn">Ver como dueño</button>
+  </nav>
+</div></header>
+
+<main>
+<!-- PORTADA -->
+<section class="portada" id="tapa"><div class="wrap">
+  <div class="cabecera">
+    <h1>La <em>Estancia</em></h1>
+    <div class="edicion"><b>Verano 2027</b>N.º de temporada<br>Edición de ejemplo</div>
+  </div>
+  <div class="subcab">
+    <span>Revista del pueblo del molino</span>
+    <span>Hostería y cabañas · Trevelin, Chubut</span>
+    <span>Ejemplar sin cargo</span>
+  </div>
+
+  <div class="tapa">
+    <figure>
+      <span class="hola" aria-hidden="true">¡Hola!</span>
+      <img class="foto" src="https://cabanaslaestancia.com.ar/images/cab-nueva.jpeg" alt="Cabaña de tronco y piedra de La Estancia, en Trevelin" data-tipo="cab" data-rotulo="Cabaña de tronco y piedra · La Estancia" onerror="fb(this)">
+      <figcaption>Tapa: una de las 2 cabañas de 80 m², en el predio de Alarcón y Gendarmería Nacional.</figcaption>
+    </figure>
+    <div>
+      <span class="kicker">Nota de tapa</span>
+      <h2 class="titular">Tronco y piedra en <span>5.000 m² de vegetación nativa</span>, junto al canal del viejo molino</h2>
+      <p class="bajada">“Tu estadía comienza con un ‘hola’.” Seis unidades, una sola casa: 4 habitaciones de hostería y 2 cabañas para familias.</p>
+      <ul class="lineas">
+        <li><b>04</b><a href="#cabanas"><strong>La cabaña de 80 m², ambiente por ambiente</strong><small>Con el plano real, anotado</small></a></li>
+        <li><b>08</b><a href="#hosteria"><strong>Hostería: 4 habitaciones y un desayuno casero</strong><small>Dos de categoría superior</small></a></li>
+        <li><b>14</b><a href="#mixta"><strong>Armá tu estadía mixta</strong><small>Abuelos en la hostería, familia en la cabaña</small></a></li>
+        <li><b>15</b><a href="#cupon"><strong>Recortá el cupón y reservá</strong><small>Sin intermediarios, directo por WhatsApp</small></a></li>
+      </ul>
+      <a class="btn" href="#cupon">Consultar fechas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="codigo" aria-hidden="true">
+        <svg viewBox="0 0 120 44"><g fill="#1E1B16"><rect x="0" width="3" height="44"/><rect x="5" width="1" height="44"/><rect x="8" width="2" height="44"/><rect x="13" width="4" height="44"/><rect x="19" width="1" height="44"/><rect x="22" width="3" height="44"/><rect x="28" width="1" height="44"/><rect x="31" width="2" height="44"/><rect x="36" width="4" height="44"/><rect x="42" width="1" height="44"/><rect x="45" width="2" height="44"/><rect x="50" width="3" height="44"/><rect x="55" width="1" height="44"/><rect x="58" width="4" height="44"/><rect x="64" width="2" height="44"/><rect x="69" width="1" height="44"/><rect x="72" width="3" height="44"/><rect x="77" width="2" height="44"/><rect x="82" width="1" height="44"/><rect x="85" width="4" height="44"/><rect x="91" width="2" height="44"/><rect x="96" width="1" height="44"/><rect x="99" width="3" height="44"/><rect x="104" width="2" height="44"/><rect x="109" width="1" height="44"/><rect x="112" width="4" height="44"/><rect x="118" width="2" height="44"/></g></svg>
+        <span>Trevelin · Chubut<br>Verano 2027</span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- SUMARIO -->
+<section class="sumario" id="sumario"><div class="wrap">
+  <div class="folio"><span>La Estancia · Verano 2027</span><b>p. 2</b></div>
+  <div class="sum-grid">
+    <div>
+      <h2>Sumario</h2>
+      <p class="intro">Todo lo que un huésped pregunta antes de reservar, ordenado como una revista.</p>
+    </div>
+    <ol class="indice">
+      <li><a href="#hola"><span class="t">Hola, acomodate<small>Editorial · la casa en números</small></span><span class="p">3</span></a></li>
+      <li><a href="#cabanas"><span class="t">Nota de tapa: tronco y piedra<small>Cabañas de 80 m² con plano anotado</small></span><span class="p">4</span></a></li>
+      <li><a href="#hosteria"><span class="t">La hostería<small>Habitaciones de 24 m² · desayuno buffet</small></span><span class="p">8</span></a></li>
+      <li><a href="#servicios"><span class="t">Columna de servicios<small>Qué incluye y qué tiene cargo</small></span><span class="p">11</span></a></li>
+      <li><a href="#tarifas"><span class="t">Temporadas y tarifas 2027<small>Verano, Carnaval, Semana Santa, nieve, tulipanes</small></span><span class="p">12</span></a></li>
+      <li><a href="#disponibilidad"><span class="t">Disponibilidad<small>Calendario sincronizado con Booking y Airbnb</small></span><span class="p">13</span></a></li>
+      <li><a href="#mixta"><span class="t">Armá tu estadía mixta + cupón<small>Total, seña y mensaje a la vista</small></span><span class="p">14</span></a></li>
+      <li><a href="#alrededores"><span class="t">Alrededores y cómo llegar<small>Nant Fach, Los Alerces, La Hoya</small></span><span class="p">16</span></a></li>
+      <li><a href="#preguntas"><span class="t">Preguntas de los huéspedes</span><span class="p">18</span></a></li>
+    </ol>
+  </div>
+</div></section>
+
+<!-- EDITORIAL -->
+<section id="hola"><div class="wrap">
+  <div class="folio"><span>Editorial</span><b>p. 3</b></div>
+  <div class="edit-grid">
+    <div>
+      <p class="cita">Tu estadía comienza con un ‘hola’.</p>
+      <p class="cita-de">— La Estancia, Trevelin. Y después: “Acomodate”.</p>
+    </div>
+    <div>
+      <div class="datos-casa">
+        <div><b>+5.000 m²</b><span>de predio con vegetación nativa</span></div>
+        <div><b>6</b><span>unidades: 4 habitaciones y 2 cabañas</span></div>
+        <div><b>80 m²</b><span>por cabaña, hasta 6 personas + bebé en cuna</span></div>
+        <div><b>24 m²</b><span>por habitación de hostería, 2 superiores</span></div>
+      </div>
+      <ul class="vin" style="margin-top:16px">
+        <li>Construcción de tronco y piedra, cerca del canal del viejo molino.</li>
+        <li>En Trevelin, “el pueblo del molino”: Alarcón 598 y Gendarmería Nacional.</li>
+        <li>Pileta, WiFi y mucama para todo el complejo.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- NOTA DE TAPA: CABAÑAS -->
+<section class="nota" id="cabanas"><div class="wrap">
+  <div class="folio"><span>Nota de tapa · Cabañas</span><b>p. 4–7</b></div>
+  <div class="nota-head">
+    <h2>Tronco, piedra y <span>una salamandra</span></h2>
+    <p class="capital">Dos cabañas de 80 m² en dos plantas, pensadas para familias de hasta 6 personas, con lugar para un bebé en cuna.</p>
+  </div>
+  <figure>
+    <img class="foto foto-grande" src="https://cabanaslaestancia.com.ar/images/cab-nueva.jpeg" alt="Cabaña de 80 m² de La Estancia, vista completa" data-tipo="cab" data-rotulo="Cabaña de 80 m² · tronco y piedra" onerror="fb(this)">
+    <figcaption>La cabaña completa: madera, piedra y cochera semicubierta.</figcaption>
+  </figure>
+  <div class="fotos-2">
+    <figure><img class="foto" src="https://cabanaslaestancia.com.ar/images/cabania/hosteria-laestancia-02.jpg" alt="Cabañas de La Estancia" data-tipo="cab" data-rotulo="Cabañas · La Estancia" onerror="fb(this)"><figcaption>Las cabañas en el predio.</figcaption></figure>
+    <figure><img class="foto" src="https://cabanaslaestancia.com.ar/images/cabania/hosteria-laestancia-01b.jpg" alt="Otra vista de las cabañas de La Estancia" data-tipo="cab" data-rotulo="Cabañas · vegetación nativa" onerror="fb(this)"><figcaption>Rodeadas de vegetación nativa.</figcaption></figure>
+  </div>
+
+  <div class="plano-bloque">
+    <figure class="plano-marco">
+      <span class="sello">Plano real</span>
+      <img src="https://cabanaslaestancia.com.ar/images/dibujo-cabana.png" alt="Plano de la cabaña de La Estancia" data-plano="1" onerror="fb(this)" style="width:100%;height:auto">
+      <figcaption>Dibujo de la cabaña publicado por La Estancia. Las notas de la derecha explican cada ambiente.</figcaption>
+    </figure>
+    <div>
+      <span class="kicker">El plano, anotado</span>
+      <h4>Planta alta</h4>
+      <ol class="anot">
+        <li><span><b>Dormitorio principal</b> · cama doble sommier, placard y aire acondicionado.</span></li>
+        <li><span><b>Balconcito</b> con vista a la Cordillera.</span></li>
+        <li><span><b>Segundo dormitorio</b> · cucheta y cama simple.</span></li>
+      </ol>
+      <h4>Planta baja</h4>
+      <ol class="anot" style="counter-reset:a 3">
+        <li><span><b>Living-comedor</b> con sofá cama.</span></li>
+        <li><span><b>Salamandra a leña</b> para las noches patagónicas.</span></li>
+        <li><span><b>Barra</b> que separa la cocina del living.</span></li>
+      </ol>
+      <h4>Afuera</h4>
+      <ol class="anot" style="counter-reset:a 6">
+        <li><span><b>Cochera semicubierta</b> y <b>parrilla individual</b>.</span></li>
+      </ol>
+      <table class="ficha">
+        <tr><th>Superficie</th><td>80 m² en dos plantas</td></tr>
+        <tr><th>Capacidad</th><td>Hasta 6 personas + 1 bebé en cuna</td></tr>
+        <tr><th>Camas</th><td>1 doble · 1 cucheta · 1 simple · sofá cama</td></tr>
+        <tr><th>Desayuno</th><td>Opcional, con cargo</td></tr>
+        <tr><th>Lavado de vajilla</th><td>Servicio opcional, con cargo</td></tr>
+      </table>
+      <div class="precio-desde"><span>Desde</span><b data-precio="cab-baja"></b><span>por noche, hasta 4 personas</span><span class="ej">Precio de ejemplo</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- HOSTERÍA: DOBLE PÁGINA -->
+<section id="hosteria"><div class="wrap">
+  <div class="folio"><span>La hostería</span><b>p. 8–10</b></div>
+  <div class="doble">
+    <div class="pag izq">
+      <span class="kicker">Doble página</span>
+      <h2>Cuatro habitaciones y un desayuno casero</h2>
+      <figure><img class="foto" style="border:1px solid var(--tinta)" src="https://cabanaslaestancia.com.ar/images/hosteria-front2.jpeg" alt="Frente de la hostería La Estancia" data-tipo="cab" data-rotulo="Frente de la hostería" onerror="fb(this)"><figcaption>El frente de la hostería.</figcaption></figure>
+      <div class="cats">
+        <div>
+          <h3>Habitación</h3>
+          <p>24 m² · desayuno buffet incluido</p>
+          <span class="pr"><span data-precio="hab-baja"></span> <span class="ej">Precio de ejemplo</span></span>
+        </div>
+        <div>
+          <h3>Superior</h3>
+          <p>24 m² · 2 de las 4 habitaciones</p>
+          <span class="pr"><span data-precio="sup-baja"></span> <span class="ej">Precio de ejemplo</span></span>
+        </div>
+      </div>
+      <ul class="vin">
+        <li>Desayuno buffet con productos caseros.</li>
+        <li>Ropa blanca, WiFi y mucama incluidos.</li>
+        <li>Acceso a la pileta del complejo.</li>
+        <li>Ideal para sumar abuelos o amigos a una cabaña: ver <a href="#mixta">estadía mixta</a>.</li>
+      </ul>
+      <div class="num"><span>8</span><span>La Estancia · Verano 2027</span></div>
+    </div>
+    <div class="pag">
+      <div class="hab-fotos">
+        <figure><img class="foto" src="https://cabanaslaestancia.com.ar/images/hosteria/hosteria-02.jpg" alt="Habitación de la hostería La Estancia" data-tipo="hab" data-rotulo="Habitación de hostería · 24 m²" onerror="fb(this)"><figcaption>Habitación de la hostería.</figcaption></figure>
+        <div class="par">
+          <figure><img class="foto" src="https://cabanaslaestancia.com.ar/images/hosteria/hosteria-03.jpg" alt="Otra habitación de la hostería" data-tipo="hab" data-rotulo="Habitación" onerror="fb(this)"></figure>
+          <figure><img class="foto" src="https://cabanaslaestancia.com.ar/images/hosteria/hosteria-04.jpg" alt="Detalle de habitación de la hostería" data-tipo="hab" data-rotulo="Habitación" onerror="fb(this)"></figure>
+        </div>
+        <p style="font-size:13px;color:var(--gris);margin:0">Precios por habitación y por noche, base 2 personas, con desayuno. <span class="ej">Precio de ejemplo</span></p>
+      </div>
+      <div class="num"><span>La Estancia · Verano 2027</span><span>9</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- SERVICIOS -->
+<section id="servicios" style="padding-top:20px"><div class="wrap">
+  <div class="folio"><span>Columna de servicios</span><b>p. 11</b></div>
+  <div class="serv-grid">
+    <div>
+      <h2>Qué incluye</h2>
+      <p style="margin:10px 0 0;color:var(--gris)">En las 6 unidades, salvo donde se aclara.</p>
+    </div>
+    <div>
+      <h3>Incluido</h3>
+      <ul class="vin">
+        <li>Pileta del complejo</li>
+        <li>WiFi gratis</li>
+        <li>Mucama</li>
+        <li>Ropa blanca</li>
+        <li>Hostería: desayuno buffet casero</li>
+        <li>Cabañas: cochera semicubierta, parrilla individual, salamandra a leña y AA en el dormitorio principal</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Opcional y condiciones</h3>
+      <ul class="vin">
+        <li>Desayuno para cabañas: con cargo (<span data-precio="desayuno"></span> por persona y noche <span class="ej">Precio de ejemplo</span>)</li>
+        <li>Lavado de vajilla en cabañas: con cargo</li>
+        <li>Menores de 3 años: sin cargo</li>
+        <li>Seña del 30% para confirmar</li>
+      </ul>
+      <h3 style="margin-top:16px">Medios de pago</h3>
+      <div class="pagos"><span>Transferencia</span><span>Débito</span><span>Crédito</span><span>PayPal</span><span>Mercado Pago</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- TARIFAS -->
+<section class="temp" id="tarifas"><div class="wrap">
+  <div class="folio"><span>Temporadas y tarifas 2027</span><b>p. 12</b></div>
+  <h2>Tarifas por noche, temporada por temporada</h2>
+  <p style="margin:0;color:#DAD3C4">En pesos argentinos. Hoy la web dice “Consulte disponibilidad y tarifas”: así se vería con precios a la vista. <span class="ej">Todos los valores son precio de ejemplo</span></p>
+  <div class="tabla-wrap">
+    <table class="tarifas">
+      <thead><tr><th>Temporada</th><th>Fechas 2027</th><th>Cabaña 80 m²<br><small>hasta 4 personas</small></th><th>Habitación</th><th>Superior</th></tr></thead>
+      <tbody id="tabTarifas"></tbody>
+    </table>
+  </div>
+  <ul class="vin reglas-mini">
+    <li>Cabaña: persona adicional (5.ª y 6.ª) <span data-precio="extra"></span> por noche <span class="ej">Precio de ejemplo</span></li>
+    <li>Menores de 3 años sin cargo (no suman persona ni desayuno)</li>
+    <li>Habitaciones: base 2 personas, desayuno incluido</li>
+    <li>Cada noche se cobra según su temporada</li>
+  </ul>
+</div></section>
+
+<!-- DISPONIBILIDAD -->
+<section id="disponibilidad"><div class="wrap">
+  <div class="folio"><span>Disponibilidad</span><b>p. 13</b></div>
+  <div class="cal-nav">
+    <button type="button" id="calPrev" aria-label="Meses anteriores">‹</button>
+    <button type="button" id="calNext" aria-label="Meses siguientes">›</button>
+    <label for="calUnidad" class="ej" style="font-size:13px">Ver unidad:</label>
+    <select id="calUnidad">
+      <option value="cab">Cabañas 80 m²</option>
+      <option value="hab">Habitaciones</option>
+      <option value="sup">Habitaciones superiores</option>
+    </select>
+  </div>
+  <div class="cal-grid">
+    <div class="mes" id="mes0"></div>
+    <div class="mes" id="mes1"></div>
+    <div class="sync">
+      <h3>Sin dobles reservas</h3>
+      <ul class="vin">
+        <li>Se sincroniza con Booking y Airbnb.</li>
+        <li>Tocá un día libre para la entrada y otro para la salida: el cupón se completa solo.</li>
+        <li>Días rayados: ocupados.</li>
+      </ul>
+      <p class="ej" style="white-space:normal;margin:10px 0 0">Calendario de ejemplo.</p>
+    </div>
+  </div>
+  <div class="leyenda">
+    <span><i style="background:var(--tulipan)"></i>Alta de verano</span>
+    <span><i style="background:var(--rojo)"></i>Carnaval</span>
+    <span><i style="background:var(--tronco)"></i>Semana Santa</span>
+    <span><i style="background:#5D7F95"></i>Invierno · nieve</span>
+    <span><i style="background:#D9536B"></i>Tulipanes</span>
+  </div>
+</div></section>
+
+<!-- MIXTA + CUPÓN -->
+<section class="mixta" id="mixta"><div class="wrap">
+  <div class="folio"><span>Armá tu estadía mixta</span><b>p. 14–15</b></div>
+  <div class="mixta-head">
+    <h2>Abuelos en la hostería, <span>familia en la cabaña</span></h2>
+    <div>
+      <div class="esquema">
+        <div><b>Cabaña 80 m²</b>Hasta 6 + bebé · salamandra · parrilla</div>
+        <div><b>+ Habitación</b>Con desayuno buffet, a pasos</div>
+      </div>
+      <p style="margin:12px 0 0;font-size:15px">Una sola consulta, un solo total y una sola seña.</p>
+    </div>
+  </div>
+
+  <div class="reserva" id="cupon">
+    <form class="cupon" id="form" onsubmit="return false" novalidate>
+      <span class="tijera" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1E1B16" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg></span>
+      <h3>Cupón de reserva</h3>
+      <p class="sub">Completalo y mirá a la derecha el mensaje exacto que le llega a La Estancia.</p>
+
+      <fieldset>
+        <legend>¿Dónde se quedan?</legend>
+        <div class="opciones">
+          <label><input type="radio" name="tipo" value="hab">Habitación de hostería<small>Normal o superior, con desayuno</small></label>
+          <label><input type="radio" name="tipo" value="cab">Cabaña 80 m²<small>Hasta 6 + bebé en cuna</small></label>
+          <label><input type="radio" name="tipo" value="mix" checked>Estadía mixta<small>Cabaña + habitación</small></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Fechas</legend>
+        <div class="campos">
+          <div class="campo"><label for="fIn">Entrada</label><input type="date" id="fIn" value="2027-01-09" min="2026-12-28"></div>
+          <div class="campo"><label for="fOut">Salida</label><input type="date" id="fOut" value="2027-01-14" min="2026-12-29"></div>
+        </div>
+      </fieldset>
+
+      <div class="bloque-u" id="bCab">
+        <h4>Cabaña 80 m² <span class="ej">hasta 6 personas + 1 bebé en cuna</span></h4>
+        <div class="campos">
+          <div class="campo"><label for="cPax">Personas (3 años o más)</label><select id="cPax"></select></div>
+          <div class="campo"><label for="cBebe">Menores de 3</label><select id="cBebe"><option value="0">Ninguno</option><option value="1" selected>1 (en cuna)</option></select></div>
+        </div>
+        <label class="check"><input type="checkbox" id="cDes"><span>Sumar desayuno en la cabaña (<span data-precio="desayuno"></span> por persona y noche <span class="ej">Precio de ejemplo</span>)</span></label>
+      </div>
+
+      <div class="bloque-u" id="bHab">
+        <h4>Habitación de hostería <span class="ej">24 m² · con desayuno</span></h4>
+        <div class="campos">
+          <div class="campo"><label for="hCat">Categoría</label><select id="hCat"><option value="hab">Habitación</option><option value="sup" selected>Superior</option></select></div>
+          <div class="campo"><label for="hPax">Personas</label><select id="hPax"><option value="1">1</option><option value="2" selected>2</option></select></div>
+        </div>
+      </div>
+
+      <span class="aviso3">Menores de 3 sin cargo: ya descontados del cálculo</span>
+
+      <fieldset style="margin-top:16px">
+        <legend>Tus datos</legend>
+        <div class="campos">
+          <div class="campo ancho"><label for="nom">Nombre y apellido</label><input type="text" id="nom" placeholder="Ej.: Laura Gómez" autocomplete="name"></div>
+          <div class="campo ancho"><label for="desde">Viajan desde</label><input type="text" id="desde" placeholder="Ej.: Neuquén"></div>
+        </div>
+      </fieldset>
+
+      <div class="cuenta" id="cuenta" aria-live="polite"></div>
+      <p class="err" id="err"></p>
+    </form>
+
+    <aside class="chat" aria-label="Vista previa del mensaje de WhatsApp">
+      <div class="chat-top">
+        <span class="av"><img src="https://cabanaslaestancia.com.ar/images/logo-laestancia.svg" alt="" onerror="this.replaceWith(document.createTextNode('LE'))"></span>
+        <span><b>Hostería y Cabañas La Estancia</b><small>+54 9 2945 68-4306</small></span>
+      </div>
+      <div class="chat-body">
+        <div class="chat-fecha"><span>Así le llega tu consulta</span></div>
+        <p class="tipeando" id="tipeando"></p>
+        <div class="burbuja" id="burbuja"></div>
+      </div>
+      <div class="chat-pie">
+        <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          Enviar por WhatsApp
+        </a>
+        <p>La seña del 30% se paga después, con el link de Mercado Pago que te manda La Estancia (demo).</p>
+      </div>
+    </aside>
+  </div>
+</div></section>
+
+<!-- ALREDEDORES -->
+<section id="alrededores"><div class="wrap">
+  <div class="folio"><span>Alrededores y cómo llegar</span><b>p. 16–17</b></div>
+  <div class="alr-grid">
+    <div>
+      <h2>Desde el pueblo del molino</h2>
+      <figure class="mapa">
+        <svg viewBox="0 0 640 460" role="img" aria-label="Esquema de distancias desde La Estancia, en Trevelin">
+          <rect width="640" height="460" fill="#F8F5EE"/>
+          <path d="M0 40 L70 10 L120 60 L170 20 L220 70 L250 30 L300 80 L300 0 L0 0Z" fill="#D9D4C8"/>
+          <text x="20" y="100" font-family="Inder,sans-serif" font-size="12" fill="#625D54" letter-spacing="2">CORDILLERA</text>
+          <g stroke="#1E1B16" stroke-width="2" fill="none">
+            <path d="M330 300 L470 150" stroke-dasharray="0"/>
+            <path d="M470 150 L540 60" stroke-dasharray="6 5"/>
+            <path d="M330 300 L180 330" />
+            <path d="M180 330 L60 360" stroke-dasharray="6 5"/>
+            <path d="M330 300 L250 420" stroke-dasharray="6 5"/>
+          </g>
+          <path d="M300 285 Q330 270 360 290 Q330 320 300 285Z" fill="#203A2C" opacity=".15"/>
+          <circle cx="330" cy="300" r="14" fill="#E9B10F" stroke="#1E1B16" stroke-width="2.5"/>
+          <g font-family="Mirza,Georgia,serif" fill="#1E1B16">
+            <text x="350" y="328" font-size="22" font-weight="700">La Estancia · Trevelin</text>
+            <text x="350" y="348" font-family="Inder,sans-serif" font-size="12" fill="#625D54">Alarcón 598 · canal del viejo molino</text>
+            <circle cx="470" cy="150" r="9" fill="#203A2C"/>
+            <text x="486" y="150" font-size="20">Esquel</text>
+            <text x="486" y="170" font-family="Inder,sans-serif" font-size="13">~25 km · La Trochita</text>
+            <circle cx="540" cy="60" r="8" fill="#fff" stroke="#1E1B16" stroke-width="2"/>
+            <text x="440" y="40" font-size="20">Cerro La Hoya</text>
+            <text x="440" y="58" font-family="Inder,sans-serif" font-size="13">~35 km</text>
+            <circle cx="180" cy="330" r="8" fill="#7A4E2E"/>
+            <text x="120" y="310" font-size="20">Molino Nant Fach</text>
+            <text x="120" y="292" font-family="Inder,sans-serif" font-size="13">~22 km</text>
+            <circle cx="60" cy="360" r="8" fill="#fff" stroke="#1E1B16" stroke-width="2"/>
+            <text x="20" y="392" font-size="18">Paso a Chile</text>
+            <text x="20" y="410" font-family="Inder,sans-serif" font-size="13">Futaleufú · ~50 km</text>
+            <circle cx="250" cy="420" r="8" fill="#203A2C"/>
+            <text x="268" y="426" font-size="18">P. N. Los Alerces</text>
+            <text x="268" y="444" font-family="Inder,sans-serif" font-size="13">acceso desde Trevelin</text>
+          </g>
+          <text x="620" y="450" text-anchor="end" font-family="Inder,sans-serif" font-size="11" fill="#625D54">Esquema sin escala · distancias aproximadas</text>
+        </svg>
+      </figure>
+    </div>
+    <div>
+      <ul class="lugares">
+        <li><b>En el pueblo</b><div><strong>Plaza de Trevelin y casas de té galesas</strong><span>La merienda galesa, la tradición del valle.</span></div></li>
+        <li><b>Octubre</b><div><strong>Campos de tulipanes</strong><span>La primavera de Trevelin, en flor.</span></div></li>
+        <li><b>~22 km</b><div><strong>Molino Nant Fach</strong><span>Molino harinero, emblema de la zona.</span></div></li>
+        <li><b>Parque</b><div><strong>Parque Nacional Los Alerces</strong><span>Lagos, bosque y alerces milenarios.</span></div></li>
+        <li><b>~25 km</b><div><strong>Esquel</strong><span>La Trochita y Laguna La Zeta.</span></div></li>
+        <li><b>~35 km</b><div><strong>Cerro La Hoya</strong><span>Temporada de esquí: julio a septiembre.</span></div></li>
+        <li><b>Frontera</b><div><strong>Paso a Chile por Futaleufú</strong><span>Para una escapada al otro lado.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section class="faq" id="preguntas"><div class="wrap">
+  <div class="folio"><span>Preguntas de los huéspedes</span><b>p. 18</b></div>
+  <div class="faq-grid">
+    <h2>Lo que siempre preguntan</h2>
+    <div>
+      <details open><summary>¿Incluye ropa blanca?</summary><ul class="vin"><li>Sí, en todas las unidades.</li><li>También mucama y WiFi.</li></ul></details>
+      <details><summary>¿Los chicos pagan?</summary><ul class="vin"><li>Menores de 3 años: sin cargo.</li><li>En la cabaña entra un bebé en cuna además de las 6 personas.</li></ul></details>
+      <details><summary>¿Cuál es el horario de check-in?</summary><ul class="vin"><li>Se coordina por WhatsApp al confirmar.</li><li>Te esperan con un “hola”.</li></ul></details>
+      <details><summary>¿Se aceptan mascotas?</summary><ul class="vin"><li>Consultalo por WhatsApp antes de reservar.</li></ul></details>
+      <details><summary>¿Las cabañas tienen desayuno?</summary><ul class="vin"><li>Es opcional y tiene cargo.</li><li>En la hostería el desayuno buffet está incluido.</li></ul></details>
+      <details><summary>¿Cómo pago?</summary><ul class="vin"><li>Transferencia, débito, crédito, PayPal o Mercado Pago.</li><li>Seña del 30% para confirmar; el resto, según indique La Estancia.</li></ul></details>
+    </div>
+  </div>
+</div></section>
+
+<!-- PARA VOS -->
+<section class="paravos" id="paravos"><div class="wrap">
+  <div class="pv-grid">
+    <div>
+      <span class="kicker" style="color:var(--tinta)">Página para el dueño</span>
+      <h2>Para vos, La Estancia</h2>
+      <button class="btn" type="button" id="duenoBtn2" style="margin-top:18px">Ver como dueño</button>
+    </div>
+    <ul class="vin">
+      <li><b>Menos mensajes repetidos:</b> fechas, personas, unidad y total llegan en un solo WhatsApp.</li>
+      <li><b>Agenda con cupos:</b> 4 habitaciones y 2 cabañas a la vista, sincronizadas con Booking y Airbnb.</li>
+      <li><b>La seña entra antes de confirmar:</b> 30% por Mercado Pago, sin perseguir a nadie.</li>
+      <li><b>Sin comisión por reserva:</b> lo que hoy se lleva Booking queda en La Estancia.</li>
+    </ul>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div>
+    <h3>Hostería y Cabañas La Estancia</h3>
+    <ul class="vin" style="color:#E4E9E2">
+      <li>Alarcón 598 y Gendarmería Nacional, Trevelin, Chubut</li>
+      <li>WhatsApp <a href="https://wa.me/5492945684306">+54 9 2945 68-4306</a> · Tel. (02945) 481006</li>
+      <li><a href="mailto:info@cabanaslaestancia.com.ar">info@cabanaslaestancia.com.ar</a> · Instagram @hosterialaestanciatrevelin</li>
+    </ul>
+  </div>
+  <div>
+    <p style="margin:0">“Tu estadía comienza con un ‘hola’.”</p>
+    <p style="margin:8px 0 0">Acomodate.</p>
+  </div>
+  <p class="legal">Prototipo de demostración preparado para Hostería y Cabañas La Estancia por Resolviendo Kos · No es la web oficial</p>
+</div></footer>
+
+<!-- PANEL DEL DUEÑO -->
+<div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTit">
+  <div class="panel-in">
+    <div class="panel-top">
+      <h2 id="panelTit">Ver como dueño <span class="marca-ej">Panel de ejemplo</span></h2>
+      <button class="cerrar" type="button" id="cerrarPanel" aria-label="Cerrar panel">×</button>
+    </div>
+    <div class="panel-body">
+      <div class="kpis">
+        <div><b>7</b><span>consultas esta semana</span></div>
+        <div><b>4</b><span>señas cobradas</span></div>
+        <div><b id="kSenas"></b><span>en señas <span class="ej">Precio de ejemplo</span></span></div>
+        <div><b>83%</b><span>ocupación semana 11–17 ene</span></div>
+      </div>
+      <div>
+        <h3>Consultas que entraron <span class="ej">Panel de ejemplo</span></h3>
+        <div id="consultas"></div>
+      </div>
+      <div>
+        <h3>Cupos · semana del 11 al 17 de enero</h3>
+        <div class="agenda-wrap"><table class="agenda" id="agenda"></table></div>
+        <div class="leyenda"><span><i style="background:var(--pino)"></i>Ocupado</span><span><i style="background:var(--tulipan-cl)"></i>Con seña</span><span><i style="background:#fff"></i>Libre</span></div>
+        <h3 style="margin-top:20px">Señas cobradas</h3>
+        <table class="senas" id="senas"></table>
+        <div class="ahorro" id="ahorro"></div>
+        <div class="protocolo"><b>Ojo:</b> tu página /protocolo todavía muestra reglas de pandemia (barbijo, distancia, turnos de pileta). En esta web las reglas de la casa van en bullets, al día.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var WA='5492945684306';
+  var $=function(id){return document.getElementById(id);};
+  var fmt=function(n){return '$'+Math.round(n).toLocaleString('es-AR');};
+  var r500=function(n){return Math.round(n/500)*500;};
+
+  /* Tarifas de ejemplo (base temporada baja) */
+  var BASE={cab:90000, hab:58000, sup:70000};
+  var EXTRA=15000, DESAYUNO=8500;
+  var TEMP={
+    alta:{n:'Alta de verano',f:'2 ene – 28 feb',k:1.7},
+    carnaval:{n:'Carnaval',f:'6 – 9 feb',k:1.85},
+    santa:{n:'Semana Santa',f:'25 – 28 mar',k:1.4},
+    invierno:{n:'Vacaciones de invierno · nieve en La Hoya',f:'julio',k:1.5},
+    tulipanes:{n:'Primavera de tulipanes',f:'octubre',k:1.3},
+    media:{n:'Media (esquí ago–sep, mar, nov, dic)',f:'resto del año',k:1.2},
+    baja:{n:'Baja',f:'abril a junio',k:1}
+  };
+  function precio(u,t){return r500(BASE[u]*TEMP[t].k);}
+  function temporada(d){
+    var m=d.getMonth()+1, x=d.getDate();
+    if(m===2 && x>=6 && x<=9) return 'carnaval';
+    if((m===1 && x>=2) || m===2) return 'alta';
+    if(m===3 && x>=25 && x<=28) return 'santa';
+    if(m===7) return 'invierno';
+    if(m===10) return 'tulipanes';
+    if(m>=4 && m<=6) return 'baja';
+    return 'media';
+  }
+
+  /* precios sueltos en la página */
+  var sueltos={'cab-baja':precio('cab','baja'),'hab-baja':'desde '+fmt(precio('hab','baja')),'sup-baja':'desde '+fmt(precio('sup','baja')),'desayuno':DESAYUNO,'extra':EXTRA};
+  document.querySelectorAll('[data-precio]').forEach(function(el){
+    var v=sueltos[el.dataset.precio]; el.textContent=typeof v==='number'?fmt(v):v;
+  });
+
+  /* tabla de tarifas */
+  var orden=['alta','carnaval','santa','invierno','tulipanes','media','baja'];
+  $('tabTarifas').innerHTML=orden.map(function(t){
+    return '<tr><td class="tn">'+TEMP[t].n+'</td><td>'+TEMP[t].f+'</td>'+
+      ['cab','hab','sup'].map(function(u){return '<td><b>'+fmt(precio(u,t))+'</b><br><span class="ej">Precio de ejemplo</span></td>';}).join('')+'</tr>';
+  }).join('');
+
+  /* selects de personas */
+  var cp=$('cPax'); for(var i=1;i<=6;i++){var o=document.createElement('option');o.value=i;o.textContent=i;if(i===4)o.selected=true;cp.appendChild(o);}
+
+  /* fechas */
+  function d(s){var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2]);}
+  function iso(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2);}
+  var DS=['dom','lun','mar','mié','jue','vie','sáb'], MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  function largo(x){return DS[x.getDay()]+' '+x.getDate()+' '+MS[x.getMonth()]+' '+x.getFullYear();}
+
+  function tipo(){return document.querySelector('input[name=tipo]:checked').value;}
+
+  var ultimo='';
+  var tTimer=null;
+  function calcular(){
+    var t=tipo();
+    $('bCab').style.display=(t==='hab')?'none':'';
+    $('bHab').style.display=(t==='cab')?'none':'';
+    var err='';
+    var a=$('fIn').value, b=$('fOut').value;
+    var ini=a?d(a):null, fin=b?d(b):null;
+    var noches=(ini&&fin)?Math.round((fin-ini)/864e5):0;
+    if(!ini||!fin) err='Elegí la fecha de entrada y la de salida.';
+    else if(noches<1) err='La salida tiene que ser después de la entrada.';
+    else if(noches>30) {err='Para más de 30 noches, consultá directo.'; }
+    var cPax=+$('cPax').value, bebe=+$('cBebe').value, cDes=$('cDes').checked;
+    var hCat=$('hCat').value, hPax=+$('hPax').value;
+    var totCab=0, totHab=0, totDes=0, temps={};
+    if(!err){
+      for(var k=0;k<noches;k++){
+        var n=new Date(ini.getFullYear(),ini.getMonth(),ini.getDate()+k);
+        var tt=temporada(n); temps[tt]=(temps[tt]||0)+1;
+        if(t!=='hab'){ totCab+=precio('cab',tt)+Math.max(0,cPax-4)*EXTRA; if(cDes) totDes+=cPax*DESAYUNO; }
+        if(t!=='cab'){ totHab+=precio(hCat,tt); }
+      }
+    }
+    var total=totCab+totHab+totDes, sena=r500(total*0.3);
+    var nomCat=hCat==='sup'?'Habitación superior':'Habitación';
+    var filas='';
+    if(!err){
+      if(t!=='hab') filas+='<div class="fila"><span>Cabaña 80 m² · '+noches+' noche'+(noches>1?'s':'')+(cPax>4?' (incluye '+(cPax-4)+' persona'+(cPax-4>1?'s':'')+' adicional'+(cPax-4>1?'es':'')+')':'')+'</span><span>'+fmt(totCab)+' <span class="ej">Precio de ejemplo</span></span></div>';
+      if(t!=='hab' && cDes) filas+='<div class="fila"><span>Desayuno en cabaña · '+cPax+' pers. × '+noches+' noches</span><span>'+fmt(totDes)+' <span class="ej">Precio de ejemplo</span></span></div>';
+      if(t!=='cab') filas+='<div class="fila"><span>'+nomCat+' con desayuno · '+noches+' noche'+(noches>1?'s':'')+'</span><span>'+fmt(totHab)+' <span class="ej">Precio de ejemplo</span></span></div>';
+      if(t!=='hab' && bebe) filas+='<div class="fila"><span>Menor de 3 años (cuna)</span><span>$0 · sin cargo</span></div>';
+      filas+='<div class="fila tot"><span>Total</span><span>'+fmt(total)+' <span class="ej">Precio de ejemplo</span></span></div>';
+      filas+='<div class="fila sena"><span>Seña 30% por Mercado Pago (demo)</span><span>'+fmt(sena)+' <span class="ej">Precio de ejemplo</span></span></div>';
+    }
+    $('cuenta').innerHTML=filas;
+    $('err').textContent=err;
+
+    /* mensaje */
+    var nom=$('nom').value.trim(), desde=$('desde').value.trim();
+    var L=[];
+    L.push('¡Hola, La Estancia!'+(nom?' Soy '+nom+(desde?', de '+desde:'')+'.':(desde?' Viajamos desde '+desde+'.':'')));
+    var unidad=t==='hab'?nomCat+' de hostería':(t==='cab'?'Cabaña 80 m²':'Estadía mixta: Cabaña 80 m² + '+nomCat.toLowerCase()+' de hostería');
+    L.push('Quiero reservar: '+unidad);
+    if(ini&&fin&&noches>0){
+      L.push('• Entrada: '+largo(ini));
+      L.push('• Salida: '+largo(fin)+' ('+noches+' noche'+(noches>1?'s':'')+')');
+      var ts=Object.keys(temps).map(function(x){return TEMP[x].n.split(' (')[0].toLowerCase()+(Object.keys(temps).length>1?' ('+temps[x]+')':'');}).join(', ');
+      L.push('• Temporada: '+ts);
+    } else L.push('• Fechas: a definir');
+    if(t!=='hab') L.push('• Cabaña: '+cPax+' persona'+(cPax>1?'s':'')+(bebe?' + 1 menor de 3 en cuna (sin cargo)':'')+(cDes?', con desayuno':', sin desayuno'));
+    if(t!=='cab') L.push('• '+nomCat+': '+hPax+' persona'+(hPax>1?'s':'')+', con desayuno buffet');
+    if(!err){
+      L.push('• Total: '+fmt(total)+' (precio de ejemplo)');
+      L.push('• Seña 30%: '+fmt(sena)+' por Mercado Pago');
+    }
+    L.push('¿Me confirman disponibilidad y el link para la seña? ¡Gracias!');
+    var msg=L.join('\n');
+    $('waBtn').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+    window.__ultimaReserva={total:total,sena:sena,err:err};
+    if(msg!==ultimo){
+      ultimo=msg;
+      $('tipeando').textContent='escribiendo…';
+      $('burbuja').classList.add('esc');
+      clearTimeout(tTimer);
+      tTimer=setTimeout(function(){
+        var hora=new Date(); var hh=('0'+hora.getHours()).slice(-2)+':'+('0'+hora.getMinutes()).slice(-2);
+        $('burbuja').textContent=msg;
+        var s=document.createElement('span'); s.className='hora'; s.textContent=hh; $('burbuja').appendChild(s);
+        $('burbuja').classList.remove('esc');
+        $('tipeando').textContent='';
+      },280);
+    }
+    pintarCal();
+  }
+  ['fIn','fOut','cPax','cBebe','cDes','hCat','hPax','nom','desde'].forEach(function(id){
+    $(id).addEventListener('input',calcular); $(id).addEventListener('change',calcular);
+  });
+  document.querySelectorAll('input[name=tipo]').forEach(function(r){r.addEventListener('change',calcular);});
+
+  /* Calendario de ejemplo */
+  var mesBase=new Date(2027,0,1);
+  function ocupado(x,u){
+    var s=x.getFullYear()*372+x.getMonth()*31+x.getDate();
+    var semilla={cab:7,hab:11,sup:5}[u];
+    var tt=temporada(x);
+    var lim=tt==='alta'||tt==='carnaval'?4:(tt==='invierno'?3:2);
+    return ((s*semilla+13)%10)<lim && ((s+semilla)%3!==0);
+  }
+  function pintarMes(el,y,m){
+    var u=$('calUnidad').value;
+    var a=$('fIn').value?d($('fIn').value):null, b=$('fOut').value?d($('fOut').value):null;
+    var h='<h3>'+MESES[m]+' '+y+'<span class="ej">Calendario de ejemplo</span></h3><div class="dias">';
+    ['lu','ma','mi','ju','vi','sá','do'].forEach(function(x){h+='<span class="dn">'+x+'</span>';});
+    var p=new Date(y,m,1), off=(p.getDay()+6)%7;
+    for(var i=0;i<off;i++) h+='<span></span>';
+    var dim=new Date(y,m+1,0).getDate();
+    var hoy=new Date(2026,11,28);
+    for(var x=1;x<=dim;x++){
+      var f=new Date(y,m,x), oc=ocupado(f,u)||f<hoy;
+      var cls='t-'+temporada(f);
+      if(oc) cls+=' oc';
+      if(a&&+f===+a || b&&+f===+b) cls+=' sel'; else if(a&&b&&f>a&&f<b) cls+=' ran';
+      h+='<button type="button" class="'+cls+'" data-d="'+iso(f)+'"'+(oc?' disabled aria-label="'+x+' ocupado"':' aria-label="'+x+' de '+MESES[m]+' libre"')+'>'+x+'<span class="tt"></span></button>';
+    }
+    el.innerHTML=h+'</div>';
+  }
+  function pintarCal(){
+    pintarMes($('mes0'),mesBase.getFullYear(),mesBase.getMonth());
+    var n=new Date(mesBase.getFullYear(),mesBase.getMonth()+1,1);
+    pintarMes($('mes1'),n.getFullYear(),n.getMonth());
+  }
+  var clicPaso=0;
+  document.querySelector('.cal-grid').addEventListener('click',function(e){
+    var bt=e.target.closest('button[data-d]'); if(!bt||bt.disabled) return;
+    if(clicPaso===0){ $('fIn').value=bt.dataset.d; var nx=d(bt.dataset.d); nx.setDate(nx.getDate()+1); $('fOut').value=iso(nx); clicPaso=1; }
+    else { if(d(bt.dataset.d)<=d($('fIn').value)){ $('fIn').value=bt.dataset.d; var n2=d(bt.dataset.d); n2.setDate(n2.getDate()+1); $('fOut').value=iso(n2); } else { $('fOut').value=bt.dataset.d; clicPaso=0; } }
+    var u=$('calUnidad').value;
+    var radio=document.querySelector('input[name=tipo][value='+(u==='cab'?(tipo()==='hab'?'cab':tipo()):(tipo()==='cab'?'hab':tipo()))+']');
+    if(radio) radio.checked=true;
+    if(u!=='cab') $('hCat').value=u;
+    calcular();
+  });
+  $('calPrev').addEventListener('click',function(){ if(mesBase>new Date(2027,0,1)){mesBase=new Date(mesBase.getFullYear(),mesBase.getMonth()-1,1);} else {mesBase=new Date(2026,11,1);} pintarCal(); });
+  $('calNext').addEventListener('click',function(){ if(mesBase<new Date(2027,10,1)) mesBase=new Date(mesBase.getFullYear(),mesBase.getMonth()+1,1); pintarCal(); });
+  $('calUnidad').addEventListener('change',pintarCal);
+
+  /* Panel del dueño (ejemplo) */
+  var consultas=[
+    {q:'Hoy 09:12',e:'Seña cobrada',ok:1,m:'¡Hola, La Estancia! Soy Mariana, de Córdoba.\nQuiero reservar: Estadía mixta: Cabaña 80 m² + habitación superior de hostería\n• Entrada: lun 11 ene 2027\n• Salida: sáb 16 ene 2027 (5 noches)\n• Cabaña: 4 personas + 1 menor de 3 en cuna (sin cargo), sin desayuno\n• Habitación superior: 2 personas, con desayuno buffet\n• Total: '+fmt(5*(precio('cab','alta')+precio('sup','alta')))+' (precio de ejemplo)\n• Seña 30%: '+fmt(r500(5*(precio('cab','alta')+precio('sup','alta'))*.3))+' por Mercado Pago'},
+    {q:'Ayer 21:40',e:'Esperando seña',ok:0,m:'¡Hola, La Estancia! Soy Diego, de Bahía Blanca.\nQuiero reservar: Cabaña 80 m²\n• Entrada: sáb 6 feb 2027\n• Salida: mar 9 feb 2027 (3 noches)\n• Temporada: carnaval\n• Cabaña: 6 personas, con desayuno\n• Total: '+fmt(3*(precio('cab','carnaval')+2*EXTRA+6*DESAYUNO))+' (precio de ejemplo)'},
+    {q:'Ayer 16:05',e:'Seña cobrada',ok:1,m:'¡Hola, La Estancia! Soy Sofía, de Rosario.\nQuiero reservar: Habitación de hostería\n• Entrada: mié 13 ene 2027\n• Salida: dom 17 ene 2027 (4 noches)\n• Habitación: 2 personas, con desayuno buffet\n• Total: '+fmt(4*precio('hab','alta'))+' (precio de ejemplo)'}
+  ];
+  $('consultas').innerHTML=consultas.map(function(c){
+    var div=document.createElement('div'); div.textContent=c.m;
+    return '<div class="consulta"><div class="quien"><span>'+c.q+' · WhatsApp</span><span class="estado'+(c.ok?' ok':'')+'">'+c.e+'</span></div><div class="burbuja">'+div.innerHTML+'</div></div>';
+  }).join('');
+  var dias=['lun 11','mar 12','mié 13','jue 14','vie 15','sáb 16','dom 17'];
+  var filas=[['Cabaña 1',[2,2,2,2,2,1,1]],['Cabaña 2',[1,1,1,1,0,1,1]],['Habitación 1',[1,1,0,0,1,1,1]],['Habitación 2',[0,1,1,1,1,1,0]],['Superior 1',[2,2,2,2,2,0,0]],['Superior 2',[1,1,1,0,1,1,1]]];
+  var ag='<tr><th>Unidad</th>'+dias.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr>';
+  filas.forEach(function(f){ ag+='<tr><td>'+f[0]+'</td>'+f[1].map(function(v){return '<td class="'+['li','oc','se'][v]+'">'+['libre','ocup.','seña'][v]+'</td>';}).join('')+'</tr>'; });
+  $('agenda').innerHTML=ag;
+  var senas=[['Mariana · mixta 11–16 ene',r500(5*(precio('cab','alta')+precio('sup','alta'))*.3)],['Sofía · habitación 13–17 ene',r500(4*precio('hab','alta')*.3)],['Familia de Neuquén · cabaña 2 · 18–24 ene',r500(6*precio('cab','alta')*.3)],['Pareja de La Plata · superior 2 · 20–23 ene',r500(3*precio('sup','alta')*.3)]];
+  var totS=0;
+  $('senas').innerHTML=senas.map(function(s){totS+=s[1];return '<tr><td>'+s[0]+'</td><td>'+fmt(s[1])+' <span class="ej">Precio de ejemplo</span></td></tr>';}).join('')+'<tr><td><b>Total en señas</b></td><td><b>'+fmt(0)+'</b></td></tr>';
+  $('senas').querySelector('tr:last-child td:last-child b').textContent=fmt(totS);
+  $('kSenas').textContent=fmt(totS);
+  function pintarAhorro(){
+    var ventas=Math.round(totS/0.3), comision=r500(ventas*0.15), r=window.__ultimaReserva||{total:0};
+    $('ahorro').innerHTML='<span class="kicker">Ahorro frente a Booking (~15%)</span><br>Reservas directas de estas señas: '+fmt(ventas)+' <span class="ej">Precio de ejemplo</span><br><b>'+fmt(comision)+'</b> de comisión que no pagás <span class="ej">Precio de ejemplo</span>'+
+      (r.total&&!r.err?'<br><span style="font-size:14px">La reserva que armaste en el cupón: '+fmt(r.total)+' → '+fmt(r500(r.total*.15))+' menos de comisión. <span class="ej">Precio de ejemplo</span></span>':'');
+  }
+  var ultimoFoco=null;
+  function abrir(){ultimoFoco=document.activeElement;pintarAhorro();$('panel').classList.add('abierto');document.body.style.overflow='hidden';$('cerrarPanel').focus();}
+  function cerrar(){$('panel').classList.remove('abierto');document.body.style.overflow='';if(ultimoFoco)ultimoFoco.focus();}
+  $('duenoBtn').addEventListener('click',abrir);
+  $('duenoBtn2').addEventListener('click',abrir);
+  $('cerrarPanel').addEventListener('click',cerrar);
+  $('panel').addEventListener('click',function(e){if(e.target===$('panel'))cerrar();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('panel').classList.contains('abierto'))cerrar();});
+
+  calcular();
+})();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Hostería y Cabañas La Estancia"></script>
+</body>
+</html>
