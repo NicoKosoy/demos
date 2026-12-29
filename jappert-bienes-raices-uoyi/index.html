@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Jappert Bienes Raíces · San Francisco, Córdoba · Prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Rose:wght@400;600;700&family=Parkinsans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --papel:#F2EEE5;--papel2:#E8E2D4;--tinta:#141513;--gris:#66655E;--borde:#D6CFBE;
+ --senal:#E8551E;--senal2:#C2410F;--salvia:#8FAE97;--bosque:#22332A;--crema:#FBF8F1;--wa:#D9FDD3;
+ --d:'Red Rose',Georgia,serif;--t:'Parkinsans',system-ui,sans-serif
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--t);line-height:1.5;font-size:16px}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.w{max-width:1220px;margin:0 auto;padding:0 22px}
+.ej{font-size:11px;color:var(--gris);font-weight:400;letter-spacing:.02em;white-space:nowrap}
+.firma{font-size:12.5px;color:var(--gris);border-bottom:1px solid var(--borde)}
+.firma .w{padding-top:7px;padding-bottom:7px;display:flex;gap:6px 14px;flex-wrap:wrap}
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(242,238,229,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--borde)}
+.top .w{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{height:38px;width:auto}
+.logo .txt{font-family:var(--d);font-weight:700;font-size:24px;letter-spacing:-.01em;line-height:1}
+.logo .txt small{display:block;font-family:var(--t);font-weight:500;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gris);margin-top:3px}
+.nav{display:flex;gap:20px;margin-left:auto;font-size:14.5px}
+.nav+.modo{margin-left:0}
+.nav a{text-decoration:none;color:var(--gris)}
+.nav a:hover{color:var(--tinta)}
+.modo{margin-left:auto;display:flex;border:1.5px solid var(--tinta);border-radius:999px;overflow:hidden;font-size:13.5px;flex-shrink:0}
+.modo button{border:0;background:transparent;padding:7px 13px;font-weight:600}
+.modo button[aria-pressed=true]{background:var(--tinta);color:var(--crema)}
+/* hero */
+.hero{padding:46px 0 56px}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.kick{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--senal2);font-weight:600;margin:0 0 14px}
+h1{font-family:var(--d);font-weight:700;font-size:clamp(38px,5.4vw,72px);line-height:.98;letter-spacing:-.025em;margin:0 0 22px}
+h1 em{font-style:normal;color:var(--senal)}
+.lead{font-size:17.5px;color:#34342f;max-width:520px;margin:0 0 24px}
+.pasos{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:9px;max-width:500px}
+.pasos li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:15px}
+.pasos b{font-family:var(--d);font-size:15px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--tinta);display:grid;place-items:center}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--tinta);background:transparent}
+.btn.full{background:var(--tinta);color:var(--crema)}
+.btn.or{background:var(--senal);border-color:var(--senal);color:#fff}
+/* deck */
+.mesa{position:relative}
+.mesa-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;font-size:13.5px;color:var(--gris)}
+.mesa-h strong{font-family:var(--d);color:var(--tinta);font-size:17px}
+.deck{position:relative;height:520px;touch-action:pan-y}
+.card{position:absolute;inset:0;background:var(--crema);border-radius:22px;border:1px solid var(--borde);box-shadow:0 18px 40px -22px rgba(20,21,19,.45);overflow:hidden;display:flex;flex-direction:column;user-select:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.card .ph{position:relative;flex:1;min-height:0;background:var(--papel2)}
+.card .ph img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.card .zona{position:absolute;left:14px;top:14px;background:var(--crema);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600}
+.card .n{position:absolute;right:14px;top:14px;background:var(--tinta);color:var(--crema);border-radius:999px;padding:5px 11px;font-size:12px}
+.card .body{padding:16px 18px 18px}
+.card h3{font-family:var(--d);font-size:21px;line-height:1.12;margin:0 0 8px;letter-spacing:-.01em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.chips li{font-size:12.5px;border:1px solid var(--borde);border-radius:999px;padding:3px 10px;background:#fff}
+.precio{font-family:var(--d);font-size:22px;font-weight:700}
+.sello{position:absolute;top:26px;padding:6px 14px;border:3px solid;border-radius:8px;font-family:var(--d);font-weight:700;font-size:22px;opacity:0;transform:rotate(-12deg);background:rgba(251,248,241,.85)}
+.sello.si{left:22px;color:#1f7a45;border-color:#1f7a45}
+.sello.no{right:22px;color:var(--senal2);border-color:var(--senal2);transform:rotate(12deg)}
+.acciones{display:flex;justify-content:center;gap:14px;margin-top:16px}
+.acciones button{display:flex;align-items:center;gap:8px;border-radius:999px;padding:11px 20px;font-weight:600;border:1.5px solid var(--tinta);background:var(--crema)}
+.acciones .si{background:var(--tinta);color:var(--crema)}
+.acciones svg{width:18px;height:18px}
+.fin{position:absolute;inset:0;border-radius:22px;border:1.5px dashed var(--borde);display:grid;place-items:center;text-align:center;padding:30px}
+.fin h3{font-family:var(--d);font-size:26px;margin:0 0 8px}
+.ayuda{font-size:12.5px;color:var(--gris);text-align:center;margin-top:10px}
+/* secciones */
+section{padding:64px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px;flex-wrap:wrap}
+h2{font-family:var(--d);font-size:clamp(30px,3.6vw,46px);line-height:1.02;letter-spacing:-.02em;margin:0}
+.sub{color:var(--gris);margin:8px 0 0;max-width:560px}
+/* catalogo */
+.filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px;position:sticky;top:63px;z-index:10;background:var(--papel);padding:10px 0;border-bottom:1px solid var(--borde)}
+.filtros .grupo{display:flex;gap:6px;flex-wrap:wrap}
+.filtros button{border:1.5px solid var(--borde);background:var(--crema);border-radius:999px;padding:7px 13px;font-size:13.5px}
+.filtros button[aria-pressed=true]{border-color:var(--tinta);background:var(--tinta);color:var(--crema)}
+.filtros .sep{width:1px;height:24px;background:var(--borde);margin:0 4px}
+.filtros .cuenta{margin-left:auto;font-size:13.5px;color:var(--gris)}
+.filas{border-top:2px solid var(--tinta)}
+.fila{display:grid;grid-template-columns:54px 300px 1fr 200px;gap:22px;padding:20px 0;border-bottom:1px solid var(--borde);align-items:center}
+.fila .num{font-family:var(--d);font-size:34px;color:var(--salvia);font-weight:700}
+.tira{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:4px;height:170px;border-radius:14px;overflow:hidden;cursor:pointer}
+.tira img{width:100%;height:100%;object-fit:cover;background:var(--papel2)}
+.tira img:first-child{grid-row:1/3}
+.tira.una{grid-template-columns:1fr}
+.fila h3{font-family:var(--d);font-size:23px;line-height:1.1;margin:0 0 6px}
+.fila .donde{font-size:14px;color:var(--gris);margin:0 0 10px}
+.fila .der{text-align:right;display:grid;gap:8px;justify-items:end}
+.mini{border:1.5px solid var(--tinta);background:transparent;border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600}
+.mini.on{background:var(--senal);border-color:var(--senal);color:#fff}
+.vacio{padding:30px 0;color:var(--gris)}
+/* lista corta + whatsapp */
+.corta{background:var(--bosque);color:var(--crema)}
+.corta h2{color:var(--crema)}
+.corta .sub{color:#b9c8bd}
+.corta-g{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:start}
+.corta-g>*,.hero .w>*,.tas>*,.dgrid>*{min-width:0}
+.comp{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:18px;overflow:auto}
+.comp table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+.comp th,.comp td{padding:11px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.1);vertical-align:top}
+.comp thead th{font-family:var(--d);font-size:16px;font-weight:600;line-height:1.15}
+.comp tbody th{color:#b9c8bd;font-weight:400;width:120px}
+.comp .mejor{color:#ffd2bd;font-weight:600}
+.comp .vacia{padding:34px 20px;color:#b9c8bd;text-align:center}
+.form{display:grid;gap:12px;margin-top:22px}
+.form label{display:grid;gap:5px;font-size:13.5px;color:#cfdad2}
+.form input,.form select{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:11px 12px;color:var(--crema)}
+.form select option{color:#141513}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chat{background:#E9E2D6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='4' cy='4' r='1.2' fill='%23d8cfbf'/%3E%3C/svg%3E");border-radius:18px;overflow:hidden;color:var(--tinta);position:sticky;top:90px}
+.chat-h{background:#1F2C26;color:#fff;padding:11px 14px;display:flex;align-items:center;gap:10px;font-size:14px}
+.chat-h .av{width:34px;height:34px;border-radius:50%;background:var(--senal);display:grid;place-items:center;font-family:var(--d);font-weight:700}
+.chat-h small{display:block;color:#b9c8bd;font-size:11.5px}
+.chat-b{padding:18px 14px 16px;min-height:250px}
+.bub{background:var(--wa);border-radius:12px 12px 2px 12px;padding:10px 12px 18px;margin-left:auto;max-width:92%;font-size:14px;white-space:pre-wrap;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bub .hora{position:absolute;right:9px;bottom:3px;font-size:10.5px;color:#6b7a6f}
+.bub .cur{display:inline-block;width:7px;height:15px;background:#1f7a45;vertical-align:-2px;animation:p 1s steps(1) infinite}
+@keyframes p{50%{opacity:0}}
+.chat-f{padding:0 14px 16px}
+.chat-f .btn{width:100%;justify-content:center;background:#1f7a45;border-color:#1f7a45;color:#fff}
+.chat-nota{font-size:12px;color:var(--gris);padding:0 14px 14px;margin:0}
+/* proyectos */
+.proy{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.pr{border-radius:18px;overflow:hidden;background:var(--crema);border:1px solid var(--borde);display:flex;flex-direction:column}
+.pr:nth-child(1){grid-column:span 5}.pr:nth-child(2){grid-column:span 7}.pr:nth-child(3){grid-column:span 12;flex-direction:row}
+.pr .img{height:240px;background:var(--papel2)}
+.pr:nth-child(3) .img{height:auto;flex:1;min-height:220px}
+.pr img{width:100%;height:100%;object-fit:cover}
+.pr .tx{padding:18px 20px 22px}
+.pr:nth-child(3) .tx{flex:1}
+.estado{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:var(--salvia);color:var(--bosque);margin-bottom:8px}
+.estado.v{background:var(--tinta);color:var(--crema)}
+.pr h3{font-family:var(--d);font-size:24px;margin:0 0 8px}
+.pr ul{margin:0 0 12px;padding-left:18px;font-size:14.5px}
+/* tasación */
+.tas{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.tas ul{padding-left:18px;margin:14px 0 0}
+.tasbox{background:var(--crema);border:1px solid var(--borde);border-radius:18px;padding:22px}
+.tasbox .form label{color:var(--gris)}
+.tasbox .form input,.tasbox .form select{background:#fff;border-color:var(--borde);color:var(--tinta)}
+.tasbox .bub{margin-top:14px}
+/* equipo */
+.eq{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.per{display:grid;gap:10px}
+.per .f{aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--papel2)}
+.per .f img{width:100%;height:100%;object-fit:cover}
+.per b{font-family:var(--d);font-size:19px;display:block}
+.per span{font-size:13.5px;color:var(--gris)}
+/* dueño */
+.duenio{display:none;background:#1A1B19;color:var(--crema);padding:44px 0 60px}
+body.vd .duenio{display:block}
+body.vd .solo-cli{display:none}
+.panel-tag{display:inline-block;background:var(--senal);color:#fff;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.duenio h2{color:var(--crema);margin-top:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
+.kpi{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px}
+.kpi b{font-family:var(--d);font-size:32px;display:block;line-height:1.1}
+.kpi span{font-size:13px;color:#aeb5ad}
+.dgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+.dbox{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px}
+.dbox h3{font-family:var(--d);font-size:19px;margin:0 0 12px}
+.consulta{background:#0F1A15;border-radius:12px;padding:12px;margin-bottom:10px}
+.consulta .meta{font-size:12px;color:#aeb5ad;margin-bottom:6px;display:flex;justify-content:space-between}
+.consulta .bub{max-width:100%;margin:0;font-size:13.5px;color:var(--tinta)}
+.agenda{width:100%;border-collapse:collapse;font-size:13.5px}
+.agenda th,.agenda td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.1);text-align:left}
+.agenda th{color:#aeb5ad;font-weight:400}
+.slot{display:inline-block;border-radius:6px;padding:2px 7px;font-size:12px;background:rgba(143,174,151,.25)}
+.slot.l{background:rgba(255,255,255,.07);color:#aeb5ad}
+.ahorro{margin-top:16px}
+.ahorro .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px}
+.ahorro .row b{font-family:var(--d)}
+.paravos{margin-top:22px;border-top:1px solid rgba(255,255,255,.14);padding-top:20px}
+.paravos ul{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;padding-left:18px;margin:12px 0 0}
+/* ficha */
+dialog{border:0;padding:0;border-radius:20px;max-width:980px;width:calc(100% - 24px);background:var(--crema);color:var(--tinta)}
+dialog::backdrop{background:rgba(20,21,19,.65)}
+.ficha{display:grid;grid-template-columns:1.2fr .8fr}
+.gal{position:relative;background:#111;min-height:420px}
+.gal img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.gal .nav2{position:absolute;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center}
+.gal .nav2 button{background:var(--crema);border:0;border-radius:999px;width:38px;height:38px;font-weight:700}
+.gal .nav2 span{background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:4px 10px;font-size:12.5px}
+.fx{padding:22px;display:grid;gap:12px;align-content:start}
+.fx h3{font-family:var(--d);font-size:24px;line-height:1.1;margin:0}
+.fx ul{margin:0;padding-left:18px;font-size:14.5px}
+.fx iframe{width:100%;height:170px;border:0;border-radius:12px;background:var(--papel2)}
+.cerrar{position:absolute;top:10px;right:10px;z-index:3;background:var(--crema);border:0;border-radius:999px;width:36px;height:36px;font-size:20px;line-height:1}
+footer{border-top:1px solid var(--borde);padding:34px 0 40px;font-size:14px;color:var(--gris)}
+footer .w{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+footer b{color:var(--tinta)}
+.aviso{grid-column:1/-1;font-size:12.5px;border-top:1px solid var(--borde);padding-top:16px}
+@media (max-width:960px){
+ .hero .w,.corta-g,.tas,.dgrid{grid-template-columns:1fr}
+ .nav{display:none}
+ .modo{margin-left:auto}
+ .fila{grid-template-columns:1fr;gap:12px}
+ .fila .num{display:none}
+ .fila .der{justify-items:start;text-align:left;grid-auto-flow:column;align-items:center;justify-content:start}
+ .tira{height:200px}
+ .pr:nth-child(n){grid-column:span 12}
+ .pr:nth-child(3){flex-direction:column}
+ .pr:nth-child(3) .img{min-height:220px}
+ .eq{grid-template-columns:1fr 1fr}
+ .kpis{grid-template-columns:1fr 1fr}
+ .paravos ul{grid-template-columns:1fr}
+ .ficha{grid-template-columns:1fr}
+ .gal{min-height:280px}
+ .chat{position:static}
+}
+@media (max-width:520px){
+ .w{padding:0 16px}
+ .logo img{height:30px}
+ .logo .txt{font-size:20px}
+ .modo button{padding:6px 9px;font-size:12.5px}
+ .hero{padding:28px 0 40px}
+ .deck{height:470px}
+ .dos{grid-template-columns:1fr}
+ .filtros{top:57px}
+ .filtros .sep{display:none}
+ .filtros .cuenta{width:100%;margin-left:0}
+ section{padding:48px 0}
+ footer .w{grid-template-columns:1fr}
+ footer{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+
+<div class="firma"><div class="w"><span>Prototipo preparado para Jappert Bienes Raíces · 29 de diciembre de 2026</span><span>San Francisco, Córdoba</span></div></div>
+
+<header class="top"><div class="w">
+ <a class="logo" href="#inicio" aria-label="Jappert Bienes Raíces">
+  <img src="https://www.jappert.com/logo.png" alt="Jappert" onerror="this.remove()">
+  <span class="txt">Jappert<small>Bienes Raíces</small></span>
+ </a>
+ <nav class="nav solo-cli">
+  <a href="#catalogo">Propiedades</a><a href="#lista">Lista corta</a><a href="#proyectos">Desarrollos</a><a href="#tasacion">Tasación</a><a href="#equipo">Equipo</a>
+ </nav>
+ <div class="modo" role="group" aria-label="Vista">
+  <button type="button" id="mCli" aria-pressed="true">Vista cliente</button>
+  <button type="button" id="mDue" aria-pressed="false">Ver como dueño</button>
+ </div>
+</div></header>
+
+<!-- PANEL DUEÑO -->
+<div class="duenio" id="duenio"><div class="w">
+ <span class="panel-tag">Panel de ejemplo</span>
+ <h2>Lo que ve Andrés cuando abre el panel un lunes a la mañana</h2>
+ <p class="sub" style="color:#aeb5ad">Datos de muestra para mostrar cómo funcionaría. Nada de esto es real todavía.</p>
+ <div class="kpis">
+  <div class="kpi"><b>14</b><span>consultas esta semana (ejemplo)</span></div>
+  <div class="kpi"><b>9</b><span>llegaron con la propiedad ya elegida</span></div>
+  <div class="kpi"><b>6</b><span>visitas agendadas</span></div>
+  <div class="kpi"><b>3</b><span>pedidos de tasación de propietarios</span></div>
+ </div>
+ <div class="dgrid">
+  <div class="dbox">
+   <h3>Consultas que entraron</h3>
+   <div class="consulta"><div class="meta"><span>Desde la lista corta · lun 09:12</span><span>Ejemplo</span></div>
+    <div class="bub">Hola Jappert, soy Carla. Me interesan:
+• Moderna casa con pileta en Distrito Universitario
+• Moderna casa zona noroeste con galería, asador y pileta
+Quiero visitarlas el sábado a la mañana.
+Pago: crédito hipotecario.
+¿Me confirman horario?<span class="hora">09:12</span></div></div>
+   <div class="consulta"><div class="meta"><span>Desde Tasación · dom 21:40</span><span>Ejemplo</span></div>
+    <div class="bub">Hola, soy Raúl. Quiero tasar una casa en barrio Catedral, 3 dormitorios, unos 180 m². Pienso vender en los próximos 6 meses.<span class="hora">21:40</span></div></div>
+   <div class="consulta"><div class="meta"><span>Desde la ficha · dom 18:05</span><span>Ejemplo</span></div>
+    <div class="bub">Hola, soy Martín. Me interesa: Gran terreno en barrio Villa Golf (600 m²). ¿Aceptan permuta por un auto?<span class="hora">18:05</span></div></div>
+  </div>
+  <div class="dbox">
+   <h3>Visitas de la semana</h3>
+   <table class="agenda">
+    <thead><tr><th></th><th>Mañana</th><th>Tarde</th></tr></thead>
+    <tbody>
+     <tr><th>Lun</th><td><span class="slot">Las Rosas · Sergio</span></td><td><span class="slot l">libre</span></td></tr>
+     <tr><th>Mar</th><td><span class="slot l">libre</span></td><td><span class="slot">Bv. 25 de Mayo · Andrés</span></td></tr>
+     <tr><th>Mié</th><td><span class="slot">Villa Golf · Andrés</span></td><td><span class="slot">S7 · Sergio</span></td></tr>
+     <tr><th>Jue</th><td><span class="slot l">libre</span></td><td><span class="slot l">libre</span></td></tr>
+     <tr><th>Vie</th><td><span class="slot">Distr. Universitario · Sergio</span></td><td><span class="slot l">libre</span></td></tr>
+     <tr><th>Sáb</th><td><span class="slot">Zona noroeste · Andrés</span></td><td>—</td></tr>
+    </tbody>
+   </table>
+   <div class="ahorro">
+    <h3 style="margin-top:18px">Reservas y ahorro</h3>
+    <div class="row"><span>Reservas cobradas antes de firmar (ejemplo)</span><b>2</b></div>
+    <div class="row"><span>Consultas que entraron sin pasar por un portal</span><b>14</b></div>
+    <div class="row"><span>Comisión al portal por cada consulta</span><b>$0</b></div>
+    <div class="row"><span>Abono mensual de la web (estimado)</span><b>menos que un mes de portal</b></div>
+   </div>
+  </div>
+ </div>
+ <div class="paravos">
+  <h3 style="font-family:var(--d);font-size:22px;margin:0">Para vos, Andrés</h3>
+  <ul>
+   <li>Menos mensajes repetidos: la consulta llega con la propiedad, el día de visita y la forma de pago.</li>
+   <li>Agenda de visitas con franjas libres para vos y para Sergio.</li>
+   <li>La reserva de un interesado entra antes de confirmar la visita al propietario.</li>
+   <li>Sin comisión por consulta: el comprador te escribe directo, no a 50 inmobiliarias de un portal.</li>
+  </ul>
+ </div>
+</div></div>
+
+<main class="solo-cli">
+<section class="hero" id="inicio"><div class="w">
+ <div>
+  <p class="kick">J. L. de Cabrera 1713 · San Francisco</p>
+  <h1>De Las Rosas a Villa Golf, <em>decidí</em> en cinco tarjetas.</h1>
+  <p class="lead">Las propiedades de Jappert, una por una. Deslizá a la derecha las que te gustan y armá tu lista corta para visitar con Andrés o Sergio.</p>
+  <ol class="pasos">
+   <li><b>1</b><span>Mirá cada propiedad y marcá <strong>Me interesa</strong> o <strong>Paso</strong>.</span></li>
+   <li><b>2</b><span>Compará tu lista corta lado a lado.</span></li>
+   <li><b>3</b><span>Mandá un solo WhatsApp con todo ya escrito.</span></li>
+  </ol>
+  <div class="btns"><a class="btn full" href="#catalogo">Ver todas en lista</a><a class="btn" href="#tasacion">Tasar mi propiedad</a></div>
+ </div>
+ <div class="mesa">
+  <div class="mesa-h"><strong>Mesa de decisión</strong><span id="mesaCta">0 en tu lista corta</span></div>
+  <div class="deck" id="deck"></div>
+  <div class="acciones"><button type="button" id="bNo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>Paso</button><button type="button" class="si" id="bSi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5l5 5L20 6.5"/></svg>Me interesa</button></div>
+  <p class="ayuda">También podés arrastrar la tarjeta. Tocá la foto para ver la ficha completa.</p>
+ </div>
+</div></section>
+
+<section id="catalogo" style="padding-top:20px"><div class="w">
+ <div class="sh"><div><h2>Todas las propiedades</h2><p class="sub">Filtrá por tipo, zona y lo que no puede faltar.</p></div></div>
+ <div class="filtros" id="filtros">
+  <div class="grupo" data-g="tipo"><button type="button" data-v="" aria-pressed="true">Todo</button><button type="button" data-v="casa" aria-pressed="false">Casas</button><button type="button" data-v="depto" aria-pressed="false">Deptos</button><button type="button" data-v="terreno" aria-pressed="false">Terrenos</button></div>
+  <span class="sep"></span>
+  <div class="grupo" data-g="dorm"><button type="button" data-v="0" aria-pressed="true">Cualquier dorm.</button><button type="button" data-v="2" aria-pressed="false">2 o más</button><button type="button" data-v="3" aria-pressed="false">3 o más</button></div>
+  <span class="sep"></span>
+  <div class="grupo" data-g="pileta"><button type="button" data-v="1" aria-pressed="false">Con pileta</button></div>
+  <span class="cuenta" id="cuenta"></span>
+ </div>
+ <div class="filas" id="filas"></div>
+</div></section>
+
+<section class="corta" id="lista"><div class="w">
+ <div class="sh"><div><h2>Tu lista corta</h2><p class="sub">Las que marcaste, lado a lado. Abajo se escribe solo el mensaje que le llega a Jappert.</p></div></div>
+ <div class="corta-g">
+  <div>
+   <div class="comp" id="comp"></div>
+   <div class="form" id="fVis">
+    <div class="dos">
+     <label>Tu nombre<input id="vNom" placeholder="Ej.: Carla" autocomplete="given-name"></label>
+     <label>¿Cuándo querés visitar?<select id="vDia"><option>esta semana</option><option>el sábado a la mañana</option><option>un día de semana a la tarde</option><option>cuando les quede cómodo</option></select></label>
+    </div>
+    <div class="dos">
+     <label>¿Cómo pensás pagar?<select id="vPago"><option value="">Prefiero no decir</option><option>contado</option><option>crédito hipotecario</option><option>vendo otra propiedad primero</option><option>consulto financiación</option></select></label>
+     <label>¿Con quién?<select id="vCon"><option>con quien esté disponible</option><option>con Andrés</option><option>con Sergio</option></select></label>
+    </div>
+   </div>
+  </div>
+  <div class="chat" aria-live="polite">
+   <div class="chat-h"><span class="av">J</span><div>Jappert Bienes Raíces<small>WhatsApp · 3564 358286</small></div></div>
+   <div class="chat-b"><div class="bub" id="bub"></div></div>
+   <div class="chat-f"><a class="btn" id="waBtn" target="_blank" rel="noopener" href="#">Enviar por WhatsApp</a></div>
+   <p class="chat-nota">Este es el texto exacto que le llegaría a Jappert.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="proyectos"><div class="w">
+ <div class="sh"><div><h2>Desarrollos propios</h2><p class="sub">Además de vender, Jappert construye en San Francisco.</p></div></div>
+ <div class="proy">
+  <article class="pr"><div class="img"><img src="https://www.jappert.com/_next/image?url=%2Flanding%2Fprojects%2Fcasa-pueyrredon%2F01.jpeg&w=1920&q=75" alt="Casa Pueyrredón" loading="lazy" onerror="fb(this,'Casa Pueyrredón')"></div>
+   <div class="tx"><span class="estado">En desarrollo</span><h3>Casa Pueyrredón</h3><ul><li>Llave en mano, con el servicio de construcción de Jappert</li><li>San Francisco, Córdoba</li></ul><button class="mini" type="button" data-proy="Casa Pueyrredón">Consultar este proyecto</button></div></article>
+  <article class="pr"><div class="img"><img src="https://www.jappert.com/_next/image?url=%2Flanding%2Fprojects%2Fs7%2F01.jpeg&w=1920&q=75" alt="Complejo S7" loading="lazy" onerror="fb(this,'Complejo S7')"></div>
+   <div class="tx"><span class="estado">En desarrollo</span><h3>Complejo S7</h3><ul><li>7 departamentos de 1 dormitorio</li><li>J. J. Paso Norte 3896 · Barrio Independencia, zona UTN</li><li>3 cocheras · patio o balcón según tipología</li><li>Financiación propia</li></ul><button class="mini" type="button" data-proy="Complejo S7">Consultar este proyecto</button></div></article>
+  <article class="pr"><div class="img"><img src="https://www.jappert.com/_next/image?url=%2Flanding%2Fprojects%2Fcasa-castelli%2F01.jpeg&w=1920&q=75" alt="Casa Castelli" loading="lazy" onerror="fb(this,'Casa Castelli')"></div>
+   <div class="tx"><span class="estado v">Vendida</span><h3>Casa Castelli</h3><ul><li>Obra ya entregada</li><li>Casa moderna con terminaciones de calidad</li></ul><button class="mini" type="button" data-proy="un proyecto similar a Casa Castelli">Consultar por uno similar</button></div></article>
+ </div>
+</div></section>
+
+<section id="tasacion" style="background:var(--papel2)"><div class="w tas">
+ <div>
+  <h2>¿Cuánto vale tu casa en San Francisco?</h2>
+  <p class="sub">Contanos tres datos y Jappert te contesta con una tasación seria.</p>
+  <ul>
+   <li>Precio de venta acorde al mercado.</li>
+   <li>Una referencia antes de negociar.</li>
+   <li>Proceso claro desde el primer día.</li>
+  </ul>
+ </div>
+ <div class="tasbox">
+  <div class="form">
+   <div class="dos">
+    <label>Tu nombre<input id="tNom" placeholder="Ej.: Raúl"></label>
+    <label>Barrio<select id="tBar"><option>Centro</option><option>Catedral</option><option>Las Rosas</option><option>Villa Golf</option><option>Independencia</option><option>Distrito Universitario</option><option>Iturraspe</option><option>Roca</option><option>Otro</option></select></label>
+   </div>
+   <div class="dos">
+    <label>Tipo<select id="tTip"><option>casa</option><option>departamento</option><option>terreno</option><option>local</option></select></label>
+    <label>Superficie aprox. (m²)<input id="tM2" type="number" min="0" placeholder="180"></label>
+   </div>
+   <label>¿Cuándo pensás vender?<select id="tCua"><option>en los próximos 6 meses</option><option>este año</option><option>solo quiero saber cuánto vale</option></select></label>
+  </div>
+  <div class="bub" id="tBub"></div>
+  <a class="btn or" id="tBtn" target="_blank" rel="noopener" href="#" style="margin-top:12px">Pedir tasación por WhatsApp</a>
+ </div>
+</div></section>
+
+<section id="equipo"><div class="w">
+ <div class="sh"><div><h2>Quiénes te atienden</h2><p class="sub">Un equipo joven que vive y trabaja en San Francisco.</p></div></div>
+ <div class="eq">
+  <div class="per"><div class="f"><img src="https://www.jappert.com/_next/image?url=%2Flanding%2Fteam%2Fandres-jappert.png&w=1920&q=75" alt="Andrés Jappert" loading="lazy" onerror="fb(this,'AJ')"></div><div><b>Andrés Jappert</b><span>Corredor Inmobiliario &amp; Director Comercial</span></div></div>
+  <div class="per"><div class="f"><img src="https://www.jappert.com/_next/image?url=%2Flanding%2Fteam%2Fsergio-montiel.png&w=1920&q=75" alt="Sergio Montiel" loading="lazy" onerror="fb(this,'SM')"></div><div><b>Sergio Montiel</b><span>Corredor Inmobiliario &amp; Asesor Comercial</span></div></div>
+  <div class="per"><div class="f"><img src="https://www.jappert.com/_next/image?url=%2Flanding%2Fteam%2Fjuan-pablo-grosso.png&w=1920&q=75" alt="Juan Pablo Grosso" loading="lazy" onerror="fb(this,'JG')"></div><div><b>Juan Pablo Grosso</b><span>Abogado especialista en Bienes Raíces</span></div></div>
+  <div class="per"><div class="f"><img src="https://www.jappert.com/_next/image?url=%2Flanding%2Fteam%2Fjuan-ignacio-rivoira.png&w=1920&q=75" alt="Juan Ignacio Rivoira" loading="lazy" onerror="fb(this,'JR')"></div><div><b>Juan Ignacio Rivoira</b><span>Coordinación Administrativa &amp; Gestión</span></div></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="w">
+ <div><b>Jappert Bienes Raíces</b><br>J. L. de Cabrera 1713, San Francisco, Córdoba<br>jappertbienesraices@gmail.com</div>
+ <div>WhatsApp 3564 358286 · 3564 641317<br>Instagram y TikTok @jappertbienesraices</div>
+ <div class="aviso">Prototipo de demostración preparado para Jappert Bienes Raíces por Resolviendo Kos · No es la web oficial. Fotos y propiedades tomadas de jappert.com; los precios son de ejemplo.</div>
+</div></footer>
+
+<dialog id="dF"><button class="cerrar" type="button" data-x aria-label="Cerrar">×</button><div id="dFc"></div></dialog>
+
+<script>
+const WA='543564358286';
+const IMG=p=>`https://www.jappert.com/_next/image?url=${encodeURIComponent(p)}&w=1920&q=75`;
+const P=[
+ {id:1,t:'Exclusiva residencia de categoría en Barrio Las Rosas',z:'Barrio Las Rosas',tipo:'casa',d:3,b:0,pil:0,pr:245000,f:['3 dormitorios','Cochera doble','Gran parque'],g:['01.jpeg','02.jpeg','03.jpeg','04.jpeg']},
+ {id:2,t:'Moderna casa zona noroeste con galería, asador y pileta',z:'Zona Noroeste',tipo:'casa',d:2,b:2,pil:1,pr:98000,f:['2 dormitorios','2 baños','Garage','Galería y asador','Pileta'],g:['01.jpeg','02.jpeg','03.jpeg','04.jpeg','05.jpeg','06.jpeg','07.jpeg']},
+ {id:3,t:'Departamento céntrico con balcón a estrenar',z:'Bv. 25 de Mayo',tipo:'depto',d:1,b:1,pil:0,pr:58000,f:['1 dormitorio','1 baño','Balcón','A estrenar'],g:['01.jpeg','02.jpeg','03.jpeg','04.jpeg','05.jpeg']},
+ {id:4,t:'Moderna casa con pileta en Distrito Universitario',z:'Distrito Universitario',tipo:'casa',d:3,b:2,pil:1,pr:135000,f:['3 dormitorios','2 baños','Garage','Pileta'],g:['01.jpeg','02.jpeg','03.jpeg','04.jpeg']},
+ {id:5,t:'Gran terreno en barrio Villa Golf',z:'Villa Golf',tipo:'terreno',d:0,b:0,pil:0,m2:600,pr:42000,f:['600 m²','Agua, luz y gas natural'],g:['01.jpg']}
+];
+P.forEach(p=>p.src=p.g.map(x=>IMG(`/landing/featured/prop-${p.id}/${x}`)));
+const usd=n=>'US$ '+n.toLocaleString('es-AR');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ilustración de reemplazo si la foto no carga */
+function fb(img,label){
+ img.onerror=null;
+ const l=(label||'Jappert').slice(0,26);
+ const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='xMidYMid slice'><rect width='400' height='300' fill='#E8E2D4'/><rect y='210' width='400' height='90' fill='#8FAE97'/><circle cx='318' cy='70' r='30' fill='#E8551E'/><path d='M110 210V140l70-52 70 52v70z' fill='#22332A'/><rect x='160' y='160' width='40' height='50' fill='#F2EEE5'/><path d='M250 210v-46h70v46z' fill='#141513' opacity='.85'/><text x='20' y='272' font-family='Georgia' font-size='22' fill='#FBF8F1'>${esc(l)}</text></svg>`;
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+const corta=new Set();
+/* ---------- mazo ---------- */
+const deck=document.getElementById('deck');let idx=0;
+function cardHTML(p,i){return `<div class="card" data-id="${p.id}" style="z-index:${10-i};transform:translateY(${i*10}px) scale(${1-i*.035});${i>2?'opacity:0':''}">
+ <div class="ph" data-ficha="${p.id}"><img src="${p.src[0]}" alt="${esc(p.t)}" onerror="fb(this,'${esc(p.z)}')"><span class="zona">${esc(p.z)}</span><span class="n">${p.id} / ${P.length}</span><span class="sello si">ME INTERESA</span><span class="sello no">PASO</span></div>
+ <div class="body"><h3>${esc(p.t)}</h3><ul class="chips">${p.f.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div><span class="precio">${usd(p.pr)}</span> <span class="ej">Precio de ejemplo</span></div></div></div>`}
+function pintarMazo(){
+ const rest=P.slice(idx);
+ deck.innerHTML=`<div class="fin"><div><h3>Viste las ${P.length}</h3><p>Tenés <b>${corta.size}</b> en tu lista corta.</p><div class="btns" style="justify-content:center"><a class="btn full" href="#lista">Ver lista corta</a><button class="btn" type="button" id="reMazo">Empezar de nuevo</button></div></div></div>`+rest.map((p,i)=>cardHTML(p,i)).reverse().join('');
+ const r=document.getElementById('reMazo');if(r)r.onclick=()=>{idx=0;pintarMazo()};
+ const top=deck.querySelector(`.card[data-id="${rest[0]?.id}"]`);if(top)arrastre(top);
+}
+function decidir(si){
+ const p=P[idx];if(!p)return;
+ const c=deck.querySelector(`.card[data-id="${p.id}"]`);
+ if(si)corta.add(p.id);
+ c.querySelector('.sello.'+(si?'si':'no')).style.opacity=1;
+ c.style.transform=`translateX(${si?140:-140}%) rotate(${si?18:-18}deg)`;c.style.opacity=0;
+ idx++;setTimeout(()=>{pintarMazo();todo()},330);
+}
+function arrastre(c){
+ let x0=null,dx=0;
+ c.addEventListener('pointerdown',e=>{x0=e.clientX;dx=0;c.style.transition='none';c.setPointerCapture(e.pointerId)});
+ c.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;
+  c.querySelector('.sello.si').style.opacity=Math.max(0,dx/120);c.querySelector('.sello.no').style.opacity=Math.max(0,-dx/120)});
+ const fin=e=>{if(x0===null)return;c.style.transition='';const d=dx;x0=null;
+  if(Math.abs(d)>90){decidir(d>0)}else{c.style.transform='';c.querySelectorAll('.sello').forEach(s=>s.style.opacity=0);
+   if(Math.abs(d)<6&&e.type==='pointerup'&&e.target.closest('[data-ficha]'))ficha(+c.dataset.id)}};
+ c.addEventListener('pointerup',fin);c.addEventListener('pointercancel',fin);
+}
+document.getElementById('bSi').onclick=()=>decidir(true);
+document.getElementById('bNo').onclick=()=>decidir(false);
+/* ---------- catálogo ---------- */
+const F={tipo:'',dorm:0,pileta:0};
+document.querySelectorAll('#filtros .grupo').forEach(g=>g.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const k=g.dataset.g;
+ if(k==='pileta'){F.pileta=F.pileta?0:1;b.setAttribute('aria-pressed',!!F.pileta)}
+ else{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));F[k]=k==='dorm'?+b.dataset.v:b.dataset.v}
+ filas();
+}));
+function filas(){
+ const l=P.filter(p=>(!F.tipo||p.tipo===F.tipo)&&(p.d>=F.dorm)&&(!F.pileta||p.pil));
+ document.getElementById('cuenta').textContent=`${l.length} de ${P.length} propiedades`;
+ document.getElementById('filas').innerHTML=l.length?l.map(p=>`<article class="fila">
+  <div class="num">0${p.id}</div>
+  <div class="tira ${p.src.length<3?'una':''}" data-ficha="${p.id}">${p.src.slice(0,p.src.length<3?1:3).map((s,i)=>`<img src="${s}" alt="${esc(p.t)} foto ${i+1}" loading="lazy" onerror="fb(this,'${esc(p.z)}')">`).join('')}</div>
+  <div><h3>${esc(p.t)}</h3><p class="donde">${esc(p.z)} · San Francisco · Venta</p><ul class="chips">${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="der"><div><span class="precio">${usd(p.pr)}</span><br><span class="ej">Precio de ejemplo</span></div>
+   <button class="mini ${corta.has(p.id)?'on':''}" type="button" data-toggle="${p.id}">${corta.has(p.id)?'En tu lista corta':'Sumar a lista corta'}</button>
+   <button class="mini" type="button" data-ficha="${p.id}" style="border-color:var(--borde)">Ver ficha</button></div>
+ </article>`).join(''):'<p class="vacio">No hay propiedades con esos filtros. Probá sacar alguno.</p>';
+}
+/* ---------- ficha ---------- */
+const dF=document.getElementById('dF');let gi=0,gp=null;
+function ficha(id){
+ gp=P.find(p=>p.id===id);gi=0;
+ document.getElementById('dFc').innerHTML=`<div class="ficha"><div class="gal"><img id="gImg" alt="${esc(gp.t)}"><div class="nav2"><button type="button" id="gA" aria-label="Anterior">‹</button><span id="gN"></span><button type="button" id="gS" aria-label="Siguiente">›</button></div></div>
+ <div class="fx"><span class="ej" style="font-size:12px">${esc(gp.z)} · San Francisco, Córdoba</span><h3>${esc(gp.t)}</h3>
+ <div><span class="precio">${usd(gp.pr)}</span> <span class="ej">Precio de ejemplo</span></div>
+ <ul>${gp.f.map(x=>`<li>${esc(x)}</li>`).join('')}<li>Operación: venta</li></ul>
+ <iframe title="Mapa de ${esc(gp.z)}" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(gp.z+', San Francisco, Córdoba')}&z=14&output=embed"></iframe>
+ <div class="btns"><button class="btn full" type="button" data-toggle="${gp.id}" id="fT">${corta.has(gp.id)?'En tu lista corta':'Sumar a lista corta'}</button><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Hola Jappert, me interesa: '+gp.t+'. ¿Me pasan más info?')}">WhatsApp</a></div></div></div>`;
+ const g=document.getElementById('gImg');
+ const ver=()=>{g.onerror=()=>fb(g,gp.z);g.src=gp.src[gi];document.getElementById('gN').textContent=`${gi+1} / ${gp.src.length}`};
+ document.getElementById('gA').onclick=()=>{gi=(gi-1+gp.src.length)%gp.src.length;ver()};
+ document.getElementById('gS').onclick=()=>{gi=(gi+1)%gp.src.length;ver()};
+ ver();dF.showModal();
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-toggle]');
+ if(t){const id=+t.dataset.toggle;corta.has(id)?corta.delete(id):corta.add(id);todo();
+  if(t.id==='fT')t.textContent=corta.has(id)?'En tu lista corta':'Sumar a lista corta';return}
+ const f=e.target.closest('[data-ficha]');if(f&&!f.closest('.card')){ficha(+f.dataset.ficha);return}
+ if(e.target.closest('[data-x]'))dF.close();
+ const pr=e.target.closest('[data-proy]');if(pr){window.open(`https://wa.me/${WA}?text=${encodeURIComponent('Hola Jappert, quiero consultar por '+pr.dataset.proy+'.')}`,'_blank','noopener')}
+});
+dF.addEventListener('click',e=>{if(e.target===dF)dF.close()});
+/* ---------- lista corta + burbuja ---------- */
+const $=id=>document.getElementById(id);
+function comp(){
+ const l=P.filter(p=>corta.has(p.id));
+ if(!l.length){$('comp').innerHTML='<div class="vacia">Todavía no marcaste ninguna. Usá la mesa de decisión de arriba o “Sumar a lista corta” en el listado.</div>';return}
+ const minP=Math.min(...l.map(p=>p.pr)),maxD=Math.max(...l.map(p=>p.d));
+ const fila=(lab,fn)=>`<tr><th>${lab}</th>${l.map(p=>`<td>${fn(p)}</td>`).join('')}</tr>`;
+ $('comp').innerHTML=`<table><thead><tr><th></th>${l.map(p=>`<th>${esc(p.t)}</th>`).join('')}</tr></thead><tbody>
+ ${fila('Zona',p=>esc(p.z))}
+ ${fila('Precio',p=>`<span class="${l.length>1&&p.pr===minP?'mejor':''}">${usd(p.pr)}</span><br><span class="ej" style="color:#b9c8bd">Precio de ejemplo</span>`)}
+ ${fila('Dormitorios',p=>`<span class="${l.length>1&&p.d===maxD&&p.d?'mejor':''}">${p.d||'—'}</span>`)}
+ ${fila('Baños',p=>p.b||'—')}
+ ${fila('Pileta',p=>p.pil?'Sí':'—')}
+ ${fila('',p=>`<button class="mini" style="border-color:#b9c8bd;color:#fbf8f1" type="button" data-toggle="${p.id}">Quitar</button>`)}
+ </tbody></table>`;
+}
+function hora(){const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')}
+let tipT=null;
+function escribir(el,txt,btn){
+ clearTimeout(tipT);let i=Math.max(0,Math.min(el.dataset.len?+el.dataset.len:0,txt.length));
+ const prev=el.dataset.txt||'';let c=0;while(c<prev.length&&c<txt.length&&prev[c]===txt[c])c++;i=c;
+ el.dataset.txt=txt;
+ const paso=()=>{i=Math.min(txt.length,i+3);el.innerHTML=esc(txt.slice(0,i))+(i<txt.length?'<span class="cur"></span>':'')+`<span class="hora">${hora()}</span>`;if(i<txt.length)tipT=setTimeout(paso,14)};
+ paso();btn.href=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
+}
+function msgVisita(){
+ const l=P.filter(p=>corta.has(p.id));const nom=$('vNom').value.trim();
+ let m=`Hola Jappert${nom?', soy '+nom:''}.`;
+ if(l.length){m+=` Me ${l.length>1?'interesan':'interesa'}:\n`+l.map(p=>`• ${p.t}`).join('\n')+`\nQuiero ${l.length>1?'visitarlas':'visitarla'} ${$('vDia').value}, ${$('vCon').value}.`}
+ else m+=` Quiero visitar propiedades ${$('vDia').value}.`;
+ if($('vPago').value)m+=`\nPago: ${$('vPago').value}.`;
+ m+='\n¿Me confirman horario?';return m;
+}
+function todo(){
+ $('mesaCta').textContent=`${corta.size} en tu lista corta`;
+ comp();filas();escribir($('bub'),msgVisita(),$('waBtn'));
+}
+['vNom','vDia','vPago','vCon'].forEach(id=>$(id).addEventListener('input',()=>escribir($('bub'),msgVisita(),$('waBtn'))));
+let tipT2=null;
+function msgTas(){
+ const n=$('tNom').value.trim(),m2=$('tM2').value;
+ return `Hola Jappert${n?', soy '+n:''}. Quiero tasar ${$('tTip').value==='casa'?'una casa':$('tTip').value==='terreno'?'un terreno':$('tTip').value==='local'?'un local':'un departamento'} en ${$('tBar').value}${m2?`, unos ${m2} m²`:''}. Pienso vender ${$('tCua').value}. ¿Cuándo pueden venir a verla?`;
+}
+function tas(){const el=$('tBub'),t=msgTas();el.innerHTML=esc(t)+`<span class="hora">${hora()}</span>`;$('tBtn').href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`}
+['tNom','tBar','tTip','tM2','tCua'].forEach(id=>$(id).addEventListener('input',tas));
+/* ---------- modo dueño ---------- */
+function modo(d){document.body.classList.toggle('vd',d);$('mCli').setAttribute('aria-pressed',!d);$('mDue').setAttribute('aria-pressed',d);window.scrollTo({top:0})}
+$('mCli').onclick=()=>modo(false);$('mDue').onclick=()=>modo(true);
+pintarMazo();todo();tas();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Jappert Bienes Raíces"></script>
+</body>
+</html>
