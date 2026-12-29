@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Alum-tec · Planilla de obra: aluminio o PVC (prototipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Spline+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F3EE;
+  --paper:#FFFFFF;
+  --ink:#22262A;
+  --ink-2:#5C6368;
+  --line:#D9D9D2;
+  --amarillo:#F2C230;
+  --amarillo-2:#E0AC12;
+  --alu:#9AA3A8;
+  --pvc:#FFFFFF;
+  --vidrio:#CFE2E6;
+  --wa:#DCF8C6;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Spline Sans",system-ui,sans-serif;font-size:15.5px;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amarillo-2);outline-offset:2px}
+.st{font-family:"Saira Stencil One",sans-serif;font-weight:400;letter-spacing:.01em}
+.eg{font-size:10.5px;color:var(--ink-2);font-weight:500;white-space:nowrap;letter-spacing:.02em}
+.num{font-variant-numeric:tabular-nums}
+
+.firma{font-size:12.5px;color:var(--ink-2);padding:9px 20px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.firma b{color:var(--ink);font-weight:600}
+
+/* cinta de obra */
+.cinta{height:12px;background:repeating-linear-gradient(-45deg,var(--amarillo) 0 14px,var(--ink) 14px 28px)}
+
+header.top{background:var(--ink);color:#fff;padding:20px 20px 0}
+.top .row1{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.marca{font-size:34px;line-height:1}
+.marca small{display:block;font-family:"Spline Sans";font-size:13px;color:#C5CACD;margin-top:6px;letter-spacing:0}
+.dato{display:flex;gap:18px;font-size:13px;color:#C5CACD;flex-wrap:wrap}
+.dato b{color:#fff}
+.top h1{font-size:clamp(34px,6.4vw,84px);line-height:.95;margin:26px 0 0;max-width:15ch}
+.top h1 span{color:var(--amarillo)}
+.top .bajada{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;padding:16px 0 18px}
+.top .bajada ul{margin:0;padding:0 0 0 18px;color:#DADDDF;font-size:15px;max-width:60ch}
+.tabs{display:flex;gap:0;border:1.5px solid #5B6166;border-radius:3px;overflow:hidden}
+.tabs button{border:0;background:none;color:#DADDDF;padding:10px 16px;cursor:pointer;font-weight:600;font-size:14px}
+.tabs button[aria-selected=true]{background:var(--amarillo);color:var(--ink)}
+
+/* layout planilla */
+.obra{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;align-items:start}
+@media (max-width:1060px){.obra{grid-template-columns:1fr}}
+.planilla{padding:22px 20px 30px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ph h2{margin:0;font-size:24px}
+.btn{border:1.5px solid var(--ink);background:var(--paper);padding:9px 14px;border-radius:3px;font-weight:600;cursor:pointer;font-size:14px}
+.btn.y{background:var(--amarillo);border-color:var(--amarillo-2)}
+.btn:hover{background:#FFF6D6}
+.tw{overflow-x:auto}
+.tabla input[type=number]::-webkit-inner-spin-button,.tabla input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.tabla input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.tabla{width:100%;border-collapse:collapse;background:var(--paper);border:1.5px solid var(--ink)}
+.tabla th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:9px 6px;background:#EAE9E2;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+.tabla td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:middle}
+.tabla select,.tabla input[type=number]{border:1.5px solid var(--line);border-radius:3px;background:#fff;padding:6px 6px;font-size:14px;width:100%}
+.tabla td.amb select{min-width:100px}.tabla td.tip select{min-width:126px}
+.tabla input[type=number]{width:54px;font-variant-numeric:tabular-nums}
+.tabla .thumb{width:46px;height:46px}
+.tabla .p{white-space:nowrap;padding-left:2px;font-variant-numeric:tabular-nums;font-weight:600;font-size:14px;text-align:right}
+.tabla .p .eg{display:block;font-weight:500}
+.tabla .p.off{color:#A7ACAF;font-weight:500}
+.tabla .x{border:0;background:none;cursor:pointer;color:var(--ink-2);font-size:18px;padding:4px 8px}
+.tabla td.chk{text-align:center}
+.tabla input[type=checkbox]{width:18px;height:18px;accent-color:var(--ink)}
+.tabla tfoot td{font-weight:700;border-top:1.5px solid var(--ink);border-bottom:0;background:#FBFAF6}
+.lineaN{font-size:12px;color:var(--ink-2)}
+/* planilla responsive: filas como fichas */
+@media (max-width:760px){
+  .tabla thead{display:none}
+  .tabla,.tabla tbody,.tabla tr,.tabla td{display:block;width:100%}
+  .tabla tbody tr{border-bottom:1.5px solid var(--ink);padding:12px 10px;display:grid;grid-template-columns:repeat(6,1fr);grid-template-areas:"th amb amb tip tip x" "w w h h q q" "cc cc cm cm . ." "pa pa pa pp pp pp";gap:8px}
+  .tabla td{border:0;padding:0}
+  .tabla td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
+  .tabla td.th{grid-area:th}.tabla td.amb{grid-area:amb}.tabla td.tip{grid-area:tip}.tabla td.x-c{grid-area:x;text-align:right}
+  .tabla td.cw{grid-area:w}.tabla td.ch{grid-area:h}.tabla td.cq{grid-area:q}.tabla td.cc{grid-area:cc}.tabla td.cm{grid-area:cm}.tabla td.pa{grid-area:pa}.tabla td.pp{grid-area:pp}
+  .tabla td.amb select,.tabla td.tip select{min-width:0}
+  .tabla td.p{text-align:left;font-size:16px}
+  .tabla input[type=number]{width:100%}
+  .tabla tfoot tr{display:grid;grid-template-columns:1fr 1fr;padding:12px 10px;gap:6px}
+  .tabla tfoot td.foot-l{grid-column:1/-1}
+  .tabla tfoot td:last-child{display:none}
+  .tabla tfoot td.p::before{display:block;font-size:11px;color:var(--ink-2);text-transform:uppercase;font-weight:500}
+  .tabla tfoot #tA::before{content:"Aluminio"}.tabla tfoot #tP::before{content:"PVC"}
+  .tabla td.chk{text-align:left}
+}
+
+/* comparador */
+.comp{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);background:var(--paper)}
+.comp>div{padding:16px}
+.comp>div+div{border-left:1.5px solid var(--ink)}
+.comp h3{margin:0 0 4px;font-size:22px}
+.comp .tot{font-size:26px;font-weight:700}
+.comp ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--ink-2)}
+.comp label{display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:600;cursor:pointer}
+.comp input{accent-color:var(--ink);width:18px;height:18px}
+.comp .sel{background:#FFF6D6}
+@media (max-width:560px){.comp{grid-template-columns:1fr}.comp>div+div{border-left:0;border-top:1.5px solid var(--ink)}}
+
+/* columna pedido */
+.pedido{background:var(--ink);color:#fff;padding:22px 20px;position:sticky;top:0;align-self:start}
+@media (min-width:1061px){.obra{background:linear-gradient(to right,transparent calc(100% - 340px),var(--ink) 0)}}
+@media (max-width:1060px){.pedido{position:static}}
+.pedido h2{margin:0 0 12px;font-size:22px;color:var(--amarillo)}
+.pedido label{display:block;font-size:12.5px;color:#C5CACD;margin:10px 0 4px}
+.pedido input,.pedido select{width:100%;background:#2F3439;border:1.5px solid #4A5157;border-radius:3px;padding:9px 10px;color:#fff;font-size:15px}
+.pedido .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wa-box{background:#ECE5DD;border-radius:6px;padding:12px;margin-top:16px;color:var(--ink)}
+.wa-box .t{font-size:12px;color:#5C6368;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.wa-box .t i{width:24px;height:24px;border-radius:50%;background:var(--amarillo);display:grid;place-items:center;font-style:normal;font-family:"Saira Stencil One";font-size:11px}
+.burbuja{background:var(--wa);border-radius:8px 0 8px 8px;padding:9px 11px 18px;font-size:13.5px;white-space:pre-wrap;line-height:1.42;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.burbuja .h{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#68786A}
+.burbuja .c{display:inline-block;width:7px;height:14px;background:#3A4A3A;vertical-align:-2px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.go{width:100%;margin-top:12px;background:#25A559;border:0;color:#fff;padding:14px;font-weight:700;border-radius:3px;cursor:pointer;font-size:15px}
+.go:hover{background:#1F8D4B}
+.pedido .tt{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #4A5157;margin-top:16px;padding-top:12px}
+.pedido .tt strong{font-size:24px;color:var(--amarillo)}
+.pedido .eg{color:#AEB4B8}
+
+/* para vos */
+.paravos{border-top:1.5px solid var(--ink);padding:30px 20px;display:grid;grid-template-columns:260px 1fr;gap:24px}
+.paravos h2{margin:0;font-size:30px;line-height:1}
+.paravos ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.paravos li{background:var(--paper);border-left:6px solid var(--amarillo);padding:12px 14px;font-size:14.5px}
+.paravos li b{display:block}
+@media (max-width:760px){.paravos{grid-template-columns:1fr}.paravos ol{grid-template-columns:1fr}}
+.pasos{padding:0 20px 34px;display:flex;gap:0;flex-wrap:wrap}
+.pasos div{flex:1 1 200px;border-top:4px solid var(--ink);padding:10px 12px 0 0;font-size:14.5px}
+.pasos b{font-family:"Saira Stencil One";font-size:26px;display:block;line-height:1}
+
+/* dueño */
+.duenio{padding:22px 20px 34px}
+.tag{display:inline-block;background:var(--amarillo);font-weight:700;font-size:12px;padding:4px 9px;border-radius:2px;letter-spacing:.04em}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 22px}
+.kp div{background:var(--paper);border:1.5px solid var(--ink);padding:12px}
+.kp span{font-size:12.5px;color:var(--ink-2);display:block}
+.kp strong{font-size:28px;font-family:"Saira Stencil One";font-weight:400}
+@media (max-width:760px){.kp{grid-template-columns:1fr 1fr}}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:900px){.dg{grid-template-columns:1fr}}
+.dg h3{margin:0 0 10px;font-size:20px}
+.inbox{display:grid;gap:10px}
+.inbox .meta{font-size:12px;color:var(--ink-2);display:flex;justify-content:space-between;margin-bottom:3px}
+.inbox .burbuja{border-radius:0 8px 8px 8px}
+.sem{width:100%;border-collapse:collapse;background:var(--paper);font-size:13.5px}
+.sem th,.sem td{border:1px solid var(--line);padding:7px;text-align:left;vertical-align:top}
+.sem th{background:#EAE9E2;font-size:12px}
+.sem .m{background:#FFF1C2}
+.lista{width:100%;border-collapse:collapse;font-size:14px;margin-top:16px;background:var(--paper)}
+.lista td{border-bottom:1px solid var(--line);padding:7px 8px}
+.lista td:last-child{text-align:right}
+.lista input{width:110px;border:1.5px solid var(--line);border-radius:3px;padding:5px 7px;text-align:right}
+
+footer{background:var(--ink);color:#BFC4C7;font-size:13px;padding:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer b{color:#fff}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:3px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="firma"><span>Prototipo preparado para <b>Alum-tec · Aberturas de aluminio y PVC</b> · 29 de diciembre de 2026</span><span>Cnel. Suárez, Olavarría</span></div>
+<div class="cinta" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="row1">
+    <div class="marca st">ALUM-TEC<small>Carpintería en aluminio y PVC · Olavarría</small></div>
+    <div class="dato"><span>Lun a vie <b>7 a 17 h</b></span><span>Estándar y <b>a medida</b></span><span>Cortinas de <b>PVC de enrollar</b></span></div>
+  </div>
+  <h1 class="st">Toda la obra en una planilla. <span>Aluminio o PVC</span>, lado a lado.</h1>
+  <div class="bajada">
+    <ul>
+      <li>Cargás cada vano de la casa: ambiente, tipo y medidas</li>
+      <li>Ves el precio de cada abertura en los dos materiales</li>
+      <li>Elegís y le mandás la planilla entera al taller por WhatsApp</li>
+    </ul>
+    <div class="tabs" role="tablist"><button role="tab" id="tC" aria-selected="true">Planilla del cliente</button><button role="tab" id="tD" aria-selected="false">Ver como dueño</button></div>
+  </div>
+</header>
+
+<div id="vC">
+<section class="obra">
+  <div class="planilla">
+    <div class="ph">
+      <h2 class="st">Planilla de aberturas</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="casa" type="button">Cargar casa tipo 2 dormitorios</button>
+        <button class="btn y" id="add" type="button">+ Agregar vano</button>
+      </div>
+    </div>
+    <div class="tw"><table class="tabla" id="tabla">
+      <thead><tr><th></th><th>Ambiente</th><th>Tipo</th><th>Ancho</th><th>Alto</th><th>Cant.</th><th>Cortina</th><th>Mosq.</th><th style="text-align:right">Aluminio</th><th style="text-align:right">PVC</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+      <tfoot><tr><td colspan="8" class="foot-l">Total de la obra <span class="eg">medidas en cm</span></td><td class="p" id="tA"></td><td class="p" id="tP"></td><td></td></tr></tfoot>
+    </table></div>
+
+    <div class="comp" id="comp">
+      <div id="cA">
+        <h3 class="st">Aluminio</h3>
+        <div class="tot num" id="cAt">—</div><span class="eg">Precio de ejemplo</span>
+        <ul><li>Perfil más fino, más vidrio a la vista</li><li>Colores: blanco, negro, natural</li><li>Ideal para paños grandes y corredizas</li></ul>
+        <label><input type="radio" name="mat" value="alu"> Elijo aluminio</label>
+      </div>
+      <div id="cP">
+        <h3 class="st">PVC</h3>
+        <div class="tot num" id="cPt">—</div><span class="eg">Precio de ejemplo</span>
+        <ul><li>Mejor aislación de frío y ruido</li><li>Con DVH de serie en este ejemplo</li><li>Sin mantenimiento</li></ul>
+        <label><input type="radio" name="mat" value="pvc" checked> Elijo PVC</label>
+      </div>
+    </div>
+    <p class="lineaN" id="dif"></p>
+  </div>
+
+  <aside class="pedido">
+    <h2 class="st">Tu pedido</h2>
+    <div class="two">
+      <div><label for="nom">Nombre</label><input id="nom" placeholder="Ej.: Diego" autocomplete="given-name"></div>
+      <div><label for="fecha">Medición</label><input id="fecha" type="date"></div>
+    </div>
+    <label for="zona">Obra en</label>
+    <select id="zona"><option>Olavarría</option><option>Sierras Bayas</option><option>Loma Negra</option><option>Hinojo</option><option>Colonia San Miguel</option><option>Otra localidad</option></select>
+    <label for="etapa">Etapa de la obra</label>
+    <select id="etapa"><option>Obra nueva, en construcción</option><option>Cambio de aberturas</option><option>Ampliación</option></select>
+    <div class="tt"><span>Total <span id="matN">PVC</span></span><strong class="num" id="tot">—</strong></div>
+    <div style="text-align:right"><span class="eg">Precio de ejemplo</span></div>
+    <div class="tt" style="margin-top:6px;border:0;padding-top:0"><span>Seña sugerida (<span id="sP"></span>%)</span><b class="num" id="sen">—</b></div>
+    <div style="text-align:right"><span class="eg">Precio de ejemplo</span></div>
+    <div class="wa-box">
+      <div class="t"><i>AT</i>Así le llega a Alum-tec por WhatsApp</div>
+      <div class="burbuja" id="msg" aria-live="polite"></div>
+    </div>
+    <button class="go" id="send" type="button">Enviar planilla por WhatsApp</button>
+  </aside>
+</section>
+
+<section class="paravos">
+  <h2 class="st">Para vos, Alum-tec</h2>
+  <ol>
+    <li><b>Menos mensajes repetidos</b>El cliente llega con la planilla de toda la obra, no con "¿cuánto sale una ventana?".</li>
+    <li><b>Aluminio o PVC ya decidido</b>Ve la diferencia de precio antes de escribirte.</li>
+    <li><b>Mediciones con fecha</b>Cada pedido trae el día que prefiere el cliente para medir.</li>
+    <li><b>Seña antes de cortar perfiles</b>Monto sugerido en el mensaje, sin comisión de ningún portal.</li>
+  </ol>
+</section>
+<section class="pasos">
+  <div><b>1</b>Te llega la planilla por WhatsApp</div>
+  <div><b>2</b>Medición en obra y precio final</div>
+  <div><b>3</b>Seña y fabricación</div>
+  <div><b>4</b>Colocación</div>
+</section>
+</div>
+
+<div id="vD" hidden>
+<section class="duenio">
+  <span class="tag">PANEL DE EJEMPLO · datos inventados para mostrar cómo se vería</span>
+  <div class="kp">
+    <div><span>Planillas recibidas (semana)</span><strong>11</strong></div>
+    <div><span>Vanos cotizados</span><strong>58</strong></div>
+    <div><span>Eligieron PVC</span><strong>64%</strong></div>
+    <div><span>Señas cobradas</span><strong class="num" id="kS" style="font-size:22px">—</strong><span class="eg">Precio de ejemplo</span></div>
+  </div>
+  <div class="dg">
+    <div>
+      <h3 class="st">Planillas que entraron</h3>
+      <div class="inbox" id="inbox"></div>
+    </div>
+    <div>
+      <h3 class="st">Mediciones de la semana</h3>
+      <div style="overflow-x:auto"><table class="sem">
+        <tr><th></th><th>Lun</th><th>Mar</th><th>Mié</th><th>Jue</th><th>Vie</th></tr>
+        <tr><th>8 h</th><td class="m">Diego · casa nueva</td><td>libre</td><td class="m">Carla · cambio</td><td>libre</td><td class="m">Obra Hinojo</td></tr>
+        <tr><th>11 h</th><td>libre</td><td class="m">Sierras Bayas · 9 vanos</td><td>libre</td><td class="m">Ampliación</td><td>libre</td></tr>
+        <tr><th>15 h</th><td>libre</td><td>libre</td><td>libre</td><td>libre</td><td>libre</td></tr>
+      </table></div>
+      <table class="lista" id="seniasT"></table>
+      <h3 class="st" style="margin-top:20px">Tus precios (se cambian acá)</h3>
+      <table class="lista" id="precios"></table>
+      <p class="lineaN">Ahorro frente a un portal con comisión por pedido: <b id="ahorro">—</b> en la semana <span class="eg">Precio de ejemplo</span></p>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer><span>Prototipo de demostración preparado para <b>Alum-tec</b> por Resolviendo Kos · No es la web oficial</span><span>Precios de ejemplo · el valor final se confirma con la medición</span></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const ars=n=>"$"+Math.round(n).toLocaleString("es-AR");
+const k=n=>Math.round(n/1000)*1000;
+const AMB=["Living","Comedor","Cocina","Dormitorio","Baño","Lavadero","Frente","Patio"];
+const TIP=[{id:"corr",n:"Corrediza"},{id:"abr",n:"De abrir"},{id:"osc",n:"Oscilobatiente"},{id:"fijo",n:"Paño fijo"},{id:"balc",n:"Puerta balcón"},{id:"puer",n:"Puerta"},{id:"vent",n:"Ventiluz"}];
+const DEF={alu:{corr:250000,abr:285000,osc:350000,fijo:170000,balc:270000,puer:320000,vent:300000},pvc:{corr:395000,abr:430000,osc:470000,fijo:260000,balc:410000,puer:470000,vent:420000},cortina:95000,mosq:42000,senia:40,comision:8};
+let P=load();
+function load(){try{const s=localStorage.getItem("alumtec_p");if(s)return Object.assign(structuredClone(DEF),JSON.parse(s))}catch(e){}return structuredClone(DEF)}
+function save(){try{localStorage.setItem("alumtec_p",JSON.stringify(P))}catch(e){}}
+
+let rows=[{amb:"Living",tip:"corr",w:180,h:200,q:1,cor:true,mq:true},{amb:"Dormitorio",tip:"corr",w:150,h:110,q:1,cor:true,mq:true},{amb:"Baño",tip:"vent",w:50,h:40,q:1,cor:false,mq:false}];
+let mat="pvc";
+const CASA=[{amb:"Frente",tip:"puer",w:90,h:205,q:1,cor:false,mq:false},{amb:"Living",tip:"balc",w:200,h:205,q:1,cor:true,mq:true},{amb:"Cocina",tip:"corr",w:120,h:100,q:1,cor:false,mq:true},{amb:"Dormitorio",tip:"corr",w:150,h:110,q:2,cor:true,mq:true},{amb:"Baño",tip:"vent",w:50,h:40,q:1,cor:false,mq:false},{amb:"Lavadero",tip:"abr",w:60,h:60,q:1,cor:false,mq:true}];
+
+function precio(r,m){const a=Math.max(r.w*r.h/1e4,.5);let u=a*P[m][r.tip];if(r.cor&&!["puer","vent","fijo"].includes(r.tip))u+=a*P.cortina;if(r.mq&&!["puer","fijo"].includes(r.tip))u+=a*P.mosq;return k(u*r.q)}
+function tot(m){return rows.reduce((s,r)=>s+precio(r,m),0)}
+
+function mini(r){const W=r.w,H=r.h,s=Math.min(38/W,38/H),w=W*s,h=H*s,x=(46-w)/2,y=(46-h)/2;let g=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--vidrio)" stroke="#22262A" stroke-width="1.6"/>`;
+ if(r.tip==="corr"||r.tip==="balc")g+=`<line x1="${x+w/2}" y1="${y}" x2="${x+w/2}" y2="${y+h}" stroke="#22262A" stroke-width="1.6"/>`;
+ if(r.tip==="abr"||r.tip==="osc"||r.tip==="puer")g+=`<polyline points="${x+w},${y} ${x},${y+h/2} ${x+w},${y+h}" fill="none" stroke="#22262A" stroke-dasharray="3 2"/>`;
+ if(r.tip==="osc"||r.tip==="vent")g+=`<polyline points="${x},${y} ${x+w/2},${y+h} ${x+w},${y}" fill="none" stroke="#22262A" stroke-dasharray="3 2"/>`;
+ if(r.cor&&!["puer","vent","fijo"].includes(r.tip))g+=`<rect x="${x}" y="${y-4}" width="${w}" height="4" fill="#F2C230" stroke="#22262A" stroke-width=".8"/>`;
+ return `<svg class="thumb" viewBox="0 0 46 46" aria-hidden="true">${g}</svg>`}
+
+function draw(){
+  $("rows").innerHTML=rows.map((r,i)=>{const pa=precio(r,"alu"),pp=precio(r,"pvc");return `<tr data-i="${i}">
+   <td class="th">${mini(r)}</td>
+   <td class="amb" data-l="Ambiente"><select data-f="amb" aria-label="Ambiente">${AMB.map(a=>`<option ${a===r.amb?"selected":""}>${a}</option>`).join("")}</select></td>
+   <td class="tip" data-l="Tipo"><select data-f="tip" aria-label="Tipo">${TIP.map(t=>`<option value="${t.id}" ${t.id===r.tip?"selected":""}>${t.n}</option>`).join("")}</select></td>
+   <td class="cw" data-l="Ancho"><input type="number" data-f="w" min="30" max="400" value="${r.w}" aria-label="Ancho en cm"></td>
+   <td class="ch" data-l="Alto"><input type="number" data-f="h" min="30" max="300" value="${r.h}" aria-label="Alto en cm"></td>
+   <td class="cq" data-l="Cant."><input type="number" data-f="q" min="1" max="20" value="${r.q}" aria-label="Cantidad"></td>
+   <td class="chk cc" data-l="Cortina"><input type="checkbox" data-f="cor" ${r.cor?"checked":""} aria-label="Cortina de PVC"></td>
+   <td class="chk cm" data-l="Mosq."><input type="checkbox" data-f="mq" ${r.mq?"checked":""} aria-label="Mosquitero"></td>
+   <td class="p pa ${mat==="alu"?"":"off"}" data-l="Aluminio">${ars(pa)}<span class="eg">Precio de ejemplo</span></td>
+   <td class="p pp ${mat==="pvc"?"":"off"}" data-l="PVC">${ars(pp)}<span class="eg">Precio de ejemplo</span></td>
+   <td class="x-c"><button class="x" type="button" data-rm="${i}" aria-label="Quitar vano">×</button></td></tr>`}).join("");
+  update();
+}
+function update(){
+  const A=tot("alu"),Pv=tot("pvc"),T=mat==="alu"?A:Pv,se=k(T*P.senia/100);
+  $("tA").innerHTML=ars(A)+'<span class="eg">Precio de ejemplo</span>';$("tP").innerHTML=ars(Pv)+'<span class="eg">Precio de ejemplo</span>';
+  $("tA").className="p "+(mat==="alu"?"":"off");$("tP").className="p "+(mat==="pvc"?"":"off");
+  $("cAt").textContent=ars(A);$("cPt").textContent=ars(Pv);
+  $("cA").classList.toggle("sel",mat==="alu");$("cP").classList.toggle("sel",mat==="pvc");
+  $("dif").textContent=rows.length?`El PVC sale ${ars(Pv-A)} más en esta obra (${Math.round((Pv/A-1)*100)}%). Precios de ejemplo.`:"";
+  $("tot").textContent=ars(T);$("sen").textContent=ars(se);$("sP").textContent=P.senia;$("matN").textContent=mat==="alu"?"aluminio":"PVC";
+  target=msg(T,se);escribir();
+}
+const fTxt=v=>{if(!v)return"a coordinar";return new Date(v+"T12:00").toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"})};
+function msg(T,se){const n=$("nom").value.trim();
+  let m=`Hola Alum-tec, ${n?`soy ${n}. Les paso`:"les paso"} la planilla de mi obra en ${$("zona").value} (${$("etapa").value.toLowerCase()}).\n\nMaterial: ${mat==="alu"?"aluminio":"PVC"}\n`;
+  rows.forEach((r,i)=>{const t=TIP.find(x=>x.id===r.tip).n,ex=[];if(r.cor&&!["puer","vent","fijo"].includes(r.tip))ex.push("cortina PVC");if(r.mq&&!["puer","fijo"].includes(r.tip))ex.push("mosquitero");
+    m+=`${i+1}. ${r.amb}: ${t} ${r.w}×${r.h}${r.q>1?` ×${r.q}`:""}${ex.length?` + ${ex.join(" + ")}`:""}\n`});
+  if(!rows.length)m+="(todavía sin vanos)\n";
+  m+=`\nTotal estimado: ${ars(T)} (precio de ejemplo)\nSeña sugerida: ${ars(se)} (precio de ejemplo)\nMedición: ${fTxt($("fecha").value)}\n\n¿Me confirman el día?`;return m}
+let typed="",target="",tm;
+function escribir(){clearTimeout(tm);if(matchMedia("(prefers-reduced-motion: reduce)").matches){typed=target;pint(1);return}
+  let i=0;while(i<typed.length&&i<target.length&&typed[i]===target[i])i++;typed=typed.slice(0,i);
+  const st=()=>{if(typed.length<target.length){typed=target.slice(0,typed.length+Math.max(3,Math.ceil((target.length-typed.length)/16)));pint();tm=setTimeout(st,16)}else pint(1)};st()}
+function pint(fin){const el=$("msg");el.textContent=typed;if(!fin){const c=document.createElement("span");c.className="c";el.append(c)}const h=document.createElement("span");h.className="h";h.textContent=new Date().toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})+" ✓✓";el.append(h)}
+
+$("rows").addEventListener("input",e=>{const t=e.target,tr=t.closest("tr");if(!tr||!t.dataset.f)return;const r=rows[+tr.dataset.i],f=t.dataset.f;
+  if(t.type==="checkbox")r[f]=t.checked;else if(t.type==="number"){const v=+t.value;if(!v)return;r[f]=Math.max(+t.min,Math.min(+t.max,v))}else r[f]=t.value;
+  if(t.tagName==="SELECT"||t.type==="checkbox"){draw()}else{const pa=precio(r,"alu"),pp=precio(r,"pvc");const ps=tr.querySelectorAll(".p");ps[0].innerHTML=ars(pa)+'<span class="eg">Precio de ejemplo</span>';ps[1].innerHTML=ars(pp)+'<span class="eg">Precio de ejemplo</span>';tr.querySelector(".th").innerHTML=mini(r);update()}});
+$("rows").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b){rows.splice(+b.dataset.rm,1);draw()}});
+$("add").onclick=()=>{rows.push({amb:"Dormitorio",tip:"corr",w:150,h:110,q:1,cor:true,mq:true});draw();toast("Vano agregado")};
+$("casa").onclick=()=>{rows=CASA.map(r=>({...r}));draw();toast("Casa tipo cargada: editá lo que quieras")};
+document.querySelectorAll("input[name=mat]").forEach(i=>i.addEventListener("change",()=>{mat=i.value;draw()}));
+["nom","zona","fecha","etapa"].forEach(id=>$(id).addEventListener("input",update));
+$("send").onclick=()=>{const T=tot(mat);window.open("https://wa.me/?text="+encodeURIComponent(msg(T,k(T*P.senia/100))),"_blank","noopener")};
+let tt;function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),1700)}
+
+/* dueño */
+const EJ=[{who:"Diego · Olavarría",t:"hace 25 min",mat:"pvc",rows:CASA},{who:"Carla · Sierras Bayas",t:"hoy 9:10",mat:"alu",rows:[{amb:"Living",tip:"corr",w:240,h:200,q:1,cor:true,mq:true},{amb:"Dormitorio",tip:"corr",w:150,h:110,q:3,cor:true,mq:true}]},{who:"Obra Hinojo",t:"ayer",mat:"pvc",rows:[{amb:"Frente",tip:"puer",w:90,h:205,q:1,cor:false,mq:false},{amb:"Cocina",tip:"osc",w:100,h:100,q:1,cor:false,mq:true}]}];
+function panel(){const bk=rows;let sens=[],tots=[];
+  $("inbox").innerHTML=EJ.map(e=>{rows=e.rows;const T=tot(e.mat),se=k(T*P.senia/100);tots.push(T);sens.push(se);
+    return `<div><div class="meta"><span>${e.who}</span><span>${e.t}</span></div><div class="burbuja">Material: ${e.mat==="alu"?"aluminio":"PVC"} · ${e.rows.reduce((s,r)=>s+r.q,0)} aberturas\n${e.rows.slice(0,3).map((r,i)=>`${i+1}. ${r.amb}: ${TIP.find(x=>x.id===r.tip).n} ${r.w}×${r.h}${r.q>1?` ×${r.q}`:""}`).join("\n")}${e.rows.length>3?`\n… y ${e.rows.length-3} más`:""}\nTotal estimado: ${ars(T)} <span class="eg">Precio de ejemplo</span>\nSeña sugerida: ${ars(se)} <span class="eg">Precio de ejemplo</span></div></div>`}).join("");
+  rows=bk;
+  $("kS").textContent=ars(sens.reduce((a,b)=>a+b,0));
+  $("seniasT").innerHTML=`<tr><td colspan="2" style="text-align:left"><b>Señas cobradas</b></td></tr>`+EJ.map((e,i)=>`<tr><td>${e.who}</td><td>${ars(sens[i])} <span class="eg">Precio de ejemplo</span></td></tr>`).join("");
+  $("ahorro").textContent=ars(tots.reduce((a,b)=>a+b,0)*P.comision/100);
+  const r=(l,a,b,u)=>`<tr><td>${l}</td><td><input type="number" data-a="${a}" data-b="${b||""}" value="${b?P[a][b]:P[a]}" aria-label="${l}"> ${u}</td></tr>`;
+  $("precios").innerHTML=r("Corrediza aluminio, por m²","alu","corr","$")+r("Corrediza PVC, por m²","pvc","corr","$")+r("Puerta balcón aluminio, por m²","alu","balc","$")+r("Puerta balcón PVC, por m²","pvc","balc","$")+r("Cortina PVC de enrollar, por m²","cortina","","$")+r("Mosquitero, por m²","mosq","","$")+r("Seña","senia","","%");
+}
+$("precios").addEventListener("change",e=>{const i=e.target;if(!i.dataset.a)return;const v=parseFloat(i.value)||0;if(i.dataset.b)P[i.dataset.a][i.dataset.b]=v;else P[i.dataset.a]=v;save();panel();draw();toast("Precio guardado")});
+function tab(d){$("tC").setAttribute("aria-selected",!d);$("tD").setAttribute("aria-selected",d);$("vC").hidden=d;$("vD").hidden=!d;if(d)panel()}
+$("tC").onclick=()=>tab(false);$("tD").onclick=()=>tab(true);
+draw();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Alum-tec"></script>
+</body>
+</html>
