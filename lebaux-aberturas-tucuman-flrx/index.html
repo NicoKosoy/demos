@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aberturas Lebaux Tucumán · Probala en tu foto (prototipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&family=Hubot+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bagazo:#E9DFC9;--papel:#F7F3EA;--blanco:#FDFCF8;--tinta:#16181B;--tinta2:#4A4C50;
+  --ingenio:#A3381F;--ingenio2:#7E2814;--vidrio:#C8DCE0;--alu:#B7BBBE;--cerro:#2F4A3A;
+  --wa:#DCF8C6;--linea:#D6CCB6;
+  --disp:"League Spartan",system-ui,sans-serif;--txt:"Hubot Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+section,#armala,#dueno{scroll-margin-top:70px}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--txt);font-size:16px;line-height:1.45}
+img{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+.num{font-family:var(--disp);font-variant-numeric:tabular-nums}
+.eg{display:inline-block;font-size:10.5px;letter-spacing:.02em;color:var(--tinta2);font-family:var(--txt);font-weight:500;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+
+/* firma */
+.firma{font-size:12.5px;color:var(--tinta2);border-bottom:1px solid var(--linea)}
+.firma .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.firma b{color:var(--tinta);font-weight:600}
+
+/* header */
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,243,234,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--linea)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
+.marca{display:flex;align-items:baseline;gap:9px;text-decoration:none;color:inherit}
+.marca .w{font-family:var(--disp);font-weight:800;font-size:26px;letter-spacing:.14em}
+.marca .t{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ingenio)}
+.marca img{height:30px;width:auto}
+nav.menu{display:flex;gap:4px;align-items:center}
+nav.menu a{font-size:14px;text-decoration:none;color:var(--tinta);padding:8px 10px;border-radius:6px}
+nav.menu a:hover{background:var(--bagazo)}
+.btnDueno{border:1.5px solid var(--tinta);background:transparent;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.btnDueno[aria-pressed="true"]{background:var(--tinta);color:var(--papel)}
+
+/* hero = visor */
+.hero{padding:26px 0 34px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:34px;align-items:start}
+.visor{position:relative;border-radius:4px;overflow:hidden;background:#cfc6b2;aspect-ratio:4/3;box-shadow:0 1px 0 var(--linea),0 20px 40px -24px rgba(22,24,27,.45);touch-action:none;user-select:none}
+.visor img.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.visor .pared{position:absolute;inset:0;display:none}
+.visor.nofoto .pared{display:block}
+.visor.nofoto img.foto{display:none}
+.caja{position:absolute;cursor:grab;outline:1.5px dashed rgba(253,252,248,.95);outline-offset:3px}
+.caja:active{cursor:grabbing}
+.caja svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.asa{position:absolute;right:-12px;bottom:-12px;width:24px;height:24px;border-radius:50%;background:var(--ingenio);border:3px solid var(--blanco);cursor:nwse-resize;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.rotulo{position:absolute;left:12px;bottom:12px;background:rgba(22,24,27,.82);color:var(--blanco);font-size:12.5px;padding:7px 10px;border-radius:4px;max-width:calc(100% - 24px)}
+.rotulo b{font-family:var(--disp);font-weight:600;letter-spacing:.02em}
+.visorBar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.chip{border:1.5px solid var(--tinta);background:var(--blanco);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip.sol{background:var(--ingenio);border-color:var(--ingenio);color:var(--blanco)}
+.chip input{display:none}
+.visorBar small{color:var(--tinta2);font-size:12.5px;flex-basis:100%}
+
+.kicker{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ingenio);font-weight:600}
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(34px,4.3vw,54px);line-height:.98;letter-spacing:-.01em;margin:12px 0 16px}
+h1 em{font-style:normal;color:var(--ingenio)}
+.bul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:9px}
+.bul li{padding-left:22px;position:relative;font-size:15.5px}
+.bul li:before{content:"";position:absolute;left:0;top:.55em;width:11px;height:11px;border:2px solid var(--ingenio);transform:rotate(45deg)}
+.precioHero{border-top:2px solid var(--tinta);padding-top:12px;display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.precioHero .l{font-size:13px;color:var(--tinta2)}
+.precioHero .v{font-family:var(--disp);font-size:40px;font-weight:700;line-height:1}
+.precioHero a{color:var(--tinta);font-weight:600;font-size:14px}
+
+/* franja de datos */
+.datos{background:var(--tinta);color:var(--papel)}
+.datos .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.datos div{padding:18px 16px;border-left:1px solid #33363b}
+.datos div:first-child{border-left:0}
+.datos b{display:block;font-family:var(--disp);font-size:24px;font-weight:600;letter-spacing:.01em}
+.datos span{font-size:13px;color:#c9c3b6}
+
+/* secciones */
+section.sec{padding:54px 0}
+h2{font-family:var(--disp);font-weight:700;font-size:clamp(28px,3vw,40px);line-height:1;margin:0 0 6px}
+.sub{color:var(--tinta2);margin:0 0 26px;font-size:15px}
+
+/* armador */
+.armador{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:30px;align-items:start}
+.pasos{display:grid;gap:14px}
+.paso{background:var(--blanco);border:1px solid var(--linea);border-radius:6px;padding:16px 18px}
+.paso h3{margin:0 0 12px;font-family:var(--disp);font-size:19px;font-weight:600;display:flex;gap:10px;align-items:baseline}
+.paso h3 .n{font-size:13px;color:var(--ingenio);border:1.5px solid var(--ingenio);border-radius:50%;width:24px;height:24px;display:inline-grid;place-items:center;flex:none}
+.opc{display:flex;flex-wrap:wrap;gap:8px}
+.opc button{border:1.5px solid var(--linea);background:var(--papel);border-radius:6px;padding:9px 12px;font-size:14px;cursor:pointer;text-align:left;line-height:1.2}
+.opc button small{display:block;color:var(--tinta2);font-size:11.5px;margin-top:3px}
+.opc button[aria-pressed="true"]{border-color:var(--tinta);background:var(--tinta);color:var(--papel)}
+.opc button[aria-pressed="true"] small{color:#d7d1c4}
+.lineas button{min-width:150px}
+.barra{display:block;height:5px;background:var(--linea);border-radius:3px;margin-top:7px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--ingenio)}
+.opc button[aria-pressed="true"] .barra{background:#3a3d42}
+.opc button[aria-pressed="true"] .barra i{background:#E9A27F}
+.campos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.campos label{font-size:12.5px;color:var(--tinta2);display:grid;gap:4px}
+.campos input,.campos select{border:1.5px solid var(--linea);background:var(--papel);border-radius:6px;padding:9px 10px;font-size:15px;width:100%}
+.campos input:focus,.campos select:focus{outline:2px solid var(--ingenio);outline-offset:1px}
+.colores button{display:inline-flex;align-items:center;gap:8px}
+.colores i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:inline-block}
+.check{display:flex;gap:16px;flex-wrap:wrap;font-size:14.5px}
+.check label{display:flex;gap:7px;align-items:center;cursor:pointer}
+.check input{accent-color:var(--ingenio);width:17px;height:17px}
+.nota{font-size:12.5px;color:var(--tinta2);margin:10px 0 0}
+.aviso{font-size:13px;background:#F4E4D6;border-left:3px solid var(--ingenio);padding:8px 10px;margin-top:10px;display:none}
+.aviso.on{display:block}
+
+/* lateral */
+.lado{position:sticky;top:78px;display:grid;gap:14px}
+.lamina{background:var(--blanco);border:1px solid var(--linea);border-radius:6px;padding:14px}
+.lamina .cab{display:flex;justify-content:space-between;font-size:12px;color:var(--tinta2);margin-bottom:6px;letter-spacing:.04em}
+.lamina svg{width:100%;height:220px;display:block}
+.cuenta{display:grid;gap:4px;border-top:1px solid var(--linea);margin-top:8px;padding-top:10px;font-size:14px}
+.cuenta div{display:flex;justify-content:space-between;gap:10px}
+.cuenta .tot{font-size:15px;font-weight:700;border-top:2px solid var(--tinta);margin-top:6px;padding-top:8px}
+.cuenta .tot .num{font-size:26px}
+.addBtn{width:100%;margin-top:10px;border:0;background:var(--tinta);color:var(--papel);border-radius:6px;padding:11px;font-weight:600;cursor:pointer;font-size:15px}
+.chat{background:#E9E2D4;border-radius:8px;overflow:hidden;border:1px solid var(--linea)}
+.chat .ch{background:#1F3B33;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.chat .ch .av{width:32px;height:32px;border-radius:50%;background:var(--ingenio);display:grid;place-items:center;font-family:var(--disp);font-weight:700}
+.chat .ch b{display:block;font-size:14.5px}
+.chat .ch span{font-size:11.5px;opacity:.8}
+.chat .cuerpo{padding:12px;max-height:330px;overflow:auto;background-image:radial-gradient(rgba(0,0,0,.04) 1px,transparent 1px);background-size:14px 14px}
+.burbuja{background:var(--wa);border-radius:8px 0 8px 8px;padding:9px 11px 20px;font-size:13.5px;white-space:pre-wrap;line-height:1.42;position:relative;margin-left:auto;max-width:96%;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.burbuja .h{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#5f7360}
+.burbuja .c{display:inline-block;width:7px;height:14px;background:#3a4a3a;vertical-align:-2px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.chat .pie{padding:10px 12px;display:grid;gap:8px;background:var(--blanco)}
+.chat .pie .fila{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chat .pie input,.chat .pie select{border:1.5px solid var(--linea);border-radius:6px;padding:8px 9px;font-size:14px;background:var(--papel);width:100%}
+.waBtn{border:0;background:#1E8F4E;color:#fff;border-radius:6px;padding:12px;font-weight:700;cursor:pointer;font-size:15px}
+
+/* obra */
+.obra{margin-top:26px;background:var(--blanco);border:1px solid var(--linea);border-radius:6px;overflow:hidden}
+.obra table{width:100%;border-collapse:collapse;font-size:14px}
+.obra th,.obra td{padding:10px 12px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:middle}
+.obra th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta2);font-weight:600;background:var(--papel)}
+.obra td.r{text-align:right;white-space:nowrap}
+.obra .pos{font-family:var(--disp);font-weight:700;color:var(--ingenio)}
+.obra .x{border:0;background:none;cursor:pointer;color:var(--tinta2);font-size:18px}
+.obra .vacio{padding:16px;color:var(--tinta2);font-size:14px}
+
+/* lineas tabla */
+.tLineas{width:100%;border-collapse:collapse;background:var(--blanco);border:1px solid var(--linea)}
+.tLineas th,.tLineas td{padding:12px 14px;border-bottom:1px solid var(--linea);text-align:left;font-size:14.5px;vertical-align:top}
+.tLineas th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta2);background:var(--papel)}
+.tLineas td:first-child{font-family:var(--disp);font-size:20px;font-weight:600;white-space:nowrap}
+.tLineas .rpt{display:inline-block;font-size:10.5px;background:var(--ingenio);color:#fff;border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:3px;font-family:var(--txt)}
+.perfiles{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--tinta2)}
+.perfiles img{height:28px;width:auto;opacity:.85}
+
+/* obras */
+.obras{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.ob{grid-column:span 4;background:var(--blanco);border:1px solid var(--linea);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.ob.ancha{grid-column:span 8}
+.ob .ft{aspect-ratio:16/10;background:var(--bagazo);position:relative;overflow:hidden}
+.ob.ancha .ft{aspect-ratio:16/8}
+.ob .ft img{width:100%;height:100%;object-fit:cover}
+.ob .ft .ilu{position:absolute;inset:0;display:none}
+.ob .ft.sin .ilu{display:block}
+.ob .ft.sin img{display:none}
+.ob .tx{padding:14px 16px;display:grid;gap:6px;flex:1}
+.ob .nro{font-family:var(--disp);font-size:13px;color:var(--ingenio);font-weight:600;letter-spacing:.08em}
+.ob h3{margin:0;font-family:var(--disp);font-size:21px;font-weight:600}
+.ob p{margin:0;font-size:14px;color:var(--tinta2)}
+.ob button{justify-self:start;margin-top:auto;border:1.5px solid var(--tinta);background:none;border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:600;cursor:pointer}
+.ob button:hover{background:var(--tinta);color:var(--papel)}
+
+/* proceso */
+.proceso{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:2px solid var(--tinta)}
+.proceso div{padding:16px 14px 0 0}
+.proceso b{font-family:var(--disp);font-size:44px;line-height:1;color:var(--ingenio);display:block;font-weight:700}
+.proceso h3{font-family:var(--disp);font-size:18px;margin:8px 0 6px}
+.proceso ul{margin:0;padding-left:17px;font-size:14px;color:var(--tinta2)}
+
+/* para vos */
+.paraVos{background:var(--cerro);color:var(--papel);border-radius:8px;padding:30px;display:grid;grid-template-columns:5fr 7fr;gap:30px}
+.paraVos h2{color:var(--papel)}
+.paraVos ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.paraVos li{border-top:1px solid rgba(247,243,234,.35);padding-top:10px;font-size:15px}
+.paraVos li b{display:block;font-family:var(--disp);font-size:19px;margin-bottom:3px}
+
+/* dueño */
+#dueno{display:none;background:var(--bagazo);border-top:2px solid var(--tinta);border-bottom:2px solid var(--tinta)}
+body.modoDueno #dueno{display:block}
+.ejemplo{display:inline-block;background:var(--tinta);color:var(--papel);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:3px;font-weight:600}
+.panel{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.kpi{background:var(--blanco);border-radius:6px;padding:14px;border:1px solid var(--linea)}
+.kpi span{font-size:12.5px;color:var(--tinta2);display:block}
+.kpi strong{font-family:var(--disp);font-size:28px;font-weight:700;display:block;margin:4px 0}
+.duenoGrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:16px}
+.caja2{background:var(--blanco);border-radius:6px;padding:14px;border:1px solid var(--linea)}
+.caja2 h3{margin:0 0 10px;font-family:var(--disp);font-size:18px}
+.inbox{display:grid;gap:10px;max-height:460px;overflow:auto}
+.inbox .meta{font-size:11.5px;color:var(--tinta2);display:flex;justify-content:space-between;margin-bottom:3px}
+.inbox .burbuja{margin-left:0;border-radius:0 8px 8px 8px;background:#fff;border:1px solid var(--linea);padding-bottom:9px;font-size:12.5px}
+.agenda{width:100%;border-collapse:collapse;font-size:13px}
+.agenda th,.agenda td{border:1px solid var(--linea);padding:6px;text-align:center}
+.agenda td.oc{background:var(--ingenio);color:#fff;font-size:11.5px}
+.agenda td.li{color:var(--tinta2);font-size:11.5px}
+.precios{width:100%;border-collapse:collapse;font-size:13.5px}
+.precios td{padding:5px 4px;border-bottom:1px solid var(--linea)}
+.precios input{width:100px;border:1.5px solid var(--linea);border-radius:5px;padding:5px 6px;text-align:right;background:var(--papel)}
+
+footer{padding:26px 0 40px;font-size:13px;color:var(--tinta2);border-top:1px solid var(--linea);margin-top:20px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer b{color:var(--tinta)}
+
+@media (max-width:980px){
+  .hero .wrap,.armador,.paraVos,.duenoGrid{grid-template-columns:1fr}
+  .lado{position:static}
+  .panel{grid-template-columns:1fr 1fr}
+  .ob,.ob.ancha{grid-column:span 6}
+  .proceso{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  nav.menu a{display:none}
+  .marca .w{font-size:22px}
+  .datos .wrap{grid-template-columns:1fr 1fr}
+  .datos div:nth-child(3){border-left:0}
+  .datos div{border-top:1px solid #33363b}
+  .campos{grid-template-columns:1fr 1fr}
+  .ob,.ob.ancha{grid-column:span 12}
+  .paraVos{padding:22px}
+  .paraVos ul{grid-template-columns:1fr}
+  .proceso{grid-template-columns:1fr}
+  .obra th:nth-child(4),.obra td:nth-child(4){display:none}
+  .obra th,.obra td{padding:8px 6px;font-size:13px}
+  .panel{grid-template-columns:1fr}
+  .kpi strong{font-size:24px}
+  .tLineas td:nth-child(3),.tLineas th:nth-child(3){display:none}
+  .tLineas th,.tLineas td{padding:10px 8px;font-size:13.5px}
+  .tLineas td:first-child{font-size:16px;white-space:normal}
+  .tLineas .eg{display:block;margin:2px 0 0}
+  .tLineas td:last-child .num{font-size:15px!important;white-space:nowrap}
+  .chat .pie .fila{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="firma"><div class="wrap">
+  <span>Prototipo preparado para <b>Aberturas Lebaux · Tucumán</b> · 31 de diciembre de 2026</span>
+  <span>4,9 ★ en Google · 53 reseñas</span>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <a class="marca" href="#inicio" aria-label="Lebaux Tucumán, inicio">
+    <img id="logo" src="https://www.lebauxaberturas.com.ar/_next/image?url=%2Flogo_recortado.png&w=384&q=75" alt="Lebaux" onerror="this.remove();document.getElementById('wm').hidden=false">
+    <span id="wm" hidden><span class="w">LEBAUX</span></span>
+    <span class="t">Tucumán</span>
+  </a>
+  <nav class="menu">
+    <a href="#armala">Armala</a><a href="#lineas">Líneas</a><a href="#obras">Obras</a>
+    <button class="btnDueno" id="btnDueno" aria-pressed="false">Ver como dueño</button>
+  </nav>
+</div></header>
+
+<main id="inicio">
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="visor" id="visor">
+      <img class="foto" id="foto" alt="Foto de la pared con la abertura dibujada encima" src="https://www.lebauxaberturas.com.ar/_next/image?url=%2Ffotos%2Fobras%2Fcasa-aberturas.webp&w=1920&q=75" onerror="document.getElementById('visor').classList.add('nofoto')">
+      <svg class="pared" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="lad" width="60" height="26" patternUnits="userSpaceOnUse"><rect width="60" height="26" fill="#C9B79A"/><path d="M0 25.5H60M30 0V13M0 13H60M0 13V26M60 13V26" stroke="#B3A083" stroke-width="1.5"/></pattern>
+          <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7D9BC"/><stop offset="1" stop-color="#D9C8A6"/></linearGradient>
+        </defs>
+        <rect width="800" height="600" fill="url(#lad)"/>
+        <rect y="470" width="800" height="130" fill="#8A7A62"/>
+        <rect y="462" width="800" height="10" fill="#6F604B"/>
+        <path d="M0 0H800V40H0Z" fill="#7E6E57" opacity=".35"/>
+      </svg>
+      <div class="caja" id="caja" role="img" aria-label="Abertura elegida sobre la foto. Arrastrala para moverla y usá el punto rojo para agrandarla.">
+        <svg id="sCaja" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+        <span class="asa" id="asa" aria-hidden="true"></span>
+      </div>
+      <div class="rotulo" id="rotulo"></div>
+    </div>
+    <div class="visorBar">
+      <label class="chip sol"><input type="file" id="archivo" accept="image/*">Subir foto de mi pared</label>
+      <button class="chip" id="fotoEj">Usar foto de ejemplo</button>
+      <button class="chip" id="centrar">Centrar ventana</button>
+      <small>La foto queda en tu teléfono: no se sube a ningún lado. Arrastrá la abertura y agrandala con el punto rojo.</small>
+    </div>
+  </div>
+
+  <div>
+    <div class="kicker">Fábrica de aberturas de aluminio · Av. Alem 1930</div>
+    <h1>Mandanos la foto del vano. <em>Te devolvemos la ventana puesta</em> y el precio.</h1>
+    <ul class="bul">
+      <li>Elegís tipo, línea y vidrio: la ventana aparece dibujada en tu pared.</li>
+      <li>Ves un precio estimado al instante, por pieza o por toda la obra.</li>
+      <li>El pedido le llega a Lebaux por WhatsApp con medidas, línea y vidrio.</li>
+      <li>Cortamos y armamos en la planta de Tucumán, y enviamos a todo el norte.</li>
+    </ul>
+    <div class="precioHero">
+      <div><div class="l" id="hDesc">—</div><div class="v num" id="hPrecio">—</div><span class="eg">Precio de ejemplo</span></div>
+      <a href="#armala">Ajustar medidas ↓</a>
+    </div>
+  </div>
+</div></section>
+
+<div class="datos"><div class="wrap">
+  <div><b>5 líneas</b><span>De Herrero a MASS R60 RPT</span></div>
+  <div><b>Aluar · Metales del Talar · DA</b><span>Perfiles que trabajan</span></div>
+  <div><b>+80 Módena con DVH</b><span>Cadena hotelera Up</span></div>
+  <div><b>Todo el norte</b><span>Envíos desde Tucumán</span></div>
+</div></div>
+
+<section class="sec" id="armala"><div class="wrap">
+  <h2>Armá la abertura</h2>
+  <p class="sub">Cada cambio mueve el dibujo de la foto, el plano y el mensaje para Lebaux.</p>
+  <div class="armador">
+    <div class="pasos">
+      <div class="paso"><h3><span class="n">1</span>¿Qué abertura?</h3><div class="opc" id="oTipo"></div></div>
+      <div class="paso"><h3><span class="n">2</span>Línea</h3><div class="opc lineas" id="oLinea"></div><div class="aviso" id="avisoLinea"></div></div>
+      <div class="paso"><h3><span class="n">3</span>Medidas del vano</h3>
+        <div class="campos">
+          <label>Ancho (cm)<input type="number" id="ancho" min="40" max="600" step="5" value="150" inputmode="numeric"></label>
+          <label>Alto (cm)<input type="number" id="alto" min="40" max="300" step="5" value="110" inputmode="numeric"></label>
+          <label>Cantidad<input type="number" id="cant" min="1" max="99" value="1" inputmode="numeric"></label>
+        </div>
+        <p class="nota">Medí de revoque a revoque en 3 puntos y anotá la medida más chica. La medida final la toma Lebaux en la visita.</p>
+      </div>
+      <div class="paso"><h3><span class="n">4</span>Vidrio</h3><div class="opc" id="oVidrio"></div></div>
+      <div class="paso"><h3><span class="n">5</span>Color</h3><div class="opc colores" id="oColor"></div><p class="nota">Colores de ejemplo: Lebaux confirma los disponibles para cada línea.</p></div>
+      <div class="paso"><h3><span class="n">6</span>Extras y destino</h3>
+        <div class="check">
+          <label><input type="checkbox" id="xMosq">Mosquitero</label>
+          <label><input type="checkbox" id="xColoc" checked>Colocación</label>
+        </div>
+        <div class="campos" style="margin-top:12px">
+          <label style="grid-column:1/-1;max-width:340px">Destino de la obra<select id="destino"></select></label>
+        </div>
+      </div>
+
+      <div class="obra" id="obraBox">
+        <table>
+          <thead><tr><th>Pos.</th><th>Abertura</th><th class="r">Cant.</th><th>Vidrio · color</th><th class="r">Subtotal</th><th></th></tr></thead>
+          <tbody id="obraT"></tbody>
+        </table>
+        <div class="vacio" id="obraVacia">Tu obra está vacía. Usá «Sumar a mi obra» para juntar varias aberturas en un solo pedido.</div>
+      </div>
+    </div>
+
+    <aside class="lado">
+      <div class="lamina">
+        <div class="cab"><span id="lCod">V1</span><span id="lLinea">—</span></div>
+        <svg id="plano" viewBox="0 0 360 230" aria-label="Plano de la abertura con medidas"></svg>
+        <div class="cuenta" id="cuenta"></div>
+        <button class="addBtn" id="sumar">Sumar a mi obra</button>
+      </div>
+      <div class="chat">
+        <div class="ch"><span class="av">L</span><div><b>Lebaux Tucumán</b><span>Así le llega tu consulta</span></div></div>
+        <div class="cuerpo"><div class="burbuja" id="msg" aria-live="polite"></div></div>
+        <div class="pie">
+          <div class="fila">
+            <input id="nombre" placeholder="Tu nombre" autocomplete="name">
+            <input id="localidad" placeholder="Localidad" value="Yerba Buena">
+          </div>
+          <div class="fila">
+            <label style="font-size:12px;color:var(--tinta2)">Visita para medir<input type="date" id="fecha"></label>
+            <label style="font-size:12px;color:var(--tinta2)">Seña para fabricar<select id="sena"><option value="0">Sin seña</option><option value="30" selected>30 %</option><option value="50">50 %</option></select></label>
+          </div>
+          <button class="waBtn" id="enviar">Mandar por WhatsApp a Lebaux</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="sec" id="lineas" style="padding-top:10px"><div class="wrap">
+  <h2>Cinco líneas, de la de todos los días a la de puente térmico</h2>
+  <p class="sub">Precio por m² de ventana corrediza con vidrio simple, para comparar.</p>
+  <table class="tLineas">
+    <thead><tr><th>Línea</th><th>Para qué conviene</th><th>Detalle</th><th>Desde, por m²</th></tr></thead>
+    <tbody id="tLineas"></tbody>
+  </table>
+  <div class="perfiles">Perfiles:
+    <img src="https://www.lebauxaberturas.com.ar/_next/image?url=%2Ffotos%2Fmarcas%2Fmarca-aluar-tinta.webp&w=256&q=75" alt="Aluar" onerror="this.replaceWith(document.createTextNode('Aluar'))">
+    <img src="https://www.lebauxaberturas.com.ar/_next/image?url=%2Ffotos%2Fmarcas%2Fmarca-metales-del-talar-tinta.webp&w=256&q=75" alt="Metales del Talar" onerror="this.replaceWith(document.createTextNode('Metales del Talar'))">
+    <img src="https://www.lebauxaberturas.com.ar/_next/image?url=%2Ffotos%2Fmarcas%2Fmarca-da-perfiles-tinta.webp&w=256&q=75" alt="DA Perfiles" onerror="this.replaceWith(document.createTextNode('DA Perfiles'))">
+  </div>
+</div></section>
+
+<section class="sec" id="obras" style="padding-top:10px"><div class="wrap">
+  <h2>Obras de Lebaux</h2>
+  <p class="sub">Tocá «Quiero algo así» y el armador se carga con esa especificación.</p>
+  <div class="obras" id="obrasG"></div>
+</div></section>
+
+<section class="sec" style="padding-top:10px"><div class="wrap">
+  <h2>Cómo sigue después del mensaje</h2>
+  <p class="sub">Los mismos pasos que Lebaux ya hace hoy.</p>
+  <div class="proceso">
+    <div><b>1</b><h3>Asesoramos</h3><ul><li>Con la foto y las medidas</li><li>Línea y vidrio según el uso</li></ul></div>
+    <div><b>2</b><h3>Visitamos</h3><ul><li>Medida final en obra</li><li>Día elegido en el pedido</li></ul></div>
+    <div><b>3</b><h3>Fabricamos</h3><ul><li>Corte y armado</li><li>Planta de Tucumán</li></ul></div>
+    <div><b>4</b><h3>Instalamos</h3><ul><li>Colocación propia</li><li>Envío a todo el norte</li></ul></div>
+    <div><b>5</b><h3>Seguimos</h3><ul><li>Control después de la obra</li></ul></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:10px"><div class="wrap">
+  <div class="paraVos">
+    <div>
+      <div class="kicker" style="color:#E9A27F">Para vos, Lebaux Tucumán</div>
+      <h2 style="margin-top:8px">Hoy el cliente manda fotos y espera. Con esto ya llega sabiendo cuánto sale.</h2>
+    </div>
+    <ul>
+      <li><b>Menos mensajes repetidos</b>«¿Cuánto sale una de 1,50?» se contesta sola, con su línea y su vidrio.</li>
+      <li><b>Agenda de visitas</b>El cliente elige el día para medir y ustedes ven los cupos de la semana.</li>
+      <li><b>Seña antes de fabricar</b>El pedido ya trae la seña calculada para confirmar el corte.</li>
+      <li><b>Sin comisión por pedido</b>Las consultas entran directo a su WhatsApp, sin portales en el medio.</li>
+    </ul>
+  </div>
+</div></section>
+</main>
+
+<section id="dueno" aria-label="Panel de ejemplo para el dueño"><div class="wrap" style="padding-top:34px;padding-bottom:40px">
+  <span class="ejemplo">Panel de ejemplo</span>
+  <h2 style="margin-top:12px">Lo que ve Lebaux esta semana</h2>
+  <p class="sub">Datos inventados para mostrar cómo funciona. Las consultas tienen el mismo formato que la burbuja.</p>
+  <div class="panel">
+    <div class="kpi"><span>Consultas con precio</span><strong id="kN">—</strong><span>esta semana</span></div>
+    <div class="kpi"><span>Monto cotizado</span><strong class="num" id="kM">—</strong><span class="eg" style="margin:0">Precio de ejemplo</span></div>
+    <div class="kpi"><span>Señas cobradas</span><strong class="num" id="kS">—</strong><span class="eg" style="margin:0">Precio de ejemplo</span></div>
+    <div class="kpi"><span>Ahorro frente a un portal con comisión</span><strong class="num" id="kA">—</strong><span class="eg" style="margin:0">Precio de ejemplo · 8 % por pedido</span></div>
+  </div>
+  <div class="duenoGrid">
+    <div class="caja2"><h3>Consultas que entraron</h3><div class="inbox" id="inbox"></div></div>
+    <div class="caja2"><h3>Visitas para medir</h3><table class="agenda" id="agenda"></table><p class="nota">Cupos de ejemplo: 3 visitas por día.</p></div>
+    <div class="caja2"><h3>Precios por m² (editables)</h3><table class="precios" id="tPrecios"></table><p class="nota">Cambiás un número y se recalcula toda la página.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Prototipo de demostración preparado para <b>Aberturas Lebaux Tucumán</b> por Resolviendo Kos · No es la web oficial</span>
+  <span>Precios de ejemplo · el valor final se confirma con la medición</span>
+</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const ars=n=>"$ "+Math.round(n).toLocaleString("es-AR");
+const WA="5493815729129";
+
+const TIPOS=[
+ {id:"corr",n:"Ventana corrediza",s:"2 hojas",k:1,cod:"V"},
+ {id:"osc",n:"Ventana oscilobatiente",s:"abre y bascula",k:1.28,cod:"V"},
+ {id:"pb",n:"Puerta balcón",s:"corrediza 2 hojas",k:1.12,cod:"PB",w:180,h:210},
+ {id:"fijo",n:"Paño fijo",s:"sin hoja",k:.72,cod:"F"},
+ {id:"pe",n:"Puerta de entrada",s:"con postigón",k:1.55,cod:"P",w:90,h:205},
+ {id:"cerr",n:"Cerramiento",s:"galería o pileta",k:1.05,cod:"C",w:400,h:230}
+];
+const LINEAS=[
+ {id:"herrero",n:"Herrero",s:"la de siempre",p:1,pres:35,maxH:3.2,uso:"Ventanas y puertas de uso diario, buena relación precio y calidad.",det:"Corredizas y de abrir. Vidrio simple o laminado."},
+ {id:"modena",n:"Módena",s:"la más pedida",p:1.32,pres:58,maxH:4.5,uso:"Casas y departamentos: la que usaron en la cadena hotelera Up.",det:"Ventanas, puertas balcón, puertas y paños fijos. Admite DVH 4/9/4."},
+ {id:"a30",n:"A30 New",s:"hojas más grandes",p:1.48,pres:68,maxH:5.5,uso:"Vanos más anchos y puertas balcón con buen hermetismo.",det:"Corredizas y de abrir de mayor sección."},
+ {id:"a40",n:"A40 RPT",s:"puente térmico",p:1.86,pres:86,maxH:6.5,rpt:1,uso:"Ahorro de energía: frío de invierno y calor de verano.",det:"Ruptura de puente térmico. Pensada para DVH."},
+ {id:"mass",n:"MASS R60 RPT",s:"alta prestación",p:2.1,pres:96,maxH:8,rpt:1,uso:"Grandes paños y obras exigentes.",det:"Ruptura de puente térmico. Hojas grandes con DVH."}
+];
+const VIDRIOS=[
+ {id:"simple",n:"Simple",s:"4 mm",k:0},
+ {id:"lam",n:"Laminado 3+3",s:"de seguridad",k:.16},
+ {id:"dvh",n:"DVH",s:"4 / 9 / 4",k:.34},
+ {id:"dvhl",n:"DVH laminado",s:"3+3 / 9 / 3+3",k:.52}
+];
+const COLORES=[
+ {id:"blanco",n:"Blanco",c:"#F4F4F1",k:0},{id:"negro",n:"Negro",c:"#1d1e20",k:.08},
+ {id:"gris",n:"Gris",c:"#6E7276",k:.08},{id:"bronce",n:"Bronce",c:"#6A4A33",k:.08},
+ {id:"natural",n:"Anodizado natural",c:"#C3C6C8",k:.12}
+];
+const DESTINOS=[
+ {n:"San Miguel de Tucumán",f:0},{n:"Yerba Buena / Tafí Viejo",f:0},{n:"Resto de Tucumán",f:45000},
+ {n:"Salta",f:150000},{n:"Jujuy",f:190000},{n:"Santiago del Estero",f:120000},{n:"Catamarca",f:140000}
+];
+let P={base:118000,mosq:24000,coloc:38000};
+const OBRAS=[
+ {t:"Cadena hotelera Up",l:"Buenos Aires",d:"Más de 80 aberturas Módena con DVH.",img:"fachada-edificio",cfg:{tipo:"corr",linea:"modena",vidrio:"dvh",w:150,h:120,q:12},ancha:1},
+ {t:"Café Martínez",l:"Buenos Aires",d:"Frente integral, techos vidriados y paños fijos con laminados 3+3 y 4+4.",img:"obra-acceso-vehicular",cfg:{tipo:"fijo",linea:"a30",vidrio:"lam",w:240,h:250,q:3}},
+ {t:"Termas de Tapalqué",l:"Tapalqué, Buenos Aires",d:"Puertas de abrir de seguridad con DVH 3+3/9/3+3.",img:null,cfg:{tipo:"pe",linea:"a30",vidrio:"dvhl",w:100,h:210,q:2}},
+ {t:"Edificio Liwo",l:"Buenos Aires",d:"Barandas panorámicas y aberturas Módena con laminado 3+3.",img:null,cfg:{tipo:"pb",linea:"modena",vidrio:"lam",w:180,h:210,q:8}},
+ {t:"Módulos habitacionales",l:"Neuquén",d:"Ventanas para tres pisos de módulos.",img:null,cfg:{tipo:"corr",linea:"herrero",vidrio:"simple",w:120,h:100,q:18},ancha:1},
+ {t:"Kiosco Open 25",l:"Buenos Aires",d:"Frente con laminado 4+4 y puerta corrediza central con paños laterales.",img:"casa-aberturas",cfg:{tipo:"cerr",linea:"a30",vidrio:"lam",w:360,h:240,q:1}}
+];
+
+const S={tipo:"corr",linea:"modena",vidrio:"dvh",color:"negro"};
+let obra=[];
+
+function opciones(cont,list,key,render){
+  const el=$(cont);el.innerHTML="";
+  list.forEach(o=>{const b=document.createElement("button");b.type="button";b.dataset.id=o.id;b.setAttribute("aria-pressed",S[key]===o.id);b.innerHTML=render(o);
+    b.onclick=()=>{S[key]=o.id;if(key==="tipo"&&o.w){$("ancho").value=o.w;$("alto").value=o.h}marcar();update()};el.appendChild(b)});
+}
+function marcar(){
+  [["oTipo","tipo"],["oLinea","linea"],["oVidrio","vidrio"],["oColor","color"]].forEach(([c,k])=>{
+    $(c).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===S[k]))});
+}
+opciones("oTipo",TIPOS,"tipo",o=>`${o.n}<small>${o.s}</small>`);
+opciones("oLinea",LINEAS,"linea",o=>`${o.n}${o.rpt?" ":""}<small>${o.s}</small><span class="barra"><i style="width:${o.pres}%"></i></span>`);
+opciones("oVidrio",VIDRIOS,"vidrio",o=>`${o.n}<small>${o.s}</small>`);
+opciones("oColor",COLORES,"color",o=>`<i style="background:${o.c}"></i>${o.n}`);
+DESTINOS.forEach((d,i)=>{const o=document.createElement("option");o.value=i;o.textContent=d.n+(d.f?" (envío)":"");$("destino").appendChild(o)});
+$("destino").value=1;
+
+const g=k=>({tipo:TIPOS.find(x=>x.id===k.tipo),linea:LINEAS.find(x=>x.id===k.linea),vidrio:VIDRIOS.find(x=>x.id===k.vidrio),color:COLORES.find(x=>x.id===k.color)});
+function cur(){return{...S,w:clamp(+$("ancho").value||150,40,600),h:clamp(+$("alto").value||110,40,300),q:clamp(Math.round(+$("cant").value||1),1,99),mosq:$("xMosq").checked,coloc:$("xColoc").checked}}
+function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+function precioUnit(c){
+  const o=g(c);const m2=Math.max(.6,c.w*c.h/10000);
+  let p=P.base*m2*o.tipo.k*o.linea.p*(1+o.vidrio.k)*(1+o.color.k);
+  if(c.mosq&&c.tipo!=="fijo")p+=P.mosq*Math.max(1,m2*.6);
+  if(c.coloc)p+=P.coloc;
+  return p;
+}
+function flete(){return DESTINOS[+$("destino").value].f}
+
+/* dibujo de la abertura */
+function dibujo(c,W,H,opts={}){
+  const o=g(c);const col=o.color.c;const vid=c.vidrio.startsWith("dvh")?"#B9D2D8":"#C8DCE0";
+  const fr=Math.max(3,Math.min(W,H)*.045);let s="";
+  const glass=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${vid}" opacity=".82"/><path d="M${x+w*.12} ${y+h*.85}L${x+w*.45} ${y+h*.15}" stroke="#fff" stroke-width="${Math.max(1,W*.006)}" opacity=".55"/>`+(c.vidrio.startsWith("dvh")?`<rect x="${x+2}" y="${y+2}" width="${w-4}" height="${h-4}" fill="none" stroke="#7E959B" stroke-width=".8" opacity=".7"/>`:"");
+  s+=`<rect x="0" y="0" width="${W}" height="${H}" fill="${col}"/>`;
+  const ix=fr,iy=fr,iw=W-2*fr,ih=H-2*fr;
+  if(c.tipo==="corr"||c.tipo==="pb"){
+    const n=c.tipo==="corr"&&c.w>=260?3:2;const hw=iw/n;
+    for(let i=0;i<n;i++){const x=ix+i*hw;s+=glass(x+fr*.6,iy+fr*.6,hw-fr*1.2,ih-fr*1.2)+`<rect x="${x}" y="${iy}" width="${hw}" height="${ih}" fill="none" stroke="${col}" stroke-width="${fr*1.2}"/>`;
+      if(i<n-1)s+=`<rect x="${x+hw-fr*.5}" y="${iy+ih*.45}" width="${fr*.5}" height="${ih*.12}" fill="#888"/>`}
+    if(opts.flechas)s+=`<path d="M${W*.32} ${H*.5}h${W*.14}m-6 -5 6 5-6 5" stroke="#A3381F" stroke-width="2" fill="none"/>`;
+  }else if(c.tipo==="osc"){
+    s+=glass(ix+fr*.6,iy+fr*.6,iw-fr*1.2,ih-fr*1.2)+`<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="none" stroke="${col}" stroke-width="${fr*1.2}"/>`;
+    if(opts.flechas)s+=`<path d="M${ix} ${iy}L${W-ix} ${H/2}L${ix} ${H-iy}M${ix} ${H-iy}L${W/2} ${iy}L${W-ix} ${H-iy}" stroke="#A3381F" stroke-width="1.2" fill="none" stroke-dasharray="5 4"/>`;
+    s+=`<rect x="${W-ix-fr*1.4}" y="${H*.48}" width="${fr*.6}" height="${H*.1}" fill="#888"/>`;
+  }else if(c.tipo==="fijo"){
+    s+=glass(ix,iy,iw,ih);
+  }else if(c.tipo==="pe"){
+    const ph=ih*.38;s+=`<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="${col}" stroke="rgba(0,0,0,.25)"/>`;
+    s+=glass(ix+iw*.22,iy+ih*.1,iw*.56,ph);
+    for(let i=0;i<4;i++)s+=`<rect x="${ix+iw*.16}" y="${iy+ih*.56+i*ih*.09}" width="${iw*.68}" height="${ih*.05}" fill="rgba(0,0,0,.16)"/>`;
+    s+=`<rect x="${W-ix-iw*.14}" y="${H*.5}" width="${iw*.06}" height="${H*.08}" fill="#999"/>`;
+  }else{
+    const n=Math.max(3,Math.round(c.w/90));const hw=iw/n;
+    for(let i=0;i<n;i++){const x=ix+i*hw;s+=glass(x+fr*.4,iy+fr*.4,hw-fr*.8,ih-fr*.8)+`<rect x="${x}" y="${iy}" width="${hw}" height="${ih}" fill="none" stroke="${col}" stroke-width="${fr*.8}"/>`}
+  }
+  s+=`<rect x=".5" y=".5" width="${W-1}" height="${H-1}" fill="none" stroke="rgba(0,0,0,.35)"/>`;
+  return s;
+}
+
+/* plano con cotas */
+function plano(c){
+  const VW=360,VH=230,pad=34;const r=c.w/c.h;let w=VW-pad*2,h=w/r;if(h>VH-pad*2){h=VH-pad*2;w=h*r}
+  const x=(VW-w)/2+8,y=(VH-h)/2-6;
+  let s=`<defs><pattern id="gr" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#E8E1D2" stroke-width="1"/></pattern></defs><rect width="${VW}" height="${VH}" fill="url(#gr)"/>`;
+  s+=`<g transform="translate(${x} ${y})">${dibujo(c,w,h,{flechas:1})}</g>`;
+  const t="font-family:'League Spartan',sans-serif;font-size:13px;fill:#16181B;font-weight:600";
+  s+=`<path d="M${x} ${y+h+14}H${x+w}M${x} ${y+h+8}V${y+h+20}M${x+w} ${y+h+8}V${y+h+20}" stroke="#A3381F" stroke-width="1.2"/><text x="${x+w/2}" y="${y+h+30}" text-anchor="middle" style="${t}">${c.w} cm</text>`;
+  s+=`<path d="M${x-14} ${y}V${y+h}M${x-20} ${y}H${x-8}M${x-20} ${y+h}H${x-8}" stroke="#A3381F" stroke-width="1.2"/><text x="${x-20}" y="${y+h/2}" text-anchor="middle" transform="rotate(-90 ${x-20} ${y+h/2})" dy="-6" style="${t}">${c.h} cm</text>`;
+  return s;
+}
+
+/* visor: caja sobre foto */
+const caja=$("caja"),visor=$("visor");
+let V={x:.5,y:.46,wf:.34};
+function posCaja(){
+  const c=cur();const vw=visor.clientWidth,vh=visor.clientHeight;
+  let w=V.wf*vw,h=w*c.h/c.w;if(h>vh*.92){h=vh*.92;w=h*c.w/c.h;V.wf=w/vw}
+  let l=V.x*vw-w/2,t=V.y*vh-h/2;l=clamp(l,-w*.4,vw-w*.6);t=clamp(t,-h*.4,vh-h*.6);
+  Object.assign(caja.style,{left:l+"px",top:t+"px",width:w+"px",height:h+"px"});
+  $("sCaja").setAttribute("viewBox",`0 0 ${Math.round(w)} ${Math.round(h)}`);
+  $("sCaja").innerHTML=dibujo(c,Math.round(w),Math.round(h));
+}
+let drag=null;
+caja.addEventListener("pointerdown",e=>{if(e.target===$("asa"))return;drag={m:"mv",sx:e.clientX,sy:e.clientY,x:V.x,y:V.y};caja.setPointerCapture(e.pointerId)});
+$("asa").addEventListener("pointerdown",e=>{e.stopPropagation();drag={m:"rs",sx:e.clientX,wf:V.wf};$("asa").setPointerCapture(e.pointerId)});
+function mover(e){if(!drag)return;const vw=visor.clientWidth,vh=visor.clientHeight;
+  if(drag.m==="mv"){V.x=clamp(drag.x+(e.clientX-drag.sx)/vw,0,1);V.y=clamp(drag.y+(e.clientY-drag.sy)/vh,0,1)}
+  else{V.wf=clamp(drag.wf+(e.clientX-drag.sx)*2/vw,.1,.95)}posCaja()}
+caja.addEventListener("pointermove",mover);$("asa").addEventListener("pointermove",mover);
+["pointerup","pointercancel"].forEach(ev=>{caja.addEventListener(ev,()=>drag=null);$("asa").addEventListener(ev,()=>drag=null)});
+$("archivo").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{visor.classList.remove("nofoto");$("foto").src=r.result;V={x:.5,y:.46,wf:.34};posCaja()};r.readAsDataURL(f)});
+$("fotoEj").onclick=()=>{visor.classList.remove("nofoto");$("foto").src="https://www.lebauxaberturas.com.ar/_next/image?url=%2Ffotos%2Fobras%2Fcasa-aberturas.webp&w=1920&q=75";V={x:.5,y:.46,wf:.34};posCaja()};
+$("centrar").onclick=()=>{V={x:.5,y:.46,wf:.34};posCaja()};
+window.addEventListener("resize",posCaja);
+
+/* mensaje */
+function fechaTxt(){const v=$("fecha").value;if(!v)return"a coordinar";const d=new Date(v+"T12:00:00");return d.toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"})}
+function lineaTxt(c,i){const o=g(c);return `${i}. ${o.tipo.n} ${o.linea.n} · ${c.w}×${c.h} cm${c.q>1?" ×"+c.q:""} · ${o.vidrio.n} ${o.vidrio.s} · ${o.color.n}${c.mosq?" · mosquitero":""}`}
+function totalObra(){const items=obra.length?obra:[cur()];return items.reduce((s,c)=>s+precioUnit(c)*c.q,0)+flete()}
+function mensaje(){
+  const items=obra.length?obra:[cur()];const T=totalObra();const sn=+$("sena").value;
+  const nom=$("nombre").value.trim()||"(tu nombre)";const loc=$("localidad").value.trim()||"(localidad)";
+  let m=`Hola Lebaux, soy ${nom}, de ${loc}.\nQuiero presupuesto para:\n`+items.map((c,i)=>lineaTxt(c,i+1)).join("\n");
+  m+=`\n${items.some(c=>c.coloc)?"Con colocación":"Sin colocación"} · Destino: ${DESTINOS[+$("destino").value].n}`;
+  m+=`\nTotal estimado: ${ars(T)} (precio de ejemplo)`;
+  if(sn)m+=`\nSeña ${sn} % para fabricar: ${ars(T*sn/100)} (precio de ejemplo)`;
+  m+=`\nVisita para medir: ${fechaTxt()}\n¿Me confirman?`;
+  return m;
+}
+let tipeo=null;
+function escribir(txt){
+  clearTimeout(tipeo);const el=$("msg");const hora=new Date().toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"});
+  const prev=el.dataset.t||"";let i=0;while(i<prev.length&&i<txt.length&&prev[i]===txt[i])i++;
+  el.dataset.t=txt;
+  const paso=()=>{i=Math.min(txt.length,i+4);el.innerHTML=esc(txt.slice(0,i))+(i<txt.length?'<span class="c"></span>':"")+`<span class="h">${hora} ✓✓</span>`;if(i<txt.length)tipeo=setTimeout(paso,12)};paso();
+}
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+function update(){
+  const c=cur();const o=g(c);const u=precioUnit(c);const sub=u*c.q;
+  $("plano").innerHTML=plano(c);
+  const pos=o.tipo.cod+(obra.filter(x=>TIPOS.find(t=>t.id===x.tipo).cod===o.tipo.cod).length+1);
+  $("lCod").textContent=pos;$("lLinea").textContent=`${o.linea.n} · ${o.vidrio.n} · ${o.color.n}`;
+  const m2=(c.w*c.h/10000).toFixed(2).replace(".",",");
+  $("cuenta").innerHTML=`<div><span>Superficie</span><span class="num">${m2} m²</span></div><div><span>Precio por unidad</span><span><span class="num">${ars(u)}</span><span class="eg">Precio de ejemplo</span></span></div>`+
+   (obra.length?`<div><span>Obra cargada (${obra.length} pos.)</span><span><span class="num">${ars(obra.reduce((s,x)=>s+precioUnit(x)*x.q,0))}</span><span class="eg">Precio de ejemplo</span></span></div>`:"")+
+   (flete()?`<div><span>Envío a ${DESTINOS[+$("destino").value].n}</span><span><span class="num">${ars(flete())}</span><span class="eg">Precio de ejemplo</span></span></div>`:"")+
+   `<div class="tot"><span>${obra.length?"Total de la obra":"Total ("+c.q+" u.)"}</span><span><span class="num">${ars(obra.length?totalObra():sub+flete())}</span><span class="eg">Precio de ejemplo</span></span></div>`;
+  $("hDesc").textContent=`${o.tipo.n} ${o.linea.n} · ${c.w}×${c.h} cm · ${o.vidrio.n}`;
+  $("hPrecio").textContent=ars(u);
+  $("rotulo").innerHTML=`<b>${o.tipo.n} ${o.linea.n}</b> · ${c.w}×${c.h} cm · ${o.color.n} · <span style="white-space:nowrap">${ars(u)}</span> <span style="opacity:.75;font-size:10.5px">precio de ejemplo</span>`;
+  const av=$("avisoLinea");const area=c.w*c.h/10000;
+  if(area>o.linea.maxH){const sug=LINEAS.find(l=>l.maxH>=area);av.classList.add("on");av.innerHTML=`Para ${area.toFixed(1).replace(".",",")} m² conviene una línea más robusta${sug?`: <b>${sug.n}</b>. <button type="button" id="usarSug" style="border:0;background:none;color:#A3381F;font-weight:700;cursor:pointer;padding:0">Usar ${sug.n}</button>`:"."} (criterio de ejemplo, Lebaux lo confirma)`;
+    const b=$("usarSug");if(b)b.onclick=()=>{S.linea=sug.id;marcar();update()}}else av.classList.remove("on");
+  posCaja();escribir(mensaje());
+}
+["ancho","alto","cant","xMosq","xColoc","destino","nombre","localidad","fecha","sena"].forEach(id=>$(id).addEventListener("input",update));
+$("xMosq").addEventListener("change",update);$("xColoc").addEventListener("change",update);
+
+/* obra */
+function pintarObra(){
+  const t=$("obraT");const cods={};
+  t.innerHTML=obra.map((c,i)=>{const o=g(c);cods[o.tipo.cod]=(cods[o.tipo.cod]||0)+1;
+    return `<tr><td class="pos">${o.tipo.cod}${cods[o.tipo.cod]}</td><td>${o.tipo.n} ${o.linea.n}<br><small style="color:var(--tinta2)">${c.w}×${c.h} cm</small></td><td class="r">${c.q}</td><td>${o.vidrio.n} · ${o.color.n}</td><td class="r"><span class="num">${ars(precioUnit(c)*c.q)}</span><br><span class="eg" style="margin:0">Precio de ejemplo</span></td><td><button class="x" data-i="${i}" aria-label="Quitar">×</button></td></tr>`}).join("");
+  $("obraVacia").style.display=obra.length?"none":"block";
+  t.querySelectorAll(".x").forEach(b=>b.onclick=()=>{obra.splice(+b.dataset.i,1);pintarObra();update()});
+}
+$("sumar").onclick=()=>{obra.push(cur());pintarObra();update();$("obraBox").scrollIntoView({behavior:"smooth",block:"nearest"})};
+$("enviar").onclick=()=>window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(mensaje()),"_blank","noopener");
+
+/* líneas */
+function pintarLineas(){
+  $("tLineas").innerHTML=LINEAS.map(l=>`<tr><td>${l.n}${l.rpt?'<span class="rpt">RPT</span>':""}</td><td>${l.uso}</td><td>${l.det}</td><td><span class="num" style="font-size:18px">${ars(P.base*l.p)}</span><span class="eg">Precio de ejemplo</span></td></tr>`).join("");
+}
+
+/* obras */
+function iluObra(i){return `<svg class="ilu" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="250" fill="#E9DFC9"/><rect y="190" width="400" height="60" fill="#D6CCB6"/>${[0,1,2,3].map(k=>`<rect x="${40+k*85}" y="${50+(k%2)*10}" width="60" height="${110-(k%2)*10}" fill="#C8DCE0" stroke="#16181B" stroke-width="4"/><path d="M${70+k*85} ${54+(k%2)*10}V${156}" stroke="#16181B" stroke-width="2"/>`).join("")}<text x="20" y="232" style="font:600 15px 'League Spartan',sans-serif;fill:#A3381F">0${i+1}</text></svg>`}
+$("obrasG").innerHTML=OBRAS.map((o,i)=>`<article class="ob${o.ancha?" ancha":""}"><div class="ft${o.img?"":" sin"}">${o.img?`<img loading="lazy" alt="Obra de Lebaux" src="https://www.lebauxaberturas.com.ar/_next/image?url=%2Ffotos%2Fobras%2F${o.img}.webp&w=1200&q=75" onerror="this.parentNode.classList.add('sin')">`:""}${iluObra(i)}</div><div class="tx"><span class="nro">OBRA ${String(i+1).padStart(2,"0")} · ${o.l.toUpperCase()}</span><h3>${o.t}</h3><p>${o.d}</p><button type="button" data-i="${i}">Quiero algo así</button></div></article>`).join("");
+$("obrasG").querySelectorAll("button").forEach(b=>b.onclick=()=>{const c=OBRAS[+b.dataset.i].cfg;S.tipo=c.tipo;S.linea=c.linea;S.vidrio=c.vidrio;$("ancho").value=c.w;$("alto").value=c.h;$("cant").value=c.q;marcar();update();$("armala").scrollIntoView({behavior:"smooth"})});
+
+/* dueño */
+const EJ=[
+ {who:"Mariana · Yerba Buena",t:"lun 9:12",c:{tipo:"pb",linea:"a40",vidrio:"dvh",color:"negro",w:240,h:220,q:2,mosq:false,coloc:true}},
+ {who:"Estudio Paz · San Miguel",t:"lun 16:40",c:{tipo:"corr",linea:"modena",vidrio:"dvh",color:"blanco",w:150,h:110,q:14,mosq:true,coloc:true}},
+ {who:"Rubén · Tafí Viejo",t:"mar 11:05",c:{tipo:"pe",linea:"herrero",vidrio:"lam",color:"bronce",w:90,h:205,q:1,mosq:false,coloc:true}},
+ {who:"Lucía · Salta",t:"mié 18:22",c:{tipo:"cerr",linea:"a30",vidrio:"lam",color:"gris",w:420,h:230,q:1,mosq:false,coloc:true}},
+ {who:"Hernán · Yerba Buena",t:"jue 8:47",c:{tipo:"osc",linea:"mass",vidrio:"dvhl",color:"negro",w:120,h:140,q:4,mosq:true,coloc:true}}
+];
+function pintarDueno(){
+  let M=0,Sn=0;
+  $("inbox").innerHTML=EJ.map((e,i)=>{const T=precioUnit(e.c)*e.c.q;M+=T;const sn=i%2===0?T*.3:0;Sn+=sn;
+    return `<div><div class="meta"><span>${e.who}</span><span>${e.t}</span></div><div class="burbuja">${lineaTxt(e.c,1)}\nTotal estimado: ${ars(T)} <span class="eg">Precio de ejemplo</span>${sn?`\nSeña 30 % cobrada: ${ars(sn)} <span class="eg">Precio de ejemplo</span>`:"\nSeña: pendiente"}</div></div>`}).join("");
+  $("kN").textContent=EJ.length;$("kM").textContent=ars(M);$("kS").textContent=ars(Sn);$("kA").textContent=ars(M*.08);
+  const dias=["Lun","Mar","Mié","Jue","Vie"],hs=["9:00","11:30","16:00"];const oc={"0-0":"Mariana","1-1":"Estudio Paz","1-2":"Rubén","3-0":"Hernán","2-2":"Lucía (video)"};
+  $("agenda").innerHTML=`<tr><th></th>${dias.map(d=>`<th>${d}</th>`).join("")}</tr>`+hs.map((h,r)=>`<tr><th>${h}</th>${dias.map((d,c)=>oc[c+"-"+r]?`<td class="oc">${oc[c+"-"+r]}</td>`:`<td class="li">libre</td>`).join("")}</tr>`).join("");
+}
+function pintarPrecios(){
+  const rows=[["base","Base por m² (Herrero, simple)"],["mosq","Mosquitero por m²"],["coloc","Colocación por abertura"]];
+  $("tPrecios").innerHTML=rows.map(([k,n])=>`<tr><td>${n}</td><td style="text-align:right"><input type="number" data-k="${k}" value="${P[k]}" step="1000"></td></tr>`).join("")+
+   LINEAS.map((l,i)=>`<tr><td>Coef. ${l.n}</td><td style="text-align:right"><input type="number" data-l="${i}" value="${l.p}" step="0.02"></td></tr>`).join("");
+  $("tPrecios").querySelectorAll("input").forEach(inp=>inp.addEventListener("input",()=>{const v=+inp.value;if(!(v>0))return;
+    if(inp.dataset.k)P[inp.dataset.k]=v;else LINEAS[+inp.dataset.l].p=v;pintarLineas();pintarObra();pintarDueno();update()}));
+}
+$("btnDueno").onclick=()=>{const on=!document.body.classList.contains("modoDueno");document.body.classList.toggle("modoDueno",on);$("btnDueno").setAttribute("aria-pressed",on);$("btnDueno").textContent=on?"Volver a la web":"Ver como dueño";if(on)$("dueno").scrollIntoView({behavior:"smooth"})};
+
+const hoy=new Date();const f=new Date(hoy);f.setDate(hoy.getDate()+3);if(f.getDay()===0)f.setDate(f.getDate()+1);if(f.getDay()===6)f.setDate(f.getDate()+2);
+$("fecha").value=f.toISOString().slice(0,10);
+pintarLineas();pintarObra();pintarDueno();pintarPrecios();marcar();update();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Aberturas Lebaux Tucumán"></script>
+</body>
+</html>
