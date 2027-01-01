@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>FV Emprendimientos · Prototipo de catálogo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Sarala:wght@400;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10262d;--pet:#0f3b47;--paper:#f6f1e7;--card:#fffdf8;--red:#d8432a;--mus:#e0b43a;--mute:#5d6b6e;--line:#d9d0bf}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Sarala,Georgia,serif}
+h1,h2,h3{font-family:"Song Myung",serif;font-weight:400;line-height:1.05;margin:0}
+.mono{font-family:"DM Mono",ui-monospace,monospace}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.sig{font-size:12.5px;color:var(--mute);padding:8px 20px;border-bottom:1px solid var(--line);display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.sig b{font-weight:700;color:var(--ink)}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:12px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand .fv{font-family:"Song Myung";font-size:34px;color:var(--pet);letter-spacing:-.02em}
+.brand small{font-size:13px;color:var(--mute)}
+.ownerbtn{background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:9px 16px;font-size:14px}
+.hero{padding:34px 20px 20px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:end;max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(38px,6vw,76px);color:var(--pet)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{max-width:52ch;color:#2c3c40}
+.decode{background:var(--pet);color:#f7efe0;border-radius:6px;padding:20px 22px;position:relative}
+.decode .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mus)}
+.decode .raw{font-family:"DM Mono";font-size:clamp(15px,2vw,19px);margin:8px 0 14px;word-break:break-word}
+.decode .raw span{border-bottom:2px solid transparent;transition:.3s}
+.decode .raw span.hit{border-color:var(--mus);color:var(--mus)}
+.decode .plain{font-size:clamp(18px,2.3vw,24px);font-family:"Song Myung";min-height:2.4em}
+.facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px}
+.facts div{font-size:13px;color:var(--mute)}
+.facts b{display:block;font-family:"Song Myung";font-size:30px;color:var(--ink);font-weight:400}
+.filters{position:sticky;top:0;z-index:20;background:rgba(246,241,231,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.filters .in{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:none;padding:7px 14px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+select,input{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.count{margin-left:auto;font-size:13px;color:var(--mute)}
+.split{max-width:1240px;margin:0 auto;padding:24px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px}
+.stage{position:sticky;top:64px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ph{aspect-ratio:360/266;background:linear-gradient(135deg,#d9cdb6,#efe6d4);position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.noimg::after{content:"";position:absolute;inset:0;background:
+ radial-gradient(circle at 78% 30%,#e0b43a 0 9%,transparent 9.5%),
+ linear-gradient(170deg,transparent 58%,#0f3b47 58.5% 70%,#2f5d67 70.5%),
+ linear-gradient(190deg,transparent 52%,#7d9a8f 52.5%)}
+.ph .tag{position:absolute;left:12px;top:12px;background:var(--red);color:#fff;font-size:12px;padding:3px 9px;border-radius:3px;z-index:2}
+.stage .body{padding:18px 20px 20px}
+.stage h2{font-size:30px;color:var(--pet)}
+.stage .raw{font-family:"DM Mono";font-size:13px;color:var(--mute);margin:6px 0 10px}
+.price{font-family:"Song Myung";font-size:34px;color:var(--red)}
+.ej{font-family:Sarala;font-size:11px;color:var(--mute);letter-spacing:.02em;vertical-align:middle;margin-left:6px;white-space:nowrap}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0;padding:0;list-style:none}
+.spec li{background:var(--paper);border-radius:6px;padding:8px;text-align:center;font-size:12px;color:var(--mute)}
+.spec li b{display:block;font-size:18px;color:var(--ink)}
+.stage ul.pts{margin:8px 0 0;padding-left:18px;font-size:14.5px}
+.stage .acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{border:0;border-radius:6px;padding:11px 16px;font-size:15px;text-decoration:none;display:inline-block}
+.btn.red{background:var(--red);color:#fff}.btn.line{border:1px solid var(--ink);background:none;color:var(--ink)}
+.map{height:150px;border-top:1px solid var(--line);background:#e9e1cf}
+.map iframe{border:0;width:100%;height:100%;filter:grayscale(.3) sepia(.15)}
+.list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.row{border-bottom:1px solid var(--line);padding:16px 4px;display:grid;grid-template-columns:42px 1fr auto;gap:14px;align-items:start;cursor:pointer;transition:background .2s}
+.row:hover,.row[aria-current=true]{background:#efe6d3}
+.row .n{font-family:"DM Mono";font-size:13px;color:var(--mute);padding-top:3px}
+.row .raw{font-family:"DM Mono";font-size:14px;text-transform:uppercase;letter-spacing:.02em}
+.row .plain{font-size:15px;color:#2c3c40;margin-top:4px}
+.row .zone{font-size:12.5px;color:var(--mute);margin-top:4px}
+.row .pr{text-align:right;font-family:"Song Myung";font-size:21px;white-space:nowrap}
+.row .pr .ej{display:block;margin:0}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+section.band{max-width:1240px;margin:0 auto;padding:46px 20px}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.band h2{font-size:clamp(30px,4vw,48px);color:var(--pet);margin-bottom:14px}
+.cab{background:var(--pet);color:#f4ecdc;border-radius:10px;display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden}
+.cab .l{padding:28px}
+.cab .r{padding:28px;background:#0b2f38}
+.cab h2{color:#f7efe0}
+.cab label{display:block;font-size:13px;color:#c9d6d2;margin:12px 0 4px}
+.cab input[type=range]{width:100%;accent-color:var(--mus)}
+.cab .v{font-family:"DM Mono";color:var(--mus);float:right}
+.huts{display:flex;gap:8px;margin:14px 0}
+.huts span{flex:1;height:46px;background:#1d5360;clip-path:polygon(50% 0,100% 45%,100% 100%,0 100%,0 45%);transition:background .3s}
+.huts span.on{background:var(--mus)}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.out div{border:1px solid #2b5d69;border-radius:8px;padding:12px}
+.out b{display:block;font-family:"Song Myung";font-size:28px;color:#fff;font-weight:400}
+.out small{color:#b9c8c4;font-size:12px}
+.note{font-size:12px;color:#b9c8c4;margin-top:12px}
+.visit{display:grid;grid-template-columns:1fr 360px;gap:30px;align-items:start}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
+.form .full{grid-column:1/-1}
+.form select,.form input{width:100%}
+.days{display:flex;gap:6px;flex-wrap:wrap}
+.days button{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:6px 10px;font-size:13px}
+.days button[aria-pressed=true]{background:var(--pet);color:#fff;border-color:var(--pet)}
+.phone{background:#0b141a;border-radius:26px;padding:12px;box-shadow:0 20px 40px rgba(15,59,71,.25);position:sticky;top:80px}
+.phone .bar{color:#e9edef;font-size:13px;padding:6px 10px 10px;display:flex;gap:8px;align-items:center}
+.phone .bar i{width:28px;height:28px;border-radius:50%;background:var(--pet);display:inline-grid;place-items:center;font-style:normal;font-size:11px;color:#fff}
+.chat{background:#efeae2;border-radius:16px;padding:14px;min-height:300px}
+.bub{background:#d9fdd3;border-radius:10px 10px 2px 10px;padding:10px 12px 18px;font:14px/1.45 system-ui,sans-serif;color:#111b21;white-space:pre-wrap;margin-left:auto;max-width:96%;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bub::after{content:attr(data-time) " ✓✓";position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#667781}
+.is-typing::before{content:"";}
+.bub.is-typing{outline:2px solid rgba(37,211,102,.25)}
+.wa{display:block;text-align:center;margin-top:10px;background:#25d366;color:#0b141a;font-weight:700;border-radius:999px;padding:11px;text-decoration:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;padding:10px 0 10px 44px;position:relative;border-bottom:1px dashed var(--line)}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:9px;font-family:"DM Mono";color:var(--red)}
+.foryou{background:var(--mus);border-radius:10px;padding:30px}
+.foryou h2{color:var(--ink)}
+.foryou ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.foryou li{background:rgba(255,255,255,.55);border-radius:8px;padding:14px;font-size:15px}
+.foryou li b{display:block;font-family:"Song Myung";font-size:21px;font-weight:400}
+footer{border-top:1px solid var(--line);padding:26px 20px;font-size:13px;color:var(--mute);text-align:center}
+#owner{position:fixed;inset:0;z-index:60;background:rgba(16,38,45,.6);display:flex;justify-content:flex-end}
+#owner[hidden]{display:none}
+#owner .pane{background:var(--paper);width:min(720px,100%);height:100%;overflow:auto;padding:22px 24px}
+#owner .pane h2{font-size:34px;color:var(--pet)}
+.ex{display:inline-block;background:var(--red);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:3px}
+.ogrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.ocard{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+.ocard h3{font-size:20px;margin-bottom:8px;color:var(--pet)}
+.ocard .bub{font-size:12.5px;margin:0 0 8px}
+.week{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;font-size:11px;text-align:center}
+.week div{background:var(--paper);border-radius:4px;padding:5px 2px;min-height:62px}
+.week b{display:block;font-size:11px;color:var(--mute)}
+.week span{display:block;background:var(--pet);color:#fff;border-radius:3px;margin:3px 2px;padding:2px}
+.week span.a{background:var(--red)}
+.kpi{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:6px 0;font-size:14px}
+.close{float:right;border:1px solid var(--ink);background:none;border-radius:999px;padding:6px 12px}
+@media (max-width:900px){
+ .hero,.split,.visit,.two,.cab{grid-template-columns:1fr}
+ .stage{position:relative;top:0}
+ .phone{position:relative;top:0}
+ .foryou ul,.ogrid{grid-template-columns:1fr}
+ .count{margin-left:0;width:100%}
+ .spec{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:480px){
+ .form{grid-template-columns:1fr}
+ .row{grid-template-columns:30px 1fr}
+ .row .pr{grid-column:2;text-align:left}
+ .out{grid-template-columns:1fr}
+ .brand .fv{font-size:26px}
+ .brand small{display:none}
+}
+</style>
+</head>
+<body>
+<div class="sig"><span>Prototipo preparado para <b>FV Emprendimientos</b> · 1 de enero de 2027</span><span>Juan María Figueroa Villegas · Corredor inmobiliario M.P. Nº 99</span></div>
+
+<header class="top">
+  <div class="brand"><span class="fv">FV Emprendimientos</span><small>Martín Cornejo 290 · Salta</small></div>
+  <button class="ownerbtn" onclick="Kos.owner(true)">Ver como dueño</button>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>153 avisos escritos en abreviatura. <em>Acá se leen de corrido.</em></h1>
+    <p>Del dúplex en pozo de El Recodo a la casa de La Aguada: la cartera de FV, con cada título traducido, filtros por zona y consulta directa al corredor.</p>
+    <div class="facts">
+      <div><b>153</b>avisos en Zonaprop</div>
+      <div><b>2010</b>publica desde</div>
+      <div><b>USD 72.000 → 700.000</b>rango de esta muestra</div>
+    </div>
+  </div>
+  <div class="decode" aria-live="polite">
+    <div class="lbl">Así se publica hoy</div>
+    <div class="raw" id="hraw"></div>
+    <div class="lbl">Así lo lee el cliente</div>
+    <div class="plain" id="hplain"></div>
+  </div>
+</section>
+
+<div class="filters"><div class="in">
+  <div class="seg" role="group" aria-label="Operación">
+    <button data-op="todas" aria-pressed="true">Todas</button><button data-op="venta" aria-pressed="false">Venta</button><button data-op="alquiler" aria-pressed="false">Alquiler</button>
+  </div>
+  <select id="fz" aria-label="Zona"><option value="">Todas las zonas</option><option>Capital</option><option>San Lorenzo</option><option>San Luis</option><option>Clubes de campo</option></select>
+  <select id="fd" aria-label="Dormitorios"><option value="0">Dormitorios</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option><option value="4">4 o más</option></select>
+  <select id="fp" aria-label="Precio máximo"><option value="0">Precio máximo</option><option value="100000">hasta USD 100.000</option><option value="300000">hasta USD 300.000</option><option value="650000">hasta USD 650.000</option></select>
+  <span class="count" id="cnt"></span>
+</div></div>
+
+<div class="split" id="catalogo">
+  <ol class="list" id="list"></ol>
+  <aside class="stage" id="stage" aria-live="polite"></aside>
+</div>
+
+<section class="band" id="cabanas">
+  <div class="cab">
+    <div class="l">
+      <div class="kicker" style="color:var(--mus)">Para el inversor</div>
+      <h2>¿Cuánto rinde el complejo de 6 cabañas de San Lorenzo?</h2>
+      <ul style="padding-left:18px;margin:10px 0 0">
+        <li>Colón 170, San Lorenzo · USD 700.000 <span class="ej" style="color:#b9c8c4">Precio de ejemplo</span></li>
+        <li>Se vende amoblado, con pileta y fondo de comercio</li>
+        <li>Mové la tarifa y la ocupación: la cuenta se arma sola</li>
+      </ul>
+      <div class="huts" id="huts"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <label>Tarifa por noche por cabaña <span class="v" id="vt"></span></label>
+      <input type="range" id="ct" min="30000" max="200000" step="5000" value="85000">
+      <label>Ocupación promedio del año <span class="v" id="vo"></span></label>
+      <input type="range" id="co" min="10" max="90" step="5" value="45">
+      <label>Gastos de operación <span class="v" id="vg"></span></label>
+      <input type="range" id="cg" min="10" max="60" step="5" value="35">
+      <label>Dólar de referencia <span class="v" id="vd"></span></label>
+      <input type="range" id="cd" min="800" max="2000" step="10" value="1450">
+    </div>
+    <div class="r">
+      <div class="out">
+        <div><small>Noches vendidas al año</small><b id="on"></b></div>
+        <div><small>Ingreso neto anual</small><b id="oi"></b></div>
+        <div><small>Rendimiento sobre USD 700.000</small><b id="orr"></b></div>
+        <div><small>Años para recuperar</small><b id="oy"></b></div>
+      </div>
+      <p class="note">Cuenta de ejemplo: tarifa, ocupación, gastos y dólar los carga el interesado. No es una tasación ni una promesa de renta.</p>
+      <a class="wa" id="cabwa" target="_blank" rel="noopener">Consultar por el complejo con esta cuenta</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="visita">
+  <div class="kicker">Pedir visita</div>
+  <h2>Elegí la propiedad y el día. El mensaje se escribe solo.</h2>
+  <div class="visit">
+    <div class="form">
+      <div class="full"><label for="vp">Propiedad</label><select id="vp"></select></div>
+      <div class="full"><label>Día</label><div class="days" id="vdays"></div></div>
+      <div><label for="vh">Horario</label><select id="vh"><option>9 a 11 h</option><option>11 a 13 h</option><option>17 a 19 h</option></select></div>
+      <div><label for="vq">¿Cuántos van?</label><select id="vq"><option>1 persona</option><option selected>2 personas</option><option>3 personas</option><option>4 o más</option></select></div>
+      <div><label for="vf">Forma de pago</label><select id="vf"><option>Contado</option><option>Crédito hipotecario</option><option>Vendo una propiedad para comprar</option><option>Todavía no sé</option></select></div>
+      <div><label for="vn">Tu nombre</label><input id="vn" placeholder="Ej.: Laura" autocomplete="name"></div>
+      <ul class="full" style="margin:6px 0 0;padding-left:18px;color:var(--mute);font-size:14px">
+        <li>El mensaje llega con la propiedad, el día y la forma de pago.</li>
+        <li>El corredor confirma el horario por WhatsApp.</li>
+      </ul>
+    </div>
+    <div class="phone">
+      <div class="bar"><i>FV</i> FV Emprendimientos</div>
+      <div class="chat"><div class="bub" id="bub" data-time="--:--"></div></div>
+      <a class="wa" id="wab" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="band two" id="tasacion">
+  <div>
+    <div class="kicker">Propietarios</div>
+    <h2>¿Querés vender o alquilar con FV?</h2>
+    <ol class="steps">
+      <li>Elegís tipo de propiedad y zona</li>
+      <li>Contás metros y estado en tres datos</li>
+      <li>Juan María te llama para tasar</li>
+    </ol>
+  </div>
+  <div class="form" style="align-self:end">
+    <div><label for="tt">Tipo</label><select id="tt"><option>Casa</option><option>Departamento</option><option>Lote</option><option>Cabañas o comercio</option></select></div>
+    <div><label for="tz">Zona</label><select id="tz"><option>Capital</option><option>San Lorenzo</option><option>San Luis</option><option>Club de campo</option></select></div>
+    <div><label for="tm">m² aproximados</label><input id="tm" inputmode="numeric" placeholder="Ej.: 180"></div>
+    <div><label for="te">Estado</label><select id="te"><option>Lista para habitar</option><option>A refaccionar</option><option>En construcción</option></select></div>
+    <a class="btn red full" id="twa" target="_blank" rel="noopener" style="text-align:center">Pedir tasación por WhatsApp</a>
+  </div>
+</section>
+
+<section class="band">
+  <div class="foryou">
+    <div class="kicker" style="color:var(--ink)">Para vos, Juan María</div>
+    <h2>Lo que cambia en la oficina</h2>
+    <ul>
+      <li><b>Menos "¿qué significa?"</b>Cada aviso se lee completo: menos mensajes para aclarar abreviaturas.</li>
+      <li><b>Visitas con día y horario</b>La consulta llega con propiedad, horario y cuántos van.</li>
+      <li><b>Reserva antes de confirmar</b>Podés pedir la reserva por transferencia antes de sacar la propiedad del mercado.</li>
+      <li><b>Sin comisión por consulta</b>El catálogo es tuyo: cada contacto entra directo, sin pagar por aviso destacado.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>Prototipo de demostración preparado para FV Emprendimientos por Resolviendo Kos · No es la web oficial<br>Datos y fotos tomados de sus avisos públicos en Zonaprop. Precios de ejemplo.</footer>
+
+<div id="owner" hidden role="dialog" aria-modal="true" aria-label="Vista del dueño">
+  <div class="pane">
+    <button class="close" onclick="Kos.owner(false)">Cerrar</button>
+    <span class="ex">Panel de ejemplo</span>
+    <h2 style="margin-top:10px">Así te llega a vos</h2>
+    <div class="ogrid">
+      <div class="ocard"><h3>Consultas que entraron</h3><div id="oq"></div></div>
+      <div class="ocard"><h3>Visitas de la semana</h3><div class="week" id="ow"></div></div>
+      <div class="ocard"><h3>Reservas cobradas</h3>
+        <div class="kpi"><span>Dúplex en pozo · El Recodo</span><b>USD 1.000</b></div>
+        <div class="kpi"><span>Depto · Av. Belgrano 1500</span><b>$ 650.000</b></div>
+        <div class="kpi"><span>Lote · Circunvalación Oeste</span><b>USD 700</b></div>
+        <p style="font-size:12px;color:var(--mute)">Montos de ejemplo.</p></div>
+      <div class="ocard"><h3>Frente al portal</h3>
+        <div class="kpi"><span>Consultas directas este mes</span><b>38</b></div>
+        <div class="kpi"><span>Comisión por consulta</span><b>$ 0</b></div>
+        <div class="kpi"><span>Avisos destacados que ya no pagás</span><b>a definir</b></div>
+        <p style="font-size:12px;color:var(--mute)">Cifras de ejemplo, para mostrar cómo se vería.</p></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* núcleo común: burbuja de WhatsApp en vivo, panel del dueño, formatos */
+var Kos=(function(){
+  function nf(n,d){return Number(n).toLocaleString('es-AR',{maximumFractionDigits:d||0,minimumFractionDigits:d||0});}
+  function money(n,cur){if(n==null||n==='')return 'Consultar';return (cur==='ARS'?'$ ':'USD ')+nf(n);}
+  function wa(num,txt){return 'https://wa.me/'+(num||'')+'?text='+encodeURIComponent(txt);}
+  var timers=new WeakMap();
+  function bubble(el,txt){
+    if(!el)return;
+    var prev=el.getAttribute('data-full')||'';
+    if(prev===txt)return;
+    el.setAttribute('data-full',txt);
+    var i=0;while(i<prev.length&&i<txt.length&&prev[i]===txt[i])i++;
+    clearInterval(timers.get(el));
+    var shown=txt.slice(0,i);el.textContent=shown;el.classList.add('is-typing');
+    var t=setInterval(function(){
+      i=Math.min(txt.length,i+3);el.textContent=txt.slice(0,i);
+      if(i>=txt.length){clearInterval(t);el.classList.remove('is-typing');}
+    },14);
+    timers.set(el,t);
+  }
+  function now(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+  function owner(open){
+    var o=document.getElementById('owner');if(!o)return;
+    if(open===undefined)open=o.hidden;
+    o.hidden=!open;document.body.classList.toggle('owner-open',open);
+    if(open){var f=o.querySelector('button,[tabindex]');if(f)f.focus();}
+  }
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var o=document.getElementById('owner');if(o&&!o.hidden)owner(false);}});
+  function nextDays(n){
+    var out=[],d=new Date();var names=['dom','lun','mar','mié','jue','vie','sáb'];
+    var meses=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+    while(out.length<n){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;
+      out.push({key:d.toISOString().slice(0,10),label:names[d.getDay()]+' '+d.getDate()+' '+meses[d.getMonth()],dow:d.getDay()});}
+    return out;
+  }
+  return {nf:nf,money:money,wa:wa,bubble:bubble,now:now,owner:owner,nextDays:nextDays};
+})();
+
+var WA='';
+var DICT={exc:'excelente',exd:'excelente',vta:'venta',dor:'dormitorios',dorm:'dormitorios',esc:'escritorio',qcho:'quincho',parr:'parrilla',gal:'galería',amob:'amoblado',pil:'pileta',pileta:'pileta',gge:'garaje',bcon:'balcón',jard:'jardín',ltes:'lotes',depto:'departamento',pje:'pasaje',suite:'suite',asador:'asador',pozo:'en pozo',alquiler:'alquiler',patio:'patio',terraza:'terraza',pavimento:'pavimento',cloacas:'cloacas',internet:'internet'};
+var P=[
+ {id:1,op:'venta',zone:'Clubes de campo',place:'La Lucinda Norte · Autopista Nor-Oeste',raw:'exc casa 3 dor esc suite qcho parr gal la lucinda',title:'Casa con suite, quincho y galería',price:259000,cur:'USD',m2:200,lot:2736,dorm:3,bath:2,car:4,img:'https://imgar.zonapropcdn.com/avisos/1/00/60/25/35/60/360x266/2081020930.jpg',q:'La Lucinda, Salta',pts:['200 m² cubiertos en lote de 2.736 m²','Suite, escritorio, quincho con parrilla y galería','4 cocheras']},
+ {id:2,op:'venta',zone:'San Lorenzo',place:'Colón 170 · San Lorenzo',raw:'exc complejo 6 cabanas amob pil gge voley futbol',title:'Complejo de 6 cabañas amoblado',price:700000,cur:'USD',m2:540,lot:null,dorm:16,bath:7,car:5,img:'https://imgar.zonapropcdn.com/avisos/1/00/58/46/65/23/360x266/2035698006.jpg',q:'Colón 170, San Lorenzo, Salta',pts:['Seis cabañas amobladas, 540 m² en total','Pileta, garaje, cancha de vóley y fútbol','Incluye muebles y fondo de comercio'],tag:'Para invertir'},
+ {id:3,op:'venta',zone:'San Luis',place:'El Recodo · San Luis',raw:'exc duplex vta 2 dor pozo gge bcon asador jard',title:'Dúplex en pozo con balcón y asador',price:95000,cur:'USD',m2:118,lot:null,dorm:2,bath:2,car:2,img:'https://imgar.zonapropcdn.com/avisos/1/00/58/34/94/45/360x266/2032377410.jpg',q:'San Luis, Salta',pts:['118 m² cubiertos','Balcón, asador y jardín','Entrega prevista: noviembre de 2027'],tag:'En pozo'},
+ {id:4,op:'venta',zone:'Clubes de campo',place:'Valle Escondido · Club de Golf, lote 255',raw:'exc casa 3 dorm suite pileta gge esc jard valle',title:'Casa con pileta en Valle Escondido',price:380000,cur:'USD',m2:310,lot:4400,dorm:3,bath:3,car:6,img:'https://imgar.zonapropcdn.com/avisos/1/00/58/81/65/01/360x266/2066476655.jpg',q:'Valle Escondido, Salta',pts:['310 m² cubiertos en lote de 4.400 m²','Suite, escritorio, pileta y jardín','6 cocheras']},
+ {id:5,op:'venta',zone:'San Luis',place:'Circunvalación Oeste · San Luis',raw:'exc ltes 600 m2 pavimento cloacas internet',title:'Lotes de 600 m² con servicios',price:72000,cur:'USD',m2:600,lot:600,dorm:0,bath:0,car:0,img:'https://imgar.zonapropcdn.com/avisos/1/00/57/63/90/72/360x266/2013601677.jpg',q:'San Luis, Salta',pts:['600 m² por lote','Pavimento, cloacas e internet','Precio de lanzamiento'],tag:'Lanzamiento'},
+ {id:6,op:'alquiler',zone:'Capital',place:'Av. Belgrano al 1500 · Centro',raw:'exd depto 1 dorm alquiler patio terraza av belgrano',title:'Departamento de 1 dormitorio con patio y terraza',price:650000,cur:'ARS',exp:60000,m2:35,lot:null,dorm:1,bath:1,car:0,img:'https://imgar.zonapropcdn.com/avisos/1/00/60/77/71/30/360x266/2094129672.jpg',q:'Av. Belgrano 1500, Salta',pts:['35 m²','Patio y terraza','Expensas $ 60.000']},
+ {id:7,op:'venta',zone:'Capital',place:'Pasaje del Milagro al 300 · Paseo Güemes',raw:'exc casa vta 5 dor gge qcho suite pil pje del milagro',title:'Casa con quincho y pileta en Paseo Güemes',price:600000,cur:'USD',m2:300,lot:550,dorm:4,bath:3,car:2,img:'https://imgar.zonapropcdn.com/avisos/1/00/59/55/97/40/360x266/2064173658.jpg',q:'Pasaje del Milagro, Salta',pts:['300 m² cubiertos en lote de 550 m²','El título dice 5 dormitorios y la descripción 4: a confirmar','Suite, quincho, pileta, 2 cocheras']},
+ {id:8,op:'venta',zone:'Clubes de campo',place:'La Aguada Club de Campo',raw:'exc casa vta 4 dor gge suite pileta asador jard la aguada',title:'Casa con suite y pileta en La Aguada',price:620000,cur:'USD',m2:500,lot:3000,dorm:4,bath:4,car:2,img:'https://imgar.zonapropcdn.com/avisos/1/00/57/11/61/07/360x266/1999583212.jpg',q:'La Aguada, Salta',pts:['500 m² construidos en lote de 3.000 m²','Suite, pileta, asador y jardín','4 baños, 2 cocheras']}
+];
+function decode(raw){return raw.split(' ').map(function(w){return DICT[w]||w;}).join(' ').replace(/^excelente/,'Excelente');}
+var st={op:'todas',z:'',d:0,p:0,sel:1};
+function priceHTML(p,big){return (p.cur==='ARS'?'$ '+Kos.nf(p.price)+' <small style="font-size:.5em">por mes</small>':'USD '+Kos.nf(p.price))+'<span class="ej">Precio de ejemplo</span>';}
+function filtered(){return P.filter(function(p){
+  if(st.op!=='todas'&&p.op!==st.op)return false;
+  if(st.z&&p.zone!==st.z)return false;
+  if(st.d&&p.dorm<st.d)return false;
+  if(st.p&&(p.cur!=='USD'||p.price>st.p))return false;return true;});}
+function render(){
+  var f=filtered(),L=document.getElementById('list');
+  document.getElementById('cnt').textContent=f.length+' de '+P.length+' propiedades de la muestra';
+  if(!f.length){L.innerHTML='<li class="empty">No hay propiedades con esos filtros. Probá con otra zona.</li>';return;}
+  if(!f.some(function(p){return p.id===st.sel;}))st.sel=f[0].id;
+  L.innerHTML=f.map(function(p,i){return '<li class="row" tabindex="0" data-id="'+p.id+'" aria-current="'+(p.id===st.sel)+'"><span class="n">'+('0'+p.id).slice(-2)+'</span><div><div class="raw">'+p.raw+'</div><div class="plain">'+p.title+'</div><div class="zone">'+p.place+'</div></div><div class="pr">'+priceHTML(p)+'</div></li>';}).join('');
+  stage();
+}
+function stage(){
+  var p=P.filter(function(x){return x.id===st.sel;})[0];if(!p)return;
+  var s=document.getElementById('stage');
+  s.innerHTML='<div class="ph">'+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+'<img src="'+p.img+'" alt="'+p.title+'" onerror="this.onerror=null;this.parentNode.classList.add(\'noimg\');this.remove()"></div>'+
+  '<div class="body"><h2>'+p.title+'</h2><div class="raw">Aviso: '+p.raw+' → '+decode(p.raw)+'</div><div class="price">'+priceHTML(p)+'</div>'+(p.exp?'<div style="font-size:13px;color:var(--mute)">+ $ '+Kos.nf(p.exp)+' de expensas <span class="ej">Precio de ejemplo</span></div>':'')+
+  '<ul class="spec"><li><b>'+Kos.nf(p.m2)+'</b>m²</li><li><b>'+(p.lot?Kos.nf(p.lot):'—')+'</b>m² lote</li><li><b>'+(p.dorm||'—')+'</b>dorm.</li><li><b>'+(p.car||'—')+'</b>cocheras</li></ul>'+
+  '<ul class="pts">'+p.pts.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>'+
+  '<div class="acts"><a class="btn red" href="#visita" onclick="pick('+p.id+')">Pedir visita</a>'+(p.id===2?'<a class="btn line" href="#cabanas">Ver la cuenta</a>':'')+'</div></div>'+
+  '<div class="map"><iframe loading="lazy" title="Mapa de la zona" src="https://maps.google.com/maps?q='+encodeURIComponent(p.q)+'&z=13&output=embed"></iframe></div>';
+}
+function pick(id){document.getElementById('vp').value=id;msg();}
+document.getElementById('list').addEventListener('click',function(e){var r=e.target.closest('.row');if(!r)return;st.sel=+r.dataset.id;render();if(innerWidth<900)document.getElementById('stage').scrollIntoView({behavior:'smooth'});});
+document.getElementById('list').addEventListener('keydown',function(e){if(e.key==='Enter'){var r=e.target.closest('.row');if(r){st.sel=+r.dataset.id;render();}}});
+document.querySelectorAll('[data-op]').forEach(function(b){b.onclick=function(){st.op=b.dataset.op;document.querySelectorAll('[data-op]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});render();};});
+fz.onchange=function(){st.z=fz.value;render();};fd.onchange=function(){st.d=+fd.value;render();};fp.onchange=function(){st.p=+fp.value;render();};
+/* portada: decodificador */
+(function(){var i=0;function go(){var p=P[i%P.length];var words=p.raw.split(' ');var R=document.getElementById('hraw'),D=document.getElementById('hplain');
+  R.innerHTML=words.map(function(w){return '<span>'+w+'</span>';}).join(' ');D.textContent='';var k=0;var spans=R.querySelectorAll('span');
+  var t=setInterval(function(){if(k>0)spans[k-1].classList.remove('hit');if(k>=words.length){clearInterval(t);return;}spans[k].classList.add('hit');D.textContent=decode(words.slice(0,k+1).join(' '));k++;},260);
+  i++;}go();setInterval(go,6200);})();
+/* cabañas */
+function cab(){var t=+ct.value,o=+co.value,g=+cg.value,d=+cd.value;
+  vt.textContent='$ '+Kos.nf(t);vo.textContent=o+' %';vg.textContent=g+' %';vd.textContent='$ '+Kos.nf(d);
+  var nights=Math.round(6*365*o/100);var net=nights*t*(1-g/100)/d;var rr=net/700000*100;
+  on.textContent=Kos.nf(nights);oi.textContent='USD '+Kos.nf(net);orr.textContent=Kos.nf(rr,1)+' %';oy.textContent=net>0?Kos.nf(700000/net,1):'—';
+  document.querySelectorAll('#huts span').forEach(function(h,i){h.classList.toggle('on',i<Math.round(6*o/100));});
+  cabwa.href=Kos.wa(WA,'Hola, consulto por el complejo de 6 cabañas de Colón 170 (San Lorenzo). Hice una cuenta con tarifa $ '+Kos.nf(t)+' por noche y '+o+' % de ocupación y me da unos USD '+Kos.nf(net)+' netos al año. ¿Me pasan información de ocupación real y fotos?');}
+['ct','co','cg','cd'].forEach(function(id){document.getElementById(id).oninput=cab;});cab();
+/* visita + burbuja */
+var days=Kos.nextDays(6),day=days[0].label;
+vp.innerHTML=P.map(function(p){return '<option value="'+p.id+'">'+p.title+' · '+p.place.split(' · ')[0]+'</option>';}).join('');
+vdays.innerHTML=days.map(function(d,i){return '<button type="button" aria-pressed="'+(i===0)+'" data-d="'+d.label+'">'+d.label+'</button>';}).join('');
+vdays.onclick=function(e){var b=e.target.closest('button');if(!b)return;day=b.dataset.d;vdays.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});msg();};
+function msg(){var p=P.filter(function(x){return x.id==+vp.value;})[0];var n=vn.value.trim();
+  var t='Hola, soy '+(n||'[tu nombre]')+'. Quiero visitar: '+p.title+' ('+p.place+').\n'+
+  '• Precio publicado: '+(p.cur==='ARS'?'$ '+Kos.nf(p.price)+' por mes':'USD '+Kos.nf(p.price))+'\n'+
+  '• Día: '+day+', de '+vh.value+'\n• Vamos: '+vq.value+'\n• Pago: '+vf.value+'\n¿Me confirman el horario?';
+  Kos.bubble(bub,t);bub.setAttribute('data-time',Kos.now());wab.href=Kos.wa(WA,t);}
+['vp','vh','vq','vf'].forEach(function(id){document.getElementById(id).onchange=msg;});vn.oninput=msg;msg();
+function tas(){twa.href=Kos.wa(WA,'Hola, quiero tasar para vender o alquilar: '+tt.value+' en '+tz.value+', unos '+(tm.value||'?')+' m², '+te.value.toLowerCase()+'. ¿Cuándo pueden venir a verla?');}
+['tt','tz','te'].forEach(function(id){document.getElementById(id).onchange=tas;});tm.oninput=tas;tas();
+/* dueño */
+oq.innerHTML=[
+ 'Hola, soy Laura. Quiero visitar: Casa con pileta en Valle Escondido.\n• Día: sáb, de 9 a 11 h\n• Vamos: 2 personas\n• Pago: Vendo una propiedad para comprar',
+ 'Hola, soy Martín. Quiero visitar: Dúplex en pozo con balcón y asador (El Recodo).\n• Día: mar, de 17 a 19 h\n• Pago: Crédito hipotecario',
+ 'Hola, consulto por el complejo de 6 cabañas. Hice una cuenta con 45 % de ocupación. ¿Me pasan la ocupación real?'
+].map(function(t,i){return '<div class="bub" data-time="'+['10:12','11:40','18:05'][i]+'">'+t+'</div>';}).join('');
+ow.innerHTML=days.map(function(d,i){var v=[['9 h Valle Esc.','17 h Recodo'],['11 h Belgrano'],['9 h La Aguada','17 h Lucinda'],[],['18 h Cabañas'],['9 h Valle Esc.','11 h Milagro']][i]||[];
+ return '<div><b>'+d.label+'</b>'+v.map(function(x,j){return '<span class="'+(j%2?'a':'')+'">'+x+'</span>';}).join('')+'</div>';}).join('');
+render();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="FV Emprendimientos"></script>
+</body>
+</html>
