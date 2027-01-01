@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Inmobiliaria Cumbres · Prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bayon&family=Faustina:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#dde6ec;--sky2:#c7d5df;--gran:#3b4550;--deep:#222a32;--card:#5e7d4b;--sun:#f2a541;--snow:#fafbfc;--mute:#64707a;--line:#c3ccd3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--snow);color:var(--deep);font:17px/1.55 Faustina,Georgia,serif}
+h1,h2,h3{font-family:Bayon,Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:.95;margin:0;text-transform:uppercase}
+button{font:inherit;cursor:pointer}a{color:inherit}
+.sig{font-size:12.5px;color:var(--mute);padding:7px 18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--snow)}
+.sig b{color:var(--deep)}
+.sky{background:linear-gradient(var(--sky),#eef3f6 70%,var(--snow));position:relative;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;position:relative;z-index:2}
+.logo{font-family:Bayon;font-size:28px;letter-spacing:.08em;color:var(--gran)}
+.logo span{color:var(--card)}
+.ob{background:var(--gran);color:#fff;border:0;border-radius:3px;padding:9px 14px;font-size:14px}
+.heroT{padding:10px 22px 0;max-width:1200px;margin:0 auto;position:relative;z-index:2}
+.heroT h1{font-size:clamp(44px,8vw,104px);color:var(--gran)}
+.heroT h1 em{font-style:normal;color:var(--card)}
+.heroT p{max-width:58ch;margin:10px 0 0}
+.range{position:relative;margin-top:-10px}
+.range svg{display:block;width:100%;height:auto}
+.peak{cursor:pointer;transition:opacity .2s}
+.peak:hover polygon,.peak.on polygon{fill:var(--card)}
+.peak text{font-family:Bayon;fill:var(--deep);font-size:15px}
+.peak .pv{font-family:Faustina;font-size:12px;fill:var(--mute)}
+.legend{max-width:1200px;margin:0 auto;padding:6px 22px 20px;font-size:13px;color:var(--mute)}
+.tools{max-width:1200px;margin:0 auto;padding:16px 22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:2px solid var(--gran);border-bottom:1px solid var(--line)}
+.tools label{font-size:13px;color:var(--mute)}
+select,input{font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--deep)}
+.sort{display:flex;border:1px solid var(--gran);border-radius:3px;overflow:hidden}
+.sort button{border:0;background:#fff;padding:7px 12px;font-size:14px}
+.sort button[aria-pressed=true]{background:var(--gran);color:#fff}
+.tools .n{margin-left:auto;font-size:13px;color:var(--mute)}
+.log{max-width:1200px;margin:0 auto;padding:0 22px}
+.entry{display:grid;grid-template-columns:90px 1fr 170px 160px;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.entry:hover{background:#f1f5f7}
+.alt{font-family:Bayon;font-size:34px;color:var(--gran);line-height:1}
+.alt small{display:block;font-family:Faustina;font-size:11px;color:var(--mute);letter-spacing:.05em}
+.entry h3{font-size:26px;color:var(--deep)}
+.entry .z{font-size:14px;color:var(--mute)}
+.entry .f{font-size:14px;margin-top:4px}
+.entry .pp{text-align:right}
+.entry .pp b{font-family:Bayon;font-weight:400;font-size:28px;color:var(--card);display:block}
+.ej{font-size:11px;color:var(--mute);white-space:nowrap;margin-left:4px;font-family:Faustina;font-weight:400}
+.m2{font-size:13px;color:var(--mute)}
+.mini{width:160px;height:64px}
+.badge{display:inline-block;background:var(--sun);color:var(--deep);font-size:11px;padding:1px 7px;border-radius:2px;margin-left:6px;vertical-align:middle;font-family:Faustina}
+dialog{border:0;padding:0;width:min(760px,96vw);border-radius:4px;background:var(--snow);color:var(--deep)}
+dialog::backdrop{background:rgba(34,42,50,.6)}
+.dl{display:grid;grid-template-columns:1fr 1fr}
+.dl .art{background:var(--sky);padding:20px;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px}
+.dl .inf{padding:22px}
+.dl h2{font-size:38px}
+.dl ul{padding-left:18px;margin:10px 0}
+.dl .close{float:right;border:1px solid var(--gran);background:none;border-radius:3px;padding:4px 10px}
+.btn{display:inline-block;background:var(--card);color:#fff;border:0;border-radius:3px;padding:11px 16px;text-decoration:none;font-size:15px}
+.btn.g{background:var(--gran)}
+.map{height:170px;border-top:1px solid var(--line)}.map iframe{width:100%;height:100%;border:0}
+section.s{max-width:1200px;margin:0 auto;padding:60px 22px 0}
+.k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--card);font-weight:600}
+.s h2{font-size:clamp(38px,5vw,64px);color:var(--gran);margin:4px 0 16px}
+.rank{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.rk{list-style:none;padding:0;margin:0}
+.rk li{display:grid;grid-template-columns:160px 1fr 110px;gap:10px;align-items:center;padding:7px 0;font-size:14px;border-bottom:1px dotted var(--line)}
+.rk .b{height:12px;background:var(--sky2);position:relative}
+.rk .b i{position:absolute;inset:0 auto 0 0;background:var(--gran)}
+.rk li.best .b i{background:var(--sun)}
+.rk li b{text-align:right;font-weight:600}
+.cmp{background:var(--gran);color:#fff;padding:22px;border-radius:4px}
+.cmp h3{font-size:28px;color:var(--sun);margin-bottom:8px}
+.cmp select{width:100%;margin:4px 0 10px}
+.cmp table{width:100%;border-collapse:collapse;font-size:14px}
+.cmp td{padding:6px 4px;border-bottom:1px solid #56616c}
+.cmp td:nth-child(2),.cmp td:nth-child(3){text-align:right}
+.cmp td.w{color:var(--sun);font-weight:600}
+.visit{display:grid;grid-template-columns:1fr 360px;gap:30px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg label{display:block;font-size:13px;color:var(--mute);margin-bottom:3px}
+.fg .w{grid-column:1/-1}.fg select,.fg input{width:100%}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills button{border:1px solid var(--line);background:#fff;border-radius:3px;padding:6px 10px;font-size:14px}
+.pills button[aria-pressed=true]{background:var(--card);border-color:var(--card);color:#fff}
+.chatbox{background:#e6ddd3;border-radius:6px;overflow:hidden;border:1px solid var(--line);align-self:start;position:sticky;top:16px}
+.chatbox .h{background:var(--gran);color:#fff;padding:10px 14px;font-size:14px}
+.chatbox .h small{display:block;color:#c7d5df;font-size:12px}
+.chatbox .c{padding:16px;min-height:270px}
+.bub{background:#d9fdd3;border-radius:8px 8px 2px 8px;padding:10px 12px 18px;font:14px/1.45 system-ui,sans-serif;white-space:pre-wrap;position:relative;box-shadow:0 1px 1px #0002}
+.bub::after{content:attr(data-time) " ✓✓";position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#667781}
+.bub.is-typing{box-shadow:0 0 0 2px #25d36655}
+.wa{display:block;background:#25d366;color:#07301c;text-align:center;font-weight:700;text-decoration:none;padding:12px;font-family:system-ui,sans-serif}
+.rm1{display:grid;grid-template-columns:1fr 1fr;gap:30px;background:var(--sky);padding:26px;border-radius:4px}
+.rm1 ul{padding-left:18px;margin:0}
+.rm1>*,.rank>*,.visit>*,.fg>*{min-width:0}
+h2{overflow-wrap:anywhere}
+.range{overflow:hidden}
+.foryou ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.foryou li{border-top:4px solid var(--card);padding-top:10px;font-size:15px}
+.foryou li b{display:block;font-family:Bayon;font-weight:400;font-size:22px;text-transform:uppercase;color:var(--gran)}
+footer{margin-top:60px;background:var(--gran);color:#d5dde3;text-align:center;font-size:13px;padding:24px}
+#owner{position:fixed;inset:0;background:var(--deep);color:#fff;z-index:90;overflow:auto}
+#owner[hidden]{display:none}
+#owner .in{max-width:1100px;margin:0 auto;padding:22px}
+#owner h2{font-size:48px;color:var(--sun)}
+.ex{background:var(--sun);color:var(--deep);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px}
+.og{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
+.oc{background:#2d3640;border-radius:4px;padding:16px}
+.oc h3{font-size:24px;color:#fff;margin-bottom:10px}
+.oc .bub{color:#111;font-size:12.5px;margin-bottom:8px}
+.wk{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;font-size:11px}
+.wk div{background:#3b4550;border-radius:3px;min-height:74px;padding:4px}
+.wk b{display:block;color:#c7d5df}
+.wk span{display:block;background:var(--card);margin-top:3px;padding:2px 3px;border-radius:2px}
+.kp{display:flex;justify-content:space-between;border-bottom:1px solid #46515c;padding:7px 0;font-size:14px}
+.xo{float:right;background:none;border:1px solid #fff;color:#fff;border-radius:3px;padding:6px 12px}
+@media (max-width:900px){
+ .entry{grid-template-columns:64px 1fr;gap:10px}
+ .entry .pp{grid-column:2;text-align:left}
+ .entry .mini{display:none}
+ .alt{font-size:26px}
+ .rank,.visit,.rm1,.dl{grid-template-columns:1fr}
+ .dl .art{min-height:180px}
+ .foryou ul,.og{grid-template-columns:1fr 1fr}
+ .chatbox{position:relative;top:0}
+ .tools .n{margin-left:0;width:100%}
+ .rk li{grid-template-columns:120px 1fr 90px}
+}
+@media (max-width:480px){
+ .foryou ul,.og,.fg{grid-template-columns:1fr}
+ .peak text{font-size:22px}.peak .pv{display:none}
+ .logo{font-size:22px}
+ .rm1 h2{font-size:34px!important}
+}
+</style>
+</head>
+<body>
+<div class="sig"><span>Prototipo preparado para <b>Inmobiliaria Cumbres</b> · 1 de enero de 2027</span><span>Marilú Perelló · Corredora inmobiliaria CUCIS MP 543</span></div>
+<div class="sky">
+  <div class="bar"><div class="logo">INMOBILIARIA <span>CUMBRES</span></div><button class="ob" onclick="Kos.owner(true)">Ver como dueña</button></div>
+  <div class="heroT">
+    <h1>76 propiedades. <em>Ocho cumbres</em> para empezar.</h1>
+    <p>Cada pico es una propiedad real de Inmobiliaria Cumbres y su altura es el precio: del departamento de Ampliación Intersindical a la casa de Valle Escondido. Tocá un pico para verla.</p>
+  </div>
+  <div class="range" id="range"></div>
+  <div class="legend">Altura proporcional al precio publicado en dólares · Pasaje Zorrilla 244, oficina 1 · Salta</div>
+</div>
+
+<div class="tools">
+  <label for="ft">Tipo</label><select id="ft"><option value="">Todos</option><option>Casa</option><option>Departamento</option></select>
+  <label for="fd">Dormitorios</label><select id="fd"><option value="0">Todos</option><option value="2">2 o más</option><option value="3">3 o más</option><option value="6">6 o más</option></select>
+  <label for="fz">Zona</label><select id="fz"><option value="">Todas</option><option>Centro y Macrocentro</option><option>Norte</option><option>Sur</option><option>Afueras</option></select>
+  <div class="sort" role="group" aria-label="Ordenar"><button data-s="price" aria-pressed="true">Por altura</button><button data-s="m2" aria-pressed="false">Por USD/m²</button></div>
+  <span class="n" id="n"></span>
+</div>
+<div class="log" id="log"></div>
+
+<dialog id="dlg"></dialog>
+
+<section class="s" id="m2">
+  <div class="k">Cuánto cuesta cada metro</div>
+  <h2>La más barata por m² no es la más barata</h2>
+  <div class="rank">
+    <ul class="rk" id="rk"></ul>
+    <div class="cmp">
+      <h3>Comparar dos</h3>
+      <select id="ca" aria-label="Primera propiedad"></select>
+      <select id="cb" aria-label="Segunda propiedad"></select>
+      <table id="ct"></table>
+      <a class="btn" id="cwa" target="_blank" rel="noopener" style="margin-top:14px;background:var(--sun);color:var(--deep)">Consultar por las dos</a>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="rm1">
+    <div><div class="k">Para desarrollistas</div><h2 style="font-size:44px">Macrocentro, zona RM1</h2></div>
+    <ul>
+      <li>Casa de 6 dormitorios y 300 m² cubiertos</li>
+      <li>El aviso la marca "apta desarrollo"</li>
+      <li>USD 280.000 <span class="ej">Precio de ejemplo</span></li>
+      <li><a href="#" onclick="openP(2);return false">Ver la ficha</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s" id="visita">
+  <div class="k">Visitas</div>
+  <h2>Elegí pico, día y horario</h2>
+  <div class="visit">
+    <div class="fg">
+      <div class="w"><label for="vp">Propiedad</label><select id="vp"></select></div>
+      <div class="w"><label>Día</label><div class="pills" id="vd"></div></div>
+      <div><label for="vh">Horario</label><select id="vh"><option>9:30</option><option>11:00</option><option>12:30</option><option>17:30</option><option>19:00</option></select></div>
+      <div><label for="vq">¿Cuántos son en la familia?</label><select id="vq"><option>1</option><option selected>2</option><option>3 o 4</option><option>5 o más</option></select></div>
+      <div><label for="vf">Pago</label><select id="vf"><option>Contado</option><option>Crédito</option><option>Permuta</option><option>A definir</option></select></div>
+      <div><label for="vn">Nombre</label><input id="vn" placeholder="Ej.: Andrés" autocomplete="name"></div>
+      <ul class="w" style="font-size:14px;color:var(--mute);margin:6px 0 0;padding-left:18px"><li>El mensaje sale con la propiedad y el precio publicado.</li><li>Marilú confirma por WhatsApp.</li></ul>
+    </div>
+    <div class="chatbox"><div class="h">Inmobiliaria Cumbres<small>387 582-6074</small></div><div class="c"><div class="bub" id="bub"></div></div><a class="wa" id="wab" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>
+  </div>
+</section>
+
+<section class="s" id="tasar">
+  <div class="k">Propietarios</div>
+  <h2>¿Querés vender? Tasamos</h2>
+  <div class="fg" style="max-width:720px">
+    <div><label for="tt">Tipo</label><select id="tt"><option>Casa</option><option>Departamento</option><option>Lote</option></select></div>
+    <div><label for="tb">Barrio</label><input id="tb" placeholder="Ej.: Grand Bourg"></div>
+    <div><label for="tm">m² cubiertos</label><input id="tm" inputmode="numeric" placeholder="Ej.: 150"></div>
+    <div><label for="td">Dormitorios</label><select id="td"><option>1</option><option>2</option><option selected>3</option><option>4 o más</option></select></div>
+    <a class="btn w" id="twa" target="_blank" rel="noopener" style="text-align:center">Pedir tasación por WhatsApp</a>
+  </div>
+</section>
+
+<section class="s foryou">
+  <div class="k">Para vos, Marilú</div>
+  <h2>Lo que cambia en Pasaje Zorrilla</h2>
+  <ul>
+    <li><b>Menos mensajes repetidos</b>La consulta llega con propiedad, día, horario y pago.</li>
+    <li><b>Agenda con cupos</b>Los horarios son los que vos abrís.</li>
+    <li><b>Reserva antes de confirmar</b>Pedís la reserva antes de bajar el aviso.</li>
+    <li><b>Sin comisión por reserva</b>El contacto es directo con vos.</li>
+  </ul>
+</section>
+
+<footer>Prototipo de demostración preparado para Inmobiliaria Cumbres por Resolviendo Kos · No es la web oficial<br>Datos de sus avisos públicos en Argenprop. Sin fotos: ilustraciones propias. Precios de ejemplo.</footer>
+
+<div id="owner" hidden role="dialog" aria-modal="true" aria-label="Vista de la dueña">
+  <div class="in">
+    <button class="xo" onclick="Kos.owner(false)">Cerrar</button>
+    <span class="ex">Panel de ejemplo</span>
+    <h2 style="margin-top:10px">Tu semana desde la oficina</h2>
+    <div class="og">
+      <div class="oc"><h3>Consultas que entraron</h3><div id="oq"></div></div>
+      <div class="oc"><h3>Visitas</h3><div class="wk" id="ow"></div></div>
+      <div class="oc"><h3>Reservas cobradas</h3><div class="kp"><span>Casa · B° San Carlos</span><b>USD 1.000</b></div><div class="kp"><span>Depto · Ampliación Intersindical</span><b>USD 500</b></div><p style="font-size:12px;color:#aab6bf">Montos de ejemplo.</p></div>
+      <div class="oc"><h3>Frente al portal</h3><div class="kp"><span>Consultas directas del mes</span><b>31</b></div><div class="kp"><span>Comisión por consulta</span><b>$ 0</b></div><div class="kp"><span>Avisos que ya no destacás</span><b>a definir</b></div><p style="font-size:12px;color:#aab6bf">Cifras de ejemplo.</p></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* núcleo común: burbuja de WhatsApp en vivo, panel del dueño, formatos */
+var Kos=(function(){
+  function nf(n,d){return Number(n).toLocaleString('es-AR',{maximumFractionDigits:d||0,minimumFractionDigits:d||0});}
+  function money(n,cur){if(n==null||n==='')return 'Consultar';return (cur==='ARS'?'$ ':'USD ')+nf(n);}
+  function wa(num,txt){return 'https://wa.me/'+(num||'')+'?text='+encodeURIComponent(txt);}
+  var timers=new WeakMap();
+  function bubble(el,txt){
+    if(!el)return;
+    var prev=el.getAttribute('data-full')||'';
+    if(prev===txt)return;
+    el.setAttribute('data-full',txt);
+    var i=0;while(i<prev.length&&i<txt.length&&prev[i]===txt[i])i++;
+    clearInterval(timers.get(el));
+    var shown=txt.slice(0,i);el.textContent=shown;el.classList.add('is-typing');
+    var t=setInterval(function(){
+      i=Math.min(txt.length,i+3);el.textContent=txt.slice(0,i);
+      if(i>=txt.length){clearInterval(t);el.classList.remove('is-typing');}
+    },14);
+    timers.set(el,t);
+  }
+  function now(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+  function owner(open){
+    var o=document.getElementById('owner');if(!o)return;
+    if(open===undefined)open=o.hidden;
+    o.hidden=!open;document.body.classList.toggle('owner-open',open);
+    if(open){var f=o.querySelector('button,[tabindex]');if(f)f.focus();}
+  }
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var o=document.getElementById('owner');if(o&&!o.hidden)owner(false);}});
+  function nextDays(n){
+    var out=[],d=new Date();var names=['dom','lun','mar','mié','jue','vie','sáb'];
+    var meses=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+    while(out.length<n){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;
+      out.push({key:d.toISOString().slice(0,10),label:names[d.getDay()]+' '+d.getDate()+' '+meses[d.getMonth()],dow:d.getDay()});}
+    return out;
+  }
+  return {nf:nf,money:money,wa:wa,bubble:bubble,now:now,owner:owner,nextDays:nextDays};
+})();
+
+var WA='5493875826074';
+var P=[
+ {id:1,t:'Casa',name:'Casa en Grand Bourg',zone:'Norte',place:'B° Grand Bourg',price:160000,m2:177,lot:350,d:2,b:1,q:'Grand Bourg, Salta',pts:['177 m² cubiertos en terreno de 350 m²','2 dormitorios, 1 baño']},
+ {id:2,t:'Casa',name:'Casa apta desarrollo',zone:'Centro y Macrocentro',place:'Macrocentro · zona RM1',price:280000,m2:300,lot:null,d:6,b:2,q:'Macrocentro, Salta',pts:['300 m² cubiertos','6 dormitorios, 2 baños','El aviso la marca apta desarrollo (zona RM1)']},
+ {id:3,t:'Casa',name:'Casona de 9 dormitorios',zone:'Centro y Macrocentro',place:'Macrocentro',price:168000,m2:441,lot:341,d:9,b:5,q:'Macrocentro, Salta',pts:['441 m² construidos en terreno de 341 m²','9 dormitorios, 5 baños']},
+ {id:4,t:'Casa',name:'Casa quincho',zone:'Sur',place:'B° Santa Ana · zona sur',price:70000,m2:110,lot:null,d:1,b:1,q:'Barrio Santa Ana, Salta',pts:['110 m² cubiertos','1 dormitorio, quincho']},
+ {id:5,t:'Departamento',name:'Departamento de 2 dormitorios',zone:'Sur',place:'Ampliación Intersindical',price:40000,exp:10000,m2:45,lot:null,d:2,b:1,q:'Intersindical, Salta',pts:['45 m² cubiertos','2 dormitorios, 1 baño','Expensas $ 10.000']},
+ {id:6,t:'Casa',name:'Casa sobre avenida',zone:'Norte',place:'B° San Carlos',price:112000,m2:200,lot:null,d:3,b:1,q:'Barrio San Carlos, Salta',pts:['200 m² cubiertos','3 dormitorios, 1 baño, 2 cocheras']},
+ {id:7,t:'Casa',name:'Casa de 6 dormitorios',zone:'Afueras',place:'San Luis · Ruta 51',price:95000,m2:250,lot:null,d:6,b:2,q:'San Luis, Salta',pts:['250 m² cubiertos','6 dormitorios, 2 baños']},
+ {id:8,t:'Casa',name:'Casa en Valle Escondido',zone:'Afueras',place:'Valle Escondido',price:260000,exp:300000,m2:262,lot:3500,d:3,b:3,q:'Valle Escondido, Salta',pts:['262 m² cubiertos en terreno de 3.500 m²','3 dormitorios, 3 baños','Expensas $ 300.000']}
+];
+P.forEach(function(p){p.um=p.price/p.m2;});
+var minUM=Math.min.apply(null,P.map(function(p){return p.um;}));
+var st={t:'',d:0,z:'',s:'price',sel:0};
+function usd(n){return 'USD '+Kos.nf(n);}
+function drawRange(){
+ var S=P.slice().sort(function(a,b){return a.id===5?-1:b.id===5?1:0;});
+ var order=[5,4,7,6,1,3,2,8],W=1200,H=340,base=330,max=280000,w=W/order.length;
+ var g='',tx='';
+ order.forEach(function(id,i){var p=P.filter(function(x){return x.id===id;})[0];var h=40+(p.price/max)*250;var cx=w*i+w/2;var spread=w*0.95;
+  g+='<g class="peak" tabindex="0" data-id="'+p.id+'" role="button" aria-label="'+p.name+', '+usd(p.price)+'"><polygon points="'+(cx-spread)+','+base+' '+cx+','+(base-h)+' '+(cx+spread)+','+base+'" fill="'+(i%2?'#4b5866':'#3b4550')+'" opacity=".92"/>'+
+  '<polygon points="'+(cx-14)+','+(base-h+18)+' '+cx+','+(base-h)+' '+(cx+14)+','+(base-h+18)+' '+(cx+6)+','+(base-h+14)+' '+(cx-4)+','+(base-h+20)+'" fill="#fafbfc"/>'+
+  '</g>';tx+='<g class="peak" data-id="'+p.id+'"><text x="'+cx+'" y="'+(base-h-24)+'" text-anchor="middle">'+Kos.nf(p.price/1000)+' MIL</text><text class="pv" x="'+cx+'" y="'+(base-h-8)+'" text-anchor="middle">'+p.place.split(' · ')[0]+'</text></g>';});
+ document.getElementById('range').innerHTML='<svg viewBox="0 0 1200 340" preserveAspectRatio="none" aria-label="Perfil de precios"><circle cx="60" cy="60" r="30" fill="#f2a541"/>'+g+tx+'<rect x="0" y="328" width="1200" height="12" fill="#5e7d4b"/></svg>';
+ document.querySelectorAll('.peak').forEach(function(el){el.onclick=function(){openP(+el.dataset.id);};el.onkeydown=function(e){if(e.key==='Enter')openP(+el.dataset.id);};});
+}
+function mini(p){var s=Math.sqrt(p.m2)/Math.sqrt(450)*56;var L=p.lot?Math.sqrt(p.lot)/Math.sqrt(3500)*60+20:0;
+ return '<svg class="mini" viewBox="0 0 160 64">'+(L?'<rect x="'+(80-L)+'" y="'+(62-L/1.2)+'" width="'+(L*2)+'" height="'+(L/1.2)+'" fill="#c7d5df"/>':'')+'<rect x="'+(80-s/2)+'" y="'+(62-s)+'" width="'+s+'" height="'+s+'" fill="#3b4550"/><polygon points="'+(80-s/2-4)+','+(62-s)+' 80,'+(62-s-s/2.5)+' '+(80+s/2+4)+','+(62-s)+'" fill="#5e7d4b"/></svg>';}
+function list(){var L=P.filter(function(p){return (!st.t||p.t===st.t)&&(!st.d||p.d>=st.d)&&(!st.z||p.zone===st.z);});
+ L.sort(function(a,b){return st.s==='price'?b.price-a.price:a.um-b.um;});
+ document.getElementById('n').textContent=L.length+' de '+P.length+' en esta muestra';
+ document.getElementById('log').innerHTML=L.length?L.map(function(p){return '<div class="entry" tabindex="0" data-id="'+p.id+'"><div class="alt">'+Kos.nf(p.price/1000)+'<small>MIL USD</small></div><div><h3>'+p.name+(p.um===minUM?'<span class="badge">menor USD/m²</span>':'')+'</h3><div class="z">'+p.place+'</div><div class="f">'+p.d+' dorm. · '+p.b+' baño'+(p.b>1?'s':'')+' · '+Kos.nf(p.m2)+' m²'+(p.lot?' · lote '+Kos.nf(p.lot)+' m²':'')+'</div></div>'+mini(p)+'<div class="pp"><b>'+usd(p.price)+'</b><span class="ej">Precio de ejemplo</span><div class="m2">'+usd(p.um)+' por m²</div></div></div>';}).join(''):'<p style="padding:20px 0;color:var(--mute)">Ninguna propiedad con esos filtros. Probá con otra zona.</p>';}
+document.getElementById('log').addEventListener('click',function(e){var r=e.target.closest('.entry');if(r)openP(+r.dataset.id);});
+document.getElementById('log').addEventListener('keydown',function(e){var r=e.target.closest('.entry');if(r&&e.key==='Enter')openP(+r.dataset.id);});
+ft.onchange=function(){st.t=ft.value;list();};fd.onchange=function(){st.d=+fd.value;list();};fz.onchange=function(){st.z=fz.value;list();};
+document.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){st.s=b.dataset.s;document.querySelectorAll('[data-s]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});list();};});
+function openP(id){var p=P.filter(function(x){return x.id===id;})[0],D=document.getElementById('dlg');
+ document.querySelectorAll('.peak').forEach(function(el){el.classList.toggle('on',+el.dataset.id===id);});
+ D.innerHTML='<div class="dl"><div class="art">'+mini(p).replace('class="mini"','style="width:100%;height:auto"')+'<p style="font-size:12px;color:var(--mute);margin:8px 0 0">Esquema: lo oscuro es lo cubierto; lo claro, el terreno.</p></div><div class="inf"><button class="close" onclick="dlg.close()">Cerrar</button><h2>'+p.name+'</h2><div style="color:var(--mute)">'+p.place+'</div><div style="font-family:Bayon;font-size:34px;color:var(--card);margin-top:8px">'+usd(p.price)+' <span class="ej">Precio de ejemplo</span></div>'+(p.exp?'<div class="m2">+ $ '+Kos.nf(p.exp)+' de expensas <span class="ej">Precio de ejemplo</span></div>':'')+'<ul>'+p.pts.map(function(x){return '<li>'+x+'</li>';}).join('')+'<li>'+usd(p.um)+' por m² cubierto</li></ul><a class="btn" href="#visita" onclick="dlg.close();vp.value='+p.id+';msg()">Pedir visita</a></div></div><div class="map"><iframe loading="lazy" title="Mapa" src="https://maps.google.com/maps?q='+encodeURIComponent(p.q)+'&z=13&output=embed"></iframe></div>';
+ if(D.showModal)D.showModal();else D.setAttribute('open','');}
+/* ranking y comparador */
+(function(){var R=P.slice().sort(function(a,b){return a.um-b.um;}),mx=R[R.length-1].um;
+ rk.innerHTML=R.map(function(p){return '<li class="'+(p.um===minUM?'best':'')+'"><span>'+p.place.split(' · ')[0]+' ('+p.d+' d.)</span><span class="b"><i style="width:'+(p.um/mx*100)+'%"></i></span><b>'+usd(p.um)+'/m²</b></li>';}).join('');
+ var o=P.map(function(p){return '<option value="'+p.id+'">'+p.name+' · '+p.place.split(' · ')[0]+'</option>';}).join('');ca.innerHTML=o;cb.innerHTML=o;ca.value=3;cb.value=2;})();
+function cmp(){var a=P.filter(function(x){return x.id==ca.value;})[0],b=P.filter(function(x){return x.id==cb.value;})[0];
+ function row(l,x,y,lowWins,f){var wa=lowWins?x<y:x>y,wb=lowWins?y<x:y>x;return '<tr><td>'+l+'</td><td class="'+(wa?'w':'')+'">'+f(x)+'</td><td class="'+(wb?'w':'')+'">'+f(y)+'</td></tr>';}
+ ct.innerHTML='<tr><td></td><td>'+a.place.split(' · ')[0]+'</td><td>'+b.place.split(' · ')[0]+'</td></tr>'+row('Precio',a.price,b.price,true,usd)+row('m² cubiertos',a.m2,b.m2,false,Kos.nf)+row('USD por m²',a.um,b.um,true,usd)+row('Dormitorios',a.d,b.d,false,String)+row('Baños',a.b,b.b,false,String);
+ cwa.href=Kos.wa(WA,'Hola Marilú, estoy comparando '+a.name+' ('+a.place+') y '+b.name+' ('+b.place+'). ¿Puedo ver las dos el mismo día?');}
+ca.onchange=cmp;cb.onchange=cmp;cmp();
+/* visita */
+var days=Kos.nextDays(6),day=days[0].label;
+vp.innerHTML=P.map(function(p){return '<option value="'+p.id+'">'+p.name+' · '+p.place+'</option>';}).join('');
+vd.innerHTML=days.map(function(d,i){return '<button type="button" aria-pressed="'+(i===0)+'" data-v="'+d.label+'">'+d.label+'</button>';}).join('');
+vd.onclick=function(e){var b=e.target.closest('button');if(!b)return;day=b.dataset.v;vd.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});msg();};
+function msg(){var p=P.filter(function(x){return x.id==+vp.value;})[0],n=vn.value.trim();
+ var t='Hola Marilú, soy '+(n||'[tu nombre]')+'. Quiero ver: '+p.name+' ('+p.place+'), publicada a '+usd(p.price)+'.\n• Día: '+day+' a las '+vh.value+'\n• Somos: '+vq.value+'\n• Pago: '+vf.value+'\n¿Me confirmás?';
+ Kos.bubble(bub,t);bub.setAttribute('data-time',Kos.now());wab.href=Kos.wa(WA,t);}
+['vp','vh','vq','vf'].forEach(function(i){document.getElementById(i).onchange=msg;});vn.oninput=msg;msg();
+function tas(){twa.href=Kos.wa(WA,'Hola Marilú, quiero tasar para vender: '+tt.value.toLowerCase()+' en '+(tb.value||'[barrio]')+', '+(tm.value||'?')+' m² cubiertos, '+td.value+' dormitorios. ¿Cuándo pueden venir?');}
+['tt','td'].forEach(function(i){document.getElementById(i).onchange=tas;});tb.oninput=tas;tm.oninput=tas;tas();
+/* dueña */
+oq.innerHTML=['Hola Marilú, soy Andrés. Quiero ver: Casa sobre avenida (B° San Carlos), publicada a USD 112.000.\n• Día: lun a las 17:30\n• Somos: 3 o 4\n• Pago: Crédito','Hola Marilú, estoy comparando Casona de 9 dormitorios y Casa apta desarrollo. ¿Puedo ver las dos el mismo día?','Hola Marilú, quiero tasar para vender: casa en Tres Cerritos, 160 m² cubiertos, 3 dormitorios.'].map(function(t,i){return '<div class="bub" data-time="'+['09:31','11:02','18:40'][i]+'">'+t+'</div>';}).join('');
+ow.innerHTML=days.map(function(d,i){var v=[['9:30 Grand Bourg'],['11:00 Macrocentro','12:30 Macrocentro'],['17:30 San Carlos'],[],['9:30 Valle Esc.','19:00 Intersindical'],['11:00 San Luis']][i]||[];return '<div><b>'+d.label+'</b>'+v.map(function(x){return '<span>'+x+'</span>';}).join('')+'</div>';}).join('');
+drawRange();list();
+</script>
+<script defer src="https://visitas.resolviendokos.com/v/t.js" data-negocio="Inmobiliaria Cumbres"></script>
+</body>
+</html>
